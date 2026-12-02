@@ -507,13 +507,7 @@ short gStageSelectLayoutPractice[] = {
     0,
     -1, 0,
 };
-
-short *gStageSelectLayouts[8] = {
-    &gStageSelectLayoutPractice[8], gStageSelectLayoutVs,
-    &gStageSelectLayoutPractice[8], gStageSelectLayoutVs,
-    gStageSelectLayoutPractice, gStageSelectLayoutLink,
-    &gStageSelectLayoutPractice[8], gStageSelectLayoutVs,
-};
+#define STAGE_SELECT_EMPTY_LAYOUT (&gStageSelectLayoutPractice[8])
 #else
 TexturedRectEntry gStageSelectRowPlateSprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 224, GET_CLUT(1008, 163), 248, 224,
@@ -574,14 +568,17 @@ short gStageSelectLayoutPractice[] = {
     6, 64, 128,
     -1, 0,
 };
+#define STAGE_SELECT_EMPTY_LAYOUT (&gStageSelectLayoutPractice[10])
+#endif
 
 short *gStageSelectLayouts[8] = {
-    &gStageSelectLayoutPractice[10], gStageSelectLayoutVs,
-    &gStageSelectLayoutPractice[10], gStageSelectLayoutVs,
+    STAGE_SELECT_EMPTY_LAYOUT, gStageSelectLayoutVs,
+    STAGE_SELECT_EMPTY_LAYOUT, gStageSelectLayoutVs,
     gStageSelectLayoutPractice, gStageSelectLayoutLink,
-    &gStageSelectLayoutPractice[10], gStageSelectLayoutVs,
+    STAGE_SELECT_EMPTY_LAYOUT, gStageSelectLayoutVs,
 };
 
+#ifndef VERSION_JP
 /* The fighter's name under the cursor, as DrawFormattedText takes it; the Japanese build draws none. */
 char *gCharacterNameLabels[SELECT_CHAR_SLOT_COUNT] = {
     "#X#Y#FRED SHADOW", "#X#Y#FTATSUMI", "#X#Y#FMIKADO",
@@ -763,11 +760,10 @@ int UpdateAndDrawSelectScreenUi(int mode, int leftArg, int rightArg)
 #endif
         for (row = 0; row < rowCount; ++row) {
             stageNameIndex = *layoutCursor++;
-#ifdef VERSION_JP
             rowX = *layoutCursor++;
+#ifdef VERSION_JP
             rowY = 0;
 #else
-            rowX = *layoutCursor++;
             rowY = *layoutCursor++;
 #endif
             if (stageIndex == row && cursorState != 0) {

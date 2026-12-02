@@ -21,9 +21,7 @@ typedef struct TextureInfo {
 
 /* TIM group archive layout: leading table of byte offsets to each group; each group holds a
  * 32-bit entry count followed by 12-byte entries { timOffset, x, y, clutX, clutY }. */
-void LoadTimGroup(cursor, groupIndex)
-    unsigned short *cursor;
-    short groupIndex;
+void LoadTimGroup(unsigned short *cursor, int groupIndex)
 {
     TextureInfo info; /* not used */
     unsigned long *base;
@@ -31,7 +29,7 @@ void LoadTimGroup(cursor, groupIndex)
     unsigned long count;
 
     base = (unsigned long *)cursor;
-    cursor = (unsigned short *)((unsigned long *)cursor + groupIndex);
+    cursor = (unsigned short *)((unsigned long *)cursor + (short)groupIndex);
     groupOffset = *(unsigned long *)cursor;
     cursor = (unsigned short *)(base + groupOffset / sizeof(*base));
     count = *(unsigned long *)cursor;
@@ -55,18 +53,18 @@ void LoadTimGroup(cursor, groupIndex)
     }
 }
 
-void LoadTimGroupWithOffset(const void *cursor, int groupIndex, int xOffset, int yOffset)
+void LoadTimGroupWithOffset(const unsigned short *cursor, int groupIndex, int xOffset, int yOffset)
 {
     TextureInfo info; /* not used */
-    const unsigned long *base = cursor;
+    const unsigned long *base = (const unsigned long *)cursor;
     unsigned int count;
     unsigned int groupOffset;
 
-    cursor = (const unsigned long *)cursor + (short)groupIndex;
+    cursor = (const unsigned short *)((const unsigned long *)cursor + (short)groupIndex);
     groupOffset = *(unsigned long *)cursor;
-    cursor = base + groupOffset / sizeof(*base);
+    cursor = (const unsigned short *)(base + groupOffset / sizeof(*base));
     count = *(const unsigned int *)cursor;
-    cursor = (const unsigned short *)cursor + 2;
+    cursor += 2;
 
     if (count != 0) {
         while (count-- > 0) {
@@ -75,16 +73,12 @@ void LoadTimGroupWithOffset(const void *cursor, int groupIndex, int xOffset, int
             unsigned short x, y, clutX, clutY;
 
             timOffset = *(const unsigned int *)cursor;
-            cursor = (const unsigned short *)cursor + 2;
+            cursor += 2;
             tim = (unsigned long *)(base + timOffset / sizeof(*base));
-            x = *(const unsigned short *)cursor;
-            cursor = (const unsigned short *)cursor + 1;
-            y = *(const unsigned short *)cursor;
-            cursor = (const unsigned short *)cursor + 1;
-            clutX = *(const unsigned short *)cursor;
-            cursor = (const unsigned short *)cursor + 1;
-            clutY = *(const unsigned short *)cursor;
-            cursor = (const unsigned short *)cursor + 1;
+            x = *cursor++;
+            y = *cursor++;
+            clutX = *cursor++;
+            clutY = *cursor++;
             UploadTimToVram(tim,
                             (short)x + (short)xOffset, (short)y + (short)yOffset,
                             (short)clutX + (short)xOffset, (short)clutY + (short)yOffset);
@@ -92,19 +86,19 @@ void LoadTimGroupWithOffset(const void *cursor, int groupIndex, int xOffset, int
     }
 }
 
-void LoadTimGroupWithSeparateOffsets(const void *cursor, int groupIndex, int xOffset, int yOffset,
+void LoadTimGroupWithSeparateOffsets(const unsigned short *cursor, int groupIndex, int xOffset, int yOffset,
                                      int clutXOffset, int clutYOffset)
 {
     TextureInfo info; /* not used */
-    const unsigned long *base = cursor;
+    const unsigned long *base = (const unsigned long *)cursor;
     unsigned int count;
     unsigned int groupOffset;
 
-    cursor = (const unsigned long *)cursor + (short)groupIndex;
+    cursor = (const unsigned short *)((const unsigned long *)cursor + (short)groupIndex);
     groupOffset = *(unsigned long *)cursor;
-    cursor = base + groupOffset / sizeof(*base);
+    cursor = (const unsigned short *)(base + groupOffset / sizeof(*base));
     count = *(const unsigned int *)cursor;
-    cursor = (const unsigned short *)cursor + 2;
+    cursor += 2;
 
     if (count != 0) {
         while (count-- > 0) {
@@ -113,16 +107,12 @@ void LoadTimGroupWithSeparateOffsets(const void *cursor, int groupIndex, int xOf
             unsigned short x, y, clutX, clutY;
 
             timOffset = *(const unsigned int *)cursor;
-            cursor = (const unsigned short *)cursor + 2;
+            cursor += 2;
             tim = (unsigned long *)(base + timOffset / sizeof(*base));
-            x = *(const unsigned short *)cursor;
-            cursor = (const unsigned short *)cursor + 1;
-            y = *(const unsigned short *)cursor;
-            cursor = (const unsigned short *)cursor + 1;
-            clutX = *(const unsigned short *)cursor;
-            cursor = (const unsigned short *)cursor + 1;
-            clutY = *(const unsigned short *)cursor;
-            cursor = (const unsigned short *)cursor + 1;
+            x = *cursor++;
+            y = *cursor++;
+            clutX = *cursor++;
+            clutY = *cursor++;
             UploadTimToVram(tim,
                             (short)x + (short)xOffset, (short)y + (short)yOffset,
                             (short)clutX + (short)clutXOffset,
@@ -131,6 +121,8 @@ void LoadTimGroupWithSeparateOffsets(const void *cursor, int groupIndex, int xOf
     }
 }
 
+/* K&R short/unsigned short parameters: callers pass promoted ints while the callee loads the
+ * 5th stack argument clutY with lhu. */
 void UploadTimToVram(tim, x, y, clutX, clutY)
     u_long *tim;
     int x;
@@ -186,8 +178,9 @@ void UploadTimToVram(tim, x, y, clutX, clutY)
     }
 }
 
-void LoadTimClutGroupWithOffset(const void *cursor, int groupIndex, int xOffset, int yOffset)
+void LoadTimClutGroupWithOffset(const void *archive, int groupIndex, int xOffset, int yOffset)
 {
+    const unsigned short *cursor = archive;
     const unsigned short *list;
     const unsigned char *base;
     unsigned int count;
@@ -196,7 +189,7 @@ void LoadTimClutGroupWithOffset(const void *cursor, int groupIndex, int xOffset,
     base = (const unsigned char *)cursor;
     cursor = list;
     count = *(const unsigned int *)cursor;
-    cursor = (const unsigned short *)cursor + 2;
+    cursor += 2;
 
     if (count != 0) {
         while (count-- > 0) {
@@ -205,11 +198,9 @@ void LoadTimClutGroupWithOffset(const void *cursor, int groupIndex, int xOffset,
             unsigned short clutY;
 
             timOffset = *(const int *)cursor;
-            cursor = (const unsigned short *)cursor + 4;
-            clutX = *(const unsigned short *)cursor;
-            cursor = (const unsigned short *)cursor + 1;
-            clutY = *(const unsigned short *)cursor;
-            cursor = (const unsigned short *)cursor + 1;
+            cursor += 4;
+            clutX = *cursor++;
+            clutY = *cursor++;
             UploadTimClutToVram((unsigned long *)(base + timOffset), (short)clutX + (short)xOffset,
                                 (short)clutY + (short)yOffset);
         }

@@ -8,17 +8,28 @@
 #include "etc_int.h"
 #include "gpu_int.h"
 
-/* memory.h would also declare memset (defined static here), and stdio.h's variadic
- * printf clashes with libgpu.h's unprototyped int (*GPU_printf)() */
-extern void *memcpy();
-extern int printf();
+/* memory.h would also declare memset (defined static here); stdio.h's printf
+ * is cast when initializing libgpu.h's unprototyped int (*GPU_printf)(). */
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern int printf(const char *fmt, ...);
 
 static void memset(char *p, int c, int n);
 
-static int _addque(), _addque2(), _clr(), _cwb(), _drs(), _dws();
-static int _exeque(), _getctl(), _otc(), _param(), _reset(), _sync();
-static void _ctl(), _cwc();
-static u_long _status();
+static int _addque(void (*func)(), u_long *param, u_long value);
+static int _addque2(void (*func)(), u_long *param, int size, u_long value);
+static int _clr(RECT *rect, u_long color);
+static int _cwb(u_long *p, int n);
+static int _drs(RECT *rect, u_long *p);
+static int _dws(RECT *rect, u_long *p);
+static int _exeque(void);
+static int _getctl(int n);
+static int _otc(u_long *ot, int n);
+static int _param(u_long n);
+static int _reset(int mode);
+static int _sync(int mode);
+static void _ctl(u_long cmd);
+static void _cwc(u_long *p);
+static u_long _status(void);
 
 static void checkRECT(char *s, RECT *r);
 static void SetDrawEnv2(DR_ENV *dr_env, DRAWENV *de);
@@ -71,7 +82,7 @@ static GpuJumpTable jtb = {
 
 static GpuJumpTable *gpu = &jtb;
 
-int (*GPU_printf)() = printf;
+int (*GPU_printf)() = (int (*)())printf;
 
 static struct {
 	u_char	version;

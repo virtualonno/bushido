@@ -79,17 +79,34 @@ declaration, and the linker puts the last entered first). Two large commons are 
 The memory card globals were also tested in uppercase (`SLOT_DIR` 136, `CARD_STS` 123, `CARD_STS_TMP` 463,
 `EVENT_TIME_OUT` 117, `FILE_DSCRPTR` 429): every one falls out of order, where the spellings above fit.
 
-**Probable (3).** `db` (declared in `include/display_buffer.h`, the two display buffers, the kit's own idiom)
-hashes to 200 in the interval 193 to 201 left by `_spu_RQ` and `StCHANNEL`. `ot0` and `ot1` (`movie.c`, the two
-ordering tables) hash to 278 and 279, where the chain above leaves room between `ev3` and `dec`, and the link
-order of the globals beside them independently fixes their pair's position. The odds that these fit by chance
-are about 1 in 57 and 1 in 41.
+**Probable (3).** Three additional candidate spellings fit their linker intervals with weaker, medium-confidence
+evidence and are not treated as proven symbols: `db` (declared in `include/display_buffer.h`, the two display
+buffers, the kit's own idiom) hashes to 200 in the interval 193 to 201 left by `_spu_RQ` and `StCHANNEL`; `ot0`
+and `ot1` (`src/movie.c`, the two ordering tables of the 16-bit subtitled movie player) hash to 278 and 279, where
+the chain above leaves room between `ev3` and `dec`, and the link order of the globals beside them independently
+fixes their pair's position. The odds that these fit by chance are about 1 in 57 and 1 in 41. Because Japan's
+24-bit direct-display movie player has no ordering tables, `ot0` and `ot1` exist only in North America (`SCUS`)
+and Europe (`SCES`) and have no address in Japan (`SLPM`); 22 of the 24 candidates appear in all three builds.
 
-Each of these names is defined in the unit given, except `db`, which `src/globals.c` defines with the other
-uninitialized globals no unit of the game defines.
+The 21 proven spellings above are recorded with structured linker-constraint evidence pinned to PSYLINK 2.27; the
+3 probable spellings (`ot0`, `ot1`, `db`) remain at medium confidence. Each of these names is defined in the unit
+given, except `db`, which `src/globals.c` defines with the other uninitialized globals no unit of the game
+defines.
 
 Initialized globals, statics, routines and records are not commons, so the linker's order cannot test their
 names: all of them carry descriptive names, in the units that descend from the samples as everywhere else.
+
+## Literal string provenance in the executables
+
+The executables carry a small set of printable ASCII strings that provide original diagnostic, version, resource,
+and SDK provenance. They are recorded as literal image bytes rather than developer C symbol names:
+
+| Image and EXE file offset | Literal text | Source cross-check | Scope |
+| --- | --- | --- | --- |
+| All three builds `+0x800` | `Multipul Model` | `src/fighter_cloth.c` (`InitClothPartFromMesh`) | Original diagnostic spelling preserved as literal data; does not name the cloth initializer. |
+| `SCUS` `+0x1f14`, `+0x2215` (parallel stamps in `SLPM`/`SCES`) | `BUSHIDO BLADE VER.1.1c`, `READ ERROR` | `src/main.c`, `src/link.c` | Boot version/build banners (indexed in [history.md](history.md)) and link-cable error string. |
+| `SCUS`/`SCES` `+0xba0`; `SLPM` `+0xba0` | `DATA3\O20.dat` (`SCUS`/`SCES`); `DATA3\O19.dat` (`SLPM`) | `src/asset_load.c`, `src/theater_ui.c` | Author-provided disc resource paths (case preserved), not C source filenames. |
+| `SCUS` `+0x2634`, `+0x2b50`, `+0x2c04` | `sys.c 1.129`, `bios.c 1.80`, `intr.c 1.73` | `src/lib/gpu/sys.c`, `src/lib/cd/bios.c`, `src/lib/etc/intr.c` | Sony Runtime Library `$Id` revision stamps complementing archive matching ([building.md](building.md)); do not name game units. |
 
 ## What the order shows without names
 
@@ -113,8 +130,10 @@ Lightweight's later games were examined for symbols that might carry over:
   only as often as chance predicts. It shows the studio's later conventions (lower_snake and lowerCamel case,
   romaji words) but no name of this game.
 
-Neither recovers a name here. Of the game's 272 commons, the 24 above carry the authors' names; the rest are
-descriptive, and their order is declared ([building.md](building.md)).
+Neither recovers a name here. Of the game's 272 commons, 21 spellings meet the project's linker-constraint
+evidence standard and three (`ot0`, `ot1`, `db`) are probable candidates (all constrained against SDK sample
+vocabularies, since a 512-bucket hash ordering cannot uniquely invert arbitrary names); the rest are descriptive,
+and their order is declared ([building.md](building.md)).
 
 ## The runtime library's names
 
@@ -124,17 +143,17 @@ and globals, and the static routines and data the compiler named (`MDEC_reset`, 
 
 - LIBC, LIBCARD, LIBCD, LIBETC, LIBGTE, LIBPRESS, LIBSN and LIBSPU take their names from the Runtime Library 3.6
   objects, LIBGPU from 3.7's, LIBSND from the US 3.6 release's, and LIBAPI's other modules from 3.6's: the
-  objects each module equals. LIBAPI's `C114` equals no release's object, differing from 3.7's only in its
+  objects each module equals. LIBAPI's `C114.OBJ` equals no release's object, differing from 3.7's only in its
   identification stamp; its one name, `_96_remove`, is the same in 3.6 and 3.7.
-- LIBAPI's `SEND`, `PATCH` and `SENDPAD` are byte for byte Runtime Library 3.7's and take their names from its
-  objects (`SendPAD`, `EnablePAD`, `DesablePAD`, `_patch_pad`, `_SendPAD`, `_send_pad`). LIBAPI's `PAD` and
-  LIBCOMB's `COMB` match no release compared (3.6, 3.7, 4.0.1). Their names are those of the 3.7 objects of
+- LIBAPI's `SEND.OBJ`, `PATCH.OBJ` and `SENDPAD.OBJ` are byte for byte Runtime Library 3.7's and take their names from its
+  objects (`SendPAD`, `EnablePAD`, `DesablePAD`, `_patch_pad`, `_SendPAD`, `_send_pad`). LIBAPI's `PAD.OBJ` and
+  LIBCOMB's `COMB.OBJ` match no release compared (3.6, 3.7, 4.0.1). Their names are those of the 3.7 objects of
   the same modules, which carry every routine and named static of the two (`patch0`, `SetPatchPad`, `_Pad1`,
   `regs`, `sen`, `rec`, `SioAnsyncRead`, `HandleSio`, ...), except `reset_graph`, a 32-byte routine that 3.7's
-  `COMB` lacks, whose name is chosen here. The 3.6 `COMB` object is an older implementation and names other
+  `COMB.OBJ` lacks, whose name is chosen here. The 3.6 `COMB.OBJ` object is an older implementation and names other
   things.
-- `DesablePAD` is 3.7's spelling; 4.0.1's `PATCH`, whose bytes are the same, spells it `DisablePAD`. The bytes
-  cannot decide between the two. The game's LIBAPI is of 3.7's line (its `SEND` is 3.7's and differs from
+- `DesablePAD` is 3.7's spelling; 4.0.1's `PATCH.OBJ`, whose bytes are the same, spells it `DisablePAD`. The bytes
+  cannot decide between the two. The game's LIBAPI is of 3.7's line (its `SEND.OBJ` is 3.7's and differs from
   4.0.1's), so the tree keeps 3.7's spelling.
 - Static data and inlined helpers that no object names, and the types, macros and constants that the kit's
   headers do not define, have names chosen here (`vram_width`, `GpuQueueEntry`, `CD_BANK_INTR`). The kit's

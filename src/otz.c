@@ -106,12 +106,9 @@ int GetDepthScaleShift(int distance)
     return 0;
 }
 
-/* An old-style definition: callers pass shift as an int, and the routine narrows it to short. */
-int CompressDepthToOtz(depth, shift)
-    int depth;
-    short shift;
+int CompressDepthToOtz(int depth, int shift)
 {
-    int scaled = depth >> (3 - shift);
+    int scaled = depth >> (3 - (short)shift);
     int exponent = scaled >> 11;
 
     return (((scaled & 0x7ff) | ~0xfff) >> exponent) & 0xfff;

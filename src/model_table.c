@@ -54,19 +54,18 @@ void ScaleModelMeshVertices(int scaleX, int scaleY, int scaleZ)
 }
 #endif
 
-void RegisterModelTable(table, slot)
-    int *table;
-    short slot;
+void RegisterModelTable(int *table, int slot)
 {
     int *base = table;
+    short slotIndex = (short)slot;
     int header;
     unsigned short count;
     int i;
 
     header = *table;
     *table++ = (header | MODEL_TABLE_RELOCATED) & 0xffff;
-    gModelTables[slot] = (unsigned short **)table;
-    gModelTableCounts[slot] = header & MODEL_TABLE_COUNT_MASK;
+    gModelTables[slotIndex] = (unsigned short **)table;
+    gModelTableCounts[slotIndex] = header & MODEL_TABLE_COUNT_MASK;
     if (!(header & MODEL_TABLE_RELOCATED)) {
         count = header;
         for (i = 0; i < count; i++) {

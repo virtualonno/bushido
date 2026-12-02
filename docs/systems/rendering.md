@@ -8,9 +8,11 @@ table. The records the drawers read are in [models.md](models.md); depth and num
 
 ## Scene nodes and the render queue
 
-Everything 3D is a `SceneNode` (`include/scene_node.h`, 132 bytes; `include/scene_node.inc` for the assembly):
-a render type, Euler angles, a local and a world `MATRIX`, a matrix state, a parent, a model slot and mesh
-index, a rotation order, a light slot, flags and four words whose meaning depends on the type.
+Scene-graph 3D objects are `SceneNode` records (`include/scene_node.h`, 132 bytes; `include/scene_node.inc` for
+the assembly): a render type, Euler angles, a local and a world `MATRIX`, a matrix state, a parent, a model slot
+and mesh index, a rotation order, a light slot, flags and four words whose meaning depends on the type. Weapon
+trails, billboards, 3D effects, weather particles, footprints and opening ribbons bypass `gRenderQueue` and emit
+GPU packets directly into the ordering table (see [Special cases](#special-cases) and [effects.md](effects.md)).
 
 `UpdateNodeWorldMatrix` (`src/scene_math.c`) builds a world matrix on demand: it brings the parent up to date
 first, builds the local rotation with `gRotMatrixBuilders[rotOrder]` (skipped when the state is

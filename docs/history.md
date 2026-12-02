@@ -54,16 +54,19 @@ that reaches a field past the change differs in its offsets.
 ## What the European build changes
 
 - **PAL video.** `main` sets the PAL mode before anything else, and the 240 lines of the picture are shown 28 lines
-  down the taller PAL screen (`include/display_buffer.h`).
-- **Timing.** The credits' scroll, the prologue's durations and the opening's delays, overlay hold and title fade
-  are retimed for 25 frames (50 fields) a second (`src/credits.c`, `src/story_slideshow.c`, `src/opening_demo.c`,
-  `src/opening_overlay.c`). The subtitles the executable holds (`src/subtitle.c`) keep the same frames in both
-  builds.
-- **The splash screens** and the boot banner, and the memory card file name.
-
-The eight routines that differ from the North American build are `main`, `InitSystem`, `PlayBootSplashScreen`,
-`UpdateOpeningBannerPackets`, `SetupMovieWorkspace`, `StartMoviePlayback`, `RunMoviePlaybackLoop` and
-`FetchNextMovieFrame`.
+  down the taller PAL screen (`include/display_buffer.h`; screen offset Y = 28, not VRAM Y = 28).
+- **Changed routine bodies (8).** Exactly eight routines compile different instructions from the North American
+  build: `main`, `InitSystem`, `PlayBootSplashScreen`, `UpdateOpeningBannerPackets`, `SetupMovieWorkspace`,
+  `StartMoviePlayback`, `RunMoviePlaybackLoop` and `FetchNextMovieFrame` (covering PAL setup, the two PAL boot
+  splash screens, opening banner timing and PAL movie pacing).
+- **Changed initialized data.** Those eight routine bodies are not the total behavioural difference: several
+  routines whose instructions are identical read region-specific initialized data tables and constants retimed for
+  25 frames (50 fields) a second—credits strip scroll positions and strip count (`gCreditsEntries` in `src/credits.c`,
+  where North America carries three extra strips), opening script card and end delays (`OPENING_DEMO_CARD_DELAY`
+  and `OPENING_DEMO_END_DELAY` in `src/opening_demo.c`), prologue durations (`src/story_slideshow.c`), opening
+  overlay hold and title fade (`src/opening_overlay.c`), plus the boot banner (`BUSHIDO BLADE VER.1.1d`,
+  `EUROPE VERSION`) and the memory card file name. The subtitles embedded in the executable (`src/subtitle.c`) keep
+  the same frame counts in both builds.
 
 ## Saves
 

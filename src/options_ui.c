@@ -344,54 +344,6 @@ TexturedRectEntry gOptionsMsgFormatErrorSprites[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 228, GET_CLUT(720, 509), 224, 228,
         GET_TPAGE(0, 1, 704, 256), 0, 244, 224, 244 }, TEXTURED_RECT_LAST_GROUP | 1, 208, 112, 224, 16 },
 };
-TexturedRectEntry gOptionsMsgNoCardSprites[2] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 64, GET_CLUT(736, 509), 255, 64,
-        GET_TPAGE(0, 1, 704, 256), 0, 80, 255, 80 }, 1, 160, 112, 256, 16 },
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 64, GET_CLUT(736, 509), 64, 64,
-        GET_TPAGE(0, 1, 768, 256), 0, 80, 64, 80 }, TEXTURED_RECT_LAST_GROUP | 1, 416, 112, 64, 16 },
-};
-TexturedRectEntry gOptionsMsgLoadingSprites[2] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 148, GET_CLUT(752, 509), 255, 148,
-        GET_TPAGE(0, 1, 704, 256), 0, 180, 255, 180 }, 1, 180, 104, 256, 32 },
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 148, GET_CLUT(752, 509), 24, 148,
-        GET_TPAGE(0, 1, 768, 256), 0, 180, 24, 180 }, TEXTURED_RECT_LAST_GROUP | 1, 436, 104, 24, 32 },
-};
-TexturedRectEntry gOptionsMsgLoadOkSprites[1] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 32, 124, GET_CLUT(704, 508), 216, 124,
-        GET_TPAGE(0, 1, 768, 256), 32, 140, 216, 140 }, TEXTURED_RECT_LAST_GROUP | 1, 228, 112, 184, 16 },
-};
-TexturedRectEntry gOptionsMsgLoadErrorSprites[1] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 20, 212, GET_CLUT(720, 508), 244, 212,
-        GET_TPAGE(0, 1, 768, 256), 20, 228, 244, 228 }, TEXTURED_RECT_LAST_GROUP | 1, 208, 112, 224, 16 },
-};
-TexturedRectEntry gOptionsMsgNoDataSprites[2] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 24, GET_CLUT(736, 508), 255, 24,
-        GET_TPAGE(0, 1, 704, 256), 0, 48, 255, 48 }, 1, 140, 108, 256, 24 },
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 24, GET_CLUT(736, 508), 104, 24,
-        GET_TPAGE(0, 1, 768, 256), 0, 48, 104, 48 }, TEXTURED_RECT_LAST_GROUP | 1, 396, 108, 104, 24 },
-};
-TexturedRectEntry gOptionsMsgCheckingCardSprites[2] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 204, GET_CLUT(752, 508), 255, 204,
-        GET_TPAGE(0, 1, 704, 256), 0, 228, 255, 228 }, 1, 182, 108, 256, 24 },
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 204, GET_CLUT(752, 508), 20, 204,
-        GET_TPAGE(0, 1, 768, 256), 0, 228, 20, 228 }, TEXTURED_RECT_LAST_GROUP | 1, 438, 108, 20, 24 },
-};
-TexturedRectEntry gOptionsConfirmPromptSprites[1] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 128, 0, GET_CLUT(704, 507), 232, 0,
-        GET_TPAGE(0, 1, 768, 256), 128, 16, 232, 16 }, TEXTURED_RECT_LAST_GROUP | 1, 268, 124, 104, 16 },
-};
-TexturedRectEntry gOptionsMsgAutoSaveErrorSprites[1] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 0, GET_CLUT(752, 507), 240, 0,
-        GET_TPAGE(0, 1, 832, 256), 0, 16, 240, 16 }, TEXTURED_RECT_LAST_GROUP | 1, 200, 112, 240, 16 },
-};
-TexturedRectEntry gOptionsConfirmYesHighlight[1] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 232, 0, GET_CLUT(720, 507), 255, 0,
-        GET_TPAGE(0, 1, 768, 256), 232, 15, 255, 15 }, TEXTURED_RECT_LAST_GROUP | 1, 268, 126, 24, 11 },
-};
-TexturedRectEntry gOptionsConfirmNoHighlight[1] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 232, 0, GET_CLUT(720, 507), 255, 0,
-        GET_TPAGE(0, 1, 768, 256), 232, 15, 255, 15 }, TEXTURED_RECT_LAST_GROUP | 1, 348, 126, 24, 11 },
-};
 #else
 TexturedRectEntry gOptionsMsgSavingSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 80, GET_CLUT(704, 511), 255, 80,
@@ -445,12 +397,29 @@ TexturedRectEntry gOptionsMsgFormatErrorSprites[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 228, GET_CLUT(720, 509), 184, 228,
         GET_TPAGE(0, 1, 704, 256), 0, 244, 184, 244 }, TEXTURED_RECT_LAST_GROUP | 1, 228, 112, 184, 16 },
 };
+#endif
 TexturedRectEntry gOptionsMsgNoCardSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 64, GET_CLUT(736, 509), 255, 64,
         GET_TPAGE(0, 1, 704, 256), 0, 80, 255, 80 }, 1, 160, 112, 256, 16 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 64, GET_CLUT(736, 509), 64, 64,
         GET_TPAGE(0, 1, 768, 256), 0, 80, 64, 80 }, TEXTURED_RECT_LAST_GROUP | 1, 416, 112, 64, 16 },
 };
+#ifdef VERSION_JP
+TexturedRectEntry gOptionsMsgLoadingSprites[2] = {
+    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 148, GET_CLUT(752, 509), 255, 148,
+        GET_TPAGE(0, 1, 704, 256), 0, 180, 255, 180 }, 1, 180, 104, 256, 32 },
+    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 148, GET_CLUT(752, 509), 24, 148,
+        GET_TPAGE(0, 1, 768, 256), 0, 180, 24, 180 }, TEXTURED_RECT_LAST_GROUP | 1, 436, 104, 24, 32 },
+};
+TexturedRectEntry gOptionsMsgLoadOkSprites[1] = {
+    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 32, 124, GET_CLUT(704, 508), 216, 124,
+        GET_TPAGE(0, 1, 768, 256), 32, 140, 216, 140 }, TEXTURED_RECT_LAST_GROUP | 1, 228, 112, 184, 16 },
+};
+TexturedRectEntry gOptionsMsgLoadErrorSprites[1] = {
+    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 20, 212, GET_CLUT(720, 508), 244, 212,
+        GET_TPAGE(0, 1, 768, 256), 20, 228, 244, 228 }, TEXTURED_RECT_LAST_GROUP | 1, 208, 112, 224, 16 },
+};
+#else
 TexturedRectEntry gOptionsMsgLoadingSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 136, GET_CLUT(752, 509), 255, 136,
         GET_TPAGE(0, 1, 704, 256), 0, 160, 255, 160 }, 1, 176, 108, 256, 24 },
@@ -465,12 +434,33 @@ TexturedRectEntry gOptionsMsgLoadErrorSprites[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 168, GET_CLUT(720, 508), 160, 168,
         GET_TPAGE(0, 1, 832, 256), 0, 184, 160, 184 }, TEXTURED_RECT_LAST_GROUP | 1, 240, 112, 160, 16 },
 };
+#endif
 TexturedRectEntry gOptionsMsgNoDataSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 24, GET_CLUT(736, 508), 255, 24,
         GET_TPAGE(0, 1, 704, 256), 0, 48, 255, 48 }, 1, 140, 108, 256, 24 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 24, GET_CLUT(736, 508), 104, 24,
         GET_TPAGE(0, 1, 768, 256), 0, 48, 104, 48 }, TEXTURED_RECT_LAST_GROUP | 1, 396, 108, 104, 24 },
 };
+#ifdef VERSION_JP
+TexturedRectEntry gOptionsMsgCheckingCardSprites[2] = {
+    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 204, GET_CLUT(752, 508), 255, 204,
+        GET_TPAGE(0, 1, 704, 256), 0, 228, 255, 228 }, 1, 182, 108, 256, 24 },
+    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 204, GET_CLUT(752, 508), 20, 204,
+        GET_TPAGE(0, 1, 768, 256), 0, 228, 20, 228 }, TEXTURED_RECT_LAST_GROUP | 1, 438, 108, 20, 24 },
+};
+TexturedRectEntry gOptionsConfirmPromptSprites[1] = {
+    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 128, 0, GET_CLUT(704, 507), 232, 0,
+        GET_TPAGE(0, 1, 768, 256), 128, 16, 232, 16 }, TEXTURED_RECT_LAST_GROUP | 1, 268, 124, 104, 16 },
+};
+TexturedRectEntry gOptionsMsgAutoSaveErrorSprites[1] = {
+    { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 0, GET_CLUT(752, 507), 240, 0,
+        GET_TPAGE(0, 1, 832, 256), 0, 16, 240, 16 }, TEXTURED_RECT_LAST_GROUP | 1, 200, 112, 240, 16 },
+};
+#define OPTIONS_CONFIRM_YES_X 268
+#define OPTIONS_CONFIRM_YES_W 24
+#define OPTIONS_CONFIRM_NO_X  348
+#define OPTIONS_CONFIRM_NO_W  24
+#else
 TexturedRectEntry gOptionsMsgCheckingCardSprites[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 112, GET_CLUT(752, 508), 240, 112,
         GET_TPAGE(0, 1, 832, 256), 0, 136, 240, 136 }, TEXTURED_RECT_LAST_GROUP | 1, 200, 108, 240, 24 },
@@ -483,15 +473,21 @@ TexturedRectEntry gOptionsMsgAutoSaveErrorSprites[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 40, 80, GET_CLUT(752, 507), 252, 80,
         GET_TPAGE(0, 1, 768, 256), 40, 96, 252, 96 }, TEXTURED_RECT_LAST_GROUP | 1, 214, 112, 212, 16 },
 };
+#define OPTIONS_CONFIRM_YES_X 257
+#define OPTIONS_CONFIRM_YES_W 35
+#define OPTIONS_CONFIRM_NO_X  307
+#define OPTIONS_CONFIRM_NO_W  72
+#endif
 TexturedRectEntry gOptionsConfirmYesHighlight[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 232, 0, GET_CLUT(720, 507), 255, 0,
-        GET_TPAGE(0, 1, 768, 256), 232, 15, 255, 15 }, TEXTURED_RECT_LAST_GROUP | 1, 257, 126, 35, 11 },
+        GET_TPAGE(0, 1, 768, 256), 232, 15, 255, 15 }, TEXTURED_RECT_LAST_GROUP | 1,
+        OPTIONS_CONFIRM_YES_X, 126, OPTIONS_CONFIRM_YES_W, 11 },
 };
 TexturedRectEntry gOptionsConfirmNoHighlight[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 232, 0, GET_CLUT(720, 507), 255, 0,
-        GET_TPAGE(0, 1, 768, 256), 232, 15, 255, 15 }, TEXTURED_RECT_LAST_GROUP | 1, 307, 126, 72, 11 },
+        GET_TPAGE(0, 1, 768, 256), 232, 15, 255, 15 }, TEXTURED_RECT_LAST_GROUP | 1,
+        OPTIONS_CONFIRM_NO_X, 126, OPTIONS_CONFIRM_NO_W, 11 },
 };
-#endif
 /* One sprite list per memory-card message, indexed by OPTIONS_MSG_*; no card status shows 15. */
 TexturedRectEntry *gOptionsMsgSprites[OPTIONS_MSG_COUNT] = {
     gOptionsMsgSavingSprites, gOptionsMsgSaveOkSprites, gOptionsMsgSaveErrorSprites,

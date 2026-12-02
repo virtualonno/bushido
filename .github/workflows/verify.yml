@@ -10,7 +10,7 @@
 #      publishes the committed objdiff report(s) exported from a verified local build.sh
 #      run and states plainly in the job summary that this run did not compile in CI.
 # Where build inputs are not configured on a fork, nothing is built and nothing is uploaded.
-name: Verify Build
+name: Publish match reports
 
 on:
   push:
@@ -26,6 +26,7 @@ concurrency:
 
 jobs:
   verify:
+    name: Publish match reports
     runs-on: ubuntu-latest
     env:
       HAVE_INPUTS: ${{ secrets.CI_INPUTS_SSH_KEY != '' && vars.CI_INPUTS_REPO != '' }}

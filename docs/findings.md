@@ -30,7 +30,7 @@ Proof: `src/vram_backup.c` (`BackupVramStrip`, `RestoreVramStrip`, `gVramStripRe
 
 ### The program's only `srand` call exists in Japan alone and has no caller
 
-`SeedRandomFromLoadArea` (112 bytes, `src/main.c`, compiled only under `VERSION_JP`) sums and XORs `0xB400` four-word blocks of `DYNAMIC_LOAD_BUFFER` and passes the result to `srand`. Nothing calls it in Japan, and no routine calls `srand` at all in North America or Europe. As read from the code, `LIBC`'s random generator always starts from its default seed `1` at boot, diverging across runs only through the `rand()` calls spun inside the main loop's frame-pacing wait (`GetRCnt(RCntCNT1) < FRAME_PACING_HBLANKS`) and on menu frames.
+`SeedRandomFromLoadArea` (112 bytes, `src/main.c`, compiled only under `VERSION_JP`) sums and XORs `0xB400` four-word blocks of `DYNAMIC_LOAD_BUFFER` and passes the result to `srand`. Nothing calls it in Japan, and no routine calls `srand` at all in North America or Europe. As read from the code, LIBC's random generator always starts from its default seed `1` at boot, diverging across runs only through the `rand()` calls spun inside the main loop's frame-pacing wait (`GetRCnt(RCntCNT1) < FRAME_PACING_HBLANKS`) and on menu frames.
 
 Proof: `src/main.c` (`SeedRandomFromLoadArea`, `main` frame-pacing loop), `src/menu_state.c` (`UpdateMainMenuState`, `UpdateCharacterSelect`).
 
@@ -455,9 +455,9 @@ Proof: `src/movie.c` (`SetupMovieWorkspace`, `FetchNextMovieFrame`, `RunMoviePla
 
 ## How the game was built
 
-### Mixed Sony Runtime Library releases, an unreleased `LIBCOMB 3.7a`, and an interim `LIBAPI`
+### Mixed Sony Runtime Library releases, an unreleased LIBCOMB 3.7a, and an interim LIBAPI
 
-As established in [building.md](building.md), the game's own C code was compiled with CC1PSX 2.7.2 at `-O2 -G8` and assembled with the older PsyQ 3.3 `ASPSX 2.21` (producing `ori` for 0..65535 constants and four-instruction indexed global accesses) and linked by `PSYLINK 2.27` with `/n` (to exceed its 256-module default for the 103 game objects and 196 library modules). Its 12 libraries mix four Sony releases: Japanese Runtime Library 3.6 (`LIBC`, `LIBCARD`, `LIBCD`, `LIBETC`, `LIBGTE`, `LIBPRESS`, `LIBSN`, `LIBSPU`, compiled with CC1PSX 2.6.0 at `-O2 -G0` and `ASPSX 2.34`), North American 3.6 `LIBSND` (`MIDIREAD`), Runtime Library 3.7 `LIBGPU` (CC1PSX 2.7.2 + `ASPSX 2.56`), an unshipped `LIBCOMB 3.7a` between 3.7 and 4.0 (one extra 32-byte routine `reset_graph` and no ID stamp), and a hybrid `LIBAPI` combining 3.6 `COUNTER`, 3.7 `SEND`/`PATCH`/`SENDPAD`, an interim `PAD`, and a `C114` whose ID stamp ends in `36 00` (between 3.6's `36 10` and 3.7's `37 00`).
+As established in [building.md](building.md), the game's own C code was compiled with CC1PSX 2.7.2 at `-O2 -G8` and assembled with the older PsyQ 3.3 `ASPSX 2.21` (producing `ori` for 0..65535 constants and four-instruction indexed global accesses) and linked by `PSYLINK 2.27` with `/n` (to exceed its 256-module default for the 103 game objects and 196 library modules). Its 12 libraries mix four Sony releases: Japanese Runtime Library 3.6 (LIBC, LIBCARD, LIBCD, LIBETC, LIBGTE, LIBPRESS, LIBSN, LIBSPU, compiled with CC1PSX 2.6.0 at `-O2 -G0` and `ASPSX 2.34`), North American 3.6 LIBSND (`MIDIREAD.OBJ`), Runtime Library 3.7 LIBGPU (CC1PSX 2.7.2 + `ASPSX 2.56`), an unshipped LIBCOMB 3.7a between 3.7 and 4.0 (one extra 32-byte routine `reset_graph` and no ID stamp), and a hybrid LIBAPI combining 3.6 `COUNTER.OBJ`, 3.7 `SEND.OBJ`/`PATCH.OBJ`/`SENDPAD.OBJ`, an interim `PAD.OBJ`, and a `C114.OBJ` whose ID stamp ends in `36 00` (between 3.6's `36 10` and 3.7's `37 00`).
 
 Proof: [building.md](building.md), `config/bushidoblade/tools.tsv`, `config/bushidoblade/flags.tsv`, `config/bushidoblade/libraries.tsv`, `src/lib/comb/comb.c`, `src/lib/api/pad.c`, `src/lib/api/c114.s`.
 

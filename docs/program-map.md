@@ -78,7 +78,7 @@ Both:
 | A fighter's stance | Not a field: the low two bits of the current animation's flags byte (`fighter->animInfo->flags & ANIM_FLAG_STANCE_MASK`, `include/fighter.h`), 0 high, 1 middle, 2 low (`STANCE_HIGH`, `STANCE_MID`, `STANCE_LOW`, `include/fighter_ai.h`). It changes when `SetFighterMotionPlacement` (`src/fighter.c`) moves the fighter to a placement whose animation has another stance; `UpdateFighterFrame` chooses that placement from the controller input (below, "The motion graph"). |
 | What a button does in a fight | The current `MotionPlacement`'s triggers, in the motion archive on the disc; walked by `UpdateFighterFrame` (`src/fighter.c`) |
 | Controller input | `PollControllers` and `gPadState` (`src/pad.c`); `BuildFighterInput` (`src/combat_state.c`) turns pads or the AI into a fighter's input |
-| Hits, wounds, crippled limbs and kills | `ApplyFighterHitImpact` and the rest of `src/combat_hit.c`; the 22 hit spheres in `src/fighter_hit.c`; the swept tests in `src/collision.c` and `src/geometry.c` |
+| Hits, wounds, crippled limbs and kills | `ApplyFighterHitImpact` and the rest of `src/combat_hit.c`; the 22 hit spheres in `src/fighter_hit.c`; the swept tests in `src/collision.c` and `src/geometry.c`; worked limb-contact trace in [combat.md](systems/combat.md#worked-limb-contact-trace) |
 | How wounds slow a fighter | `UpdateFighterAnimSpeed` (`src/fighter_anim_speed.c`) |
 | The locked-blades struggle | `gBladeLockState`; `UpdateBladeLockState` (`src/combat_hit.c`), entered from `UpdateCombatCollisions` (`src/collision.c`) |
 | The computer opponent | `UpdateFighterAiInput` and the 30 states of `gAiStateHandlers` (`src/fighter_ai.c`) |

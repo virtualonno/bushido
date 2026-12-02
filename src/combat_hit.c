@@ -227,6 +227,7 @@ void ApplyFighterHitImpact(int mode, Fighter *fighter, int sphere, int impactAng
             TriggerFighterRumble(fighter, RUMBLE_WOUND);
             fighter->faceExpression = FIGHTER_FACE_WOUND;
         }
+        /* Scratchpad bodyPartPos is 3-word WorldVector; EmitCombatEvent callees only read vx..vz (pad unread). */
         EmitCombatEvent(slot, event, (VECTOR *)&COLLISION_SCRATCH->bodyPartPos[slot][sphere]);
         MarkFighterInjuredRegion(slot, sphere);
         return;
@@ -317,6 +318,7 @@ int ResolveBladeClashReaction(Fighter *fighter, int impactAngle, VECTOR *contact
         if ((unsigned short)opponent->legsIntact == legs) {
             stance = animFlags & ANIM_FLAG_STANCE_MASK;
             opponentStance = opponent->animInfo->flags & ANIM_FLAG_STANCE_MASK;
+            /* Equal-footing attack clash: high holds vs mid, mid vs low, low vs high; equal or reversed recoils. */
             if (stance == opponentStance || (stance + 1) % 3 != opponentStance) {
                 fighter->pendingAction = FORCED_ACTION_CLASH_RECOIL;
                 TriggerFighterRumble(fighter, RUMBLE_BLADE_CLASH);

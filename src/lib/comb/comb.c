@@ -459,7 +459,6 @@ int _comb_control(u_long cmd, u_long arg, u_long param)
 		break;
 	case COMB_CTRL_SET_CALLBACK:
 		if (arg == 0) {
-			/* kept: the plain form compiles differently; cause not established */
 			CombWaitFunc *cb = &CombWaitCallback;
 			ret = (int)*cb;
 			*cb = (CombWaitFunc)param;

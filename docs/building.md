@@ -64,6 +64,52 @@ declares that order because PSYLINK 2.27 places commons by a hash of the authors
 are lost. Nor does it prove that the source text is the authors' own spelling wherever two C forms compile to
 the same bytes.
 
+## Bounded runtime and shiftability verification
+
+Alongside byte-for-byte executable verification and rebuilt-track SHA-256 verification against authenticated
+retail disc images (the gameplay runs below verify executable behaviour on authenticated retail discs, not disc
+track reconstruction itself), all three rebuilt executables were exercised on a deterministic headless
+PlayStation machine (two independent cold-boot runs of each retail scenario verified identical across display,
+GPU, SPU, CD, and memory card planes before comparing retail against rebuilt):
+
+| Scenario | Build & timing | Frames | Verified path and witnesses |
+| --- | --- | ---: | --- |
+| `usa_vs_combat` | `SCUS_941.80`, NTSC 60 Hz | 3,100 | Boot banner (`VER.1.1c`) and splash (`BIN1/SCEAP.TIM`) → real-time 3D opening → Main Menu (Circle rejected, Cross confirms VS `gPlayMode = 1`) → two-pad Character/Weapon/Stage Select → 3D arena combat (`BIN0/KT_KT.`, `DATA2/S17.DAT`); P1 advances and lands a non-lethal torso wound (`torsoWoundCount` 0→1) and stagger on P2 (1,006,235 GP0 polygons, 767 distinct frames). |
+| `japan_vs_blade_lock` | `SLPM_860.20`, NTSC 60 Hz | 2,700 | Boot banner (`VER.1.1`, no splash) → real-time 3D opening → Main Menu (Cross rejected, Circle confirms VS `gPlayMode = 1`) → two-pad select (Circle) → 3D arena combat with simultaneous two-pad attacks entering a live blade lock (`gBladeLockState` 0→1, both fighters entering `FIGHTER_ACTION_BLADE_LOCK`, 924,258 GP0 polygons, 695 distinct frames). |
+| `europe_vs_combat_pal` | `SCES_008.99`, PAL 50 Hz | 3,350 | Boot banner (`VER.1.1d`, `EUROPE VERSION`) and two PAL splashes (`BIN1/SCEEP.TIM`, `BIN1/WARNING.TIM`) → 640×256 PAL real-time opening → Main Menu (Circle rejected, Cross confirms VS) → two-pad select → 3D PAL arena combat with P1 attack landing a non-lethal torso wound and stagger on P2 (966,867 GP0 polygons, 778 distinct frames). |
+| `usa_slash_mode` | `SCUS_941.80`, NTSC 60 Hz | 2,700 | Boot → Main Menu (entry 2, `gPlayMode = 3` Slash mode) → 1P Character/Weapon select → 3D Slash arena combat against a live AI opponent (`UpdateFighterAiInput`, 566,400 GP0 polygons, 565 distinct frames). |
+
+Across these four scenarios, every rebuilt executable matched its retail counterpart across all observable
+hardware planes, reaching **2,100 of 4,398 catalogued regional routine entries** (1,384 of 2,971 game entries
+and 716 of 1,427 library entries — counted per regional Program, where the runtime coverage catalogue lists
+983 / 1,005 / 983 game routines across North America / Japan / Europe against 984 / 1,006 / 984 non-library rows
+in the region symbol tables), 57 observed states, and 46 of 369 disc files.
+
+**Untested boundaries.** These four recordings do not exercise Story cutscenes or honour endings, `STR/` or
+`STR16/` FMV playback, memory card save/load/format round-trips, link-cable play, Japan's analog-controller
+menu, or unreachable code ([findings.md](findings.md)). Runtime replay provides behavioural evidence alongside,
+not in place of, byte-exact executable verification.
+
+**Shifted-layout shiftability probe.** To test whether the decompiled source carries hidden hardcoded addresses
+across code and mutable storage, a disposable `+4,096`-byte (`+0x1000`) pad was inserted at the start of `.text`
+in `SCUS_941.80`. That shifted `.text` (`0x80012654..0x800799C3`, e.g. `InitStageClothStrip`
+`0x80012654`→`0x80013654` and `__SN_ENTRY_POINT` `0x8006F004`→`0x80070004`), `.data`, `.sdata` (`$gp`
+`0x800A0A48`→`0x800A1A48`), `.sbss`, and `.bss` (`bss_end` `0x801466D0`→`0x801476D0`, including all 329 SCUS
+commons) upward by `+0x1000`, while `.rdata` (`0x80010000..0x80012653`) remained stationary at the load base.
+The ordinary `usa_vs_combat` scenario watches unadjusted retail RAM virtual addresses and therefore reports
+`differs` on fixed-VA RAM selectors (such as `0x800A101C` at frame 0) as well as relocated CD caller/destination
+addresses, Sony SDK boot diagnostic pointers (`ResetGraph`, `CD_init`), and raw GPU command-stream word digests
+(first differing at frame 2). Under a separate shift-invariant hardware comparison across all 3,100 frames of
+`usa_vs_combat` (`--allow-shifted-layout --watch-vacated-range 0x80012654..0x80013654`, without fixed-VA RAM
+selectors), the shifted build produced **3,100/3,100 identical display hashes**, **3,100/3,100 identical
+per-frame GP0 primitive counts (1,006,235 polygons)**, **equal SPU register-write and Sound RAM digests**,
+**equal CD and memory card digests across the same 29 distinct logical disc filenames**, and **0 stale-pointer
+accesses** in the watched `0x80012654..0x80013654` range. Upward growth without moving the fixed arenas
+`gSharedWorkBuffer` (`0x80148000`) and `DYNAMIC_LOAD_BUFFER` (`0x8014C000`) is bounded by the headroom below
+`0x80148000` (6,448 B in North America, 1,496 B in Japan, and 5,432 B in Europe;
+[program-map.md](program-map.md#layout-in-memory)), so `+4,096` B of upward growth fits in North America and
+Europe whereas Japan's 1,496 B headroom bounds growth there below `+4,096` B.
+
 ## The tools
 
 All hashes are SHA-256; `config/bushidoblade/tools.tsv` lists each by hash.
@@ -142,14 +188,14 @@ available (3.0, 3.5 Japanese and North American, 3.6 Japanese and North American
 
 | Library | Release the image holds | Evidence |
 | --- | --- | --- |
-| LIBC, LIBCARD, LIBCD, LIBETC, LIBGTE, LIBPRESS, LIBSN, LIBSPU | Runtime Library 3.6, Japanese disc (DTL-S2310) | Their modules occur exactly, for example LIBC's `SPRINTF` and LIBPRESS's `VLC`, the last module of the code. The startup at the entry point is LIBSN's `SNMAIN`. |
-| LIBSND | Runtime Library 3.6, North American release (DTL-S2002 Release 1.0, 1996-11-06) | Its `MIDIREAD` occurs; the Japanese 3.6 release spells that module otherwise. Its other modules equal the Japanese ones. |
-| LIBGPU | Runtime Library 3.7 | Its modules `SYS`, `PRIM` and `EXT` occur exactly; no 3.6 LIBGPU module does. |
-| LIBCOMB (the link cable driver) | 3.7a, a release between 3.7 and 4.0 that no kit examined ships | Its read-only data and data equal those of 3.7's `COMB` byte for byte; its code does not: `_comb_control`, `HandleSio` and the synchronous serial read and write differ in substance, its routines lie in another order, and it has one routine more. 4.0.1's `COMB` is further from it. Like 3.7's and unlike 3.6's and 4.0.1's, it carries no identification stamp. A Sony bulletin on the 4.1 disc dates 3.7a to 1997-03-06. |
-| LIBAPI | Runtime Library 3.6, with three modules from 3.7 and two from a build no kit examined ships | `COUNTER` occurs as 3.6's and differs from 3.7's; `SEND`, `PATCH` and `SENDPAD` occur exactly as 3.7's. `PAD` is 3.7's with every small constant loaded by `ori` and one more instruction in `RemovePatchPad`; its data equals 3.7's. `C114` equals 3.7's except its first eight bytes, the library's identification stamp, whose last two bytes read `36 00` where 3.6's read `36 10` and 3.7's `37 00`. |
+| LIBC, LIBCARD, LIBCD, LIBETC, LIBGTE, LIBPRESS, LIBSN, LIBSPU | Runtime Library 3.6, Japanese disc (DTL-S2310) | Their modules occur exactly, for example LIBC's `SPRINTF.OBJ` and LIBPRESS's `VLC.OBJ`, the last module of the code. The startup at the entry point is LIBSN's `SNMAIN.OBJ`. |
+| LIBSND | Runtime Library 3.6, North American release (DTL-S2002 Release 1.0, 1996-11-06) | Its `MIDIREAD.OBJ` occurs; the Japanese 3.6 release spells that module otherwise. Its other modules equal the Japanese ones. |
+| LIBGPU | Runtime Library 3.7 | Its modules `SYS.OBJ`, `PRIM.OBJ` and `EXT.OBJ` occur exactly; no 3.6 LIBGPU module does. |
+| LIBCOMB (the link cable driver) | 3.7a, a release between 3.7 and 4.0 that no kit examined ships | Its read-only data and data equal those of 3.7's `COMB.OBJ` byte for byte; its code does not: `_comb_control`, `HandleSio` and the synchronous serial read and write differ in substance, its routines lie in another order, and it has one routine more. 4.0.1's `COMB.OBJ` is further from it. Like 3.7's and unlike 3.6's and 4.0.1's, it carries no identification stamp. A Sony bulletin on the 4.1 disc dates 3.7a to 1997-03-06. |
+| LIBAPI | Runtime Library 3.6, with three modules from 3.7 and two from a build no kit examined ships | `COUNTER.OBJ` occurs as 3.6's and differs from 3.7's; `SEND.OBJ`, `PATCH.OBJ` and `SENDPAD.OBJ` occur exactly as 3.7's. `PAD.OBJ` is 3.7's with every small constant loaded by `ori` and one more instruction in `RemovePatchPad`; its data equals 3.7's. `C114.OBJ` equals 3.7's except its first eight bytes, the library's identification stamp, whose last two bytes read `36 00` where 3.6's read `36 10` and 3.7's `37 00`. |
 
-Apart from `C114`'s stamp, every module's data, compared byte for byte, equals that of the release its row
-names (for `PAD` and `COMB`, 3.7's).
+Apart from `C114.OBJ`'s stamp, every module's data, compared byte for byte, equals that of the release its row
+names (for `PAD.OBJ` and `COMB.OBJ`, 3.7's).
 
 Every module is decompiled in `src/lib`, and each library is built by the recipe that reproduces Sony's
 objects (`config/bushidoblade/flags.tsv`):
@@ -187,9 +233,10 @@ must be listed too) and 272 the game's. At link time the table becomes one objec
 the commons in that order; PSYLINK 2.27 then allocates them where the original has them. Renaming a global
 never moves it.
 
-Of the game's 272 rows, 24 carry the authors' names, which the order proves: 21 proven and 3 probable.
-[names.md](names.md) lists them with their evidence and says how the others were sought; they cannot be
-recovered from the evidence available, so the order stays declared.
+Of the game's 272 rows, 21 spellings meet the project's linker-constraint evidence standard and three (`ot0`,
+`ot1`, `db`) are probable candidates (tested against SDK sample idioms; a 512-bucket hash ordering cannot
+uniquely invert arbitrary names). [names.md](names.md) lists them with their evidence and says how the others
+were sought; they cannot be recovered from the evidence available, so the order stays declared.
 
 ## What the compiler does with source
 
@@ -238,5 +285,7 @@ picture, and states those by hash:
 With exactly these tools and inputs, the source was built into the three executables, and each has its retail
 executable's SHA-256 (listed in the [README](../README.md)). Four of the tools are DOS programs (ASPSX 2.21,
 PSYLINK 2.27, CC1PSX 2.6.0 and ASPSX 2.34), the others Win32 programs; how to run them is the reader's choice.
-The repository's own workflow (`.github/workflows/verify.yml`) runs `build.sh` on Linux, the Win32 tools with
-`wibo` and the DOS tools with `daze`, each checked by SHA-256.
+The repository's own workflow (`.github/workflows/verify.yml`) triggers on pushes and runs `build.sh` on Linux
+when build inputs are configured (running the Win32 tools with `wibo` and the DOS tools with `daze`, each
+checked by SHA-256); when build inputs are absent it publishes the committed reports without CI compilation
+(and skips build and upload on unconfigured forks).

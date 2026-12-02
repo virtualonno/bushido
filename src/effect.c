@@ -146,7 +146,7 @@ EffectMesh4x10 gDustPuffMesh = {
     },
 };
 
-/* Nothing spawns effect type 4. */
+/* Unused table slot EFFECT_UNUSED_4 in gEffectTypeTable; nothing spawns effect type 4. */
 EffectMesh4x8 gEffect4Mesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
@@ -226,7 +226,7 @@ EffectMesh4x8 gGunMuzzleFlashP2Mesh = {
     },
 };
 
-/* Nothing spawns effect type 7. */
+/* Unused table slot EFFECT_UNUSED_7 in gEffectTypeTable; nothing spawns effect type 7. */
 EffectMesh4x6 gEffect7Mesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
@@ -349,20 +349,20 @@ EffectMesh4x5 gSnowFootstepPuffMesh = {
 };
 
 EffectType gEffectTypeTable[EFFECT_TYPE_COUNT] = {
-    { 6, 1, (void *)&gParrySparkMesh },
-    { 5, 1, (void *)&gWallHitSparkMesh },
-    { 10, 1, (void *)&gDustPuffMesh },
-    { 0, 0, 0 },
-    { 8, 1, (void *)&gEffect4Mesh },
-    { 6, 1, (void *)&gGunMuzzleFlashP1Mesh },
-    { 6, 1, (void *)&gGunMuzzleFlashP2Mesh },
-    { 6, 1, (void *)&gEffect7Mesh },
-    { 0, 0, 0 },
-    { 5, 3, (void *)&gWaterSurfaceSplashMesh },
-    { 0, 0, 0 },
-    { 5, 2, (void *)&gWaterFootstepSplashMesh },
-    { 7, 1, (void *)&gSprayParticleMesh },
-    { 5, 2, (void *)&gSnowFootstepPuffMesh },
+    { 6, 1, &gParrySparkMesh },         /* EFFECT_PARRY_SPARK */
+    { 5, 1, &gWallHitSparkMesh },       /* EFFECT_WALL_HIT_SPARK */
+    { 10, 1, &gDustPuffMesh },          /* EFFECT_DUST_PUFF */
+    { 0, 0, 0 },                        /* EFFECT_BLADE_LOCK_FLASH (custom spawner) */
+    { 8, 1, &gEffect4Mesh },            /* EFFECT_UNUSED_4 (unused table slot) */
+    { 6, 1, &gGunMuzzleFlashP1Mesh },   /* EFFECT_GUN_MUZZLE_FLASH_P1 */
+    { 6, 1, &gGunMuzzleFlashP2Mesh },   /* EFFECT_GUN_MUZZLE_FLASH_P2 */
+    { 6, 1, &gEffect7Mesh },            /* EFFECT_UNUSED_7 (unused table slot) */
+    { 0, 0, 0 },                        /* EFFECT_WATER_SPLASH (custom spawner) */
+    { 5, 3, &gWaterSurfaceSplashMesh }, /* EFFECT_WATER_SURFACE_SPLASH */
+    { 0, 0, 0 },                        /* EFFECT_WATER_RIPPLE (custom spawner) */
+    { 5, 2, &gWaterFootstepSplashMesh },/* EFFECT_WATER_FOOTSTEP_SPLASH */
+    { 7, 1, &gSprayParticleMesh },      /* EFFECT_SPRAY_PARTICLE */
+    { 5, 2, &gSnowFootstepPuffMesh },   /* EFFECT_SNOW_FOOTSTEP_PUFF */
 };
 
 

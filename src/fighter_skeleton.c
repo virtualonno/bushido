@@ -18,7 +18,7 @@
 
 /* Packed 6-byte 3D translation offset from a joint's parent in the rest pose. */
 typedef struct BoneOffset {
-    short x, y, z;
+    short dx, dy, dz;
 } BoneOffset;
 
 static struct SceneNode gSkeletonCloneParts[CHAR_SLOT_COUNT][SKELETON_PART_SLOT_COUNT];
@@ -124,9 +124,9 @@ void InitPoseParts(struct SceneNode *joints, int characterId, int modelSlot, int
         } else {
             joints->parent = 0;
         }
-        joints->localMatrix.t[0] = gSkeletonRestOffsets[i].x * gCharHeightScales[characterId] >> 12;
-        joints->localMatrix.t[1] = gSkeletonRestOffsets[i].y * gCharHeightScales[characterId] >> 12;
-        joints->localMatrix.t[2] = gSkeletonRestOffsets[i].z * gCharHeightScales[characterId] >> 12;
+        joints->localMatrix.t[0] = gSkeletonRestOffsets[i].dx * gCharHeightScales[characterId] >> 12;
+        joints->localMatrix.t[1] = gSkeletonRestOffsets[i].dy * gCharHeightScales[characterId] >> 12;
+        joints->localMatrix.t[2] = gSkeletonRestOffsets[i].dz * gCharHeightScales[characterId] >> 12;
         joints->rotation.vx = gSkeletonRestAngles[i].x;
         joints->rotation.vy = -gSkeletonRestAngles[i].y;
         joints->rotation.vz = -gSkeletonRestAngles[i].z;

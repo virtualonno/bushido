@@ -78,7 +78,8 @@ backward play or limited to some classes: below 0x80 footsteps and sounds, from 
 ## Changing placement
 
 `SetFighterMotionPlacement` (`src/fighter.c`) enters a placement: it follows `nextPlacement` past any of zero
-length, looks up the clip, sets `animFrame` to `startFrame`, copies the clip type into `action`, re-arms
+length, looks up the 1-based clip record (`&MOTION_FILE->animInfo[clipId - 1]`), sets `animFrame` to `startFrame`,
+copies the clip type into `action`, re-arms
 `hitActive` (unless the fighter is leaving a homing-jump attack), takes the placement's facing mode, and turns
 the fighter half a turn if the placement it leaves had an inverted facing (modes 3 to 5). Within a frame,
 placements change in this order:

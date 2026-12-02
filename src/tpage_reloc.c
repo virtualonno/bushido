@@ -55,6 +55,8 @@ void OffsetNodeMeshTPageClut(struct SceneNode *node, short pageDx, short pageDy,
     }
 }
 
+/* K&R short parameters: callers pass promoted ints while the callee loads the 5th stack
+ * argument clutDy with lhu. */
 void OffsetModelSlotTPageClut(modelSlot, pageDx, pageDy, clutDx, clutDy)
     short modelSlot;
     short pageDx;

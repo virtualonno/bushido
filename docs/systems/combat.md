@@ -22,11 +22,13 @@ leg 12 to 14, left leg 15 to 17):
 | 14, 15 and 16, 17 | `FIGHTER_SPHERE_RIGHT_THIGH_UPPER`..`FIGHTER_SPHERE_RIGHT_SHIN_LOWER` | right thigh and lower leg | 130 | none |
 | 18, 19 and 20, 21 | `FIGHTER_SPHERE_LEFT_THIGH_UPPER`..`FIGHTER_SPHERE_LEFT_SHIN_LOWER` | left thigh and lower leg | 130 | none |
 
-`ScaleFighterHitSpheres` (`src/fighter_hit.c`) scales offsets and radii by the fighter's stature into
-`gFighterHitSpheres`, and `UpdateFighterHitGeometry` carries them to world space every frame. The same routine
-places the weapon's edge points: two to four offsets per weapon (`gWeaponEdgeOffsets`) from the right-hand
-weapon joint ([weapons.md](weapons.md)). Everything lives on the 1 KB scratchpad (`CollisionScratch`,
-`include/collision_scratch.h`).
+`gBaseHitSpheres` is initialized data (`src/fighter.c`); `ScaleFighterHitSpheres` (`src/fighter_hit.c`) scales
+offsets and radii by the fighter's stature into `gFighterHitSpheres` in main RAM; and `UpdateFighterHitGeometry`
+transforms those spheres into world space every frame. The same routine places the weapon's edge points: two to
+four offsets per weapon (`gWeaponEdgeOffsets`) from the right-hand weapon joint ([weapons.md](weapons.md)). Those
+per-frame working positions live on the 1 KB scratchpad (`CollisionScratch`, `include/collision_scratch.h`) as
+three-word `WorldVector` coordinates; rendering reuses the scratchpad afterward (`include/render_scratch.h`), so
+scratchpad contents are never durable post-frame state.
 
 The head and torso spheres have a vital radius equal to the outer one: any blade that touches them makes a vital
 contact. Only the hips leave a ring 10 units deep where a blade wounds instead of killing (and the naginata's
@@ -124,14 +126,47 @@ counters reset at every bout's start.
 
 A backward fall also wounds the torso ([fighter.md](fighter.md)).
 
+## Worked limb-contact trace
+
+Following one non-lethal attack from input to displayed frame crosses six units without any health bar or hidden
+damage table:
+
+1. **Motion and active window.** `UpdateFighterFrame` (`src/fighter.c`) fires a `MotionTrigger` and calls
+   `SetFighterMotionPlacement`, which resolves the 1-based `AnimInfo` record, sets `action = FIGHTER_ACTION_ATTACK`,
+   and arms `hitActive = 1` ([fighter.md](fighter.md)). Once `animFrame` enters `activeStartFrame..activeEndFrame`,
+   the swing is live.
+2. **Blade edge points and collision pass.** `UpdateFighterHitGeometry` (`src/fighter_hit.c`) transforms the
+   attacker's weapon joint through `gWeaponEdgeOffsets` into `CollisionScratch.weaponPoints` and the defender's 22
+   body spheres into `CollisionScratch.bodyPartPos`. `UpdateCombatCollisions` (`src/collision.c`) runs
+   `ResolveWeaponVsBodyHits`, sweeping current and previous blade edge points into triangles and intersecting them
+   against the defender's spheres (`TestTriangleVsBodySpheres`).
+3. **Limb flag and forced reaction.** A non-vital limb hit dispatches to `ApplyFighterHitImpact` (`src/combat_hit.c`):
+   spheres 6–9 clear `leftArmIntact` (`FORCED_ACTION_LEFT_ARM_CRIPPLE`), 10–13 increment `rightArmWoundCount`,
+   14–15/18–19 increment `thighWoundCount`, and 16–17/20–21 clear `legsIntact` (`FORCED_ACTION_LEG_CRIPPLE` or
+   `FORCED_ACTION_PRONE_LEG_CRIPPLE`), while clearing `hitActive` so one swing connects once.
+4. **Downstream effects.** On subsequent frames, `UpdateFighterAnimSpeed` (`src/fighter_anim_speed.c`) applies the
+   wound speed penalty (including the two-handed left-arm penalty) *outside* active attack frames; `EmitCombatEvent`
+   (`src/combat_event.c`) passes the 3-word `WorldVector` hit position from `CollisionScratch.bodyPartPos` to
+   spatial sound ([audio.md](audio.md)), wound billboard/light flash ([effects.md](effects.md)), and the replay mark
+   ring (`src/replay.c`); `MarkFighterInjuredRegion` selects wound textures on the defender's model; and
+   `DrawAllWeaponTrails` (`src/weapon_trail.c`) renders the purely visual `POLY_GT4` blade trail independently of
+   camera tracking (`src/combat_state.c`) and Slash-mode bout progression (`gPlayMode == PLAY_MODE_SLASH`,
+   [match-rules.md](match-rules.md)).
+
 ## Clashes
 
 `ResolveBladeClashReaction` decides what a clash does to the fighter whose blade was met:
 
 - attacking: no reaction if the attack is flagged downed; otherwise, if both or neither have crippled legs, the
-  fighter recoils unless the opponent's stance is the next one in the cycle high, middle, low, high (a high
-  attack holds against a middle one, a middle against a low, a low against a high); if only one has crippled
-  legs, that one recoils;
+  equal-footing attack-clash test compares `AnimInfo.flags & ANIM_FLAG_STANCE_MASK` cyclically (`(stance + 1) % 3 == opponentStance` holds; equal or reversed stance recoils). This rule governs equal-footing attack clashes only, not body hits:
+
+| Attacker stance | Holds against | Recoils against |
+| --- | --- | --- |
+| `STANCE_HIGH` (0) | `STANCE_MID` (1) | `STANCE_HIGH` (0), `STANCE_LOW` (2) |
+| `STANCE_MID` (1) | `STANCE_LOW` (2) | `STANCE_MID` (1), `STANCE_HIGH` (0) |
+| `STANCE_LOW` (2) | `STANCE_HIGH` (0) | `STANCE_LOW` (2), `STANCE_MID` (1) |
+
+  If only one fighter has crippled legs, that fighter recoils;
 - guarding and met from the front: a parry if its `clashPower` is strictly greater, else a guard break;
 - standing, crouching, climbing or falling: clash recoil (14); dead, downed or in a special action: rumble only.
 

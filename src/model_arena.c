@@ -241,7 +241,8 @@ unsigned int *LoadCharacterArchive(unsigned int *base, int slot, int characterId
         LoadTimGroup((unsigned short *)timGroup, 0); /* uploaded again below, either way */
         if ((unsigned int)characterId < PLAYABLE_CHARACTER_COUNT && IsCharFogSlotActive(0)) {
             OffsetModelSlotTPageClut(modelSlot, 0, 0, FOG_CLUT_PAGE_DX, FOG_CLUT_PAGE_DY);
-            LoadTimGroupWithSeparateOffsets(timGroup, 0, 0, 0, FOG_CLUT_X_OFFSET, FOG_CLUT_Y_OFFSET);
+            LoadTimGroupWithSeparateOffsets((const unsigned short *)timGroup, 0, 0, 0, FOG_CLUT_X_OFFSET,
+                                            FOG_CLUT_Y_OFFSET);
         } else {
             LoadTimGroup((unsigned short *)timGroup, 0);
         }
@@ -249,15 +250,16 @@ unsigned int *LoadCharacterArchive(unsigned int *base, int slot, int characterId
     case CHAR_SLOT_P2:
         if ((unsigned int)characterId < PLAYABLE_CHARACTER_COUNT && IsCharFogSlotActive(1)) {
             OffsetModelSlotTPageClut(modelSlot, TPAGE_P2_PAGE_DX, 0, FOG_CLUT_PAGE_DX, FOG_CLUT_PAGE_DY);
-            LoadTimGroupWithSeparateOffsets(timGroup, 0, TPAGE_P2_X_OFFSET, 0, FOG_CLUT_X_OFFSET, FOG_CLUT_Y_OFFSET);
+            LoadTimGroupWithSeparateOffsets((const unsigned short *)timGroup, 0, TPAGE_P2_X_OFFSET, 0,
+                                            FOG_CLUT_X_OFFSET, FOG_CLUT_Y_OFFSET);
         } else {
             OffsetModelSlotTPageClut(modelSlot, TPAGE_P2_PAGE_DX, 0, TPAGE_P2_PAGE_DX, 0);
-            LoadTimGroupWithOffset(timGroup, 0, TPAGE_P2_X_OFFSET, 0);
+            LoadTimGroupWithOffset((const unsigned short *)timGroup, 0, TPAGE_P2_X_OFFSET, 0);
         }
         break;
     case CHAR_SLOT_SELECT_AUX:
         OffsetModelSlotTPageClut(modelSlot, 0, 1, 0, 1);
-        LoadTimGroupWithOffset(timGroup, 0, 0, TPAGE_HEIGHT_LINES);
+        LoadTimGroupWithOffset((const unsigned short *)timGroup, 0, 0, TPAGE_HEIGHT_LINES);
         break;
     }
     gFighterOverrideTables[slot] = overrideTable;
@@ -267,7 +269,6 @@ unsigned int *LoadCharacterArchive(unsigned int *base, int slot, int characterId
     clothWorkWords >>= 2;
     gFighterClothBufferBases[slot] = timGroup;
     gFighterClothBufferSizes[slot] = byteSize;
-    /* kept: byteSize / 4 written out; as / 4, the size and the quotient share one register; cause not established */
     if (byteSize < 0) {
         clothWorkWords = (byteSize + 3) >> 2;
     }
@@ -348,7 +349,8 @@ unsigned int *LoadWeaponArchive(unsigned int *base, int side, int weaponId, int 
     if (side == CHAR_SLOT_P1) {
         if (fileId >= WEAPON_ARCHIVE_FOG_BASE && fileId < WEAPON_ARCHIVE_FOG_END) {
             OffsetModelSlotTPageClut(modelSlot, 0, 0, FOG_CLUT_PAGE_DX, FOG_CLUT_PAGE_DY);
-            LoadTimGroupWithSeparateOffsets(timGroup, weaponId, 0, 0, FOG_CLUT_X_OFFSET, FOG_CLUT_Y_OFFSET);
+            LoadTimGroupWithSeparateOffsets((const unsigned short *)timGroup, weaponId, 0, 0, FOG_CLUT_X_OFFSET,
+                                            FOG_CLUT_Y_OFFSET);
         } else if (gPracticeWeaponTextures == 0) {
             LoadTimGroup((unsigned short *)timGroup, weaponId);
         } else {
@@ -361,14 +363,15 @@ unsigned int *LoadWeaponArchive(unsigned int *base, int side, int weaponId, int 
     } else {
         if (fileId >= WEAPON_ARCHIVE_FOG_BASE && fileId < WEAPON_ARCHIVE_FOG_END) {
             OffsetModelSlotTPageClut(modelSlot, TPAGE_P2_PAGE_DX, 0, FOG_CLUT_PAGE_DX, FOG_CLUT_PAGE_DY);
-            LoadTimGroupWithSeparateOffsets(timGroup, weaponId, TPAGE_P2_X_OFFSET, 0, FOG_CLUT_X_OFFSET,
-                                            FOG_CLUT_Y_OFFSET);
+            LoadTimGroupWithSeparateOffsets((const unsigned short *)timGroup, weaponId, TPAGE_P2_X_OFFSET, 0,
+                                            FOG_CLUT_X_OFFSET, FOG_CLUT_Y_OFFSET);
         } else {
             OffsetModelSlotTPageClut(modelSlot, TPAGE_P2_PAGE_DX, 0, TPAGE_P2_PAGE_DX, 0);
             if (gPracticeWeaponTextures == 0) {
-                LoadTimGroupWithOffset(timGroup, weaponId, TPAGE_P2_X_OFFSET, 0);
+                LoadTimGroupWithOffset((const unsigned short *)timGroup, weaponId, TPAGE_P2_X_OFFSET, 0);
             } else {
-                LoadTimGroupWithOffset(timGroup, PRACTICE_WEAPON_TIM_GROUP, TPAGE_P2_X_OFFSET, 0);
+                LoadTimGroupWithOffset((const unsigned short *)timGroup, PRACTICE_WEAPON_TIM_GROUP,
+                                       TPAGE_P2_X_OFFSET, 0);
                 LoadTimClutGroupWithOffset(timGroup, PRACTICE_WEAPON_TIM_GROUP, TPAGE_P2_X_OFFSET, -1);
                 LoadTimClutGroupWithOffset(timGroup, PRACTICE_WEAPON_TIM_GROUP, TPAGE_P2_X_OFFSET, -2);
                 LoadTimClutGroupWithOffset(timGroup, PRACTICE_WEAPON_TIM_GROUP, TPAGE_P2_X_OFFSET, -3);

@@ -39,6 +39,8 @@ int ShouldSuppressRemoteEffects(int player);
 int ProcessAnimFrameEvents(int player, struct MotionPlacement *placement, int frame, VECTOR *position,
                                 int surfaceIndex, int groundY);
 void DispatchCombatEventEffect(int player, int event, VECTOR *position);
+/* Callers often pass a 3-word WorldVector from COLLISION_SCRATCH as VECTOR *; callees read only
+ * vx..vz (SpawnBillboardEffect and SpawnBloodSpray copy the 4th word into an unread VECTOR.pad). */
 void EmitCombatEvent(int player, int event, VECTOR *position);
 void SolveBallisticJumpVelocity(VECTOR *start, VECTOR *target, int vy, int gravity, VECTOR *outVel);
 int GetStageSurfaceParticleType(int surfaceIndex);

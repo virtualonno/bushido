@@ -1,6 +1,6 @@
 #!/bin/sh
 # Standalone POSIX verification build script generated from this repository's build tables.
-# Requires only standard POSIX utilities and the user's own original PsyQ toolchain.
+# Requires standard POSIX utilities and the user's original build toolchain.
 # Build mode: full-source (all game and library units compiled from source).
 set -eu
 
@@ -9,6 +9,9 @@ CONFIG_DIR='config/bushidoblade'
 BUILD_MODE='full-source'
 PRIMARY_KIT_VAR='PSYQ_3_6'
 NEEDS_DOS=1
+NEEDS_DIRECT_CC=0
+NEEDS_GNU_AS=0
+NEEDS_EXTERNAL_TOOLS=0
 PSYLINK_BUCKET_WALK=1
 HAS_ASSETS=1
 HAS_STATED=0
@@ -40,7 +43,7 @@ Runners (on non-Windows hosts or for DOS tools):
 Options:
   --build-dir DIR  Working/output directory (default: ./build-verify)
   --report DIR     Copy verified match report JSON(s) into DIR after SHA-256 passes
-  PROGRAM...       Build only the named program(s); default builds all
+  PROGRAM...       Build only the named program(s), executable(s), or build(s); default builds all
 EOF
 }
 
@@ -102,6 +105,26 @@ run_tool() {
     else
         run_win32 "$@"
     fi
+}
+
+run_direct_cc() {
+    if [ -n "${CC_RUNNER:-}" ]; then
+        # shellcheck disable=SC2086
+        $CC_RUNNER "$@"
+    else
+        "$@"
+    fi
+}
+
+run_external_tool() {
+    _et_var="$1" _et_pers="$2"; shift 2
+    eval "_et_cmd=\${${_et_var}:-}"
+    if [ -z "$_et_cmd" ]; then
+        echo "error: tool for $_et_pers requires $_et_var to be set" >&2
+        exit 1
+    fi
+    # shellcheck disable=SC2086
+    $_et_cmd "$@"
 }
 
 # Parse command-line arguments
@@ -554,7 +577,7 @@ compile_c() {
     _opt_def=""
     case " $_cflags " in *" -O0 "*) ;; *) _opt_def="-D__OPTIMIZE__" ;; esac
     _dflag=""
-    [ -n "$_def" ] && [ "$_def" != "-" ] && _dflag="-D$_def"
+    [ "$_def" = "-" ] || for _d in $_def; do _dflag="$_dflag -D$_d"; done
     _divflag=""
     [ "$_div" = "no" ] && _divflag="-0"
     _as_p=""
@@ -599,7 +622,7 @@ assemble_s() {
         _in="raw.s"
         if grep -Eq '^[[:space:]]*#[[:space:]]*(include|define|undef|if|ifdef|ifndef|elif|else|endif)\b' "raw.s"; then
             _dflag=""
-            [ -n "$_def" ] && [ "$_def" != "-" ] && _dflag="-D$_def"
+            [ "$_def" = "-" ] || for _d in $_def; do _dflag="$_dflag -D$_d"; done
             # shellcheck disable=SC2086
             run_win32 "$T_CPP" -undef -lang-asm -traditional -P \
                 -D__GNUC__=2 -Dmips -D__mips__ -D__mips -Dpsx -D__psx__ -D__psx \
@@ -619,12 +642,12 @@ assemble_s() {
             fi
         else
             _eflag=""
-            if [ -n "$_def" ] && [ "$_def" != "-" ]; then
-                case "$_def" in
-                    *=*) _eflag="/e $_def" ;;
-                    *) _eflag="/e ${_def}=1" ;;
+            [ "$_def" = "-" ] || for _d in $_def; do
+                case "$_d" in
+                    *=*) _eflag="${_eflag:+$_eflag }/e $_d" ;;
+                    *) _eflag="${_eflag:+$_eflag }/e ${_d}=1" ;;
                 esac
-            fi
+            done
             printf '/l /q %s /j %s /j %s /j %s /j %s %s,out.obj\r\n' "$_eflag" "$_sdir" "$_hinc" "$H_GEN" "$H_SDK" "$_in" > "asmpsx.rsp"
             run_win32 "$T_ASMPSX" "@asmpsx.rsp"
             inspect_sn_obj "out.obj" > "out.meta"
@@ -693,7 +716,7 @@ select_library_recipe() {
 }
 
 emit_order_sbss_bss() {
-    _prog="$1" _meta="$2" _incmeta="$3" _out="$4" _bw="$5"
+    _prog="$1" _meta="$2" _incmeta="$3" _out="$4" _bw="$5" _corder="${6:-$COMMONS_ORDER}"
     awk -F '\t' -v prog="$_prog" -v bw="$_bw" '
     BEGIN { mode = 0; col = 0; s_n = 0; b_n = 0; pre_sbss = 0 }
     FILENAME == ARGV[1] {
@@ -782,11 +805,11 @@ emit_order_sbss_bss() {
         emit_sec(".sbss", 8, s_n, s_nm, s_ad, s_sz)
         if (bw == 1) emit_sec(".bss", 4294967295, b_n, b_nm, b_ad, b_sz)
     }
-    ' "$_meta" "$_incmeta" "$COMMONS_ORDER" > "$_out"
+    ' "$_meta" "$_incmeta" "$_corder" > "$_out"
 }
 
 emit_per_object_bss() {
-    _prog="$1" _incmeta="$2" _outdir="$3"
+    _prog="$1" _incmeta="$2" _outdir="$3" _corder="${4:-$COMMONS_ORDER}"
     awk -F '\t' -v prog="$_prog" -v outdir="$_outdir" '
     BEGIN { col = 0 }
     FILENAME == ARGV[1] {
@@ -841,7 +864,7 @@ emit_per_object_bss() {
             close(f)
             print o
         }
-    }' "$_incmeta" "$COMMONS_ORDER"
+    }' "$_incmeta" "$_corder"
 }
 
 H_LIB_INC="$(host_path "$ROOT/include")"
@@ -882,10 +905,17 @@ while IFS="$(printf '\t')" read -r _lib _lst _clisting; do
     echo "  built library ${_lib}.LIB"
 done < "$BUILD_DIR/tmp/src_libs.list"
 
-# Locate a retail executable from its env var or ORIG_DIR
+# Locate the exact executable for this build. Filename alone is not enough
+# when regions ship identically named executables.
 find_orig_exe() {
-    _evar="$1" _ename="$2" _eself="$3"
-    if [ -n "$_eself" ] && [ -f "$_eself" ]; then
+    _evar="$1" _ename="$2" _eself="$3" _expected="$4"
+    if [ -n "$_eself" ]; then
+        [ -f "$_eself" ] || { echo "error: $_evar does not name a file: $_eself" >&2; return 1; }
+        _source_sha=$(file_sha256 "$_eself")
+        [ "$_source_sha" = "$_expected" ] || {
+            echo "error: $_evar sha256 $_source_sha != expected $_expected" >&2
+            return 1
+        }
         printf '%s\n' "$_eself"
         return 0
     fi
@@ -894,18 +924,24 @@ find_orig_exe() {
         find "$ORIG_DIR" -type f -iname "$_ename" 2>/dev/null > "$_listf" || true
         while IFS= read -r _cand; do
             [ -n "$_cand" ] || continue
+            [ "$(file_sha256 "$_cand")" = "$_expected" ] || continue
             printf '%s\n' "$_cand"
             return 0
         done < "$_listf"
     fi
-    echo "error: retail $_ename not found (set $_evar=/path/to/$_ename or ORIG_DIR)" >&2
+    echo "error: retail $_ename with sha256 $_expected not found (set $_evar or ORIG_DIR)" >&2
     return 1
+}
+
+table_has_program() {
+    awk -F '\t' -v col="$2" -v fields="$3" -v p="$4" \
+        '!/^#/ && NF>=fields && $col==p { found=1; exit } END { exit !found }' "$1"
 }
 
 build_program() {
     _prog="$1" _exename="$2" _evar="$3" _eself="$4" _cmdfile="$5" _objsin="$6" _hdrsin="$7" _def="$8" _wantsha="$9"
     shift 9
-    _marker="$1"
+    _marker="$1" _repstem="$2"
 
     if [ -n "$WANT_BUILDS" ]; then
         case " $WANT_BUILDS " in
@@ -915,11 +951,19 @@ build_program() {
     fi
 
     echo "Building $_prog ($_exename)..."
-    _exe_in=""
-    if [ "$HAS_ASSETS" = "1" ] || [ "$HAS_STATED" = "1" ]; then
-        _exe_in=$(find_orig_exe "$_evar" "$_exename" "$_eself")
-    fi
+    _exe_in="" _use_assets=0 _use_stated=0
     if [ "$HAS_ASSETS" = "1" ]; then
+        [ -r "$CONFIG_DIR/assets.tsv" ] || { echo "error: missing assets.tsv" >&2; exit 1; }
+        if table_has_program "$CONFIG_DIR/assets.tsv" 4 10 "$_prog"; then _use_assets=1; fi
+    fi
+    if [ "$HAS_STATED" = "1" ]; then
+        [ -r "$CONFIG_DIR/stated.tsv" ] || { echo "error: missing stated.tsv" >&2; exit 1; }
+        if table_has_program "$CONFIG_DIR/stated.tsv" 1 9 "$_prog"; then _use_stated=1; fi
+    fi
+    if [ "$_use_assets" = "1" ] || [ "$_use_stated" = "1" ]; then
+        _exe_in=$(find_orig_exe "$_evar" "$_exename" "$_eself" "$_wantsha")
+    fi
+    if [ "$_use_assets" = "1" ]; then
         materialize_assets "$_prog" "$_exe_in"
     fi
 
@@ -938,10 +982,11 @@ build_program() {
         [ -n "$_relobj" ] || continue
         _stem="${_relobj%.obj}"
         _dst="$_ldir/o${_oi}.obj"
+        _udef="$_def"
         if [ -f "$ROOT/$_objsin/${_stem}.c" ]; then
-            compile_c "$ROOT/$_objsin/${_stem}.c" "$_dst" "$R_CC1" "$R_CC1OS" "$R_CFLAGS" "$R_AS" "$R_ASOS" "$R_DIV" "$R_PFLAG" "$_def" "$_hinc"
+            compile_c "$ROOT/$_objsin/${_stem}.c" "$_dst" "$R_CC1" "$R_CC1OS" "$R_CFLAGS" "$R_AS" "$R_ASOS" "$R_DIV" "$R_PFLAG" "$_udef" "$_hinc"
         elif [ -f "$ROOT/$_objsin/${_stem}.s" ]; then
-            assemble_s "$ROOT/$_objsin/${_stem}.s" "$_dst" "$R_AS" "$R_ASOS" "$R_CFLAGS" "$R_DIV" "$R_PFLAG" "$_def" "$_hinc"
+            assemble_s "$ROOT/$_objsin/${_stem}.s" "$_dst" "$R_AS" "$R_ASOS" "$R_CFLAGS" "$R_DIV" "$R_PFLAG" "$_udef" "$_hinc"
         else
             echo "error: missing source for $_objsin/$_stem" >&2
             exit 1
@@ -1023,7 +1068,7 @@ build_program() {
             _klist=$(printf '%s\n' "$_lrow" | cut -f3)
             _kpath=$(find_kit_lib "$_kfile" "$_ksha")
             _kit_libs=$((_kit_libs + 1))
-            if [ "$HAS_STATED" = "1" ] && awk -F '\t' -v p="$_prog" -v l="$_lname" '!/^#/ && $1==p && $2==l { f=1; exit } END { exit !f }' "$CONFIG_DIR/stated.tsv"; then
+            if [ "$_use_stated" = "1" ] && awk -F '\t' -v p="$_prog" -v l="$_lname" '!/^#/ && $1==p && $2==l { f=1; exit } END { exit !f }' "$CONFIG_DIR/stated.tsv"; then
                 _pmap="$_ldir/patch_${_lname}.map"
                 : > "$_pmap"
                 awk -F '\t' -v p="$_prog" -v l="$_lname" '!/^#/ && $1==p && $2==l && !seen[$3]++ { print $3 }' "$CONFIG_DIR/stated.tsv" > "$_ldir/smods_${_lname}.list"
@@ -1070,20 +1115,20 @@ build_program() {
         echo "  $_prog ($_exename): $_gotsha OK ($_oi units + $LIB_MOD_COUNT non-kit library units compiled; $_kit_libs kit libraries; $_stated_mods stated module(s), $_stated_bytes / $_exesz bytes)"
     fi
     if [ -n "$REPORT_DIR" ]; then
-        _rep="$CONFIG_DIR/reports/${_exename}.json"
+        _rep="$CONFIG_DIR/reports/${_repstem}.json"
         if [ -f "$_rep" ]; then
             mkdir -p "$REPORT_DIR"
-            cp "$_rep" "$REPORT_DIR/${_exename}.json"
-            echo "  report: $REPORT_DIR/${_exename}.json"
+            cp "$_rep" "$REPORT_DIR/${_repstem}.json"
+            echo "  report: $REPORT_DIR/${_repstem}.json"
         fi
     fi
     VERIFIED=$((VERIFIED + 1))
 }
 
 VERIFIED=0
-build_program 'SCUS' 'SCUS_941.80' 'SCUS_EXE' "${SCUS_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' '-' '3db8eb15607e5f67a5efbf52143e57515bbfbfc3976e1ca6ef9150e67094e264' 'Sony Computer Entertainment Inc. for North America area'
-build_program 'SLPM' 'SLPM_860.20' 'SLPM_EXE' "${SLPM_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' 'VERSION_JP' '0164189a870ba87495a3c0010adb85535ae5a798bbd0dd276b88bf24ecc3ceda' 'Sony Computer Entertainment Inc. for Japan area'
-build_program 'SCES' 'SCES_008.99' 'SCES_EXE' "${SCES_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' 'VERSION_EU' '7f9c11d57d08358f8513a0886233ebbcfbcfbda178f7eceb725af70deb2db3ce' 'Sony Computer Entertainment Inc. for Europe area'
+build_program 'SCUS' 'SCUS_941.80' 'SCUS_EXE' "${SCUS_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' '-' '3db8eb15607e5f67a5efbf52143e57515bbfbfc3976e1ca6ef9150e67094e264' 'Sony Computer Entertainment Inc. for North America area' 'SCUS_941.80'
+build_program 'SLPM' 'SLPM_860.20' 'SLPM_EXE' "${SLPM_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' 'VERSION_JP' '0164189a870ba87495a3c0010adb85535ae5a798bbd0dd276b88bf24ecc3ceda' 'Sony Computer Entertainment Inc. for Japan area' 'SLPM_860.20'
+build_program 'SCES' 'SCES_008.99' 'SCES_EXE' "${SCES_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' 'VERSION_EU' '7f9c11d57d08358f8513a0886233ebbcfbcfbda178f7eceb725af70deb2db3ce' 'Sony Computer Entertainment Inc. for Europe area' 'SCES_008.99'
 
 if [ "$VERIFIED" -eq 0 ]; then
     echo "error: no matching program selected ($WANT_BUILDS)" >&2

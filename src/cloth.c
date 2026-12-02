@@ -235,6 +235,7 @@ void FreeClothModel(int clothSlot)
     gClothModels[clothSlot].sourceVertices = 0;
 }
 
+/* Rebases live cloth work pointers by a byte displacement after arena compaction. */
 void RelocateClothWorkPtrs(int clothSlot, int deltaBytes)
 {
     ClothModel *model;
@@ -250,6 +251,7 @@ void RelocateClothWorkPtrs(int clothSlot, int deltaBytes)
     model->links = (ClothLink *)(newPoints + pointCount);
 }
 
+/* Rebases the source-vertex pointer by a byte displacement after arena compaction. */
 void RelocateClothVertexPtr(int clothSlot, int deltaBytes)
 {
     ClothModel *model = &gClothModels[clothSlot];

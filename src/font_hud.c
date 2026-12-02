@@ -191,8 +191,7 @@ void DrawFormattedText(char *format, ...)
 /* By glyph index: 0 to 2 . ! ?, 3 to 12 the digits, 13 to 38 A to Z, then outside Japan 39 to 64 a to z and
  * 65 to 69 ` " ' , -. Bank 1 adds 57: its . ! ? and digits share entries 57 to 69 with bank 0's s to z and
  * punctuation. */
-#ifdef VERSION_JP
-GlyphTexture gFontGlyphTextures[39] = {
+GlyphTexture gFontGlyphTextures[] = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 96, 192, GET_CLUT(896, 473), 103, 192,
         GET_TPAGE(0, 1, 896, 256), 96, 207, 103, 207 },
     { 128, 128, 128, GPU_CODE_POLY_FT4, 104, 192, GET_CLUT(896, 473), 111, 192,
@@ -269,93 +268,10 @@ GlyphTexture gFontGlyphTextures[39] = {
         GET_TPAGE(0, 1, 896, 256), 232, 191, 247, 191 },
     { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 192, GET_CLUT(896, 480), 231, 192,
         GET_TPAGE(0, 1, 896, 256), 216, 207, 231, 207 },
+#ifdef VERSION_JP
     { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 208, GET_CLUT(896, 480), 247, 208,
         GET_TPAGE(0, 1, 896, 256), 232, 223, 247, 223 },
-};
-short gFontGlyphAdvances[40] = {
-    6, 6, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
-    16, 16, 16, 15, 12, 10, 16, 15, 7, 16, 16, 13, 16,
-    16, 16, 15, 15, 16, 15, 15, 15, 16, 16, 16, 16, 15,
-    0,
-};
 #else
-GlyphTexture gFontGlyphTextures[96] = {
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 96, 192, GET_CLUT(896, 473), 103, 192,
-        GET_TPAGE(0, 1, 896, 256), 96, 207, 103, 207 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 104, 192, GET_CLUT(896, 473), 111, 192,
-        GET_TPAGE(0, 1, 896, 256), 104, 207, 111, 207 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 112, 192, GET_CLUT(896, 473), 127, 192,
-        GET_TPAGE(0, 1, 896, 256), 112, 207, 127, 207 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 96, 144, GET_CLUT(896, 473), 111, 144,
-        GET_TPAGE(0, 1, 896, 256), 96, 159, 111, 159 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 112, 144, GET_CLUT(896, 473), 127, 144,
-        GET_TPAGE(0, 1, 896, 256), 112, 159, 127, 159 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 128, 144, GET_CLUT(896, 473), 143, 144,
-        GET_TPAGE(0, 1, 896, 256), 128, 159, 143, 159 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 96, 160, GET_CLUT(896, 473), 111, 160,
-        GET_TPAGE(0, 1, 896, 256), 96, 175, 111, 175 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 112, 160, GET_CLUT(896, 473), 127, 160,
-        GET_TPAGE(0, 1, 896, 256), 112, 175, 127, 175 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 128, 160, GET_CLUT(896, 473), 143, 160,
-        GET_TPAGE(0, 1, 896, 256), 128, 175, 143, 175 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 96, 176, GET_CLUT(896, 473), 111, 176,
-        GET_TPAGE(0, 1, 896, 256), 96, 191, 111, 191 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 112, 176, GET_CLUT(896, 473), 127, 176,
-        GET_TPAGE(0, 1, 896, 256), 112, 191, 127, 191 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 128, 176, GET_CLUT(896, 473), 143, 176,
-        GET_TPAGE(0, 1, 896, 256), 128, 191, 143, 191 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 128, 192, GET_CLUT(896, 473), 143, 192,
-        GET_TPAGE(0, 1, 896, 256), 128, 207, 143, 207 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 0, GET_CLUT(896, 480), 231, 0,
-        GET_TPAGE(0, 1, 896, 256), 216, 15, 231, 15 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 0, GET_CLUT(896, 480), 247, 0,
-        GET_TPAGE(0, 1, 896, 256), 232, 15, 247, 15 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 16, GET_CLUT(896, 480), 231, 16,
-        GET_TPAGE(0, 1, 896, 256), 216, 31, 231, 31 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 16, GET_CLUT(896, 480), 247, 16,
-        GET_TPAGE(0, 1, 896, 256), 232, 31, 247, 31 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 32, GET_CLUT(896, 480), 231, 32,
-        GET_TPAGE(0, 1, 896, 256), 216, 47, 231, 47 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 32, GET_CLUT(896, 480), 247, 32,
-        GET_TPAGE(0, 1, 896, 256), 232, 47, 247, 47 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 48, GET_CLUT(896, 480), 231, 48,
-        GET_TPAGE(0, 1, 896, 256), 216, 63, 231, 63 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 48, GET_CLUT(896, 480), 247, 48,
-        GET_TPAGE(0, 1, 896, 256), 232, 63, 247, 63 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 64, GET_CLUT(896, 480), 231, 64,
-        GET_TPAGE(0, 1, 896, 256), 216, 79, 231, 79 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 64, GET_CLUT(896, 480), 247, 64,
-        GET_TPAGE(0, 1, 896, 256), 232, 79, 247, 79 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 80, GET_CLUT(896, 480), 231, 80,
-        GET_TPAGE(0, 1, 896, 256), 216, 95, 231, 95 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 80, GET_CLUT(896, 480), 247, 80,
-        GET_TPAGE(0, 1, 896, 256), 232, 95, 247, 95 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 96, GET_CLUT(896, 480), 231, 96,
-        GET_TPAGE(0, 1, 896, 256), 216, 111, 231, 111 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 96, GET_CLUT(896, 480), 247, 96,
-        GET_TPAGE(0, 1, 896, 256), 232, 111, 247, 111 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 112, GET_CLUT(896, 480), 231, 112,
-        GET_TPAGE(0, 1, 896, 256), 216, 127, 231, 127 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 112, GET_CLUT(896, 480), 247, 112,
-        GET_TPAGE(0, 1, 896, 256), 232, 127, 247, 127 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 128, GET_CLUT(896, 480), 231, 128,
-        GET_TPAGE(0, 1, 896, 256), 216, 143, 231, 143 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 128, GET_CLUT(896, 480), 247, 128,
-        GET_TPAGE(0, 1, 896, 256), 232, 143, 247, 143 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 144, GET_CLUT(896, 480), 231, 144,
-        GET_TPAGE(0, 1, 896, 256), 216, 159, 231, 159 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 144, GET_CLUT(896, 480), 247, 144,
-        GET_TPAGE(0, 1, 896, 256), 232, 159, 247, 159 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 160, GET_CLUT(896, 480), 231, 160,
-        GET_TPAGE(0, 1, 896, 256), 216, 175, 231, 175 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 160, GET_CLUT(896, 480), 247, 160,
-        GET_TPAGE(0, 1, 896, 256), 232, 175, 247, 175 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 176, GET_CLUT(896, 480), 231, 176,
-        GET_TPAGE(0, 1, 896, 256), 216, 191, 231, 191 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 176, GET_CLUT(896, 480), 247, 176,
-        GET_TPAGE(0, 1, 896, 256), 232, 191, 247, 191 },
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 192, GET_CLUT(896, 480), 231, 192,
-        GET_TPAGE(0, 1, 896, 256), 216, 207, 231, 207 },
     { 128, 128, 128, GPU_CODE_POLY_FT4, 232, 192, GET_CLUT(896, 480), 247, 192,
         GET_TPAGE(0, 1, 896, 256), 232, 207, 247, 207 },
     { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 144, GET_CLUT(896, 470), 15, 144,
@@ -472,7 +388,16 @@ GlyphTexture gFontGlyphTextures[96] = {
         GET_TPAGE(0, 1, 704, 256), 128, 255, 143, 255 },
     { 128, 128, 128, GPU_CODE_POLY_FT4, 144, 240, GET_CLUT(1008, 174), 159, 240,
         GET_TPAGE(0, 1, 704, 256), 144, 255, 159, 255 },
+#endif
 };
+#ifdef VERSION_JP
+short gFontGlyphAdvances[40] = {
+    6, 6, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 15, 12, 10, 16, 15, 7, 16, 16, 13, 16,
+    16, 16, 15, 15, 16, 15, 15, 15, 16, 16, 16, 16, 15,
+    0,
+};
+#else
 short gFontGlyphAdvances[96] = {
     6, 6, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14, 14, 14, 14, 14, 14, 14, 14, 6, 14, 15,
     14, 16, 14, 14, 14, 14, 15, 14, 14, 14, 16, 16, 16, 14, 14, 11, 11, 11, 11, 11, 9, 11, 11, 5,
@@ -703,56 +628,47 @@ void DrawReplayOverlayText(void)
 #endif
 
 #ifdef VERSION_JP
-TexturedRectEntry gHudContinueBannerSprites[2] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 192, GET_CLUT(896, 479), 159, 192,
-        GET_TPAGE(0, 1, 960, 256), 0, 223, 159, 223 }, 1, 160, 88, 319, 63 },
-    { { 128, 128, 128, GPU_CODE_POLY_FT4, 160, 192, GET_CLUT(896, 477), 175, 192,
-        GET_TPAGE(0, 1, 960, 256), 160, 223, 175, 223 }, TEXTURED_RECT_LAST_GROUP | 1, 480, 88, 31, 63 },
-};
-TexturedRectEntry gHudChallengerBannerSprites[2] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 224, GET_CLUT(896, 478), 159, 224,
-        GET_TPAGE(0, 0, 960, 256), 0, 255, 159, 255 }, 1, 160, 88, 319, 63 },
-    { { 128, 128, 128, GPU_CODE_POLY_FT4, 160, 192, GET_CLUT(896, 477), 175, 192,
-        GET_TPAGE(0, 1, 960, 256), 160, 223, 175, 223 }, TEXTURED_RECT_LAST_GROUP | 1, 480, 88, 31, 63 },
-};
-TexturedRectEntry gHudChallengerSelectBannerSprites[2] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 114, GET_CLUT(1008, 172), 159, 114,
-        GET_TPAGE(0, 0, 960, 256), 0, 145, 159, 145 }, 1, 160, 88, 319, 63 },
-    { { 128, 128, 128, GPU_CODE_POLY_FT4, 192, 203, GET_CLUT(1008, 186), 207, 203,
-        GET_TPAGE(0, 0, 896, 256), 192, 234, 207, 234 }, TEXTURED_RECT_LAST_GROUP | 1, 480, 88, 31, 63 },
-};
-TexturedRectEntry gHudSlashVictoryBannerSprites[2] = {
-    { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(768, 304), 255, 0,
-        GET_TPAGE(0, 1, 768, 256), 0, 24, 255, 24 }, 1, 64, 108, 256, 24 },
-    { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(768, 304), 255, 0,
-        GET_TPAGE(0, 1, 832, 256), 0, 24, 255, 24 }, TEXTURED_RECT_LAST_GROUP | 1, 320, 108, 256, 24 },
-};
+#define HUD_CONTINUE_BANG_X   480
+#define HUD_CHALLENGER_Y      88
+#define HUD_CHALLENGER_BANG_X 480
+#define HUD_CHALLENGER_BANG_Y 88
+#define HUD_SLASH_VICTORY_H   24
 #else
+#define HUD_CONTINUE_BANG_X   432
+#define HUD_CHALLENGER_Y      94
+#define HUD_CHALLENGER_BANG_X 468
+#define HUD_CHALLENGER_BANG_Y 90
+#define HUD_SLASH_VICTORY_H   17
+#endif
+
 TexturedRectEntry gHudContinueBannerSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 192, GET_CLUT(896, 479), 159, 192,
         GET_TPAGE(0, 1, 960, 256), 0, 223, 159, 223 }, 1, 160, 88, 319, 63 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 160, 192, GET_CLUT(896, 477), 175, 192,
-        GET_TPAGE(0, 1, 960, 256), 160, 223, 175, 223 }, TEXTURED_RECT_LAST_GROUP | 1, 432, 88, 31, 63 },
+        GET_TPAGE(0, 1, 960, 256), 160, 223, 175, 223 }, TEXTURED_RECT_LAST_GROUP | 1, HUD_CONTINUE_BANG_X, 88, 31, 63 },
 };
 TexturedRectEntry gHudChallengerBannerSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 224, GET_CLUT(896, 478), 159, 224,
-        GET_TPAGE(0, 0, 960, 256), 0, 255, 159, 255 }, 1, 160, 94, 319, 63 },
+        GET_TPAGE(0, 0, 960, 256), 0, 255, 159, 255 }, 1, 160, HUD_CHALLENGER_Y, 319, 63 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 160, 192, GET_CLUT(896, 477), 175, 192,
-        GET_TPAGE(0, 1, 960, 256), 160, 223, 175, 223 }, TEXTURED_RECT_LAST_GROUP | 1, 468, 90, 31, 63 },
+        GET_TPAGE(0, 1, 960, 256), 160, 223, 175, 223 }, TEXTURED_RECT_LAST_GROUP | 1,
+        HUD_CHALLENGER_BANG_X, HUD_CHALLENGER_BANG_Y, 31, 63 },
 };
 TexturedRectEntry gHudChallengerSelectBannerSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 114, GET_CLUT(1008, 172), 159, 114,
-        GET_TPAGE(0, 0, 960, 256), 0, 145, 159, 145 }, 1, 160, 94, 319, 63 },
+        GET_TPAGE(0, 0, 960, 256), 0, 145, 159, 145 }, 1, 160, HUD_CHALLENGER_Y, 319, 63 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 192, 203, GET_CLUT(1008, 186), 207, 203,
-        GET_TPAGE(0, 0, 896, 256), 192, 234, 207, 234 }, TEXTURED_RECT_LAST_GROUP | 1, 468, 90, 31, 63 },
+        GET_TPAGE(0, 0, 896, 256), 192, 234, 207, 234 }, TEXTURED_RECT_LAST_GROUP | 1,
+        HUD_CHALLENGER_BANG_X, HUD_CHALLENGER_BANG_Y, 31, 63 },
 };
 TexturedRectEntry gHudSlashVictoryBannerSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(768, 304), 255, 0,
-        GET_TPAGE(0, 1, 768, 256), 0, 17, 255, 17 }, 1, 64, 108, 256, 17 },
+        GET_TPAGE(0, 1, 768, 256), 0, HUD_SLASH_VICTORY_H, 255, HUD_SLASH_VICTORY_H },
+        1, 64, 108, 256, HUD_SLASH_VICTORY_H },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(768, 304), 255, 0,
-        GET_TPAGE(0, 1, 832, 256), 0, 17, 255, 17 }, TEXTURED_RECT_LAST_GROUP | 1, 320, 108, 256, 17 },
+        GET_TPAGE(0, 1, 832, 256), 0, HUD_SLASH_VICTORY_H, 255, HUD_SLASH_VICTORY_H },
+        TEXTURED_RECT_LAST_GROUP | 1, 320, 108, 256, HUD_SLASH_VICTORY_H },
 };
-#endif
 TexturedRectEntry gHudSlashClearBannerSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(768, 304), 255, 0,
         GET_TPAGE(0, 1, 768, 256), 0, 48, 255, 48 }, 1, 64, 96, 256, 48 },

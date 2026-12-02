@@ -382,7 +382,7 @@ static void _spu_FsetDelayR(void)
 static void _spu_FwaitFs(void)
 {
     volatile long i;
-    volatile long acc;
+    volatile unsigned long acc;
 
     acc = 13;
     for (i = 0; i < 240; i++) {

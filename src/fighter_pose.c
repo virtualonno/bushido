@@ -387,7 +387,7 @@ void TintSlashEnemyCluts(int red, int green, int blue)
         archive = GetCachedResourceBase(characterId);
         if (archive == 0)
             TriggerDebugTrap();
-        LoadTimGroupWithOffset((const unsigned int *)archive + archive->timGroupOffset / 4,
+        LoadTimGroupWithOffset((const unsigned short *)((const unsigned int *)archive + archive->timGroupOffset / 4),
                                0, TPAGE_P2_X_OFFSET, 0);
         DrawSync(0);
         r = (red << 12) / 255;

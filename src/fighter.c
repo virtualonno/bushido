@@ -509,9 +509,9 @@ void InitFighterForScene(int stageId, int prevStageId, int side, int isCpu,
         if (gPlayMode == PLAY_MODE_VS && gPovModeEnabled == 1 &&
             fighter->isCpu != 0) {
             speedScale = CalcPovAiAnimSpeedScale();
-            fighter->baseAnimSpeed = (short)(fighter->baseAnimSpeed * speedScale / 4096);
+            fighter->baseAnimSpeed = (short)(fighter->baseAnimSpeed * speedScale / ONE);
             clashScale = CalcPovAiClashPowerScale();
-            fighter->clashPower = (short)(fighter->clashPower * clashScale / 4096);
+            fighter->clashPower = (short)(fighter->clashPower * clashScale / ONE);
         }
         fighter->tractionWeight = gCharTractionWeights[fighter->characterClass]
                                 + gWeaponTractionWeights[fighter->weaponId];
@@ -602,7 +602,6 @@ void SetFighterMotionPlacement(Fighter *fighter, MotionPlacement *placement)
     int clipId;
     unsigned short startFrame;
     AnimInfo *prevInfo;
-    int infoOffset;
     unsigned char type;
 
     if (fighter->facingState >= MOTION_FACING_INVERTED) {
@@ -625,11 +624,11 @@ void SetFighterMotionPlacement(Fighter *fighter, MotionPlacement *placement)
     fighter->animBaseFrame = MOTION_FILE->animBaseFrames[(short)clipId - 1];
     startFrame = fighter->placement->startFrame;
     prevInfo = fighter->animInfo;
-    infoOffset = fighter->animClipId * sizeof(AnimInfo);
     fighter->animFrac = 0;
     fighter->prevAnimInfo = prevInfo;
     fighter->animFrame = startFrame;
-    fighter->animInfo = (AnimInfo *)((unsigned char *)MOTION_FILE->animInfo + (infoOffset - sizeof(AnimInfo)));
+    /* animClipId is a 1-based index into the motion archive's AnimInfo table. */
+    fighter->animInfo = &MOTION_FILE->animInfo[fighter->animClipId - 1];
     fighter->prevAction = fighter->action;
     type = fighter->animInfo->type;
     fighter->queuedPlacement = 0;

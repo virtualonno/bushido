@@ -72,30 +72,24 @@ TexturedRectEntry gMovieTheaterPanelSprites[2] = {
 };
 
 #ifdef VERSION_JP
-TexturedRectEntry gMovieTheaterOpeningLabelSprite = {
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 138, GET_CLUT(752, 249), 200, 138,
-        GET_TPAGE(0, 1, 640, 0), 0, 162, 200, 162 },
-    TEXTURED_RECT_LAST_GROUP | 1, 120, 60, 200, 24,
-};
-
-TexturedRectEntry gMovieTheaterEndingLabelSprite = {
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 114, GET_CLUT(752, 248), 240, 114,
-        GET_TPAGE(0, 1, 640, 0), 0, 138, 240, 138 },
-    TEXTURED_RECT_LAST_GROUP | 1, 120, 104, 240, 24,
-};
+#define MOVIE_THEATER_OPENING_LABEL_W 200
+#define MOVIE_THEATER_ENDING_LABEL_W  240
 #else
+#define MOVIE_THEATER_OPENING_LABEL_W 104
+#define MOVIE_THEATER_ENDING_LABEL_W  128
+#endif
+
 TexturedRectEntry gMovieTheaterOpeningLabelSprite = {
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 138, GET_CLUT(752, 249), 104, 138,
-        GET_TPAGE(0, 1, 640, 0), 0, 162, 104, 162 },
-    TEXTURED_RECT_LAST_GROUP | 1, 120, 60, 104, 24,
+    { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 138, GET_CLUT(752, 249), MOVIE_THEATER_OPENING_LABEL_W, 138,
+        GET_TPAGE(0, 1, 640, 0), 0, 162, MOVIE_THEATER_OPENING_LABEL_W, 162 },
+    TEXTURED_RECT_LAST_GROUP | 1, 120, 60, MOVIE_THEATER_OPENING_LABEL_W, 24,
 };
 
 TexturedRectEntry gMovieTheaterEndingLabelSprite = {
-    { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 114, GET_CLUT(752, 248), 128, 114,
-        GET_TPAGE(0, 1, 640, 0), 0, 138, 128, 138 },
-    TEXTURED_RECT_LAST_GROUP | 1, 120, 104, 128, 24,
+    { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 114, GET_CLUT(752, 248), MOVIE_THEATER_ENDING_LABEL_W, 114,
+        GET_TPAGE(0, 1, 640, 0), 0, 138, MOVIE_THEATER_ENDING_LABEL_W, 138 },
+    TEXTURED_RECT_LAST_GROUP | 1, 120, 104, MOVIE_THEATER_ENDING_LABEL_W, 24,
 };
-#endif
 
 TexturedRectEntry gMovieTheaterEndingRowBarSprites[4] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(752, 253), 255, 0,
@@ -162,15 +156,6 @@ TexturedRectEntry gMovieTheaterNameKannukiSprite = {
         GET_TPAGE(0, 1, 704, 0), 160, 69, 240, 69 },
     TEXTURED_RECT_LAST_GROUP | 1, 456, 104, 80, 24,
 };
-
-TexturedRectEntry *gMovieTheaterNameSprites[PLAYABLE_CHARACTER_COUNT] = {
-    &gMovieTheaterNameRedShadowSprite,
-    &gMovieTheaterNameTatsumiSprite,
-    &gMovieTheaterNameMikadoSprite,
-    &gMovieTheaterNameBlackLotusSprite,
-    &gMovieTheaterNameUtsusemiSprite,
-    &gMovieTheaterNameKannukiSprite,
-};
 #else
 TexturedRectEntry gMovieTheaterNameRedShadowSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 1, GET_CLUT(752, 235), 144, 1,
@@ -207,6 +192,7 @@ TexturedRectEntry gMovieTheaterNameKannukiSprite = {
         GET_TPAGE(0, 1, 768, 0), 0, 121, 144, 121 },
     TEXTURED_RECT_LAST_GROUP | 1, 408, 104, 144, 24,
 };
+#endif
 
 TexturedRectEntry *gMovieTheaterNameSprites[PLAYABLE_CHARACTER_COUNT] = {
     &gMovieTheaterNameRedShadowSprite,
@@ -216,7 +202,6 @@ TexturedRectEntry *gMovieTheaterNameSprites[PLAYABLE_CHARACTER_COUNT] = {
     &gMovieTheaterNameUtsusemiSprite,
     &gMovieTheaterNameKannukiSprite,
 };
-#endif
 
 TexturedRectEntry gMovieTheaterOpeningThumbSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 132, 194, GET_CLUT(752, 223), 212, 194,

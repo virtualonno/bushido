@@ -6,10 +6,10 @@
 #define CLUT_TINT_MODE_LUMINANCE 1 /* grey luminance, then tinted per channel in Q12 */
 
 void LoadTimGroup(unsigned short *cursor, int groupIndex);
-void LoadTimGroupWithOffset(const void *cursor, int groupIndex, int xOffset, int yOffset);
-void LoadTimGroupWithSeparateOffsets(const void *cursor, int groupIndex, int xOffset, int yOffset,
+void LoadTimGroupWithOffset(const unsigned short *cursor, int groupIndex, int xOffset, int yOffset);
+void LoadTimGroupWithSeparateOffsets(const unsigned short *cursor, int groupIndex, int xOffset, int yOffset,
                                      int clutXOffset, int clutYOffset);
-void LoadTimClutGroupWithOffset(const void *cursor, int groupIndex, int xOffset, int yOffset);
+void LoadTimClutGroupWithOffset(const void *archive, int groupIndex, int xOffset, int yOffset);
 void UploadTimToVram(unsigned long *tim, int x, int y, int clutX, int clutY);
 int ConvertRgbToLuminance(int red, int green, int blue);
 

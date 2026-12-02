@@ -1,10 +1,9 @@
-# Bushido
+# Bushido Blade
 
-A matching decompilation of **Bushido Blade** for the Sony PlayStation (1997), developed by Lightweight and
-published by Square in Japan and by Sony Computer Entertainment in North America and Europe. One tree of C
-and MIPS assembly builds the Japanese, North American and European executables, each identical byte for byte
-to the one on its retail disc, with the original compiler, assembler and linker. Sony's Runtime Library, which
-the game links, is decompiled here too.
+A matching decompilation of **Bushido Blade** (Lightweight / Square / Sony Computer Entertainment, 1997,
+PlayStation) in C and MIPS assembly. One tree builds the Japanese, North American, and European executables,
+each identical byte for byte to the one on its retail disc under the original compiler, assembler, and linker.
+Sony's Runtime Library, which the game links, is decompiled here too.
 
 ![Matching progress](https://github.com/virtualonno/bushido/blob/pages/assets/progress.png?raw=true)
 
@@ -12,11 +11,11 @@ the game links, is decompiled here too.
 
 ## Builds
 
-| Build | Region | Serial | Version | Executable | Size | Executable SHA-256 |
-| --- | --- | --- | --- | --- | ---: | --- |
-| `japan` | NTSC-J | SLPM-86020 | 1.1, built 1997-02-13 | `SLPM_860.20` | 604,160 B | `0164189a870ba87495a3c0010adb85535ae5a798bbd0dd276b88bf24ecc3ceda` |
-| `usa` | NTSC-U/C | SCUS-94180 | 1.1c, built 1997-05-29 | `SCUS_941.80` | 595,968 B | `3db8eb15607e5f67a5efbf52143e57515bbfbfc3976e1ca6ef9150e67094e264` |
-| `europe` | PAL | SCES-00899 | 1.1d, built 1997-06-19 | `SCES_008.99` | 595,968 B | `7f9c11d57d08358f8513a0886233ebbcfbcfbda178f7eceb725af70deb2db3ce` |
+| Build | Region | Serial | Version | Executable | Size | Routines | Executable SHA-256 |
+| --- | --- | --- | --- | --- | ---: | ---: | --- |
+| `japan` | NTSC-J | SLPM-86020 | 1.1, built 1997-02-13 | `SLPM_860.20` | 604,160 B | 1,486 | `0164189a870ba87495a3c0010adb85535ae5a798bbd0dd276b88bf24ecc3ceda` |
+| `usa` | NTSC-U/C | SCUS-94180 | 1.1c, built 1997-05-29 | `SCUS_941.80` | 595,968 B | 1,456 | `3db8eb15607e5f67a5efbf52143e57515bbfbfc3976e1ca6ef9150e67094e264` |
+| `europe` | PAL | SCES-00899 | 1.1d, built 1997-06-19 | `SCES_008.99` | 595,968 B | 1,456 | `7f9c11d57d08358f8513a0886233ebbcfbcfbda178f7eceb725af70deb2db3ce` |
 
 The version is the banner the executable prints at boot and the date its build stamp records. Each disc is
 one MODE2/2352 data track:
@@ -31,11 +30,19 @@ one MODE2/2352 data track:
 
 - **Every byte of the three executables comes from this tree,** except the loading-screen picture (below).
   Built with the original tools, each relinks identical to its retail executable: the game's own code (984
-  routines in the North American and European builds, 1,006 in the Japanese), all its initialized data, and the
-  Runtime Library modules the game links, each decompiled in `src/lib`.
-- **One link input is not source:** the order in which the linker placed the game's uninitialized globals
-  (`config/bushidoblade/commons.tsv`). The original linker ordered them by the authors' own names, most of
-  which are lost; [docs/building.md](docs/building.md) explains how the table was derived.
+  symbol-table rows in the North American and European builds and 1,006 in the Japanese, corresponding to
+  983 / 1,005 / 983 game routines in the runtime coverage catalogue), all its initialized data, and the Runtime
+  Library modules the game links. All three builds are also verified in bounded multi-region headless
+  PlayStation gameplay runs (NTSC-U, NTSC-J, PAL 50 Hz), alongside a `+4,096`-byte shifted-layout probe of
+  `SCUS_941.80` moving `.text`, `.data`, `.sdata`, `.sbss`, and `.bss` while `.rdata` stays at the load base
+  ([docs/building.md](docs/building.md#bounded-runtime-and-shiftability-verification)).
+- **Source composition:** 98 C units (97 game units plus `src/globals.c`) and 5 genuine hand-written MIPS
+  assembly units (`src/call_thunk.s`, `src/render.s`, `src/pov_tex.s`, `src/cuttable_fade.s`, `src/pov_flat.s`,
+  documented in [docs/assembly.md](docs/assembly.md)), with zero compiled-C assembly units remaining. Linked
+  Sony Runtime Library modules are decompiled to C and assembly in `src/lib/`.
+- **Non-source inputs:** the order in which the linker placed the game's uninitialized globals
+  (`config/bushidoblade/commons.tsv`, derived from the original link order; [docs/building.md](docs/building.md))
+  and the loading-screen picture extracted from the reader's own executable (`config/bushidoblade/assets.tsv`).
 - **What matching means here.** A routine, datum or executable matches when the original tools turn this
   source into the same bytes the retail disc holds. That is a claim about the output, not about the text:
   where the compiler's output does not decide a construct, the source's form is a reconstruction, and the
@@ -44,6 +51,28 @@ one MODE2/2352 data track:
 - **Only the executables are rebuilt.** Everything else on the disc (models, motion, stages, textures,
   sound, movies) is data the game loads and is not part of this tree; [docs/formats.md](docs/formats.md)
   describes it.
+
+## Architectural Highlights
+
+- **22-sphere body-part combat and stance-driven motion placements:** `gBaseHitSpheres` (scaled per fighter into
+  RAM, transformed onto the 1 KB scratchpad each frame) are intersected against swept blade trajectories
+  (`src/collision.c`, `src/combat_hit.c`) while `MotionPlacement` trigger graphs in the loaded motion archive drive
+  every attack, guard, wound reaction, and blade lock ([docs/systems/combat.md](docs/systems/combat.md),
+  [docs/systems/fighter.md](docs/systems/fighter.md)).
+- **Hand-written GTE/MIPS scratchpad renderer and palette-swap fog:** four rendering units, plus a fifth
+  hand-written callback thunk (`src/call_thunk.s`) ([docs/assembly.md](docs/assembly.md)); the four rendering
+  units transform and sort scene-graph meshes through the PlayStation's 1 KB scratchpad (`0x1F800000`) with
+  perspective subdivision, first-person mannequin drawers, cuttable-prop fades, and VRAM palette-swap distance
+  fog ([docs/systems/rendering.md](docs/systems/rendering.md),
+  [docs/systems/lighting.md](docs/systems/lighting.md)).
+- **Mass-spring cloth simulation and cuttable stage portals:** a real-time cloth solver animates fighter garments
+  and stage banners against limb colliders ([docs/systems/cloth.md](docs/systems/cloth.md)), while stages link
+  through arena portals and support cuttable props ([docs/systems/stages.md](docs/systems/stages.md)).
+- **Regional movie paths and single-tree multi-region builds:** Japan (`SLPM-86020`), North America (`SCUS-94180`),
+  and Europe (`SCES-00899`) build from one source tree (`#ifdef VERSION_JP` / `VERSION_EU`), preserving Japan's
+  24-bit direct-display `STR/` movie path and analog-controller menu alongside the Western 16-bit textured-strip
+  `STR16/` subtitled movie player and PAL video timing ([docs/history.md](docs/history.md),
+  [docs/systems/movies.md](docs/systems/movies.md)).
 
 ## The build
 
@@ -79,17 +108,18 @@ It needs only a POSIX shell with its standard utilities and `sha256sum` or `shas
 every variable and option. A run that reproduces all three executables ends with
 `Verified 3 executable(s) cleanly.`; any input or result whose SHA-256 differs stops it with an error.
 
-`.github/workflows/verify.yml` runs the same script on a hosted Linux runner at each push to `master` and
-publishes each executable's match report once all three SHA-256 checks pass. It runs the Win32 tools with `wibo`
-and the DOS tools with `daze`, two freely available runners, each checked by SHA-256: one way to run `build.sh`
-off Windows. The kit and the retail executables are not in this repository; a fork without them builds
-nothing.
+`.github/workflows/verify.yml` triggers on pushes to `master` and runs `build.sh` on a hosted Linux runner when
+build inputs are configured (running the Win32 tools with `wibo` and the DOS tools with `daze`, each checked by
+SHA-256), publishing each executable's match report once all three SHA-256 checks pass. Because the kit and
+retail executables are not in this repository, runs without configured build inputs publish the committed
+reports without CI compilation (noting that no CI build took place), and an unconfigured fork skips build and
+upload.
 
 ## Layout
 
 | Path | Holds |
 | --- | --- |
-| `src/*.c`, `src/*.s` | The game's own code: 97 C units and 5 hand-written assembly units, one per object of the original link, each named for what it holds, and `src/globals.c`, which defines the uninitialized globals no other unit defines. |
+| `src/*.c`, `src/*.s`, `src/*.inc` | The game's own code: 97 C units, 5 hand-written assembly units (one per object of the original link, each named for what it holds), per-region CD file tables (`src/cd_files_*.inc`), and `src/globals.c`, which defines the uninitialized globals no other unit defines. |
 | `src/lib/<library>/` | Sony's Runtime Library, decompiled, one file per module, under the directories Sony's objects record (`api`, `c2`, `card`, `cd`, `etc`, `gpu`, `gte`, `press`, `snd`, `spu`; LIBCOMB's and LIBSN's record none, and sit in `comb` and `libsn`), with a header beside the modules when only they include it. Each `<LIB>.LST` lists its library's members in archive order. |
 | `include/` | The game's headers: its records, constants and declarations; and the library's headers that modules of several directories, or the game, include. |
 | `config/bushidoblade/` | The build as tables (`tools.tsv`, `flags.tsv`, `builds.tsv`, `libraries.tsv`, `assets.tsv`, `headers.sha256`), the linker command file `SCUS.LNK`, the declared commons order `commons.tsv`, and the per-executable match reports under `reports/`. |
@@ -102,36 +132,15 @@ North American build is the unconditioned text.
 
 ## Documents
 
-- [docs/building.md](docs/building.md): the toolchain, how each tool was identified, the library recipes, the
-  declared commons order, and the build.
-- [docs/program-map.md](docs/program-map.md): how the game is organised, how a frame runs, its main records,
-  and where to find things in the source.
-- [docs/formats.md](docs/formats.md): the files on the disc and the formats the game reads, with the routine
-  that reads each.
-- [docs/names.md](docs/names.md): which names are the authors' own and how each was proven; how the rest were
-  chosen.
-- [docs/history.md](docs/history.md): how the Japanese, North American and European builds differ.
-- [docs/kept-constructs.md](docs/kept-constructs.md): the few constructs the source keeps in an unusual form because the
-  original's bytes need it, by file.
-- [docs/findings.md](docs/findings.md): what the shipped executables and discs hold that play does not reach—unreachable
-  routines and branches, unreferenced table rows and disc content, rare and conditional behaviour, build differences, and
-  how the game was built, each with its source or disc proof.
-- [docs/systems/](docs/systems/): one document per system. The game engine's: [the frame](docs/systems/frame.md),
-  [rendering](docs/systems/rendering.md), [models and animation](docs/systems/models.md),
-  [cloth](docs/systems/cloth.md), [lighting and fog](docs/systems/lighting.md), [the camera](docs/systems/camera.md),
-  [stages](docs/systems/stages.md), [audio](docs/systems/audio.md),
-  [files and memory](docs/systems/files-and-memory.md), [the memory card](docs/systems/memory-card.md),
-  [numbers and units](docs/systems/fixed-point.md),
-  [effects](docs/systems/effects.md), [weather](docs/systems/weather.md), [video memory](docs/systems/vram.md). The
-  game's:
-  [the fighter](docs/systems/fighter.md), [input](docs/systems/input.md), [combat](docs/systems/combat.md),
-  [frame and combat events](docs/systems/combat-events.md),
-  [weapons](docs/systems/weapons.md), [the computer opponent](docs/systems/ai.md),
-  [game flow](docs/systems/game-flow.md), [story mode and honour](docs/systems/story.md),
-  [the menus](docs/systems/menus.md), [character select](docs/systems/character-select.md),
-  [the opening](docs/systems/opening.md), [story presentation](docs/systems/story-presentation.md),
-  [movies](docs/systems/movies.md),
-  [the rules of a match](docs/systems/match-rules.md).
+- [docs/building.md](docs/building.md): toolchain identification, library recipes, declared commons order, and verification bounds.
+- [docs/program-map.md](docs/program-map.md): memory map, main loop, key records, and subsystem index.
+- [docs/formats.md](docs/formats.md): disc archives and binary file formats with the routines that parse them.
+- [docs/names.md](docs/names.md): linker-proven original names, literal string provenance, and descriptive naming conventions.
+- [docs/history.md](docs/history.md): code, data, and timing differences across the Japanese, North American, and European builds.
+- [docs/kept-constructs.md](docs/kept-constructs.md): constructs retained in unusual C form because the original bytes require them.
+- [docs/assembly.md](docs/assembly.md): provenance of the five hand-written MIPS assembly units and Sony's Runtime Library assembly modules.
+- [docs/findings.md](docs/findings.md): unreachable code, unused tables, rare behaviours, and build quirks with source or disc proof.
+- [docs/systems/](docs/systems/): twenty-eight subsystem guides indexed in [docs/program-map.md](docs/program-map.md#systems).
 
 ## Licence
 

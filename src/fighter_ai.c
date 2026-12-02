@@ -462,11 +462,11 @@ static int RollAiDefenseChance(Fighter *fighter, int percent)
     if (mode == PLAY_MODE_SLASH) {
         chance = AI_SCALE_Q12(fighter->aiSkillRating, 1024 + gSlashLevelIndex * 102);
     } else if (mode == PLAY_MODE_VS && gPovModeEnabled == 1) {
-        int level = gVsWinCounts[0];
+        int cappedPovWins = gVsWinCounts[0];
 
-        if (level > AI_POV_VS_WIN_CAP)
-            level = AI_POV_VS_WIN_CAP;
-        chance = AI_SCALE_Q12(fighter->aiSkillRating, 1024 + (level * 3072) / 10);
+        if (cappedPovWins > AI_POV_VS_WIN_CAP)
+            cappedPovWins = AI_POV_VS_WIN_CAP;
+        chance = AI_SCALE_Q12(fighter->aiSkillRating, 1024 + (cappedPovWins * 3072) / 10);
     } else {
         chance = AI_SCALE_Q12(fighter->aiSkillRating, gAiCharParamTable[fighter->characterClass].defense);
     }
@@ -487,11 +487,11 @@ static int RollAiRecoveryChance(Fighter *fighter, int percent)
     if (mode == PLAY_MODE_SLASH) {
         chance = AI_SCALE_Q12(fighter->aiSkillRating, gSlashLevelIndex * 102 + 1024);
     } else if (mode == PLAY_MODE_VS && gPovModeEnabled == 1) {
-        int level = gVsWinCounts[0];
+        int cappedPovWins = gVsWinCounts[0];
 
-        if (level > AI_POV_VS_WIN_CAP)
-            level = AI_POV_VS_WIN_CAP;
-        chance = AI_SCALE_Q12(fighter->aiSkillRating, 1024 + (level * 3072) / 10);
+        if (cappedPovWins > AI_POV_VS_WIN_CAP)
+            cappedPovWins = AI_POV_VS_WIN_CAP;
+        chance = AI_SCALE_Q12(fighter->aiSkillRating, 1024 + (cappedPovWins * 3072) / 10);
     } else {
         chance = AI_SCALE_Q12(fighter->aiSkillRating, gAiCharParamTable[fighter->characterClass].recovery);
     }
@@ -569,8 +569,8 @@ unsigned char *gAiEvadeScripts[7] = {
 int ShouldAiDefendAttack(Fighter *fighter)
 {
     int mode = gPlayMode;
-    int amount;
-    int level;
+    int defensePercent;
+    int cappedPovWins;
 
     if (mode == PLAY_MODE_SLASH) {
         if (gSlashBoutIndex != AI_SLASH_BOSS_BOUT_INDEX)
@@ -578,11 +578,11 @@ int ShouldAiDefendAttack(Fighter *fighter)
         return RollAiDefenseChance(fighter, 10);
     }
     if (mode == PLAY_MODE_VS && gPovModeEnabled == 1) {
-        level = gVsWinCounts[0];
-        if (level > AI_POV_VS_WIN_CAP)
-            level = AI_POV_VS_WIN_CAP;
-        amount = level * 9 + 10;
-        return RollAiDefenseChance(fighter, amount);
+        cappedPovWins = gVsWinCounts[0];
+        if (cappedPovWins > AI_POV_VS_WIN_CAP)
+            cappedPovWins = AI_POV_VS_WIN_CAP;
+        defensePercent = cappedPovWins * 9 + 10;
+        return RollAiDefenseChance(fighter, defensePercent);
     }
     return RollAiDefenseChance(fighter, 100);
 }

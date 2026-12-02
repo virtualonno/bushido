@@ -3,24 +3,46 @@
     {
       "id": "game",
       "measures": {
-        "complete_code": 337292,
+        "complete_code": 302940,
         "complete_code_percent": 100.0,
         "complete_data": 0,
         "complete_data_percent": 100.0,
-        "complete_units": 101,
+        "complete_units": 96,
         "fuzzy_match_percent": 100.0,
-        "matched_code": 337292,
+        "matched_code": 302940,
         "matched_code_percent": 100.0,
         "matched_data": 0,
         "matched_data_percent": 100.0,
-        "matched_functions": 983,
+        "matched_functions": 909,
         "matched_functions_percent": 100.0,
-        "total_code": 337292,
+        "total_code": 302940,
         "total_data": 0,
-        "total_functions": 983,
-        "total_units": 101
+        "total_functions": 909,
+        "total_units": 96
       },
       "name": "Game"
+    },
+    {
+      "id": "asm",
+      "measures": {
+        "complete_code": 34352,
+        "complete_code_percent": 100.0,
+        "complete_data": 0,
+        "complete_data_percent": 100.0,
+        "complete_units": 5,
+        "fuzzy_match_percent": 100.0,
+        "matched_code": 34352,
+        "matched_code_percent": 100.0,
+        "matched_data": 0,
+        "matched_data_percent": 100.0,
+        "matched_functions": 74,
+        "matched_functions_percent": 100.0,
+        "total_code": 34352,
+        "total_data": 0,
+        "total_functions": 74,
+        "total_units": 5
+      },
+      "name": "Assembly"
     },
     {
       "id": "sdk",
@@ -102,9 +124,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/cloth_strip.c"
       },
       "name": "src/cloth_strip.c"
     },
@@ -151,9 +175,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/ribbon_trail.c"
       },
       "name": "src/ribbon_trail.c"
     },
@@ -230,9 +256,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fog.c"
       },
       "name": "src/fog.c"
     },
@@ -429,9 +457,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/billboard.c"
       },
       "name": "src/billboard.c"
     },
@@ -588,9 +618,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/cloth.c"
       },
       "name": "src/cloth.c"
     },
@@ -637,9 +669,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/decal.c"
       },
       "name": "src/decal.c"
     },
@@ -756,9 +790,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/stage_cull.c"
       },
       "name": "src/stage_cull.c"
     },
@@ -890,9 +926,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fighter_cloth.c"
       },
       "name": "src/fighter_cloth.c"
     },
@@ -929,9 +967,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/billboard_driver.c"
       },
       "name": "src/billboard_driver.c"
     },
@@ -973,9 +1013,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/ribbon_driver.c"
       },
       "name": "src/ribbon_driver.c"
     },
@@ -1022,9 +1064,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/decal_driver.c"
       },
       "name": "src/decal_driver.c"
     },
@@ -1061,9 +1105,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/muzzle_flash.c"
       },
       "name": "src/muzzle_flash.c"
     },
@@ -1120,9 +1166,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fighter_cloth_setup.c"
       },
       "name": "src/fighter_cloth_setup.c"
     },
@@ -1209,9 +1257,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fighter_skeleton.c"
       },
       "name": "src/fighter_skeleton.c"
     },
@@ -1263,9 +1313,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/floor_collision.c"
       },
       "name": "src/floor_collision.c"
     },
@@ -1327,9 +1379,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/point_light.c"
       },
       "name": "src/point_light.c"
     },
@@ -1406,9 +1460,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/stage_light.c"
       },
       "name": "src/stage_light.c"
     },
@@ -1460,9 +1516,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/rot_matrix.c"
       },
       "name": "src/rot_matrix.c"
     },
@@ -1509,9 +1567,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/otz.c"
       },
       "name": "src/otz.c"
     },
@@ -1588,9 +1648,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/tpage_reloc.c"
       },
       "name": "src/tpage_reloc.c"
     },
@@ -1642,9 +1704,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/model_table.c"
       },
       "name": "src/model_table.c"
     },
@@ -1686,9 +1750,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/display_list.c"
       },
       "name": "src/display_list.c"
     },
@@ -1740,9 +1806,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/resource_cache.c"
       },
       "name": "src/resource_cache.c"
     },
@@ -1994,9 +2062,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/model_arena.c"
       },
       "name": "src/model_arena.c"
     },
@@ -2053,9 +2123,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/asset_load.c"
       },
       "name": "src/asset_load.c"
     },
@@ -2117,9 +2189,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/scene_math.c"
       },
       "name": "src/scene_math.c"
     },
@@ -2166,9 +2240,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/scene.c"
       },
       "name": "src/scene.c"
     },
@@ -2245,9 +2321,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fighter_pose.c"
       },
       "name": "src/fighter_pose.c"
     },
@@ -2289,9 +2367,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/tile_clip.c"
       },
       "name": "src/tile_clip.c"
     },
@@ -2358,9 +2438,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/stage_moat.c"
       },
       "name": "src/stage_moat.c"
     },
@@ -2407,9 +2489,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/water_anim.c"
       },
       "name": "src/water_anim.c"
     },
@@ -2451,9 +2535,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/stage_env.c"
       },
       "name": "src/stage_env.c"
     },
@@ -2495,9 +2581,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/shadow_proj.c"
       },
       "name": "src/shadow_proj.c"
     },
@@ -2544,9 +2632,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/weather.c"
       },
       "name": "src/weather.c"
     },
@@ -2768,9 +2858,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/stage_callbacks.c"
       },
       "name": "src/stage_callbacks.c"
     },
@@ -2867,9 +2959,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/tim.c"
       },
       "name": "src/tim.c"
     },
@@ -2921,9 +3015,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/ocean.c"
       },
       "name": "src/ocean.c"
     },
@@ -2980,9 +3076,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/light_init.c"
       },
       "name": "src/light_init.c"
     },
@@ -3019,9 +3117,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/foliage.c"
       },
       "name": "src/foliage.c"
     },
@@ -3053,9 +3153,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "documented_asm",
         "progress_categories": [
-          "game"
-        ]
+          "asm"
+        ],
+        "source_path": "src/call_thunk.s"
       },
       "name": "src/call_thunk.s"
     },
@@ -3087,9 +3189,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/gte_ir.c"
       },
       "name": "src/gte_ir.c"
     },
@@ -3481,9 +3585,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "documented_asm",
         "progress_categories": [
-          "game"
-        ]
+          "asm"
+        ],
+        "source_path": "src/render.s"
       },
       "name": "src/render.s"
     },
@@ -3520,9 +3626,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/timer.c"
       },
       "name": "src/timer.c"
     },
@@ -3564,9 +3672,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/subweapon_node.c"
       },
       "name": "src/subweapon_node.c"
     },
@@ -3581,6 +3691,11 @@
           "fuzzy_match_percent": 100.0,
           "name": "UpdateCharacterSelectFrame",
           "size": 276
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "src/select_scene.c::SelectSceneNoOp",
+          "size": 8
         },
         {
           "fuzzy_match_percent": 100.0,
@@ -3641,11 +3756,6 @@
           "fuzzy_match_percent": 100.0,
           "name": "SetDefaultSelectIndices",
           "size": 188
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "src/select_scene.c::SelectSceneNoOp",
-          "size": 8
         }
       ],
       "measures": {
@@ -3668,130 +3778,13 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/select_scene.c"
       },
       "name": "src/select_scene.c"
-    },
-    {
-      "functions": [
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "src/opening_demo.c::OpeningDemoNoOp",
-          "size": 8
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "InitOpeningDemo",
-          "size": 364
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "UpdateOpeningDemo",
-          "size": 244
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "ResetOpeningScriptState",
-          "size": 32
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "StepOpeningDemoScript",
-          "size": 608
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "SetupOpeningDemoStage",
-          "size": 272
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "UpdateOpeningDemoFighterScene",
-          "size": 616
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "UpdateOpeningDemoCameraScene",
-          "size": 256
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "ApplyOpeningDemoPose",
-          "size": 388
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "InitOpeningOverlays",
-          "size": 48
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "UpdateAndDrawOpeningOverlays",
-          "size": 112
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "SubmitOpeningOverlayPrims",
-          "size": 168
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "src/opening_demo.c::InitOpeningTitleMenu",
-          "size": 64
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "src/opening_demo.c::UpdateAndDrawOpeningTitleMenu",
-          "size": 616
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "InitWhiteFullscreenBackdrop",
-          "size": 208
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "SubmitWhiteFullscreenBackdrop",
-          "size": 76
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "BuildOpeningTintedCluts",
-          "size": 220
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "OpeningDemoScriptNoOp",
-          "size": 16
-        }
-      ],
-      "measures": {
-        "complete_code": 4316,
-        "complete_code_percent": 100.0,
-        "complete_data": 0,
-        "complete_data_percent": 100.0,
-        "complete_units": 1,
-        "fuzzy_match_percent": 100.0,
-        "matched_code": 4316,
-        "matched_code_percent": 100.0,
-        "matched_data": 0,
-        "matched_data_percent": 100.0,
-        "matched_functions": 18,
-        "matched_functions_percent": 100.0,
-        "total_code": 4316,
-        "total_data": 0,
-        "total_functions": 18,
-        "total_units": 1
-      },
-      "metadata": {
-        "complete": true,
-        "progress_categories": [
-          "game"
-        ]
-      },
-      "name": "src/opening_demo.c"
     },
     {
       "functions": [
@@ -3841,9 +3834,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/select_ui.c"
       },
       "name": "src/select_ui.c"
     },
@@ -3880,9 +3875,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/stage_tables.c"
       },
       "name": "src/stage_tables.c"
     },
@@ -3924,9 +3921,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fighter_texture.c"
       },
       "name": "src/fighter_texture.c"
     },
@@ -3963,9 +3962,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "documented_asm",
         "progress_categories": [
-          "game"
-        ]
+          "asm"
+        ],
+        "source_path": "src/pov_tex.s"
       },
       "name": "src/pov_tex.s"
     },
@@ -4002,9 +4003,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/pov_overlay.c"
       },
       "name": "src/pov_overlay.c"
     },
@@ -4041,9 +4044,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/sprite2d.c"
       },
       "name": "src/sprite2d.c"
     },
@@ -4220,9 +4225,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/effect.c"
       },
       "name": "src/effect.c"
     },
@@ -4269,9 +4276,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/cuttable_prop.c"
       },
       "name": "src/cuttable_prop.c"
     },
@@ -4318,9 +4327,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/sightline.c"
       },
       "name": "src/sightline.c"
     },
@@ -4357,9 +4368,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "documented_asm",
         "progress_categories": [
-          "game"
-        ]
+          "asm"
+        ],
+        "source_path": "src/cuttable_fade.s"
       },
       "name": "src/cuttable_fade.s"
     },
@@ -4401,9 +4414,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/options_ui.c"
       },
       "name": "src/options_ui.c"
     },
@@ -4440,9 +4455,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/gradient_bg.c"
       },
       "name": "src/gradient_bg.c"
     },
@@ -4539,9 +4556,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/font_hud.c"
       },
       "name": "src/font_hud.c"
     },
@@ -4578,9 +4597,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "documented_asm",
         "progress_categories": [
-          "game"
-        ]
+          "asm"
+        ],
+        "source_path": "src/pov_flat.s"
       },
       "name": "src/pov_flat.s"
     },
@@ -4622,9 +4643,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/main_menu_ui.c"
       },
       "name": "src/main_menu_ui.c"
     },
@@ -4671,9 +4694,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/story_cutscene.c"
       },
       "name": "src/story_cutscene.c"
     },
@@ -4740,9 +4765,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/story_slideshow.c"
       },
       "name": "src/story_slideshow.c"
     },
@@ -4784,9 +4811,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/camera_track.c"
       },
       "name": "src/camera_track.c"
     },
@@ -4828,9 +4857,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/screen_fade.c"
       },
       "name": "src/screen_fade.c"
     },
@@ -4867,9 +4898,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fighter_face.c"
       },
       "name": "src/fighter_face.c"
     },
@@ -4916,9 +4949,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/theater_ui.c"
       },
       "name": "src/theater_ui.c"
     },
@@ -4960,11 +4995,134 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/credits.c"
       },
       "name": "src/credits.c"
+    },
+    {
+      "functions": [
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "InitOpeningDemo",
+          "size": 364
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "UpdateOpeningDemo",
+          "size": 244
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "ResetOpeningScriptState",
+          "size": 32
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "StepOpeningDemoScript",
+          "size": 608
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "SetupOpeningDemoStage",
+          "size": 272
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "UpdateOpeningDemoFighterScene",
+          "size": 616
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "UpdateOpeningDemoCameraScene",
+          "size": 256
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "ApplyOpeningDemoPose",
+          "size": 388
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "src/opening_demo.c::OpeningDemoNoOp",
+          "size": 8
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "InitOpeningOverlays",
+          "size": 48
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "UpdateAndDrawOpeningOverlays",
+          "size": 112
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "SubmitOpeningOverlayPrims",
+          "size": 168
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "src/opening_demo.c::InitOpeningTitleMenu",
+          "size": 64
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "src/opening_demo.c::UpdateAndDrawOpeningTitleMenu",
+          "size": 616
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "InitWhiteFullscreenBackdrop",
+          "size": 208
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "SubmitWhiteFullscreenBackdrop",
+          "size": 76
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "BuildOpeningTintedCluts",
+          "size": 220
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "OpeningDemoScriptNoOp",
+          "size": 16
+        }
+      ],
+      "measures": {
+        "complete_code": 4316,
+        "complete_code_percent": 100.0,
+        "complete_data": 0,
+        "complete_data_percent": 100.0,
+        "complete_units": 1,
+        "fuzzy_match_percent": 100.0,
+        "matched_code": 4316,
+        "matched_code_percent": 100.0,
+        "matched_data": 0,
+        "matched_data_percent": 100.0,
+        "matched_functions": 18,
+        "matched_functions_percent": 100.0,
+        "total_code": 4316,
+        "total_data": 0,
+        "total_functions": 18,
+        "total_units": 1
+      },
+      "metadata": {
+        "complete": true,
+        "origin": "compiled",
+        "progress_categories": [
+          "game"
+        ],
+        "source_path": "src/opening_demo.c"
+      },
+      "name": "src/opening_demo.c"
     },
     {
       "functions": [
@@ -4999,9 +5157,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/vram_backup.c"
       },
       "name": "src/vram_backup.c"
     },
@@ -5048,9 +5208,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/attached_part.c"
       },
       "name": "src/attached_part.c"
     },
@@ -5107,9 +5269,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/subtitle.c"
       },
       "name": "src/subtitle.c"
     },
@@ -5231,9 +5395,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/sound.c"
       },
       "name": "src/sound.c"
     },
@@ -5275,9 +5441,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/pose_stream.c"
       },
       "name": "src/pose_stream.c"
     },
@@ -5374,9 +5542,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/opening_overlay.c"
       },
       "name": "src/opening_overlay.c"
     },
@@ -5415,12 +5585,7 @@
         {
           "fuzzy_match_percent": 100.0,
           "name": "main",
-          "size": 356
-        },
-        {
-          "fuzzy_match_percent": 100.0,
-          "name": "main (held in its extent, SCUS:8004165C)",
-          "size": 24
+          "size": 380
         }
       ],
       "measures": {
@@ -5443,9 +5608,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/main.c"
       },
       "name": "src/main.c"
     },
@@ -5492,9 +5659,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/pad.c"
       },
       "name": "src/pad.c"
     },
@@ -5631,9 +5800,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/cd.c"
       },
       "name": "src/cd.c"
     },
@@ -5670,9 +5841,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/opening_state.c"
       },
       "name": "src/opening_state.c"
     },
@@ -5834,9 +6007,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/combat_state.c"
       },
       "name": "src/combat_state.c"
     },
@@ -6033,9 +6208,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/story_state.c"
       },
       "name": "src/story_state.c"
     },
@@ -6097,9 +6274,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/weapon_trail.c"
       },
       "name": "src/weapon_trail.c"
     },
@@ -6166,9 +6345,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/match_setup.c"
       },
       "name": "src/match_setup.c"
     },
@@ -6210,9 +6391,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fighter_turn.c"
       },
       "name": "src/fighter_turn.c"
     },
@@ -6244,9 +6427,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/splash.c"
       },
       "name": "src/splash.c"
     },
@@ -6288,9 +6473,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fighter_hit.c"
       },
       "name": "src/fighter_hit.c"
     },
@@ -6422,9 +6609,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fighter.c"
       },
       "name": "src/fighter.c"
     },
@@ -6456,9 +6645,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fighter_anim_speed.c"
       },
       "name": "src/fighter_anim_speed.c"
     },
@@ -6530,9 +6721,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/combat_hit.c"
       },
       "name": "src/combat_hit.c"
     },
@@ -6574,9 +6767,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/stage_prop_hit.c"
       },
       "name": "src/stage_prop_hit.c"
     },
@@ -6628,9 +6823,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/collision.c"
       },
       "name": "src/collision.c"
     },
@@ -6722,9 +6919,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/geometry.c"
       },
       "name": "src/geometry.c"
     },
@@ -6851,9 +7050,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/subweapon.c"
       },
       "name": "src/subweapon.c"
     },
@@ -6925,9 +7126,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/camera.c"
       },
       "name": "src/camera.c"
     },
@@ -7004,9 +7207,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/combat_event.c"
       },
       "name": "src/combat_event.c"
     },
@@ -7323,9 +7528,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/fighter_ai.c"
       },
       "name": "src/fighter_ai.c"
     },
@@ -7382,9 +7589,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/replay.c"
       },
       "name": "src/replay.c"
     },
@@ -7486,9 +7695,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/menu_state.c"
       },
       "name": "src/menu_state.c"
     },
@@ -7620,9 +7831,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/link.c"
       },
       "name": "src/link.c"
     },
@@ -7714,9 +7927,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/memcard_io.c"
       },
       "name": "src/memcard_io.c"
     },
@@ -7828,9 +8043,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/memcard.c"
       },
       "name": "src/memcard.c"
     },
@@ -7937,9 +8154,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "game"
-        ]
+        ],
+        "source_path": "src/movie.c"
       },
       "name": "src/movie.c"
     },
@@ -7976,9 +8195,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/c2/c63.s"
       },
       "name": "src/lib/c2/c63.s"
     },
@@ -8015,9 +8236,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/c2/c25.s"
       },
       "name": "src/lib/c2/c25.s"
     },
@@ -8049,9 +8272,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/c2/sprintf.c"
       },
       "name": "src/lib/c2/sprintf.c"
     },
@@ -8088,9 +8313,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/c2/c46.s"
       },
       "name": "src/lib/c2/c46.s"
     },
@@ -8127,9 +8354,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/c2/c27.s"
       },
       "name": "src/lib/c2/c27.s"
     },
@@ -8161,9 +8390,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/c2/memmove.c"
       },
       "name": "src/lib/c2/memmove.c"
     },
@@ -8200,9 +8431,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/c2/c47.s"
       },
       "name": "src/lib/c2/c47.s"
     },
@@ -8239,9 +8472,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/card/c172.s"
       },
       "name": "src/lib/card/c172.s"
     },
@@ -8278,9 +8513,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/card/c171.s"
       },
       "name": "src/lib/card/c171.s"
     },
@@ -8312,9 +8549,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/card/card.c"
       },
       "name": "src/lib/card/card.c"
     },
@@ -8351,9 +8590,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/card/a78.s"
       },
       "name": "src/lib/card/a78.s"
     },
@@ -8395,9 +8636,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/card/init.c"
       },
       "name": "src/lib/card/init.c"
     },
@@ -8459,9 +8702,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/card/patch.s"
       },
       "name": "src/lib/card/patch.s"
     },
@@ -8498,9 +8743,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/card/a74.s"
       },
       "name": "src/lib/card/a74.s"
     },
@@ -8537,9 +8784,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/card/a76.s"
       },
       "name": "src/lib/card/a76.s"
     },
@@ -8576,9 +8825,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/card/a75.s"
       },
       "name": "src/lib/card/a75.s"
     },
@@ -8596,7 +8847,7 @@
         },
         {
           "fuzzy_match_percent": 100.0,
-          "name": "LIBCARD:END _ExitCard (held in its extent, SCUS:80065860)",
+          "name": "LIBCARD:END alignment_fill (SCUS:80065860)",
           "size": 12
         }
       ],
@@ -8620,9 +8871,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/card/end.s"
       },
       "name": "src/lib/card/end.s"
     },
@@ -8659,9 +8912,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/card/a80.s"
       },
       "name": "src/lib/card/a80.s"
     },
@@ -8973,9 +9228,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gpu/sys.c"
       },
       "name": "src/lib/gpu/sys.c"
     },
@@ -9012,9 +9269,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/c2/c42.s"
       },
       "name": "src/lib/c2/c42.s"
     },
@@ -9236,9 +9495,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gpu/prim.c"
       },
       "name": "src/lib/gpu/prim.c"
     },
@@ -9290,9 +9551,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gpu/ext.c"
       },
       "name": "src/lib/gpu/ext.c"
     },
@@ -9329,9 +9592,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/reg04.s"
       },
       "name": "src/lib/gte/reg04.s"
     },
@@ -9368,9 +9633,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/fgo_04.s"
       },
       "name": "src/lib/gte/fgo_04.s"
     },
@@ -9407,9 +9674,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/fgo_05.s"
       },
       "name": "src/lib/gte/fgo_05.s"
     },
@@ -9441,9 +9710,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/ratan.c"
       },
       "name": "src/lib/gte/ratan.c"
     },
@@ -9475,9 +9746,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/reg11.s"
       },
       "name": "src/lib/gte/reg11.s"
     },
@@ -9514,9 +9787,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/msc01.s"
       },
       "name": "src/lib/gte/msc01.s"
     },
@@ -9608,9 +9883,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/smp.s"
       },
       "name": "src/lib/gte/smp.s"
     },
@@ -9647,9 +9924,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/msc09.s"
       },
       "name": "src/lib/gte/msc09.s"
     },
@@ -9681,9 +9960,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/mtx_05.s"
       },
       "name": "src/lib/gte/mtx_05.s"
     },
@@ -9770,9 +10051,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/smp_00.s"
       },
       "name": "src/lib/gte/smp_00.s"
     },
@@ -9804,9 +10087,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/reg10.s"
       },
       "name": "src/lib/gte/reg10.s"
     },
@@ -9868,9 +10153,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/msc06.s"
       },
       "name": "src/lib/gte/msc06.s"
     },
@@ -9902,9 +10189,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/mtx_09.s"
       },
       "name": "src/lib/gte/mtx_09.s"
     },
@@ -9941,9 +10230,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/smp_02.s"
       },
       "name": "src/lib/gte/smp_02.s"
     },
@@ -10005,9 +10296,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/msc02.s"
       },
       "name": "src/lib/gte/msc02.s"
     },
@@ -10044,9 +10337,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/smp_03.s"
       },
       "name": "src/lib/gte/smp_03.s"
     },
@@ -10083,9 +10378,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/reg13.s"
       },
       "name": "src/lib/gte/reg13.s"
     },
@@ -10127,9 +10424,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/msc00.s"
       },
       "name": "src/lib/gte/msc00.s"
     },
@@ -10166,9 +10465,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/patchgte.s"
       },
       "name": "src/lib/gte/patchgte.s"
     },
@@ -10205,9 +10506,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/reg12.s"
       },
       "name": "src/lib/gte/reg12.s"
     },
@@ -10239,9 +10542,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/mtx_004.s"
       },
       "name": "src/lib/gte/mtx_004.s"
     },
@@ -10278,9 +10583,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/smp_04.s"
       },
       "name": "src/lib/gte/smp_04.s"
     },
@@ -10312,9 +10619,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/mtx_10.s"
       },
       "name": "src/lib/gte/mtx_10.s"
     },
@@ -10351,9 +10660,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/mtx_03.s"
       },
       "name": "src/lib/gte/mtx_03.s"
     },
@@ -10385,9 +10696,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/mtx_11.s"
       },
       "name": "src/lib/gte/mtx_11.s"
     },
@@ -10419,9 +10732,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/mtx_12.s"
       },
       "name": "src/lib/gte/mtx_12.s"
     },
@@ -10453,9 +10768,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/geo_01.c"
       },
       "name": "src/lib/gte/geo_01.c"
     },
@@ -10492,9 +10809,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/geo_00.c"
       },
       "name": "src/lib/gte/geo_00.c"
     },
@@ -10531,9 +10850,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/mtx_000.s"
       },
       "name": "src/lib/gte/mtx_000.s"
     },
@@ -10570,9 +10891,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/gte/mtx_04.s"
       },
       "name": "src/lib/gte/mtx_04.s"
     },
@@ -10619,9 +10942,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/event.c"
       },
       "name": "src/lib/cd/event.c"
     },
@@ -10758,9 +11083,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/sys.c"
       },
       "name": "src/lib/cd/sys.c"
     },
@@ -10852,9 +11179,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/bios.c"
       },
       "name": "src/lib/cd/bios.c"
     },
@@ -10896,9 +11225,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/c2/a63.s"
       },
       "name": "src/lib/c2/a63.s"
     },
@@ -10930,9 +11261,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/c_002.c"
       },
       "name": "src/lib/cd/c_002.c"
     },
@@ -10964,9 +11297,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/c_003.c"
       },
       "name": "src/lib/cd/c_003.c"
     },
@@ -11003,9 +11338,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/cdread2.c"
       },
       "name": "src/lib/cd/cdread2.c"
     },
@@ -11037,9 +11374,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/c_005.c"
       },
       "name": "src/lib/cd/c_005.c"
     },
@@ -11071,9 +11410,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/c_008.c"
       },
       "name": "src/lib/cd/c_008.c"
     },
@@ -11125,9 +11466,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/cdread.c"
       },
       "name": "src/lib/cd/cdread.c"
     },
@@ -11169,9 +11512,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/c_011.c"
       },
       "name": "src/lib/cd/c_011.c"
     },
@@ -11203,9 +11548,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/c_010.c"
       },
       "name": "src/lib/cd/c_010.c"
     },
@@ -11237,9 +11584,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/cdrom.c"
       },
       "name": "src/lib/cd/cdrom.c"
     },
@@ -11271,9 +11620,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/c_009.c"
       },
       "name": "src/lib/cd/c_009.c"
     },
@@ -11310,9 +11661,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/c_004.c"
       },
       "name": "src/lib/cd/c_004.c"
     },
@@ -11344,9 +11697,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/cd/c_007.c"
       },
       "name": "src/lib/cd/c_007.c"
     },
@@ -11453,9 +11808,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/etc/intr.c"
       },
       "name": "src/lib/etc/intr.c"
     },
@@ -11492,9 +11849,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/c2/c19.s"
       },
       "name": "src/lib/c2/c19.s"
     },
@@ -11531,9 +11890,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/etc/vmode.c"
       },
       "name": "src/lib/etc/vmode.c"
     },
@@ -11580,9 +11941,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/etc/intr_dma.c"
       },
       "name": "src/lib/etc/intr_dma.c"
     },
@@ -11629,9 +11992,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/etc/intr_vb.c"
       },
       "name": "src/lib/etc/intr_vb.c"
     },
@@ -11668,9 +12033,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/etc/vsync.c"
       },
       "name": "src/lib/etc/vsync.c"
     },
@@ -11712,9 +12079,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/libsn/snmain.s"
       },
       "name": "src/lib/libsn/snmain.s"
     },
@@ -11751,9 +12120,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/ut_keyv.c"
       },
       "name": "src/lib/snd/vm/ut_keyv.c"
     },
@@ -11785,9 +12156,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vm_f.c"
       },
       "name": "src/lib/snd/vm/vm_f.c"
     },
@@ -11824,9 +12197,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vm_n2p.c"
       },
       "name": "src/lib/snd/vm/vm_n2p.c"
     },
@@ -11858,9 +12233,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vm_vsu.c"
       },
       "name": "src/lib/snd/vm/vm_vsu.c"
     },
@@ -11907,9 +12284,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/ut_vvol.c"
       },
       "name": "src/lib/snd/vm/ut_vvol.c"
     },
@@ -11941,9 +12320,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/ssinit_c.c"
       },
       "name": "src/lib/snd/ssinit_c.c"
     },
@@ -11980,9 +12361,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vs_mono.c"
       },
       "name": "src/lib/snd/vm/vs_mono.c"
     },
@@ -12014,9 +12397,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/ssquit.c"
       },
       "name": "src/lib/snd/ssquit.c"
     },
@@ -12048,9 +12433,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/ut_ron.c"
       },
       "name": "src/lib/snd/vm/ut_ron.c"
     },
@@ -12082,9 +12469,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/ssinit.c"
       },
       "name": "src/lib/snd/ssinit.c"
     },
@@ -12121,9 +12510,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/ut_rev.c"
       },
       "name": "src/lib/snd/vm/ut_rev.c"
     },
@@ -12175,9 +12566,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/ssstart.c"
       },
       "name": "src/lib/snd/ssstart.c"
     },
@@ -12224,9 +12617,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vs_vh.c"
       },
       "name": "src/lib/snd/vm/vs_vh.c"
     },
@@ -12258,9 +12653,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/sstick.c"
       },
       "name": "src/lib/snd/sstick.c"
     },
@@ -12292,9 +12689,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/ut_roff.c"
       },
       "name": "src/lib/snd/vm/ut_roff.c"
     },
@@ -12326,9 +12725,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vm_nowon.c"
       },
       "name": "src/lib/snd/vm/vm_nowon.c"
     },
@@ -12360,9 +12761,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/ut_rdep.c"
       },
       "name": "src/lib/snd/vm/ut_rdep.c"
     },
@@ -12394,9 +12797,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vs_srv.c"
       },
       "name": "src/lib/snd/vm/vs_srv.c"
     },
@@ -12428,9 +12833,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/sssmv.c"
       },
       "name": "src/lib/snd/sssmv.c"
     },
@@ -12462,9 +12869,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vm_nowof.c"
       },
       "name": "src/lib/snd/vm/vm_nowof.c"
     },
@@ -12496,9 +12905,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vs_vtb.c"
       },
       "name": "src/lib/snd/vm/vs_vtb.c"
     },
@@ -12530,9 +12941,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/sstable.c"
       },
       "name": "src/lib/snd/sstable.c"
     },
@@ -12564,9 +12977,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/sssv.c"
       },
       "name": "src/lib/snd/sssv.c"
     },
@@ -12598,9 +13013,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vs_vtc.c"
       },
       "name": "src/lib/snd/vm/vs_vtc.c"
     },
@@ -12632,9 +13049,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vm_init.c"
       },
       "name": "src/lib/snd/vm/vm_init.c"
     },
@@ -12666,9 +13085,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vm_no1.c"
       },
       "name": "src/lib/snd/vm/vm_no1.c"
     },
@@ -12700,9 +13121,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/sscall.c"
       },
       "name": "src/lib/snd/sscall.c"
     },
@@ -12734,9 +13157,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/pause.c"
       },
       "name": "src/lib/snd/pause.c"
     },
@@ -12768,9 +13193,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/tempo.c"
       },
       "name": "src/lib/snd/tempo.c"
     },
@@ -12802,9 +13229,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/decres.c"
       },
       "name": "src/lib/snd/decres.c"
     },
@@ -12836,9 +13265,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/replay.c"
       },
       "name": "src/lib/snd/replay.c"
     },
@@ -12890,9 +13321,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vm_seq.c"
       },
       "name": "src/lib/snd/vm/vm_seq.c"
     },
@@ -12924,9 +13357,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vs_vab.c"
       },
       "name": "src/lib/snd/vm/vs_vab.c"
     },
@@ -12958,9 +13393,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/vm/vm_aloc2.c"
       },
       "name": "src/lib/snd/vm/vm_aloc2.c"
     },
@@ -12992,9 +13429,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/ssend.c"
       },
       "name": "src/lib/snd/ssend.c"
     },
@@ -13026,9 +13465,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/play.c"
       },
       "name": "src/lib/snd/play.c"
     },
@@ -13070,9 +13511,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/midiread.c"
       },
       "name": "src/lib/snd/midiread.c"
     },
@@ -13104,9 +13547,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/miditime.c"
       },
       "name": "src/lib/snd/miditime.c"
     },
@@ -13138,9 +13583,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/next.c"
       },
       "name": "src/lib/snd/next.c"
     },
@@ -13172,9 +13619,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/cres.c"
       },
       "name": "src/lib/snd/cres.c"
     },
@@ -13216,9 +13665,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/ssstop.c"
       },
       "name": "src/lib/snd/ssstop.c"
     },
@@ -13250,9 +13701,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/snd/sssattr.c"
       },
       "name": "src/lib/snd/sssattr.c"
     },
@@ -13289,9 +13742,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_srmp.c"
       },
       "name": "src/lib/spu/s_srmp.c"
     },
@@ -13328,9 +13783,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_m_util.c"
       },
       "name": "src/lib/spu/s_m_util.c"
     },
@@ -13362,9 +13819,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_snv.c"
       },
       "name": "src/lib/spu/s_snv.c"
     },
@@ -13396,9 +13855,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_sca.c"
       },
       "name": "src/lib/spu/s_sca.c"
     },
@@ -13495,9 +13956,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/spu.c"
       },
       "name": "src/lib/spu/spu.c"
     },
@@ -13529,9 +13992,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_crwa.c"
       },
       "name": "src/lib/spu/s_crwa.c"
     },
@@ -13563,9 +14028,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_m_f.c"
       },
       "name": "src/lib/spu/s_m_f.c"
     },
@@ -13597,9 +14064,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_i.c"
       },
       "name": "src/lib/spu/s_i.c"
     },
@@ -13631,9 +14100,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_sr.c"
       },
       "name": "src/lib/spu/s_sr.c"
     },
@@ -13670,9 +14141,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_ini.c"
       },
       "name": "src/lib/spu/s_ini.c"
     },
@@ -13704,9 +14177,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_dcb.c"
       },
       "name": "src/lib/spu/s_dcb.c"
     },
@@ -13738,9 +14213,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_q.c"
       },
       "name": "src/lib/spu/s_q.c"
     },
@@ -13772,9 +14249,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_itc.c"
       },
       "name": "src/lib/spu/s_itc.c"
     },
@@ -13806,9 +14285,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_m_init.c"
       },
       "name": "src/lib/spu/s_m_init.c"
     },
@@ -13840,9 +14321,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_stm.c"
       },
       "name": "src/lib/spu/s_stm.c"
     },
@@ -13874,9 +14357,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_stsa.c"
       },
       "name": "src/lib/spu/s_stsa.c"
     },
@@ -13908,9 +14393,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_w.c"
       },
       "name": "src/lib/spu/s_w.c"
     },
@@ -13947,9 +14434,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_it.c"
       },
       "name": "src/lib/spu/s_it.c"
     },
@@ -13981,9 +14470,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_m_m.c"
       },
       "name": "src/lib/spu/s_m_m.c"
     },
@@ -14015,9 +14506,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_m_int.c"
       },
       "name": "src/lib/spu/s_m_int.c"
     },
@@ -14049,9 +14542,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/spu/s_sav.c"
       },
       "name": "src/lib/spu/s_sav.c"
     },
@@ -14088,9 +14583,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a09.s"
       },
       "name": "src/lib/api/a09.s"
     },
@@ -14122,9 +14619,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a36.s"
       },
       "name": "src/lib/api/a36.s"
     },
@@ -14161,9 +14660,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a54.s"
       },
       "name": "src/lib/api/a54.s"
     },
@@ -14200,9 +14701,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/c73.s"
       },
       "name": "src/lib/api/c73.s"
     },
@@ -14239,9 +14742,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a53.s"
       },
       "name": "src/lib/api/a53.s"
     },
@@ -14278,9 +14783,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a12.s"
       },
       "name": "src/lib/api/a12.s"
     },
@@ -14312,9 +14819,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/send.c"
       },
       "name": "src/lib/api/send.c"
     },
@@ -14391,9 +14900,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/pad.c"
       },
       "name": "src/lib/api/pad.c"
     },
@@ -14435,9 +14946,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/patch.s"
       },
       "name": "src/lib/api/patch.s"
     },
@@ -14474,9 +14987,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/l03.s"
       },
       "name": "src/lib/api/l03.s"
     },
@@ -14513,9 +15028,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/l02.s"
       },
       "name": "src/lib/api/l02.s"
     },
@@ -14552,9 +15069,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a65.s"
       },
       "name": "src/lib/api/a65.s"
     },
@@ -14606,9 +15125,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/counter.c"
       },
       "name": "src/lib/api/counter.c"
     },
@@ -14645,9 +15166,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a18.s"
       },
       "name": "src/lib/api/a18.s"
     },
@@ -14684,9 +15207,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a20.s"
       },
       "name": "src/lib/api/a20.s"
     },
@@ -14723,9 +15248,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a13.s"
       },
       "name": "src/lib/api/a13.s"
     },
@@ -14748,7 +15275,7 @@
         },
         {
           "fuzzy_match_percent": 100.0,
-          "name": "LIBAPI:SENDPAD _send_pad (held in its extent, SCUS:80076AF4)",
+          "name": "LIBAPI:SENDPAD alignment_fill (SCUS:80076AF4)",
           "size": 12
         }
       ],
@@ -14772,9 +15299,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/sendpad.s"
       },
       "name": "src/lib/api/sendpad.s"
     },
@@ -14811,9 +15340,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a07.s"
       },
       "name": "src/lib/api/a07.s"
     },
@@ -14850,9 +15381,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a25.s"
       },
       "name": "src/lib/api/a25.s"
     },
@@ -14889,9 +15422,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a91.s"
       },
       "name": "src/lib/api/a91.s"
     },
@@ -14928,9 +15463,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/c57.s"
       },
       "name": "src/lib/api/c57.s"
     },
@@ -14967,9 +15504,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a19.s"
       },
       "name": "src/lib/api/a19.s"
     },
@@ -15006,9 +15545,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a21.s"
       },
       "name": "src/lib/api/a21.s"
     },
@@ -15045,9 +15586,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a24.s"
       },
       "name": "src/lib/api/a24.s"
     },
@@ -15084,9 +15627,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/c112.s"
       },
       "name": "src/lib/api/c112.s"
     },
@@ -15123,9 +15668,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a67.s"
       },
       "name": "src/lib/api/a67.s"
     },
@@ -15162,9 +15709,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a08.s"
       },
       "name": "src/lib/api/a08.s"
     },
@@ -15201,9 +15750,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a52.s"
       },
       "name": "src/lib/api/a52.s"
     },
@@ -15240,9 +15791,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a10.s"
       },
       "name": "src/lib/api/a10.s"
     },
@@ -15279,9 +15832,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a11.s"
       },
       "name": "src/lib/api/a11.s"
     },
@@ -15313,9 +15868,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a37.s"
       },
       "name": "src/lib/api/a37.s"
     },
@@ -15352,9 +15909,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/l10.s"
       },
       "name": "src/lib/api/l10.s"
     },
@@ -15391,9 +15950,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a50.s"
       },
       "name": "src/lib/api/a50.s"
     },
@@ -15435,9 +15996,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/c114.s"
       },
       "name": "src/lib/api/c114.s"
     },
@@ -15474,9 +16037,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a66.s"
       },
       "name": "src/lib/api/a66.s"
     },
@@ -15513,9 +16078,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a23.s"
       },
       "name": "src/lib/api/a23.s"
     },
@@ -15552,9 +16119,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/c68.s"
       },
       "name": "src/lib/api/c68.s"
     },
@@ -15666,9 +16235,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/comb/comb.c"
       },
       "name": "src/lib/comb/comb.c"
     },
@@ -15705,9 +16276,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a71.s"
       },
       "name": "src/lib/api/a71.s"
     },
@@ -15744,9 +16317,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/api/a72.s"
       },
       "name": "src/lib/api/a72.s"
     },
@@ -15858,9 +16433,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "compiled",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/press/libpress.c"
       },
       "name": "src/lib/press/libpress.c"
     },
@@ -15947,9 +16524,11 @@
       },
       "metadata": {
         "complete": true,
+        "origin": "assembly",
         "progress_categories": [
           "sdk"
-        ]
+        ],
+        "source_path": "src/lib/press/vlc.s"
       },
       "name": "src/lib/press/vlc.s"
     }

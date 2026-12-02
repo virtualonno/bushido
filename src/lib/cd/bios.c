@@ -106,7 +106,6 @@ static inline void cpy(u_char *dst, volatile u_char *src, int n)
 			*dst++ = *src++;
 }
 
-/* kept: the plain form compiles differently; cause not established */
 static inline void set_intr(int i, u_char intr)
 {
 	Intr[i] = intr;
