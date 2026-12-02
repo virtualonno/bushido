@@ -1,4 +1,4 @@
-# Bushido Blade
+# Bushido
 
 A matching decompilation of **Bushido Blade** (Lightweight / Square / Sony Computer Entertainment, 1997,
 PlayStation) in C and MIPS assembly. One tree builds the Japanese, North American, and European executables,
