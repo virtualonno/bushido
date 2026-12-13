@@ -419,7 +419,15 @@ int IsCdIdle(void)
     return gCdDrive.stream.state == CD_STREAM_IDLE;
 }
 
-CdFileEntry gCdFileTable[] = {
+#ifdef VERSION_JP
+#define CD_FILE_TABLE_COUNT 344
+#elif defined(VERSION_EU)
+#define CD_FILE_TABLE_COUNT 347
+#else
+#define CD_FILE_TABLE_COUNT 346
+#endif
+
+CdFileEntry gCdFileTable[CD_FILE_TABLE_COUNT] = {
 #ifdef VERSION_JP
 #include "cd_files_jp.inc"
 #elif defined(VERSION_EU)

@@ -35,6 +35,11 @@ typedef struct StageCameraWall {
     int topY;
 } StageCameraWall;
 
+typedef struct StageCameraWallList {
+    int count;
+    StageCameraWall walls[0];
+} StageCameraWallList;
+
 typedef struct BattleCameraScratch {
     SVECTOR targetAngles;
     VECTOR focusTarget;

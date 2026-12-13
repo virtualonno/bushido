@@ -106,7 +106,8 @@
 struct AmbientSoundTimer gAmbientSoundTimers[STAGE_AMBIENT_TIMER_COUNT];
 
 unsigned char gStoryBoutStageIds[5] = {
-    11, STAGE_ID_EXECUTIONERS_COVE, 13, STAGE_ID_MEIKYOKAN, STAGE_ID_YAGURA_POINT
+    STAGE_ID_PULSING_RED_LIGHT, STAGE_ID_EXECUTIONERS_COVE, STAGE_ID_STORY_BOUT_7,
+    STAGE_ID_MEIKYOKAN, STAGE_ID_YAGURA_POINT
 };
 unsigned char gCombatRoundCounter = 0;
 short gMenuSoundBanksLoaded = 0;
@@ -542,7 +543,7 @@ void StartStageAmbientSounds(void)
                 (((flags & STAGE_AMBIENT_NIGHT) != 0 && isDaytime == 0) ||
                  ((flags & STAGE_AMBIENT_DAY) != 0 && isDaytime != 0) ||
                  (flags & STAGE_AMBIENT_TIME_MASK) == 0)) {
-                if (gCurrentStageId == 1 && slotIndex == 1) {
+                if (gCurrentStageId == STAGE_ID_WATERFALL && slotIndex == 1) {
                     if ((gAmbientSoundTimers[1].elapsedFrames & 0x1f) == 0) {
                         QueueSoundOnVoice(STAGE_AMBIENT_SOUND_BASE + 1, 0, 0, STAGE_AMBIENT_VOICE_BASE + 1);
                     }
@@ -649,7 +650,7 @@ void UpdateAmbientSounds(void)
                     }
                 }
             } else if (mode == STAGE_AMBIENT_LOOP) {
-                if (gCurrentStageId == 1 && slotIndex == 1)
+                if (gCurrentStageId == STAGE_ID_WATERFALL && slotIndex == 1)
                     PlaySpatialSound(SPATIAL_SOUND_UPDATE_VOICE | ((STAGE_AMBIENT_VOICE_BASE + 1) << 8)
                             | (STAGE_AMBIENT_SOUND_BASE + 1),
                         (VECTOR *)&gStage1AmbientSoundPos);
@@ -1011,7 +1012,7 @@ void InitCombatState(void)
             gFighterAltTextureLoaded[0] = 0;
             InvalidateArenaGroup(0);
         }
-        if (gCurrentStageId == 9)
+        if (gCurrentStageId == STAGE_ID_CLOTH_STRIPS)
             gReachedStage9Flag = 1;
 
         if (gStoryChallengerActive != 0) {
@@ -1278,7 +1279,7 @@ void UpdateSceneCameraAndWind(void)
 
     for (side = 0; side < 2; side++) {
         stageId = gCurrentStageId;
-        if (stageId == 8 || stageId == STAGE_ID_YAGURA_POINT) {
+        if (stageId == STAGE_ID_SNOW_CROSSWIND || stageId == STAGE_ID_YAGURA_POINT) {
             if (gFighters[side].position.vy > 0)
                 SetClothWindTarget(wind->magnitude / 256, wind->angle, side);
             else
@@ -1472,7 +1473,7 @@ void UpdateCombatState(void)
                 gMatchWinnerSide = 0; /* player one wins, whichever fighter fell */
                 gStoryBoutIndex++;
                 gStoryFallCount++;
-            } else if (gCurrentStageId == 9 && p1PitTimer > 0) {
+            } else if (gCurrentStageId == STAGE_ID_CLOTH_STRIPS && p1PitTimer > 0) {
                 if (p2PitTimer > 0) {
                     gStoryEventResult = STORY_EVENT_STAGE9_BOTH_FALL;
                 } else {

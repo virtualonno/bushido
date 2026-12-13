@@ -33,7 +33,7 @@
 #include "tim.h"
 
 short gIsContinueRestart;
-int *gStageCameraWalls;
+StageCameraWallList *gStageCameraWalls;
 SVECTOR gAuxViewAngles;
 CVECTOR gStageLitColor;
 short gBattleCameraLocked;

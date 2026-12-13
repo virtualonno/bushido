@@ -10,6 +10,16 @@
  * CLUT block and the pixel block, each led by its length, position and size. */
 enum { TIM_ID = 0x10, TIM_MODE_MASK = 7, TIM_HAS_CLUT = 8 };
 
+typedef struct TimHeader {
+    u_char id, version;
+    u_short reserved;
+    u_long flags;
+} TimHeader;
+
+typedef struct TimDimensions {
+    u_short width, height;
+} TimDimensions;
+
 typedef struct TextureInfo {
     short mode;
     short x, y, width, height;
@@ -137,7 +147,7 @@ void UploadTimToVram(tim, x, y, clutX, clutY)
     RECT rect;
     u_long converted[256];
 
-    magic = *(u_char *)tim;
+    magic = ((TimHeader *)tim)->id;
     ++tim;
     if (magic != TIM_ID)
         return;
@@ -213,7 +223,7 @@ void UploadTimClutToVram(unsigned long *tim, int x, int y)
     unsigned long clut[256];
     unsigned long dimensions;
 
-    if (*(unsigned char *)tim == TIM_ID) {
+    if (((TimHeader *)tim)->id == TIM_ID) {
         tim++;
         if (*tim++ & TIM_HAS_CLUT) {
             tim += 2;
@@ -274,7 +284,7 @@ static void ReadTimTextureInfo(unsigned long *tim, TextureInfo *out, short x, sh
     unsigned short height;
     unsigned long *block;
 
-    if (*(unsigned char *)tim++ == TIM_ID) {
+    if (((TimHeader *)tim++)->id == TIM_ID) {
         flags = *tim++;
         out->mode = flags & TIM_MODE_MASK;
         if (flags & TIM_HAS_CLUT) {
@@ -286,7 +296,7 @@ static void ReadTimTextureInfo(unsigned long *tim, TextureInfo *out, short x, sh
             out->clutY = clutY;
             tim = block + size / sizeof(*block);
             block += 2;
-            out->clutHeight = ((unsigned short *)block)[1];
+            out->clutHeight = ((TimDimensions *)block)->height;
             width = *block++;
             out->palette = block;
             out->clutWidth = width;
@@ -299,7 +309,7 @@ static void ReadTimTextureInfo(unsigned long *tim, TextureInfo *out, short x, sh
         block += 2;
         out->x = x;
         out->y = y;
-        height = ((unsigned short *)block)[1];
+        height = ((TimDimensions *)block)->height;
         out->height = height;
         width = *block++;
         out->pixels = block;

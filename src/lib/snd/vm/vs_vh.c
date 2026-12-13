@@ -30,6 +30,10 @@ short SsVabFakeHead(unsigned char *addr, short vabid, unsigned long sbaddr)
     return SsVabOpenHeadWithMode(addr, vabid, VAB_OPEN_STICKY, sbaddr);
 }
 
+typedef struct VagStartPair {
+    unsigned short first, second;
+} VagStartPair;
+
 /* ProgAtr.reserved1 holds the program's block of 16 tones, empty programs skipped; reserved2 the
  * start addresses of VAGs 2n+1 (low half) and 2n+2 (high), in 8-byte units. */
 static short SsVabOpenHeadWithMode(unsigned char *addr, short vabid, short mode, unsigned long sbaddr)
@@ -149,9 +153,9 @@ static short SsVabOpenHeadWithMode(unsigned char *addr, short vabid, short mode,
     for (i = 0; i <= vs; i++) {
         total += vag_size[i];
         if ((i & 1) == 0) {
-            ((unsigned short *)&pg[i / 2].reserved2)[0] = (start_addr + total) >> 3;
+            ((VagStartPair *)&pg[i / 2].reserved2)->first = (start_addr + total) >> 3;
         } else {
-            ((unsigned short *)&pg[i / 2].reserved2)[1] = (start_addr + total) >> 3;
+            ((VagStartPair *)&pg[i / 2].reserved2)->second = (start_addr + total) >> 3;
         }
     }
     _svm_vab_total[id] = total;

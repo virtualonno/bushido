@@ -13,12 +13,12 @@ u_long StGetNext(u_long **addr, u_long **header)
 {
 	volatile u_short *ring_header;
 
-	ring_header = (volatile u_short *)(StRingAddr + StRingIdx3 * HEADER_SIZE);
+	ring_header = (u_short *)(StRingAddr + StRingIdx3 * HEADER_SIZE);
 	if (ring_header[StSTATUS] == StREWIND) {
 		StRingIdx3 = 0;
 		if (StEndFrame)
 			ring_header[StSTATUS] = StFREE;
-		ring_header = (volatile u_short *)(StRingAddr + StRingIdx3 * HEADER_SIZE);
+		ring_header = (u_short *)(StRingAddr + StRingIdx3 * HEADER_SIZE);
 	}
 	if (ring_header[StSTATUS] != StCOMPLETE)
 		return 1;

@@ -5,7 +5,7 @@ because the original's bytes need it: written in its plain form, it compiles to 
 first list says what each is and why; the second keeps the few where the cause, or whether the
 authors wrote it so, is not established.
 
-47 constructs in 36 routines: 41 whose cause is established and 6 whose cause is not.
+50 constructs in 37 routines: 44 whose cause is established and 6 whose cause is not.
 
 ## What the original has, and why
 
@@ -50,7 +50,7 @@ The original's frame keeps room for a local that no instruction touches: the sou
 - `src/tim.c`, `LoadTimGroupWithSeparateOffsets`: `TextureInfo info;`
   TextureInfo info (32 bytes) is declared and unused to hold the original's 88-byte frame (without it the frame shrinks to 56 bytes and 20 stack offsets shift).
 - `src/weather.c`, `UpdateAndDrawSnow`: `unsigned char unused[384];`
-  A 384-byte local, declared and unused.
+  The 384-byte unused array holds the original's 472-byte stack frame (88 bytes without it, shifting 30 stack offsets), and gte_stszotz is the SDK GTE macro for reading screen Z depth rather than a compiler barrier.
 
 Both arms of a test are the same statements: the compiler keeps one copy of them and the test before it. (1)
 
@@ -88,12 +88,16 @@ A jump the original takes where every loop and conditional tried compiles differ
 - `src/stage_prop_hit.c`, `CheckWeaponStagePropHit`: `goto done;`
   The naginata miss path exits with blocked = 1 and goto done so that its jump targets the trailing return label rather than the epilogue, preventing post-reload cross-jumping from merging it with the sledgehammer early return.
 
-A statement or declaration that leaves no instruction of its own but decides which registers hold the routine's values or the order of its instructions. (2)
+A statement or declaration that leaves no instruction of its own but decides which registers hold the routine's values or the order of its instructions. (5)
 
 - `src/cloth.c`, `StepFighterClothModel`: `if (distStart >= radius) continue;`
   An 8-byte local is declared and unused to hold the original 120-byte frame, and if (distStart >= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants 3 and -2 between $s5 and $s6 across all three builds.
 - `src/cloth.c`, `StepStageClothModel`: `if (distStart >= radius) continue;`
   An 8-byte local is declared and unused to hold the original 112-byte frame, and if (distStart >= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants -2 and 22 between $s4 and $s5 across all three builds.
+- `src/weather.c`, `UpdateAndDrawRain`: `gte_stszotz(&scratch->depth);` (2 places)
+  gte_stszotz is the SDK GTE macro for reading screen Z depth (its expansion contains an inline nop clobber for the hardware delay), not a compiler steering barrier.
+- `src/weather.c`, `UpdateAndDrawSnow`: `gte_stszotz(&scratch->depth);`
+  The 384-byte unused array holds the original's 472-byte stack frame (88 bytes without it, shifting 30 stack offsets), and gte_stszotz is the SDK GTE macro for reading screen Z depth rather than a compiler barrier.
 
 A test or loop the compiler removes whose presence still shapes the code around it. (1)
 
@@ -108,7 +112,7 @@ Each construct below is in the source because the original's bytes need it: ever
   Written in place, the record's base stays in a register; that the authors wrote helpers is not established.
 - `src/camera.c`, `ApproachCameraTarget` (inlined): `static inline void ApproachCameraTarget(VECTOR *focus)`
   Written in place, the record's base stays in a register; that the authors wrote helpers is not established.
-- `src/camera.c`, `UpdateBattleCamera`: `if (mode == BATTLE_CAMERA_LIVE) { minPitch = 0x80; requiredPitch = 0x80; } else { minPitch = 0x80; requiredPitch = 0x80; }`
+- `src/camera.c`, `UpdateBattleCamera`: `if (mode == BATTLE_CAMERA_LIVE) { minPitch = CAMERA_MIN_PITCH; requiredPitch = CAMERA_MIN_PITCH; } else { minPitch = CAMERA_MIN_PITCH; requiredPitch = CAMERA_MI`
   Both arms of the test on mode set minPitch and requiredPitch to 0x80 because the reload pass inserts a stack load of spilled mode for the branch before post-reload scheduling hoists it and post-reload cross-jumping collapses the identical arms without removing the now-dead load, while the routine's accesses to gCameraState are reproduced only by the three static inline helpers ApproachCameraTarget, UpdateCameraDistance and ApproachCameraAngles whose use by the authors is not established.
 - `src/camera.c`, `UpdateCameraDistance` (inlined): `static inline void UpdateCameraDistance(int targetDist, int mode, int bladeLockState)`
   Written in place, the record's base stays in a register; that the authors wrote helpers is not established.

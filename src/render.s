@@ -197,6 +197,7 @@ POV_OVERLAY_CENTRE_Y	equ	60
 	xdef	CopyWordsFast
 	xdef	InterpolateOrthonormalMatrix
 	xdef	NormalizeGteIrVector
+	xdef	IntegerSqrt
 	xdef	ComputeVectorLength3D
 	xdef	ComputeVectorLengthSq3D
 	xdef	LerpSvector
@@ -8054,8 +8055,8 @@ NormalizeGteIrVector:
 	srav	t2,t2,t6
 	jr	ra
 	nop
-; .integer_sqrt: v0 = sqrt(a0) by gSqrtLutQ9, for ComputeVectorLength3D; uses t0, t1.
-.integer_sqrt:
+; IntegerSqrt(value) -> floor(sqrt(value)) by gSqrtLutQ9, for ComputeVectorLength3D; uses t0, t1.
+IntegerSqrt:
 	mtc2	a0,C2_LZCS
 	beq	a0,zero,.integer_sqrt_zero
 	ori	t0,zero,$1f		; replaced before it is read
@@ -8104,7 +8105,7 @@ ComputeVectorLength3D:
 	mfc2	t1,C2_MAC2
 	mfc2	t2,C2_MAC3
 	add	a0,t0,t1
-	j	.integer_sqrt
+	j	IntegerSqrt
 	add	a0,a0,t2
 
 ; ComputeVectorLengthSq3D(x, y, z) -> the squared length.

@@ -29,8 +29,13 @@ typedef struct RenderScratch {
 #define RENDER_SCRATCH ((RenderScratch *)getScratchAddr(0))
 
 /* The same word at 0x1F800000 seen by the routines that walk a mesh stream in place: their cursor. */
-typedef struct MeshStreamScratch {
+typedef union MeshStreamScratch {
     unsigned short *cursor;
+    int *vertexGroupCount;
+    short *coordinate;
+    POLY_F4 *flatQuads;
+    POLY_FT3 *texturedTris;
+    POLY_FT4 *texturedQuads;
 } MeshStreamScratch;
 
 #define MESH_STREAM_SCRATCH ((MeshStreamScratch *)getScratchAddr(0))

@@ -11,6 +11,7 @@
 #include "fighter.h"
 #include "model_arena.h"
 #include "asset_load.h"
+#include "archive.h"
 #include "tim.h"
 #include "scene_light.h"
 #include "subtitle.h"
@@ -43,30 +44,6 @@ typedef enum TPageColorMode {
     TPAGE_MODE_15BIT = 2
 } TPageColorMode;
 
-typedef enum PrologueState {
-    PROLOGUE_STATE_CUE_AUDIO = 0,
-    PROLOGUE_STATE_WAIT_INTRO = 1,
-    PROLOGUE_STATE_INTRO_FADE_IN = 2,
-    PROLOGUE_STATE_CARD0_FADE_IN = 3,
-    PROLOGUE_STATE_CARD1_FADE_IN = 4,
-    PROLOGUE_STATE_CARD2_FADE_IN = 5,
-    PROLOGUE_STATE_CARDS_FADE_OUT = 6,
-    PROLOGUE_STATE_WIPE_SCROLL = 7,
-    PROLOGUE_STATE_WIPE_HOLD = 8,
-    PROLOGUE_STATE_FLASH_TO_CHAR = 9,
-    PROLOGUE_STATE_CHAR_SUBTITLE_IN = 10,
-    PROLOGUE_STATE_CHAR_SUBTITLE_OUT = 11,
-    PROLOGUE_STATE_DONE = 12,
-    PROLOGUE_STATE_SKIP_FLASH = 13,
-    PROLOGUE_STATE_COUNT = 14
-} PrologueState;
-
-typedef struct PrologueStateDurations {
-    short durations[PROLOGUE_STATE_COUNT];
-    short sceneDurations[PLAYABLE_CHARACTER_COUNT][2];
-} PrologueStateDurations;
-
-extern PrologueStateDurations gPrologueStateDurations;
 static int gSlideshowMode;
 static void *gPrologueBufferBase;
 static POLY_FT4 *gProloguePackets;
@@ -85,6 +62,7 @@ static int *gPrologueSubtitleBank;
 void InitStorySlideshow(int mode, char *data, int scene)
 {
     unsigned char unused[8]; /* not used */
+    const ArchiveDirectory *directory;
 
     gPrologueBufferBase = data;
     switch (mode) {
@@ -92,16 +70,17 @@ void InitStorySlideshow(int mode, char *data, int scene)
         ResetModelArena();
         ReadCdFileSync(CD_FILE_PROLOGUE_COMMON, data);
 
-        /* An archive is words: an entry count N, N entry offsets, then its size in bytes. */
-        gPrologueCommonTims = (unsigned short *)(data + ((int *)data)[1]);
+        directory = (const ArchiveDirectory *)data;
+        gPrologueCommonTims = (unsigned short *)(data + directory->offsets[0]);
 #ifndef VERSION_JP
-        gPrologueSubtitleBank = (int *)(data + ((int *)data)[2]);
+        gPrologueSubtitleBank = (int *)(data + directory->offsets[1]);
 #endif
 
-        data += ((int *)data + 1)[((int *)data)[0]];
+        data += directory->offsets[*(int *)data];
         ReadCdFileSync(scene + CD_FILE_PROLOGUE_CHAR_BASE, data);
 
-        gPrologueCharacterTims = (unsigned short *)(data + ((int *)data)[1]);
+        directory = (const ArchiveDirectory *)data;
+        gPrologueCharacterTims = (unsigned short *)(data + directory->offsets[0]);
 #ifndef VERSION_JP
         RelocateSubtitleBank(gPrologueSubtitleBank, SUBTITLE_BANK_PROLOGUE);
 #endif

@@ -1,7 +1,7 @@
 # Bushido
 
-A matching decompilation of **Bushido Blade** (Lightweight / Square / Sony Computer Entertainment, 1997,
-PlayStation) in C and MIPS assembly. One tree builds the Japanese, North American, and European executables,
+A matching decompilation of **Bushido Blade** (*ブシドーブレード*, Lightweight / Square / Sony Computer Entertainment, 1997,
+PlayStation / PS1) in C and MIPS assembly. One tree builds the Japanese, North American, and European executables,
 each identical byte for byte to the one on its retail disc under the original compiler, assembler, and linker.
 Sony's Runtime Library, which the game links, is decompiled here too.
 
@@ -108,12 +108,9 @@ It needs only a POSIX shell with its standard utilities and `sha256sum` or `shas
 every variable and option. A run that reproduces all three executables ends with
 `Verified 3 executable(s) cleanly.`; any input or result whose SHA-256 differs stops it with an error.
 
-`.github/workflows/verify.yml` triggers on pushes to `master` and runs `build.sh` on a hosted Linux runner when
-build inputs are configured (running the Win32 tools with `wibo` and the DOS tools with `daze`, each checked by
-SHA-256), publishing each executable's match report once all three SHA-256 checks pass. Because the kit and
-retail executables are not in this repository, runs without configured build inputs publish the committed
-reports without CI compilation (noting that no CI build took place), and an unconfigured fork skips build and
-upload.
+`.github/workflows/verify.yml` publishes the committed objdiff match reports under `config/bushidoblade/reports/`
+on pushes to `master` without compiling in CI and skips cleanly on forks. Local byte-for-byte verification runs
+through `sh build.sh`; the period toolchains and retail executables are not in this repository.
 
 ## Layout
 

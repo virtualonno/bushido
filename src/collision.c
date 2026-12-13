@@ -78,7 +78,7 @@ static int CheckWeaponWallStrike(int side)
     SVECTOR *normal;
 
     if ((gFighters[side].animInfo->flags & ANIM_FLAG_HOMING_JUMP) ||
-        gPlayMode == PLAY_MODE_SLASH || gCurrentStageId == 11) {
+        gPlayMode == PLAY_MODE_SLASH || gCurrentStageId == STAGE_ID_PULSING_RED_LIGHT) {
         return -1;
     }
 

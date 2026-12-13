@@ -21,8 +21,6 @@
 #define OCEAN_CELL_STEP     3200
 #define OCEAN_SURF_BAND     5  /* and the bands after it */
 
-typedef struct SceneNode SceneNode;
-
 /* Built in the 3,712 bytes below GPU packet buffer 0. */
 static short *gOceanWaveQuadDescs;
 

@@ -76,7 +76,7 @@ void InitPoseStream(unsigned long *stream)
     gPoseCacheSerial = 0;
 }
 
-void DecodePoseFrame(int frame, void *output, PoseWork *work)
+void DecodePoseFrame(int frame, PoseAngles *output, PoseWork *work)
 {
     int step;
     int group;
@@ -275,7 +275,7 @@ decode:
     }
 }
 
-void DecodePoseFramePair(int frameA, int frameB, void *outputA, void *outputB, PoseWork *work)
+void DecodePoseFramePair(int frameA, int frameB, PoseAngles *outputA, PoseAngles *outputB, PoseWork *work)
 {
     DecodePoseFrame(frameA, outputA, work);
     gPoseReuseModes = 1;

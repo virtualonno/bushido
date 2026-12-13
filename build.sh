@@ -42,7 +42,7 @@ Runners (on non-Windows hosts or for DOS tools):
 
 Options:
   --build-dir DIR  Working/output directory (default: ./build-verify)
-  --report DIR     Copy verified match report JSON(s) into DIR after SHA-256 passes
+  --report DIR     Copy committed match reports after every executable passes SHA-256
   PROGRAM...       Build only the named program(s), executable(s), or build(s); default builds all
 EOF
 }
@@ -664,7 +664,7 @@ assemble_s() {
 select_program_recipe() {
     case "$1" in
         *)
-            R_CC1="$TOOL_CC1_4"; R_CC1OS="$TOOLOS_CC1_4"; R_CFLAGS='-O2 -G8'; R_AS="$TOOL_AS_5"; R_ASOS="$TOOLOS_AS_5"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_4"; R_CC1OS="$TOOLOS_CC1_4"; R_CFLAGS='-O2 -G8'; R_AS="$TOOL_AS_5"; R_ASOS="$TOOLOS_AS_5"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
     esac
 }
@@ -673,40 +673,40 @@ select_library_recipe() {
     _lib="$1" _mod="$2"
     case "$_lib" in
         'LIBAPI')
-            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
         'LIBC')
-            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
         'LIBCARD')
-            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
         'LIBCD')
-            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
         'LIBCOMB')
-            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
         'LIBETC')
-            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
         'LIBGPU')
-            R_CC1="$TOOL_CC1_4"; R_CC1OS="$TOOLOS_CC1_4"; R_CFLAGS='-O2 -G0 -fno-builtin'; R_AS="$TOOL_AS_8"; R_ASOS="$TOOLOS_AS_8"; R_DIV=no; R_PFLAG=no
+            R_CC1="$TOOL_CC1_4"; R_CC1OS="$TOOLOS_CC1_4"; R_CFLAGS='-O2 -G0 -fno-builtin'; R_AS="$TOOL_AS_8"; R_ASOS="$TOOLOS_AS_8"; R_DIV=no; R_PFLAG=no; R_ASFLAGS=''
             ;;
         'LIBGTE')
-            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
         'LIBPRESS')
-            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
         'LIBSN')
-            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_5"; R_ASOS="$TOOLOS_AS_5"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_5"; R_ASOS="$TOOLOS_AS_5"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
         'LIBSND')
-            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
         'LIBSPU')
-            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no
+            R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
             ;;
         *)
             echo "error: no compiled library recipe for $_lib" >&2
@@ -941,7 +941,7 @@ table_has_program() {
 build_program() {
     _prog="$1" _exename="$2" _evar="$3" _eself="$4" _cmdfile="$5" _objsin="$6" _hdrsin="$7" _def="$8" _wantsha="$9"
     shift 9
-    _marker="$1" _repstem="$2"
+    _marker="$1"
 
     if [ -n "$WANT_BUILDS" ]; then
         case " $WANT_BUILDS " in
@@ -1114,24 +1114,31 @@ build_program() {
     else
         echo "  $_prog ($_exename): $_gotsha OK ($_oi units + $LIB_MOD_COUNT non-kit library units compiled; $_kit_libs kit libraries; $_stated_mods stated module(s), $_stated_bytes / $_exesz bytes)"
     fi
-    if [ -n "$REPORT_DIR" ]; then
-        _rep="$CONFIG_DIR/reports/${_repstem}.json"
-        if [ -f "$_rep" ]; then
-            mkdir -p "$REPORT_DIR"
-            cp "$_rep" "$REPORT_DIR/${_repstem}.json"
-            echo "  report: $REPORT_DIR/${_repstem}.json"
-        fi
-    fi
     VERIFIED=$((VERIFIED + 1))
 }
 
 VERIFIED=0
-build_program 'SCUS' 'SCUS_941.80' 'SCUS_EXE' "${SCUS_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' '-' '3db8eb15607e5f67a5efbf52143e57515bbfbfc3976e1ca6ef9150e67094e264' 'Sony Computer Entertainment Inc. for North America area' 'SCUS_941.80'
-build_program 'SLPM' 'SLPM_860.20' 'SLPM_EXE' "${SLPM_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' 'VERSION_JP' '0164189a870ba87495a3c0010adb85535ae5a798bbd0dd276b88bf24ecc3ceda' 'Sony Computer Entertainment Inc. for Japan area' 'SLPM_860.20'
-build_program 'SCES' 'SCES_008.99' 'SCES_EXE' "${SCES_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' 'VERSION_EU' '7f9c11d57d08358f8513a0886233ebbcfbcfbda178f7eceb725af70deb2db3ce' 'Sony Computer Entertainment Inc. for Europe area' 'SCES_008.99'
+build_program 'SCUS' 'SCUS_941.80' 'SCUS_EXE' "${SCUS_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' '-' '3db8eb15607e5f67a5efbf52143e57515bbfbfc3976e1ca6ef9150e67094e264' 'Sony Computer Entertainment Inc. for North America area'
+build_program 'SLPM' 'SLPM_860.20' 'SLPM_EXE' "${SLPM_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' 'VERSION_JP' '0164189a870ba87495a3c0010adb85535ae5a798bbd0dd276b88bf24ecc3ceda' 'Sony Computer Entertainment Inc. for Japan area'
+build_program 'SCES' 'SCES_008.99' 'SCES_EXE' "${SCES_EXE:-}" 'config/bushidoblade/SCUS.LNK' 'src' 'include' 'VERSION_EU' '7f9c11d57d08358f8513a0886233ebbcfbcfbda178f7eceb725af70deb2db3ce' 'Sony Computer Entertainment Inc. for Europe area'
 
 if [ "$VERIFIED" -eq 0 ]; then
     echo "error: no matching program selected ($WANT_BUILDS)" >&2
     exit 1
 fi
 echo "Verified $VERIFIED executable(s) cleanly."
+
+if [ -n "$REPORT_DIR" ]; then
+    if [ "$VERIFIED" -eq 3 ]; then
+        for _repstem in 'SCUS_941.80' 'SLPM_860.20' 'SCES_008.99'; do
+            _rep="$CONFIG_DIR/reports/${_repstem}.json"
+            if [ -f "$_rep" ]; then
+                mkdir -p "$REPORT_DIR"
+                cp "$_rep" "$REPORT_DIR/${_repstem}.json"
+                echo "  committed report: $REPORT_DIR/${_repstem}.json"
+            fi
+        done
+    else
+        echo "  committed reports not copied: only $VERIFIED of 3 executables verified"
+    fi
+fi

@@ -19,6 +19,22 @@
 
 #define BATTLE_CAMERA_SCRATCH ((BattleCameraScratch *)getScratchAddr(0))
 
+enum {
+    CAMERA_LIVE_MIN_DISTANCE = 5000,
+    CAMERA_REPLAY_OR_LOCK_MIN_DISTANCE = 3000,
+    CAMERA_MAX_DISTANCE = 35000,
+    CAMERA_RUNNING_DISTANCE = 16000,
+    CAMERA_MIN_PITCH = 0x80,
+    CAMERA_LOW_MIN_PITCH = 0x40,
+    CAMERA_SLASH_MIN_PITCH = 0x20,
+    CAMERA_WALL_PITCH_MARGIN = 64,
+    CAMERA_LOWER_LEVEL_WALL_Y = 4000,
+    CAMERA_LOWER_LEVEL_FAR_DISTANCE = 18000,
+    CAMERA_LOWER_LEVEL_PITCH_CAP = 0x60,
+    CAMERA_PITCH_RAMP_DISTANCE = 40000,
+    CAMERA_LOCK_YAW_LIMIT = 896
+};
+
 static SVECTOR gOcclusionMarkers[2];
 
 /* One-sided XZ segment-vs-wall intersection; wall endpoint winding sets the blocking side. */
@@ -108,16 +124,16 @@ static inline void UpdateCameraDistance(int targetDist, int mode, int bladeLockS
 
     gCameraState.distance = nextDistance;
     if (mode == BATTLE_CAMERA_LIVE && bladeLockState == 0) {
-        if (nextDistance <= 5000) {
-            gCameraState.distance = 5000;
+        if (nextDistance <= CAMERA_LIVE_MIN_DISTANCE) {
+            gCameraState.distance = CAMERA_LIVE_MIN_DISTANCE;
         }
     } else {
-        if (nextDistance <= 3000) {
-            gCameraState.distance = 3000;
+        if (nextDistance <= CAMERA_REPLAY_OR_LOCK_MIN_DISTANCE) {
+            gCameraState.distance = CAMERA_REPLAY_OR_LOCK_MIN_DISTANCE;
         }
     }
-    if (gCameraState.distance > 35000) {
-        gCameraState.distance = 35000;
+    if (gCameraState.distance > CAMERA_MAX_DISTANCE) {
+        gCameraState.distance = CAMERA_MAX_DISTANCE;
     }
 }
 
@@ -133,7 +149,7 @@ void UpdateBattleCamera(int mode, VECTOR *primaryTarget, VECTOR *secondaryTarget
                         int frameIndex, int isRunning, int bladeLockState)
 {
     BattleCameraScratch *scratch = BATTLE_CAMERA_SCRATCH;
-    int *wallHeader;
+    StageCameraWallList *wallHeader;
     StageCameraWall *walls;
     VECTOR *targets[2];
     int wallLeading;
@@ -161,8 +177,8 @@ void UpdateBattleCamera(int mode, VECTOR *primaryTarget, VECTOR *secondaryTarget
 
     replayFrame = frameIndex;
     wallHeader = gStageCameraWalls;
-    wallCount = *wallHeader;
-    walls = (StageCameraWall *)(wallHeader + 1);
+    wallCount = wallHeader->count;
+    walls = wallHeader->walls;
     targets[0] = primaryTarget;
     targets[1] = secondaryTarget;
     gOcclusionMarkers[0].vx = OCCLUSION_MARKER_NONE;
@@ -191,28 +207,29 @@ void UpdateBattleCamera(int mode, VECTOR *primaryTarget, VECTOR *secondaryTarget
 
     /* both arms are the same in the original */
     if (mode == BATTLE_CAMERA_LIVE) {
-        minPitch = 0x80;
-        requiredPitch = 0x80;
+        minPitch = CAMERA_MIN_PITCH;
+        requiredPitch = CAMERA_MIN_PITCH;
     } else {
-        minPitch = 0x80;
-        requiredPitch = 0x80;
+        minPitch = CAMERA_MIN_PITCH;
+        requiredPitch = CAMERA_MIN_PITCH;
     }
     if (gStage4LowerLevelActive != 0 || gStage10LowerLevelActive != 0) {
-        minPitch = 0x40;
-        requiredPitch = 0x40;
+        minPitch = CAMERA_LOW_MIN_PITCH;
+        requiredPitch = CAMERA_LOW_MIN_PITCH;
     }
     if (gCurrentStageId == STAGE_ID_MEIKYOKAN) {
-        minPitch = 0x40;
-        requiredPitch = 0x40;
+        minPitch = CAMERA_LOW_MIN_PITCH;
+        requiredPitch = CAMERA_LOW_MIN_PITCH;
     }
     if (gPlayMode == PLAY_MODE_SLASH) {
-        minPitch = 0x20;
-        requiredPitch = 0x20;
+        minPitch = CAMERA_SLASH_MIN_PITCH;
+        requiredPitch = CAMERA_SLASH_MIN_PITCH;
     }
 
     for (i = 0; i < wallCount; i++) {
         scratch->wall = walls[i];
-        if ((gStage4LowerLevelActive != 0 || gStage10LowerLevelActive != 0) && scratch->wall.topY <= 4000) {
+        if ((gStage4LowerLevelActive != 0 || gStage10LowerLevelActive != 0) &&
+            scratch->wall.topY <= CAMERA_LOWER_LEVEL_WALL_Y) {
             continue;
         }
         for (j = 0; j < 2; j++) {
@@ -239,8 +256,8 @@ void UpdateBattleCamera(int mode, VECTOR *primaryTarget, VECTOR *secondaryTarget
                 if (wallPitch >= ANGLE_HALF) {
                     wallPitch -= ANGLE_FULL;
                 }
-                if (wallPitch < ANGLE_QUARTER && requiredPitch < wallPitch + 64) {
-                    requiredPitch = wallPitch + 64;
+                if (wallPitch < ANGLE_QUARTER && requiredPitch < wallPitch + CAMERA_WALL_PITCH_MARGIN) {
+                    requiredPitch = wallPitch + CAMERA_WALL_PITCH_MARGIN;
                     if (scratch->wall.x0 == scratch->wall.x1) {
                         gOcclusionMarkers[j].vx = (scratch->hitPos.vx < 0
                                                    ? scratch->hitPos.vx - STAGE_CELL_HALF_SIZE
@@ -323,22 +340,22 @@ void UpdateBattleCamera(int mode, VECTOR *primaryTarget, VECTOR *secondaryTarget
         dy = -dy;
     }
     pairDistance += dy;
-    if (isRunning != 0 && pairDistance < 16000) {
-        pairDistance += (16000 - pairDistance) * 40 / 100;
+    if (isRunning != 0 && pairDistance < CAMERA_RUNNING_DISTANCE) {
+        pairDistance += (CAMERA_RUNNING_DISTANCE - pairDistance) * 40 / 100;
     }
 
     UpdateCameraDistance(pairDistance, mode, bladeLockState);
 
-    if (gCameraState.distance > 40000) {
-        distancePitch = 0x80;
+    if (gCameraState.distance > CAMERA_PITCH_RAMP_DISTANCE) {
+        distancePitch = CAMERA_MIN_PITCH;
     } else {
-        distancePitch = 0x200 - gCameraState.distance * 384 / 40000;
+        distancePitch = 0x200 - gCameraState.distance * 384 / CAMERA_PITCH_RAMP_DISTANCE;
     }
 
     if ((gStage4LowerLevelActive != 0 || gStage10LowerLevelActive != 0) &&
-        gCameraState.distance > 18000 &&
-        distancePitch > 0x60) {
-        distancePitch = 0x60;
+        gCameraState.distance > CAMERA_LOWER_LEVEL_FAR_DISTANCE &&
+        distancePitch > CAMERA_LOWER_LEVEL_PITCH_CAP) {
+        distancePitch = CAMERA_LOWER_LEVEL_PITCH_CAP;
     }
     if (distancePitch < pitch) {
         pitch = distancePitch;
@@ -349,10 +366,10 @@ void UpdateBattleCamera(int mode, VECTOR *primaryTarget, VECTOR *secondaryTarget
         scratch->targetAngles.vy = (ANGLE_QUARTER - ratan2(dx, dz)) & ANGLE_MASK;
         if (bladeLockState != 0) {
             yawOffset = (gFighters[1].bladeLockMeter - gFighters[0].bladeLockMeter) / 32;
-            if (yawOffset > 896) {
-                yawOffset = 896;
-            } else if (yawOffset < -896) {
-                yawOffset = -896;
+            if (yawOffset > CAMERA_LOCK_YAW_LIMIT) {
+                yawOffset = CAMERA_LOCK_YAW_LIMIT;
+            } else if (yawOffset < -CAMERA_LOCK_YAW_LIMIT) {
+                yawOffset = -CAMERA_LOCK_YAW_LIMIT;
             }
             scratch->targetAngles.vy += yawOffset;
         }
@@ -539,7 +556,7 @@ void AimSceneCameraAtFighter(Fighter *fighter, int progress)
     camera->angles.vy += DivideSignedAngle(targetAngle - camera->angles.vy, 4);
     camera->angles.vz = 0;
     camera->distance = 0;
-    if (gCurrentStageId == 9) {
+    if (gCurrentStageId == STAGE_ID_CLOTH_STRIPS) {
         camera->target.vy -= 64;
     }
 }

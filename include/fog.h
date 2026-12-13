@@ -32,7 +32,7 @@ typedef struct FogStageConfig {
 } FogStageConfig;
 
 void QueueStageFogClutMoves(int stageId, int startDepth);
-void BuildFogClutTable(void);
+void BuildFogClutTable(int stageId);
 void EnableCharFogSlot(int slot);
 void DisableCharFogSlot(void);
 int IsCharFogSlotActive(int slot);

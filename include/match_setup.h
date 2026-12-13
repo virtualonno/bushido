@@ -14,6 +14,6 @@ extern short gStage10LowerLevelActive;
 extern short gStage4LowerLevelActive;
 extern int gFighterDistanceXZ;
 extern int gFighterDistanceDelta;
-extern int *gStageCameraWalls;  /* a count, then the StageCameraWall records */
+extern struct StageCameraWallList *gStageCameraWalls;
 
 #endif

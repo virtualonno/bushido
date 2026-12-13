@@ -6,8 +6,8 @@ callback thunk) because the retail machine code exhibits hand-written instructio
 game's C compiler never emits. This tree assembles them with SN Systems `ASMPSX` using reconstructed assembler
 directives (`opt c+,at-,m+` / `opt at+`) and PsyQ `INLINE_A.H` / `include/gte_word.inc` macro spellings that
 reproduce the retail bytes; those directive and macro spellings are a reconstruction choice here, not recovered
-original source text. Separately, `src/lib/` holds 92 assembly modules from Sony's PlayStation Runtime Library
-alongside 104 decompiled library C modules.
+original source text. Separately, `src/lib/` holds 90 assembly modules from Sony's PlayStation Runtime Library
+alongside 106 C modules.
 
 ## Game assembly units (`src/*.s`)
 
@@ -114,12 +114,14 @@ and record offsets kept in sync with the C headers:
 
 ## Sony Runtime Library assembly (`src/lib/`)
 
-Separately from the game's own code, `src/lib/` contains 92 assembly modules reproducing Sony's Runtime
-Library object archives (alongside 104 decompiled C modules):
+The 90 assembly modules in `src/lib/` are distributed as follows:
 
 - `src/lib/api/` (38 files): PlayStation BIOS `A0`/`B0`/`C0` kernel call stubs and `PAD` / `PATCH` helpers
 - `src/lib/c2/` (9 files): BIOS-backed C runtime stubs (`puts`, `setjmp`, `strcpy`, `strlen`, `memcpy`, `memchr`, `rand`, `srand`, `printf`)
 - `src/lib/card/` (9 files): memory-card BIOS call wrappers
-- `src/lib/gte/` (33 files): Sony's hand-written GTE matrix, rotation, screen-projection, and interpolation routines
-- `src/lib/libsn/` (2 files): `snmain.s` startup (`$gp` setup, `.bss` clear, constructor walk) and `exit.s`
+- `src/lib/gte/` (32 files): Sony's hand-written GTE matrix, rotation, screen-projection, and interpolation routines
+- `src/lib/libsn/` (1 file): `snmain.s` startup (`$gp` setup, `.bss` clear, constructor walk)
 - `src/lib/press/` (1 file): `vlc.s`, the hand-written MDEC variable-length-code Huffman decoder (`DecDCTvlc`)
+
+Two data-only modules are counted as C: `src/lib/gte/sqrtbl.c` defines the 192 halfwords of `SQRT`, and
+`src/lib/libsn/sndef.c` defines the default stack and RAM sizes read by `snmain.s`.

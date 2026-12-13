@@ -265,7 +265,7 @@ void InitCharacterSelect(void)
 
 static void ResetStoryProgress(void)
 {
-    gCurrentStageId = 0;
+    gCurrentStageId = STAGE_ID_STORY_START;
     gPrevStageId = 0;
     gBushidoHonorIntact = 1;
     gStoryNoDamageFlag = 1;
@@ -287,8 +287,8 @@ short gOptionsCursor;           /* active Options row (0..7) */
 
 /* Stage IDs selectable in Link, VS, POV VS, and Practice character select. */
 unsigned char gLinkStageSelectTable[8] = {
-    STAGE_ID_WARRIORS_DWELLING, STAGE_ID_YAHIRO_ROAD, STAGE_ID_BAMBOO_THICKET, STAGE_ID_CHERRY_BLOSSOM_GROVE, 7,
-    STAGE_ID_EXECUTIONERS_COVE, STAGE_ID_MEIKYOKAN, 0
+    STAGE_ID_WARRIORS_DWELLING, STAGE_ID_YAHIRO_ROAD, STAGE_ID_BAMBOO_THICKET, STAGE_ID_CHERRY_BLOSSOM_GROVE,
+    STAGE_ID_LINK_POV_MOAT_SLOT, STAGE_ID_EXECUTIONERS_COVE, STAGE_ID_MEIKYOKAN, 0
 };
 unsigned char gVsStageSelectTable[8] = {
     STAGE_ID_YAGURA_POINT, STAGE_ID_YAHIRO_ROAD, STAGE_ID_UNDERGROUND_GROTTO, STAGE_ID_BAMBOO_THICKET,
@@ -296,7 +296,7 @@ unsigned char gVsStageSelectTable[8] = {
 };
 unsigned char gPovStageSelectTable[8] = {
     STAGE_ID_YAGURA_POINT, STAGE_ID_YAHIRO_ROAD, STAGE_ID_UNDERGROUND_GROTTO, STAGE_ID_BAMBOO_THICKET,
-    STAGE_ID_CHERRY_BLOSSOM_GROVE, 7, STAGE_ID_EXECUTIONERS_COVE, STAGE_ID_MEIKYOKAN
+    STAGE_ID_CHERRY_BLOSSOM_GROVE, STAGE_ID_LINK_POV_MOAT_SLOT, STAGE_ID_EXECUTIONERS_COVE, STAGE_ID_MEIKYOKAN
 };
 unsigned char gPracticeStageSelectTable[4] = {
     STAGE_ID_MEIKYOKAN, STAGE_ID_CHERRY_BLOSSOM_GROVE, STAGE_ID_EXECUTIONERS_COVE, 0

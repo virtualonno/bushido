@@ -1807,7 +1807,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
         fighter->rootOffset = fighter->frozenRootOffset;
     }
     stageId = gCurrentStageId;
-    if ((stageId == 8 || stageId == STAGE_ID_YAGURA_POINT) && fighter->groundY == 0) {
+    if ((stageId == STAGE_ID_SNOW_CROSSWIND || stageId == STAGE_ID_YAGURA_POINT) && fighter->groundY == 0) {
         fighter->envPushVel.x = 32;
         fighter->envPushVel.y = 0;
         fighter->envPushVel.z = 32;
@@ -2377,15 +2377,15 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
     fighter->isSupine = IsFighterSupine(fighter);
     if (fighter->pitFallTimer != 0) {
         fighter->pitFallTimer++;
-    } else if (gCurrentStageId == 4) {
+    } else if (gCurrentStageId == STAGE_ID_TWIN_GLOWS) {
         if (fighter->position.vy >= 4000) {
             fighter->pitFallTimer = 1;
         }
-    } else if (gCurrentStageId == 9) {
+    } else if (gCurrentStageId == STAGE_ID_CLOTH_STRIPS) {
         if (fighter->position.vy >= 3000) {
             fighter->pitFallTimer = 1;
         }
-    } else if (gCurrentStageId == 10) {
+    } else if (gCurrentStageId == STAGE_ID_OBJECT_ZONES) {
         if (fighter->position.vy >= -2000) {
             fighter->pitFallTimer = 1;
         }

@@ -126,6 +126,7 @@ void LoadArenaGroup(int group, int resourceId)
     int i;
     int byteSize;
     unsigned int *cursor;
+    char *endMarker;
     int loadStatus;
 
     DrawSync(0);
@@ -195,14 +196,15 @@ void LoadArenaGroup(int group, int resourceId)
     }
     gArenaSlotSizes[allocSlot] = (char *)cursor - (char *)gArenaSlotBases[allocSlot];
     gArenaUsedBytes = GetArenaUsedBytes();
-    ((char *)cursor)[0] = 'M';
-    ((char *)cursor)[1] = 'd';
-    ((char *)cursor)[2] = 'l';
-    ((char *)cursor)[3] = 'T';
-    ((char *)cursor)[4] = 'a';
-    ((char *)cursor)[5] = 'b';
-    ((char *)cursor)[6] = 'l';
-    ((char *)cursor)[7] = 'e';
+    endMarker = (char *)cursor;
+    endMarker[0] = 'M';
+    endMarker[1] = 'd';
+    endMarker[2] = 'l';
+    endMarker[3] = 'T';
+    endMarker[4] = 'a';
+    endMarker[5] = 'b';
+    endMarker[6] = 'l';
+    endMarker[7] = 'e';
     if (gAuxRegion.effectTextures.words[MODEL_ARENA_CANARY_INDEX] != MODEL_ARENA_CANARY) {
         TriggerDebugTrap();
     }
@@ -288,7 +290,8 @@ unsigned int *LoadWeaponArchive(unsigned int *base, int side, int weaponId, int 
     int fileId;
     int characterId;
     int kind;
-    unsigned int *modelTable;
+    const WeaponArchiveHeader *header;
+    int *modelTable;
     unsigned int *timGroup;
     unsigned int *archiveEnd;
 
@@ -315,9 +318,10 @@ unsigned int *LoadWeaponArchive(unsigned int *base, int side, int weaponId, int 
         break;
     }
     LoadWeaponFile(fileId, base);
-    modelTable = base + ((WeaponArchiveHeader *)base)->modelOffset / 4;
-    timGroup = base + ((WeaponArchiveHeader *)base)->timOffset / 4;
-    archiveEnd = base + ((WeaponArchiveHeader *)base)->endOffset / 4;
+    header = (const WeaponArchiveHeader *)base;
+    modelTable = (int *)(base + header->modelOffset / 4);
+    timGroup = base + header->timOffset / 4;
+    archiveEnd = base + header->endOffset / 4;
     switch (kind) {
     case WEAPON_ARCHIVE_STANDARD:
         base = CompactArchiveSubset(modelTable, 3, weaponId,
@@ -384,13 +388,17 @@ unsigned int *LoadWeaponArchive(unsigned int *base, int side, int weaponId, int 
     return base;
 }
 
-/*
- * Stage archive offset table (DATA2\S00..S25.DAT):
- *   base[0]: sectionCount, base[1]: stage models, base[2]: floor collision,
- *   base[3]: camera walls, base[4]: prop markers, base[5]: optional stage-extra models,
- *   base[sectionCount - 1]: scene layout (freed after ParseStageSceneLayout),
- *   base[sectionCount]: TIM texture group (freed after VRAM upload), base[sectionCount + 1]: end.
- */
+/* DATA2\S00..S25.DAT: directory words before the two temporary sections
+ * (scene layout and TIM group) and the final archive size. */
+enum StageDirectoryWord {
+    STAGE_SECTION_COUNT,
+    STAGE_MODELS,
+    STAGE_FLOOR,
+    STAGE_CAMERA_WALLS,
+    STAGE_PROP_MARKERS,
+    STAGE_EXTRA_MODELS /* optional */
+};
+
 unsigned int *LoadStageArchive(unsigned int *base, int stageId, int modelSlot)
 {
     unsigned int *modelTable;
@@ -405,31 +413,31 @@ unsigned int *LoadStageArchive(unsigned int *base, int stageId, int modelSlot)
     gLoadedStageId = stageId;
     LoadStageFile(stageId, base);
 
-    modelTable = base + (base[1] >> 2);
-    floorCollision = (short *)(base + (base[2] >> 2));
-    cameraWalls = base + (base[3] >> 2);
-    propMarkers = base + (base[4] >> 2);
-    sectionCount = base[0];
+    modelTable = base + (base[STAGE_MODELS] >> 2);
+    floorCollision = (short *)(base + (base[STAGE_FLOOR] >> 2));
+    cameraWalls = base + (base[STAGE_CAMERA_WALLS] >> 2);
+    propMarkers = base + (base[STAGE_PROP_MARKERS] >> 2);
+    sectionCount = base[STAGE_SECTION_COUNT];
     sceneLayout = base + (base[sectionCount - 1] >> 2);
     timGroup = base + (base[sectionCount] >> 2);
     archiveEnd = base + (base[sectionCount + 1] >> 2);
 
     switch (stageId) {
-    case 3:
+    case STAGE_ID_CUTTABLE_PROPS:
     case STAGE_ID_BAMBOO_THICKET:
         RegisterModelTable(modelTable, modelSlot);
         LoadTimGroup((unsigned short *)timGroup, 0);
         ParseStageSceneLayout((u_short *)sceneLayout, modelSlot);
         SetFloorCollisionData(floorCollision);
-        InitCuttableProps(base + (base[5] >> 2), modelSlot + 1, propMarkers);
+        InitCuttableProps(base + (base[STAGE_EXTRA_MODELS] >> 2), modelSlot + 1, propMarkers);
         break;
-    case 9:
-    case 11:
+    case STAGE_ID_CLOTH_STRIPS:
+    case STAGE_ID_PULSING_RED_LIGHT:
         RegisterModelTable(modelTable, modelSlot);
         LoadTimGroup((unsigned short *)timGroup, 0);
         ParseStageSceneLayout((u_short *)sceneLayout, modelSlot);
         SetFloorCollisionData(floorCollision);
-        RegisterModelTable(base + (base[5] >> 2), modelSlot + 1);
+        RegisterModelTable(base + (base[STAGE_EXTRA_MODELS] >> 2), modelSlot + 1);
         break;
     /* both arms are the same in the original */
     case STAGE_ID_EXECUTIONERS_COVE:
@@ -438,10 +446,10 @@ unsigned int *LoadStageArchive(unsigned int *base, int stageId, int modelSlot)
         LoadTimGroup((unsigned short *)timGroup, 0);
         ParseStageSceneLayout((u_short *)sceneLayout, modelSlot);
         SetFloorCollisionData(floorCollision);
-        RegisterModelTable(base + (base[5] >> 2), modelSlot + 1);
+        RegisterModelTable(base + (base[STAGE_EXTRA_MODELS] >> 2), modelSlot + 1);
         break;
     case STAGE_ID_DOZAEMON_MOAT:
-        RegisterModelTable(base + (base[5] >> 2), modelSlot + 1);
+        RegisterModelTable(base + (base[STAGE_EXTRA_MODELS] >> 2), modelSlot + 1);
         InitMoatBillboards(modelSlot + 1);
     default:
         RegisterModelTable(modelTable, modelSlot);
@@ -601,14 +609,15 @@ void *GetModelArenaBase(void)
     return gModelArena;
 }
 
-void *GetStageCameraWalls(void)
+/* The arena relocates both sections in words; only the wall list has a count prefix. */
+struct StageCameraWallList *GetStageCameraWalls(void)
 {
-    return gLoadedStageCameraWalls;
+    return (struct StageCameraWallList *)gLoadedStageCameraWalls;
 }
 
-void *GetStagePropMarkers(void)
+struct StagePropMarker *GetStagePropMarkers(void)
 {
-    return gLoadedStagePropMarkers;
+    return (struct StagePropMarker *)gLoadedStagePropMarkers;
 }
 
 int GetFighterInjuryOverlayMask(int side)

@@ -24,8 +24,6 @@
 #include "model_table.h"
 #include "scene.h"
 
-typedef struct SceneNode SceneNode;
-
 #define MOAT_BILLBOARD_NODE_COUNT     4
 #define MOAT_SPECIAL_LIGHT_DEPTH      1500
 #define MOAT_BILLBOARD_Y              2000
@@ -124,12 +122,12 @@ void ConfigureSemiTransQuadPrims(int meshIndex, int modelSlot, CVECTOR *color)
                 while (count--) {
                     switch (type & 1) {
                     case 1:
-                        ((POLY_F4 *)MESH_CURSOR)->r0 = color->r;
-                        ((POLY_F4 *)MESH_CURSOR)->g0 = color->g;
-                        ((POLY_F4 *)MESH_CURSOR)->b0 = color->b;
-                        (((POLY_F4 *)MESH_CURSOR) + 1)->r0 = color->r;
-                        (((POLY_F4 *)MESH_CURSOR) + 1)->g0 = color->g;
-                        (((POLY_F4 *)MESH_CURSOR) + 1)->b0 = color->b;
+                        MESH_STREAM_SCRATCH->flatQuads[0].r0 = color->r;
+                        MESH_STREAM_SCRATCH->flatQuads[0].g0 = color->g;
+                        MESH_STREAM_SCRATCH->flatQuads[0].b0 = color->b;
+                        MESH_STREAM_SCRATCH->flatQuads[1].r0 = color->r;
+                        MESH_STREAM_SCRATCH->flatQuads[1].g0 = color->g;
+                        MESH_STREAM_SCRATCH->flatQuads[1].b0 = color->b;
                         if ((meshIndex & 1) == 0) {
                             tpage = MOAT_BILLBOARD_TPAGE_ADD;
                             SEMI_TRANS_QUAD_TAIL(type)->otzBias = MOAT_BILLBOARD_BACK_OTZ_BIAS;

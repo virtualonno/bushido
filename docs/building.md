@@ -31,8 +31,9 @@ retail executable. `config/bushidoblade/assets.tsv` gives each build's include f
 
 ## What `build.sh` does
 
-`sh build.sh` builds all three executables from this tree, the reader's PsyQ kits and the reader's retail
-executables, stopping at the first input or output whose SHA-256 does not match the tables:
+Run `sh build.sh` from the repository root with [your own PsyQ kits, runners and retail
+executables](../README.md#verifying-with-buildsh). The script builds all three regions locally,
+stopping at the first input or output whose SHA-256 does not match the tables:
 
 1. **Check the tools and headers.** Every tool in `config/bushidoblade/tools.tsv` is checked by file name and
    SHA-256, and every Runtime Library 3.6 header by `config/bushidoblade/headers.sha256`.
@@ -285,7 +286,9 @@ picture, and states those by hash:
 With exactly these tools and inputs, the source was built into the three executables, and each has its retail
 executable's SHA-256 (listed in the [README](../README.md)). Four of the tools are DOS programs (ASPSX 2.21,
 PSYLINK 2.27, CC1PSX 2.6.0 and ASPSX 2.34), the others Win32 programs; how to run them is the reader's choice.
-The repository's own workflow (`.github/workflows/verify.yml`) triggers on pushes and runs `build.sh` on Linux
-when build inputs are configured (running the Win32 tools with `wibo` and the DOS tools with `daze`, each
-checked by SHA-256); when build inputs are absent it publishes the committed reports without CI compilation
-(and skips build and upload on unconfigured forks).
+
+## Report publication
+
+`.github/workflows/verify.yml` publishes the three committed JSON reports in `config/bushidoblade/reports/`
+on pushes to `master` without compiling in CI and skips cleanly on forks. Local byte-for-byte verification runs
+through `sh build.sh` as described above.

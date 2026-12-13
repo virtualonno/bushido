@@ -44,6 +44,14 @@ typedef struct SoundLoadRequest {
     unsigned char secondId;  /* +0x0B: P2 weaponId (mode 0) or fighterId (modes 2, 3) */
 } SoundLoadRequest;
 
+/* bank: the VAB bank in bits 0..5; 0x80 selects program 1 and 0x40 program 2. */
+typedef struct SoundMapEntry {
+    unsigned char bank;
+    unsigned char tone;
+} SoundMapEntry;
+
+extern SoundMapEntry gSlashSoundMap[108];
+
 void QueueSoundEffect(int sound, int right, int left);
 void SetSoundVoiceVolume(int right, int left, short voice);
 void QueueSoundOnVoice(int sound, int right, int left, int slot);

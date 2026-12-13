@@ -35,11 +35,11 @@
         "matched_code_percent": 100.0,
         "matched_data": 0,
         "matched_data_percent": 100.0,
-        "matched_functions": 80,
+        "matched_functions": 81,
         "matched_functions_percent": 100.0,
         "total_code": 35264,
         "total_data": 0,
-        "total_functions": 80,
+        "total_functions": 81,
         "total_units": 5
       },
       "name": "Assembly"
@@ -78,11 +78,11 @@
     "matched_code_percent": 100.0,
     "matched_data": 174252,
     "matched_data_percent": 100.0,
-    "matched_functions": 1486,
+    "matched_functions": 1487,
     "matched_functions_percent": 100.0,
     "total_code": 426792,
     "total_data": 174252,
-    "total_functions": 1486,
+    "total_functions": 1487,
     "total_units": 288
   },
   "units": [
@@ -3617,11 +3617,16 @@
         {
           "fuzzy_match_percent": 100.0,
           "name": "NormalizeGteIrVector",
-          "size": 320
+          "size": 200
         },
         {
           "fuzzy_match_percent": 100.0,
-          "name": "NormalizeGteIrVector (held in its extent, SLPM:80031200)",
+          "name": "IntegerSqrt",
+          "size": 120
+        },
+        {
+          "fuzzy_match_percent": 100.0,
+          "name": "IntegerSqrt (held in its extent, SLPM:80031200)",
           "size": 8
         },
         {
@@ -3731,11 +3736,11 @@
         "matched_code_percent": 100.0,
         "matched_data": 0,
         "matched_data_percent": 100.0,
-        "matched_functions": 73,
+        "matched_functions": 74,
         "matched_functions_percent": 100.0,
         "total_code": 32376,
         "total_data": 0,
-        "total_functions": 73,
+        "total_functions": 74,
         "total_units": 1
       },
       "metadata": {

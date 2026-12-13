@@ -413,7 +413,8 @@ int ProcessAnimFrameEvents(int player, MotionPlacement *placement, int frame, VE
                         footPos->z = gFighters[player].leftFootPos.z;
                         SpawnFighterFootprint(player, footprintIndex, &footPos->x);
                         if (hasFootstepSplash != 0) {
-                            SpawnEffect(gCurrentStageId == 4 ? EFFECT_SNOW_FOOTSTEP_PUFF : EFFECT_WATER_FOOTSTEP_SPLASH,
+                            SpawnEffect(gCurrentStageId == STAGE_ID_TWIN_GLOWS ? EFFECT_SNOW_FOOTSTEP_PUFF
+                                                                              : EFFECT_WATER_FOOTSTEP_SPLASH,
                                         footPos->x, footPos->y, footPos->z);
                         }
                     }
@@ -424,7 +425,8 @@ int ProcessAnimFrameEvents(int player, MotionPlacement *placement, int frame, VE
                         footPos->z = gFighters[player].rightFootPos.z;
                         SpawnFighterFootprint(player, footprintIndex, &footPos->x);
                         if (hasFootstepSplash != 0) {
-                            SpawnEffect(gCurrentStageId == 4 ? EFFECT_SNOW_FOOTSTEP_PUFF : EFFECT_WATER_FOOTSTEP_SPLASH,
+                            SpawnEffect(gCurrentStageId == STAGE_ID_TWIN_GLOWS ? EFFECT_SNOW_FOOTSTEP_PUFF
+                                                                              : EFFECT_WATER_FOOTSTEP_SPLASH,
                                         footPos->x, footPos->y, footPos->z);
                         }
                     }
@@ -432,7 +434,7 @@ int ProcessAnimFrameEvents(int player, MotionPlacement *placement, int frame, VE
                     if (gFighters[player].tractionWeight >= HEAVY_GEAR_WEIGHT_THRESHOLD)
                         soundId = SOUND_HEAVY_GEAR_ALT;
                 } else if (soundId == ANIM_EVENT_GROUND_IMPACT) {
-                    if (gCurrentStageId == 4 && surfaceIndex == 1)
+                    if (gCurrentStageId == STAGE_ID_TWIN_GLOWS && surfaceIndex == 1)
                         soundId = SOUND_SNOW_GROUND_IMPACT;
                     else
                         soundId = gSurfaceGroundSound[surfaceSoundKind];

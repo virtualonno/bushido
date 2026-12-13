@@ -28,8 +28,6 @@
 #include "subweapon_node.h"
 #include "globals.h"
 
-typedef struct SceneNode SceneNode;
-
 #define SLASH_ENEMY_CHAR_FIRST          19   /* Slash enemy character IDs 19..22 */
 #define SLASH_ENEMY_CHAR_COUNT          4
 #define CLUT_4BIT_COLOR_COUNT           16

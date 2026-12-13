@@ -144,9 +144,6 @@ int PrepareMoviePlayback(int movieId, u_char *workspace)
     return 1;
 }
 
-/* libcd's, which no kit header declares. */
-extern u_long StCdIntrFlag;
-
 #ifndef VERSION_JP
 int StartMoviePlayback(void)
 {

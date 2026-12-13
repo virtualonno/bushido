@@ -21,6 +21,7 @@
 #include "globals.h"
 #include "combat_state.h"
 #include "match_setup.h"
+#include "stage_id.h"
 
 void SetAiState(Fighter *fighter, int state, int delay)
 {
@@ -374,7 +375,7 @@ static void UpdateAiPriorityOverrides(Fighter *fighter)
         fighter->aiScratch.bladeLock.holdFrames = 0;
     }
 
-    if (gCurrentStageId == 4 && gStage4LowerLevelActive == 0 &&
+    if (gCurrentStageId == STAGE_ID_TWIN_GLOWS && gStage4LowerLevelActive == 0 &&
         fighter->position.vy > FLOOR_BAND_HEIGHT * 2 &&
         fighter->opponent->position.vy <= FLOOR_BAND_HEIGHT * 2) {
         short state = fighter->aiState;
@@ -384,7 +385,8 @@ static void UpdateAiPriorityOverrides(Fighter *fighter)
         }
     }
 
-    if (gCurrentStageId != 10 && gCurrentStageId != 4 && gCurrentStageId != 9) {
+    if (gCurrentStageId != STAGE_ID_OBJECT_ZONES && gCurrentStageId != STAGE_ID_TWIN_GLOWS &&
+        gCurrentStageId != STAGE_ID_CLOTH_STRIPS) {
         return;
     }
     if (ProbeAiTerrain(fighter, 3000, 0) != AI_TERRAIN_DROP_OFF ||

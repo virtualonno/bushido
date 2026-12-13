@@ -150,7 +150,8 @@ void LinkFinalFogClutDirect(void)
         (u_long)&gMainFogMoves[gFrameCounter & 1][gMainFogStepCount - 1] & 0x00ffffff;
 }
 
-void BuildFogClutTable(void)
+/* The caller passes the stage id; the table uses the current fog settings. */
+void BuildFogClutTable(int stageId)
 {
     unsigned short sourceClut[FOG_MAIN_CLUT_WIDTH];
     unsigned short blendedClut[FOG_MAIN_CLUT_WIDTH];

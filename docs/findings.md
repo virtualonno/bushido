@@ -287,7 +287,7 @@ Proof: `src/story_slideshow.c` (`UpdateStoryPrologue`, `gBadEndingSlideRects`, `
 
 ### The prologue's picture grid starts from an uninitialized row offset
 
-`BuildTiledPolyFt4Grid` cuts a picture into rows of `64 - (pageY & 63)` lines, where `pageY` is the previous row's offset inside its texture page. On the first row it reads `pageY` before any assignment initializes it, so the first row's height depends on an uninitialized stack local; every row is clamped to the remaining height, so the picture stays covered while the horizontal cut positions vary.
+`BuildTiledPolyFt4Grid` cuts a picture into rows of `64 - pageY % 64` lines, where `pageY` is the previous row's offset inside its texture page. On the first row it reads `pageY` before any assignment initializes it, so the first row's height depends on an uninitialized stack local; every row is clamped to the remaining height, so the picture stays covered while the horizontal cut positions vary.
 
 Proof: `src/story_slideshow.c` (`BuildTiledPolyFt4Grid`).
 

@@ -105,7 +105,7 @@ void LoadCombatStage(int stageId)
     StagePropMarker *propMarkers;
 
     /* On a Continue, stages 3 and 14 (cuttable props) are loaded afresh. */
-    if (gIsContinueRestart != 0 && (stageId == 3 || stageId == STAGE_ID_BAMBOO_THICKET)) {
+    if (gIsContinueRestart != 0 && (stageId == STAGE_ID_CUTTABLE_PROPS || stageId == STAGE_ID_BAMBOO_THICKET)) {
         InvalidateStageArenaSlot();
         StopAndWaitCdIdle();
     }
@@ -176,7 +176,7 @@ void UpdateStageEvents(void)
         LoadFighterAltTextures(0);
         gFighterAltTextureLoaded[0] = ALT_TEXTURE_LOADED;
     }
-    if (gCurrentStageId == 4) {
+    if (gCurrentStageId == STAGE_ID_TWIN_GLOWS) {
         if (gStage4LowerLevelActive == 0 &&
             gFighters[0].groundY >= 3 * FLOOR_BAND_HEIGHT &&
             gFighters[1].groundY >= 3 * FLOOR_BAND_HEIGHT) {
@@ -195,7 +195,7 @@ void UpdateStageEvents(void)
             }
         }
     }
-    if (gCurrentStageId == 10 && gStage10LowerLevelActive == 0 &&
+    if (gCurrentStageId == STAGE_ID_OBJECT_ZONES && gStage10LowerLevelActive == 0 &&
         gFighters[0].groundY >= FLOOR_BAND_HEIGHT &&
         gFighters[1].groundY >= FLOOR_BAND_HEIGHT) {
         gStage10LowerLevelActive = 1;

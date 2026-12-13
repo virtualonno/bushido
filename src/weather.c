@@ -9,6 +9,7 @@
 #include "weather.h"
 #include "cloth.h"
 #include "gpu_code.h"
+#include "packed_gpu.h"
 #include "display_buffer.h"
 #include "main.h"
 #include "rot_matrix.h"
@@ -210,8 +211,8 @@ int UpdateAndDrawSnow(WeatherScratch *scratch)
             gte_ldv0(&scratch->particle);
             gte_rtps();
             gte_stsxy(&scratch->screenPos[0]);
-            screenX = scratch->screenPos[0].vx;
-            screenY = scratch->screenPos[0].vy;
+            screenX = scratch->screenPos[0].xy.vx;
+            screenY = scratch->screenPos[0].xy.vy;
             if ((u_int)(screenX + 8) < DISPLAY_WIDTH + 16 && (u_int)(screenY + 4) < DISPLAY_HEIGHT + 8) {
                 gte_stszotz(&scratch->depth);
                 sizeIndex = 31 - (scratch->depth >> 8);
@@ -247,8 +248,8 @@ int UpdateAndDrawSnow(WeatherScratch *scratch)
                 gte_rtpt();
                 gte_stsxy3(&scratch->screenPos[0], &scratch->screenPos[1], &scratch->screenPos[2]);
                 for (wrapIndex = 0; wrapIndex < 3; wrapIndex++) {
-                    screenX = scratch->screenPos[wrapIndex].vx;
-                    screenY = scratch->screenPos[wrapIndex].vy;
+                    screenX = scratch->screenPos[wrapIndex].xy.vx;
+                    screenY = scratch->screenPos[wrapIndex].xy.vy;
                     if ((u_int)(screenX + 8) < DISPLAY_WIDTH + 16 && (u_int)(screenY + 4) < DISPLAY_HEIGHT + 8) {
                         gte_stsz3(&scratch->screenZ[0], &scratch->screenZ[1], &scratch->screenZ[2]);
                         screenZ = scratch->screenZ[wrapIndex];
@@ -327,8 +328,8 @@ int UpdateAndDrawRain(WeatherScratch *scratch)
     u_long splashColorCode;
     WeatherWork *work;
     WeatherParticle *particle;
-    LINE_G2 *line;
-    POLY_FT4 *splashPoly;
+    PackedLineG2 *line;
+    PackedFT4 *splashPoly;
     int drawnCount;
     u_char splashState;
     u_int swapped;
@@ -447,7 +448,7 @@ int UpdateAndDrawRain(WeatherScratch *scratch)
         splashState = work->splashState[i];
         if (splashState != RAIN_STATE_FALLING) {
             if (splashState < RAIN_STATE_INACTIVE) {
-                splashPoly = (POLY_FT4 *)line;
+                splashPoly = (PackedFT4 *)line;
 
                 scratch->particle.x = particle->x;
                 scratch->particle.y = particle->y;
@@ -457,14 +458,14 @@ int UpdateAndDrawRain(WeatherScratch *scratch)
                 scratch->verts[0].z = scratch->particle.z - 100;
                 gte_ldv0(&scratch->verts[0]);
                 gte_rtps();
-                SetPolyFT4(splashPoly);
-                *(u_long *)&splashPoly->r0 = splashColorCode;
+                SetPolyFT4(&splashPoly->poly);
+                splashPoly->words.colorCode = splashColorCode;
                 gte_stsxy(&scratch->screenPos[0]);
-                screenX = scratch->screenPos[0].vx;
-                screenY = scratch->screenPos[0].vy;
+                screenX = scratch->screenPos[0].xy.vx;
+                screenY = scratch->screenPos[0].xy.vy;
                 if ((u_int)(screenX + 32) < DISPLAY_WIDTH + 64 && screenY < DISPLAY_HEIGHT + 32) {
                     gte_stszotz(&scratch->depth);
-                    *(u_long *)&splashPoly->x0 = *(u_long *)&scratch->screenPos[0];
+                    splashPoly->words.xy0 = scratch->screenPos[0].packed;
                     scratch->verts[1].x = scratch->particle.x + 100;
                     scratch->verts[1].y = scratch->particle.y;
                     scratch->verts[1].z = scratch->particle.z - 100;
@@ -476,22 +477,22 @@ int UpdateAndDrawRain(WeatherScratch *scratch)
                     scratch->verts[3].z = scratch->particle.z + 100;
                     gte_ldv3(&scratch->verts[1], &scratch->verts[2], &scratch->verts[3]);
                     gte_rtpt();
-                    splashPoly->tpage = work->settings.tpage;
-                    splashPoly->clut = work->settings.clut;
-                    splashPoly->u0 = work->settings.u;
-                    splashUv = splashPoly->u0 | (work->settings.v + ((work->splashState[i] - 1) << 4)) << 8;
-                    gte_stsxy3(&splashPoly->x1, &splashPoly->x2, &splashPoly->x3);
-                    *(u_short *)&splashPoly->u0 = splashUv;
-                    *(u_short *)&splashPoly->u1 = splashUv + 0xf;
-                    *(u_short *)&splashPoly->u2 = splashUv + 0xf00;
-                    *(u_short *)&splashPoly->u3 = splashUv + 0xf0f;
+                    splashPoly->poly.tpage = work->settings.tpage;
+                    splashPoly->poly.clut = work->settings.clut;
+                    splashPoly->poly.u0 = work->settings.u;
+                    splashUv = splashPoly->poly.u0 | (work->settings.v + ((work->splashState[i] - 1) << 4)) << 8;
+                    gte_stsxy3(&splashPoly->words.xy1, &splashPoly->words.xy2, &splashPoly->words.xy3);
+                    splashPoly->texture.uv0 = splashUv;
+                    splashPoly->texture.uv1 = splashUv + 0xf;
+                    splashPoly->words.uv2 = splashUv + 0xf00;
+                    splashPoly->words.uv3 = splashUv + 0xf0f;
                     otShift = scratch->depth >> 12;
                     scratch->depth = (u_int)((scratch->depth >> 1) & 0x7ff | 0xfffff000) >> otShift & 0xfff;
                     if (scratch->depth < OTZ_BUCKET_COUNT) {
                         AddPrim(gCurrentOt + scratch->depth, splashPoly++);
                         drawnCount++;
                     }
-                    line = (LINE_G2 *)splashPoly;
+                    line = (PackedLineG2 *)splashPoly;
                 }
             }
         } else {
@@ -500,12 +501,12 @@ int UpdateAndDrawRain(WeatherScratch *scratch)
             particle->z = scratch->particle.z;
             gte_ldv0(&scratch->particle);
             gte_rtps();
-            SetLineG2(line);
-            *(u_long *)&line->r0 = lineRgb0;
-            *(u_long *)&line->r1 = lineRgb1;
+            SetLineG2(&line->line);
+            line->words.colorCode = lineRgb0;
+            line->words.endColor = lineRgb1;
             gte_stsxy(&scratch->screenPos[0]);
-            screenX = scratch->screenPos[0].vx;
-            screenY = scratch->screenPos[0].vy;
+            screenX = scratch->screenPos[0].xy.vx;
+            screenY = scratch->screenPos[0].xy.vy;
             if ((u_int)(screenX + 64) < DISPLAY_WIDTH + 128 && screenY < DISPLAY_HEIGHT + 16) {
                 gte_stszotz(&scratch->depth);
                 scratch->verts[0].y = scratch->particle.y + 720;
@@ -522,9 +523,9 @@ int UpdateAndDrawRain(WeatherScratch *scratch)
                 }
                 gte_ldv0(&scratch->verts[0]);
                 gte_rtps();
-                *(u_long *)&line->x0 = *(u_long *)&scratch->screenPos[0];
+                line->words.xy0 = scratch->screenPos[0].packed;
                 particle->offscreen = 0;
-                gte_stsxy(&line->x1);
+                gte_stsxy(&line->words.xy1);
                 otShift = scratch->depth >> 12;
                 scratch->depth = (u_int)((scratch->depth >> 1) & 0x7ff | 0xfffff000) >> otShift & 0xfff;
                 if (scratch->depth < OTZ_BUCKET_COUNT) {

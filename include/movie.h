@@ -77,6 +77,9 @@ typedef struct MovieStream {
     short height;
 } MovieStream;
 
+/* libcd's, which no kit header declares. */
+extern u_long StCdIntrFlag;
+
 int PrepareMoviePlayback(int movieId, u_char *workspace);
 int StartMoviePlayback(void);
 #ifdef VERSION_JP

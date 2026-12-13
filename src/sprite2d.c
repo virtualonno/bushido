@@ -1,8 +1,5 @@
-/*
- * Textured rectangle lists: streams of groups sharing one 16-byte GlyphTexture, followed by a
- * 32-bit rectangle count (TEXTURED_RECT_LAST_GROUP in bit 31 marks the final group) and `count`
- * short[4] (x, y, width, height) rectangles, emitted as POLY_FT4 primitives.
- */
+/* Textured rectangle lists: groups sharing one 16-byte GlyphTexture, followed by a
+ * 32-bit count (bit 31 marks the last group) and count (x, y, width, height) rectangles. */
 #include <sys/types.h>
 #include <libgte.h>
 #include <libgpu.h>
@@ -10,23 +7,39 @@
 #include "globals.h"
 #include "main.h"
 #include "packet_build.h"
+#include "packed_gpu.h"
 #include "sprite2d.h"
+
+/* The four words of GlyphTexture, in packet copy order. */
+typedef struct GlyphWords {
+    u_long colorCode, uvClut, uvTpage;
+    int uv23;
+} GlyphWords;
+
+#define SET_GLYPH_TEXTURE(packet, texture) {                \
+    setlen(packet, 9);                                      \
+    (packet)->words.colorCode = (texture)->colorCode;       \
+    (packet)->words.uvClut = (texture)->uvClut;             \
+    (packet)->words.uvTpage = (texture)->uvTpage;           \
+    (packet)->words.uv2 = (texture)->uv23;                  \
+    (packet)->words.uv3 = (texture)->uv23 >> 16;            \
+}
 
 #ifdef VERSION_JP
 /* DrawTexturedRectList at the list's own coordinates, linked at the head of the ordering table.
  * Nothing calls it. */
 static void DrawTexturedRectListAtOrigin(short *list)
 {
-    POLY_FT4 *next = gPacketCursor;
-    POLY_FT4 *packet;
-    GlyphTexture *texture;
+    PackedFT4 *next = gPacketCursor;
+    PackedFT4 *packet;
+    GlyphWords *texture;
     int lastGroup = 0;
     int count;
     int rectX, rectY, width, height;
     unsigned int left, right, top, bottom;
 
     do {
-        texture = (GlyphTexture *)list;
+        texture = (GlyphWords *)list;
         list += sizeof(*texture) / sizeof(*list);
         count = *(int *)list;
         list += sizeof(count) / sizeof(*list);
@@ -37,12 +50,7 @@ static void DrawTexturedRectListAtOrigin(short *list)
 
         while (--count != -1) {
             packet = next;
-            setlen(packet, 9);
-            *(u_long *)&packet->r0 = *(u_long *)&texture->r;
-            *(u_long *)&packet->u0 = *(u_long *)&texture->u0;
-            *(u_long *)&packet->u1 = *(u_long *)&texture->u1;
-            *(short *)&packet->u2 = *(int *)&texture->u2;
-            *(short *)&packet->u3 = *(int *)&texture->u2 >> 16;
+            SET_GLYPH_TEXTURE(packet, texture);
 
             rectX = *list++;
             rectY = *list++;
@@ -50,15 +58,14 @@ static void DrawTexturedRectListAtOrigin(short *list)
             height = *list;
             list++;
 
-            /* POLY_FT4 words 2, 4, 6, 8 hold packed (x0,y0) .. (x3,y3). */
             left = rectX & 0xffff;
             top = (unsigned int)rectY << 16;
-            ((u_long *)packet)[2] = left | top;
+            packet->words.xy0 = left | top;
             right = (rectX + width) & 0xffff;
-            ((u_long *)packet)[4] = right | top;
+            packet->words.xy1 = right | top;
             bottom = (unsigned int)(rectY + height) << 16;
-            ((u_long *)packet)[6] = left | bottom;
-            ((u_long *)packet)[8] = right | bottom;
+            packet->words.xy2 = left | bottom;
+            packet->words.xy3 = right | bottom;
 
             AddPrim(gCurrentOt, packet);
             ++next;
@@ -70,16 +77,16 @@ static void DrawTexturedRectListAtOrigin(short *list)
 
 void DrawTexturedRectList(void *list, int xOffset, int yOffset, int layer)
 {
-    POLY_FT4 *next = gPacketCursor;
-    POLY_FT4 *packet;
-    GlyphTexture *texture;
+    PackedFT4 *next = gPacketCursor;
+    PackedFT4 *packet;
+    GlyphWords *texture;
     int lastGroup = 0;
     int count;
     int rectX, rectY, width, height;
     unsigned int left, right, top, bottom;
 
     do {
-        texture = (GlyphTexture *)list;
+        texture = list;
         list = texture + 1;
         count = *(int *)list;
         list = (int *)list + 1;
@@ -90,12 +97,7 @@ void DrawTexturedRectList(void *list, int xOffset, int yOffset, int layer)
 
         while (--count != -1) {
             packet = next;
-            setlen(packet, 9);
-            *(u_long *)&packet->r0 = *(u_long *)&texture->r;
-            *(u_long *)&packet->u0 = *(u_long *)&texture->u0;
-            *(u_long *)&packet->u1 = *(u_long *)&texture->u1;
-            *(short *)&packet->u2 = *(int *)&texture->u2;
-            *(short *)&packet->u3 = *(int *)&texture->u2 >> 16;
+            SET_GLYPH_TEXTURE(packet, texture);
 
             rectX = *(short *)list;
             list = (short *)list + 1;
@@ -108,15 +110,14 @@ void DrawTexturedRectList(void *list, int xOffset, int yOffset, int layer)
             rectX += xOffset;
             rectY += yOffset;
 
-            /* POLY_FT4 words 2, 4, 6, 8 hold packed (x0,y0) .. (x3,y3). */
             left = rectX & 0xffff;
             top = (unsigned int)rectY << 16;
-            ((u_long *)packet)[2] = left | top;
+            packet->words.xy0 = left | top;
             right = (rectX + width) & 0xffff;
-            ((u_long *)packet)[4] = right | top;
+            packet->words.xy1 = right | top;
             bottom = (unsigned int)(rectY + height) << 16;
-            ((u_long *)packet)[6] = left | bottom;
-            ((u_long *)packet)[8] = right | bottom;
+            packet->words.xy2 = left | bottom;
+            packet->words.xy3 = right | bottom;
 
             ++next;
             AddPrim(gCurrentOt + layer, packet);
@@ -125,12 +126,12 @@ void DrawTexturedRectList(void *list, int xOffset, int yOffset, int layer)
     gPacketCursor = next;
 }
 
-static POLY_FT4 gImmediateRectPackets[8]; /* drawn at once with DrawPrim, so reused each list */
+static PackedFT4 gImmediateRectPackets[8]; /* drawn at once with DrawPrim, so reused each list */
 
 void DrawTexturedRectListImmediate(void *list, int xOffset, int yOffset)
 {
-    POLY_FT4 *packet;
-    GlyphTexture *texture;
+    PackedFT4 *packet;
+    GlyphWords *texture;
     int lastGroup;
     int count;
     int rectX, rectY, width, height;
@@ -140,7 +141,7 @@ void DrawTexturedRectListImmediate(void *list, int xOffset, int yOffset)
     packet = gImmediateRectPackets;
     lastGroup = 0;
     do {
-        texture = (GlyphTexture *)list;
+        texture = list;
         list = texture + 1;
         count = *(int *)list;
         list = (int *)list + 1;
@@ -150,12 +151,7 @@ void DrawTexturedRectListImmediate(void *list, int xOffset, int yOffset)
         }
 
         while (--count != -1) {
-            setlen(packet, 9);
-            *(u_long *)&packet->r0 = *(u_long *)&texture->r;
-            *(u_long *)&packet->u0 = *(u_long *)&texture->u0;
-            *(u_long *)&packet->u1 = *(u_long *)&texture->u1;
-            *(short *)&packet->u2 = *(int *)&texture->u2;
-            *(short *)&packet->u3 = *(int *)&texture->u2 >> 16;
+            SET_GLYPH_TEXTURE(packet, texture);
 
             rectX = *(short *)list;
             list = (short *)list + 1;
@@ -172,10 +168,10 @@ void DrawTexturedRectListImmediate(void *list, int xOffset, int yOffset)
             top = (unsigned int)rectY << 16;
             right = (rectX + width) & 0xffff;
             bottom = (unsigned int)(rectY + height) << 16;
-            *(u_long *)&packet->x0 = left | top;
-            *(u_long *)&packet->x1 = right | top;
-            *(u_long *)&packet->x2 = left | bottom;
-            *(u_long *)&packet->x3 = right | bottom;
+            packet->words.xy0 = left | top;
+            packet->words.xy1 = right | top;
+            packet->words.xy2 = left | bottom;
+            packet->words.xy3 = right | bottom;
 
             DrawPrim(packet);
             ++packet;

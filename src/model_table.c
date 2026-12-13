@@ -35,14 +35,14 @@ void ScaleModelMeshVertices(int scaleX, int scaleY, int scaleZ)
     short skip;
 
     do {
-        count = *(*(int **)&MESH_CURSOR)++;
+        count = *MESH_STREAM_SCRATCH->vertexGroupCount++;
         count *= 3;
         while (count--) {
-            *(short *)MESH_CURSOR = (*(short *)MESH_CURSOR * scaleX) >> 12;
+            *MESH_STREAM_SCRATCH->coordinate = (*MESH_STREAM_SCRATCH->coordinate * scaleX) >> 12;
             MESH_CURSOR++;
-            *(short *)MESH_CURSOR = (*(short *)MESH_CURSOR * scaleY) >> 12;
+            *MESH_STREAM_SCRATCH->coordinate = (*MESH_STREAM_SCRATCH->coordinate * scaleY) >> 12;
             MESH_CURSOR++;
-            *(short *)MESH_CURSOR = (*(short *)MESH_CURSOR * scaleZ) >> 12;
+            *MESH_STREAM_SCRATCH->coordinate = (*MESH_STREAM_SCRATCH->coordinate * scaleZ) >> 12;
             MESH_CURSOR += 2;
         }
         while ((count = *MESH_CURSOR++) != 0) {
@@ -89,7 +89,7 @@ void RelocateModelTable(int slot, int delta)
 
 /* CompactArchiveSubset(archive, count, index, ...): rewrites an archive of offset-addressed entries
  * in place to keep only the listed entries, in that order; returns the end of what it kept. */
-void *CompactArchiveSubset(void *archive, ...)
+void *CompactArchiveSubset(int *archive, ...)
 {
     va_list args;
     int remaining;
@@ -101,10 +101,9 @@ void *CompactArchiveSubset(void *archive, ...)
     va_start(args, archive);
     remaining = va_arg(args, int);
     base = (char *)archive;
-    oldCount = *(int *)base;
-    archive = (int *)archive + 1;
-    *(int *)base = remaining;
-    out = (int *)archive;
+    oldCount = *archive;
+    *archive++ = remaining;
+    out = archive;
     dest = base + *out;
 
     while (--remaining != -1) {
@@ -116,8 +115,8 @@ void *CompactArchiveSubset(void *archive, ...)
         if (index >= oldCount)
             TriggerDebugTrap();
 
-        end = ((int *)archive)[index + 1];
-        start = ((int *)archive)[index];
+        end = archive[index + 1];
+        start = archive[index];
         *out++ = dest - base;
         length = end - start;
         CopyWordsFast(base + start, dest, length);
@@ -151,20 +150,20 @@ static void SetMeshTexturedPrimsSemiTrans(int mesh, int slot, int semi)
                 while (count--) {
                     switch ((type >> 3) & 3) {
                     case MESH_TEX_SHAPE_FT3:
-                        SetSemiTrans(&((POLY_FT3 *)MESH_CURSOR)[0], semi);
-                        SetSemiTrans(&((POLY_FT3 *)MESH_CURSOR)[1], semi);
-                        ((POLY_FT3 *)MESH_CURSOR)[0].tpage |= TPAGE_ABR_SUB;
-                        ((POLY_FT3 *)MESH_CURSOR)[1].tpage |= TPAGE_ABR_SUB;
+                        SetSemiTrans(&MESH_STREAM_SCRATCH->texturedTris[0], semi);
+                        SetSemiTrans(&MESH_STREAM_SCRATCH->texturedTris[1], semi);
+                        MESH_STREAM_SCRATCH->texturedTris[0].tpage |= TPAGE_ABR_SUB;
+                        MESH_STREAM_SCRATCH->texturedTris[1].tpage |= TPAGE_ABR_SUB;
                         break;
                     case MESH_TEX_SHAPE_FT4:
-                        SetSemiTrans(&((POLY_FT4 *)MESH_CURSOR)[0], semi);
-                        SetSemiTrans(&((POLY_FT4 *)MESH_CURSOR)[1], semi);
+                        SetSemiTrans(&MESH_STREAM_SCRATCH->texturedQuads[0], semi);
+                        SetSemiTrans(&MESH_STREAM_SCRATCH->texturedQuads[1], semi);
                         if (mesh % 2 == 1) {
-                            ((POLY_FT4 *)MESH_CURSOR)[0].tpage |= TPAGE_ABR_ADD;
-                            ((POLY_FT4 *)MESH_CURSOR)[1].tpage |= TPAGE_ABR_ADD;
+                            MESH_STREAM_SCRATCH->texturedQuads[0].tpage |= TPAGE_ABR_ADD;
+                            MESH_STREAM_SCRATCH->texturedQuads[1].tpage |= TPAGE_ABR_ADD;
                         } else {
-                            ((POLY_FT4 *)MESH_CURSOR)[0].tpage |= TPAGE_ABR_SUB;
-                            ((POLY_FT4 *)MESH_CURSOR)[1].tpage |= TPAGE_ABR_SUB;
+                            MESH_STREAM_SCRATCH->texturedQuads[0].tpage |= TPAGE_ABR_SUB;
+                            MESH_STREAM_SCRATCH->texturedQuads[1].tpage |= TPAGE_ABR_SUB;
                         }
                         break;
                     case MESH_TEX_SHAPE_GT3:
@@ -266,7 +265,12 @@ static void DrawFlatTriangleNode(FlatPrimNode *tri)
             ((POLY_F3 *)gPacketCursor)->tag = 0x04000000;
             ((POLY_F3 *)gPacketCursor)->code = gPolyF3Code;
             SetSemiTrans(gPacketCursor, 1);
-            AddPrim(&RENDER_SCRATCH->orderingTable[CompressDepthToOtz(otz, 0)], ((POLY_F3 *)gPacketCursor)++);
+            {
+                u_long *otEntry = &RENDER_SCRATCH->orderingTable[CompressDepthToOtz(otz, 0)];
+                POLY_F3 *poly = (POLY_F3 *)gPacketCursor;
+                gPacketCursor = (u_char *)(poly + 1);
+                AddPrim(otEntry, poly);
+            }
         }
     }
 }
@@ -293,7 +297,12 @@ static void DrawFlatQuadNode(FlatPrimNode *quad)
             ((POLY_F4 *)gPacketCursor)->tag = 0x05000000;
             ((POLY_F4 *)gPacketCursor)->code = gPolyF4Code;
             SetSemiTrans(gPacketCursor, 1);
-            AddPrim(&RENDER_SCRATCH->orderingTable[CompressDepthToOtz(otz, 0)], ((POLY_F4 *)gPacketCursor)++);
+            {
+                u_long *otEntry = &RENDER_SCRATCH->orderingTable[CompressDepthToOtz(otz, 0)];
+                POLY_F4 *poly = (POLY_F4 *)gPacketCursor;
+                gPacketCursor = (u_char *)(poly + 1);
+                AddPrim(otEntry, poly);
+            }
         }
     }
 }
@@ -312,7 +321,11 @@ static void DrawFlatLineNode(FlatPrimNode *line)
     RotTransPers(&corners[1], (long *)&((LINE_F2 *)gPacketCursor)->x1, &p, &flag);
     *(CVECTOR *)&((LINE_F2 *)gPacketCursor)->r0 = line->color;
     ((LINE_F2 *)gPacketCursor)->code = gLineF2Code;
-    AddPrim(RENDER_SCRATCH->orderingTable, ((LINE_F2 *)gPacketCursor)++);
+    {
+        LINE_F2 *prim = (LINE_F2 *)gPacketCursor;
+        gPacketCursor = (u_char *)(prim + 1);
+        AddPrim(RENDER_SCRATCH->orderingTable, prim);
+    }
 }
 
 static void DrawBillboardQuadNode(struct SceneNode *node)

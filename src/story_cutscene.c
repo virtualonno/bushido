@@ -62,8 +62,6 @@ typedef enum CutsceneElevationBand {
     CUTSCENE_BAND_UPPER = 2  /* both fighters at or above split Y (smaller Y in PS1 Y-down space) */
 } CutsceneElevationBand;
 
-typedef struct SceneNode SceneNode;
-
 /* Offset-table header at the start of DATA7\V00..V08.DAT (one track/face entry per playable character). */
 typedef struct CutsceneArchiveHeader {
     int sectionCount;

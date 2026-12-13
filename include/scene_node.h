@@ -3,6 +3,8 @@
 
 #include "pose_angles.h"
 
+typedef struct SceneNode SceneNode;
+
 /* SceneNode.renderType (+0x00) dispatch index into gSceneNodeRenderDispatch. */
 typedef enum SceneNodeRenderType {
     SCENE_NODE_STANDARD = 0,

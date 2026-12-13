@@ -44,7 +44,7 @@ void InitSubWeaponModels(void)
 void InitStage4SubWeaponSlot(int stageId)
 {
     gSubWeaponModels[SUB_WEAPON_MODEL_SLOT_STAGE4].kind = SUB_WEAPON_MODEL_NONE;
-    if (stageId == 4) {
+    if (stageId == STAGE_ID_TWIN_GLOWS) {
         gSubWeaponModels[SUB_WEAPON_MODEL_SLOT_STAGE4].kind = SUB_WEAPON_MODEL_STAGE4;
         gSubWeaponModels[SUB_WEAPON_MODEL_SLOT_STAGE4].meshIndex = 0;
     }

@@ -128,14 +128,6 @@ void StopPriorityVoice1(void)
     SsUtKeyOffV(SOUND_PRIORITY_VOICE_1);
 }
 
-/* bank: the VAB bank in bits 0..5; 0x80 selects program 1 and 0x40 program 2. */
-typedef struct SoundMapEntry {
-    unsigned char bank;
-    unsigned char tone;
-} SoundMapEntry;
-
-extern SoundMapEntry gSlashSoundMap[];
-
 typedef struct SoundFilePair {
     unsigned short mask;
     unsigned char file;

@@ -48,7 +48,10 @@
 /* State of one transfer direction (send or receive) */
 struct sio_io {
 	long busy;
-	u_char *buf;
+	union {
+		u_char *bytes;
+		u_long *words;
+	} buf;
 	long count;
 	long dsr;
 };
@@ -139,7 +142,7 @@ static long r_sioinit(void)
 	SysEnqIntRP(SIO_INTR_PRIORITY, &sio_intr);
 	intr->mask |= INTR_MASK_SIO;
 	sen.busy = rec.busy = 0;
-	sen.buf = rec.buf = 0;
+	sen.buf.bytes = rec.buf.bytes = 0;
 	CombWaitCallback = 0;
 	sen.count = rec.count = 0;
 	ExitCriticalSection();
@@ -235,7 +238,7 @@ static long SioAnsyncRead(u_char *buf, long count)
 	if (rec.busy)
 		return -1;
 	rec.count = count;
-	rec.buf = buf;
+	rec.buf.bytes = buf;
 	rec.busy = 1;
 	sio->control |= CR_RXIEN;
 	sio->control |= CR_RTS;
@@ -252,7 +255,7 @@ static long SioSyncroRead(u_char *buf, long count)
 		return -1;
 	step = rx_bytes[(regs.control & CR_BUFSZ_MASK) >> CR_BUFSZ_SHIFT];
 	rec.count = count;
-	rec.buf = buf;
+	rec.buf.bytes = buf;
 	rec.busy = 0;
 	sio->control |= CR_RTS;
 	chunk_bytes = 0;
@@ -275,8 +278,8 @@ static long SioSyncroRead(u_char *buf, long count)
 				return count - rec.count;
 			}
 		}
-		*rec.buf = sio->data;
-		rec.buf++;
+		*rec.buf.bytes = sio->data;
+		rec.buf.bytes++;
 		rec.count--;
 		if (++chunk_bytes == step) {
 			sio->control ^= CR_DTR;
@@ -292,7 +295,7 @@ static long SioAnsyncWrite(u_char *buf, long count)
 	if (sen.busy)
 		return -1;
 	sen.count = count;
-	sen.buf = buf;
+	sen.buf.bytes = buf;
 	sen.busy = 1;
 	sen.dsr = sio->status & COMB_DSR;
 	sio->control |= CR_TXIEN;
@@ -308,7 +311,7 @@ static long SioSyncroWrite(u_char *buf, long count)
 		return -1;
 	step = rx_bytes[(regs.control & CR_BUFSZ_MASK) >> CR_BUFSZ_SHIFT];
 	sen.count = count;
-	sen.buf = buf;
+	sen.buf.bytes = buf;
 	chunk_bytes = 0;
 	while (sen.count) {
 		while ((sio->status & COMB_TX_EMPTY) != COMB_TX_EMPTY) {
@@ -319,8 +322,8 @@ static long SioSyncroWrite(u_char *buf, long count)
 		}
 		if (chunk_bytes == 0)
 			sen.dsr = sio->status & COMB_DSR;
-		sio->data = *sen.buf;
-		sen.buf++;
+		sio->data = *sen.buf.bytes;
+		sen.buf.bytes++;
 		sen.count--;
 		if (++chunk_bytes == step) {
 			while ((sio->status & COMB_DSR) == sen.dsr) {
@@ -505,21 +508,21 @@ static long HandleSio(void)
 		step = rx_bytes[(regs.control & CR_BUFSZ_MASK) >> CR_BUFSZ_SHIFT];
 		switch (step) {
 		case 1:
-			*rec.buf = sio->data;
+			*rec.buf.bytes = sio->data;
 			break;
 		case 2:
-			rec.buf[0] = sio->data;
-			rec.buf[1] = sio->data;
+			rec.buf.bytes[0] = sio->data;
+			rec.buf.bytes[1] = sio->data;
 			break;
 		case 4:
-			*(u_long *)rec.buf = *sio_data;
+			*rec.buf.words = *sio_data;
 			break;
 		case 8:
-			((u_long *)rec.buf)[0] = *sio_data;
-			((u_long *)rec.buf)[1] = *sio_data;
+			rec.buf.words[0] = *sio_data;
+			rec.buf.words[1] = *sio_data;
 			break;
 		}
-		rec.buf += step;
+		rec.buf.bytes += step;
 		rec.count -= step;
 		if (rec.count == 0) {
 			rec.busy = 0;
@@ -534,8 +537,8 @@ static long HandleSio(void)
 			DeliverEvent(HwSIO, EvSpIOEW);
 		} else {
 			sen.dsr ^= COMB_DSR;
-			sio->data = *sen.buf;
-			sen.buf++;
+			sio->data = *sen.buf.bytes;
+			sen.buf.bytes++;
 			sen.count--;
 			sio->control |= CR_TXIEN;
 		}

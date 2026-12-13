@@ -1,6 +1,8 @@
 #ifndef POSE_STREAM_H
 #define POSE_STREAM_H
 
+#include "pose_angles.h"
+
 /* A pose stream: a 92-byte header of 51 12-bit default joint angles and 51 2-bit delta modes, then
  * a big-endian 24-bit bit offset (from byte 0x5c) for each group of eight frames: a key pose and
  * seven second-order deltas. */
@@ -45,7 +47,7 @@ typedef struct PoseCache {
 } PoseCache;
 
 void InitPoseStream(unsigned long *stream);
-void DecodePoseFrame(int frame, void *output, PoseWork *work);
-void DecodePoseFramePair(int frameA, int frameB, void *outputA, void *outputB, PoseWork *work);
+void DecodePoseFrame(int frame, PoseAngles *output, PoseWork *work);
+void DecodePoseFramePair(int frameA, int frameB, PoseAngles *outputA, PoseAngles *outputB, PoseWork *work);
 
 #endif
