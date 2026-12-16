@@ -102,7 +102,7 @@ int InitOceanWaveMesh(void)
         gOceanWavePhases[col] = ((col * 2048) / OCEAN_QUAD_COLS) & 0xfff;
     }
 
-    return (int)desc - (int)gOceanWaveQuadDescs;
+    return (int)((long)desc - (long)gOceanWaveQuadDescs);
 }
 
 void UpdateOceanWaveMesh(void)

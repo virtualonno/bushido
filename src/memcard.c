@@ -117,7 +117,8 @@ static int DecodeSavePayload(unsigned char *data)
         decoded[i] = (word >> (32 - j)) | (word << j);
     }
 
-    for (j = 0; j < SAVE_PAYLOAD_MAJORITY; ++j) {
+    j = 0;
+    do {
         word = decoded[j];
         count = 0;
         for (i = j + 1; i < SAVE_PAYLOAD_COPIES; i++) {
@@ -126,7 +127,7 @@ static int DecodeSavePayload(unsigned char *data)
         }
         if (count >= SAVE_PAYLOAD_MAJORITY)
             break;
-    }
+    } while (++j < SAVE_PAYLOAD_MAJORITY);
 
     if (j != SAVE_PAYLOAD_MAJORITY) {
         UnpackSaveFlags(word);
@@ -147,12 +148,12 @@ static void ClearSaveBuffer(void)
 }
 
 /* The save header takes the first 16; nothing reads the 16 zero entries after them. */
-const unsigned short gMemoryCardIconPalette[32] = {
+static const unsigned short gMemoryCardIconPalette[32] = {
     0x0000, 0x0000, 0x8842, 0x8c63, 0x9084, 0x9ebf, 0xa529, 0xe231, 0xeeb4, 0xfc00, 0xfcc2, 0xfda5,
     0xfecb, 0xff38, 0xfff1, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
-const unsigned short gMemoryCardIconFrames[3][64] = {
+static const unsigned short gMemoryCardIconFrames[3][64] = {
     {
         0xc17b, 0x9caa, 0x11a1, 0x1111, 0x178b, 0xabce, 0xc119, 0x1111,
         0x78db, 0xbbe1, 0x111a, 0x11a1, 0x8db1, 0xcc17, 0x1a9b, 0x1191,
@@ -250,10 +251,10 @@ char *gMemoryCardFilename = "BESCES-00899BUSHIDO1";
 char *gMemoryCardFilename = "BASCUS-94180BUSHIDO1";
 #endif
 
-int gMemoryCardPhase = MEMORY_CARD_PHASE_IDLE;
+static int gMemoryCardPhase = MEMORY_CARD_PHASE_IDLE;
 short gMemoryCardStatus;
 
-int gMemoryCardProbeResult = 0;
+static int gMemoryCardProbeResult = 0;
 short gMemoryCardCommand;
 short gMemoryCardNoCardRetries;
 
@@ -315,7 +316,7 @@ static void StepMemoryCardCommand(void)
         ClearSaveBuffer();
         BuildMemoryCardHeader((MemoryCardSaveHeader *)gSharedWorkBuffer);
         EncodeSavePayload(gSharedWorkBuffer + MEMORY_CARD_SAVE_HEADER_SIZE);
-        if (StartMemoryCardWrite(MEMORY_CARD_PORT, MEMORY_CARD_SLOT, gMemoryCardFilename, gSharedWorkBuffer,
+        if (StartMemoryCardWrite(MEMORY_CARD_PORT, MEMORY_CARD_SLOT, gMemoryCardFilename, (char *)gSharedWorkBuffer,
                                  MEMORY_CARD_SAVE_BLOCKS, MEMORY_CARD_SAVE_SIZE, create)) {
             close(fd);
             gMemoryCardStatus = MEMORY_CARD_STATUS_SAVE_ERROR;
@@ -333,7 +334,7 @@ static void StepMemoryCardCommand(void)
             break;
         }
         gMemoryCardStatus = MEMORY_CARD_STATUS_LOADING;
-        if (StartMemoryCardRead(MEMORY_CARD_PORT, MEMORY_CARD_SLOT, gMemoryCardFilename, gSharedWorkBuffer,
+        if (StartMemoryCardRead(MEMORY_CARD_PORT, MEMORY_CARD_SLOT, gMemoryCardFilename, (char *)gSharedWorkBuffer,
                                 MEMORY_CARD_SAVE_SIZE)) {
             close(fd);
             gMemoryCardStatus = MEMORY_CARD_STATUS_LOAD_ERROR;

@@ -17,7 +17,7 @@
 /* Frame of the opening at which the CD stream held for it is let go. */
 #define OPENING_STREAM_RELEASE_FRAME 195
 
-short gOpeningVariantIndex = 0;
+static short gOpeningVariantIndex = 0;
 
 void InitOpeningState(void)
 {

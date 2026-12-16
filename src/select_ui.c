@@ -72,14 +72,14 @@ typedef struct {
     short x, y;
 } SelectSlotPos;
 
-TexturedRectEntry gSelectHeaderPlateSprites[2] = {
+static TexturedRectEntry gSelectHeaderPlateSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 8, 186, GET_CLUT(1008, 153), 136, 186,
         GET_TPAGE(0, 0, 960, 256), 8, 222, 136, 222 }, 1, 192, 12, 128, 36 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 135, 221, GET_CLUT(1008, 153), 7, 221,
         GET_TPAGE(0, 0, 960, 256), 135, 185, 7, 185 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 320, 12, 128, 36 },
 };
 
-TexturedRectEntry gSelectTopBorderSprites[6] = {
+static TexturedRectEntry gSelectTopBorderSprites[6] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 152, 170, GET_CLUT(1008, 144), 248, 170,
         GET_TPAGE(0, 0, 960, 256), 152, 194, 248, 194 }, 1, 0, 16, 96, 24 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 247, 170, GET_CLUT(1008, 144), 151, 170,
@@ -94,7 +94,7 @@ TexturedRectEntry gSelectTopBorderSprites[6] = {
         GET_TPAGE(0, 0, 960, 256), 127, 61, 255, 61 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 320, 16, 128, 4 },
 };
 
-TexturedRectEntry gCharSelectBottomFrameSprites[6] = {
+static TexturedRectEntry gCharSelectBottomFrameSprites[6] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 8, 180, GET_CLUT(1008, 145), 160, 180,
         GET_TPAGE(0, 0, 896, 256), 8, 214, 160, 214 }, 1, 168, 209, 152, 34 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 159, 180, GET_CLUT(1008, 145), 7, 180,
@@ -109,12 +109,12 @@ TexturedRectEntry gCharSelectBottomFrameSprites[6] = {
         GET_TPAGE(0, 0, 896, 256), 175, 180, 7, 180 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 472, 209, 168, 34 },
 };
 
-TexturedRectEntry gCharSelectTitleSprite[1] = {
+static TexturedRectEntry gCharSelectTitleSprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 238, GET_CLUT(1008, 149), 232, 238,
         GET_TPAGE(0, 0, 960, 256), 0, 254, 232, 254 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 204, 22, 232, 16 },
 };
 
-struct {
+static struct {
     GlyphTexture texture;
     int countAndFlags;
     RECT rects[SELECT_CHAR_SLOT_COUNT];
@@ -132,32 +132,32 @@ struct {
     },
 };
 
-TexturedRectEntry gCharPortraitRedShadowSprite[1] = {
+static TexturedRectEntry gCharPortraitRedShadowSprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(1008, 128), 84, 0,
         GET_TPAGE(0, 0, 896, 256), 0, 46, 84, 46 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 40, 156, 84, 46 },
 };
-TexturedRectEntry gCharPortraitTatsumiSprite[1] = {
+static TexturedRectEntry gCharPortraitTatsumiSprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 84, 0, GET_CLUT(1008, 129), 168, 0,
         GET_TPAGE(0, 0, 896, 256), 84, 46, 168, 46 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 136, 156, 84, 46 },
 };
-TexturedRectEntry gCharPortraitMikadoSprite[1] = {
+static TexturedRectEntry gCharPortraitMikadoSprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 168, 0, GET_CLUT(1008, 130), 252, 0,
         GET_TPAGE(0, 0, 896, 256), 168, 46, 252, 46 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 232, 156, 84, 46 },
 };
-TexturedRectEntry gCharPortraitBlackLotusSprite[1] = {
+static TexturedRectEntry gCharPortraitBlackLotusSprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 46, GET_CLUT(1008, 131), 84, 46,
         GET_TPAGE(0, 0, 896, 256), 0, 92, 84, 92 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 328, 156, 84, 46 },
 };
-TexturedRectEntry gCharPortraitUtsusemiSprite[1] = {
+static TexturedRectEntry gCharPortraitUtsusemiSprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 84, 46, GET_CLUT(1008, 132), 168, 46,
         GET_TPAGE(0, 0, 896, 256), 84, 92, 168, 92 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 424, 156, 84, 46 },
 };
-TexturedRectEntry gCharPortraitKannukiSprite[1] = {
+static TexturedRectEntry gCharPortraitKannukiSprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 168, 46, GET_CLUT(1008, 133), 252, 46,
         GET_TPAGE(0, 0, 896, 256), 168, 92, 252, 92 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 520, 156, 84, 46 },
 };
 
-TexturedRectEntry gCharSelectPortraitBadgeSprites[6] = {
+static TexturedRectEntry gCharSelectPortraitBadgeSprites[6] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 92, GET_CLUT(1008, 134), 40, 92,
         GET_TPAGE(0, 0, 896, 256), 0, 146, 40, 146 }, 1, 32, 140, 40, 54 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 40, 92, GET_CLUT(1008, 135), 80, 92,
@@ -172,14 +172,14 @@ TexturedRectEntry gCharSelectPortraitBadgeSprites[6] = {
         GET_TPAGE(0, 0, 896, 256), 200, 146, 240, 146 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 512, 140, 40, 54 },
 };
 
-TexturedRectEntry gCharSelectFooterLabelSprites[2] = {
+static TexturedRectEntry gCharSelectFooterLabelSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 64, 214, GET_CLUT(1008, 150), 128, 214,
         GET_TPAGE(0, 0, 896, 256), 64, 232, 128, 232 }, 1, 474, 212, 63, 18 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 214, GET_CLUT(1008, 151), 64, 214,
         GET_TPAGE(0, 1, 896, 256), 0, 232, 64, 232 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 104, 212, 62, 18 },
 };
 
-TexturedRectEntry gCharSelectP1CursorSprite[1] = {
+static TexturedRectEntry gCharSelectP1CursorSprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(1008, 141), 100, 0,
         GET_TPAGE(0, 0, 960, 256), 0, 57, 100, 57 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 0, 0, 100, 57 },
 };
@@ -206,7 +206,7 @@ TexturedRectEntry gCharSelectCpuCursorSprites[2] = {
         GET_TPAGE(0, 0, 960, 256), 0, 57, 100, 57 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 0, 0, 100, 57 },
 };
 
-SelectSlotPos gCharSelectSlotPositions[SELECT_CHAR_SLOT_COUNT] = {
+static SelectSlotPos gCharSelectSlotPositions[SELECT_CHAR_SLOT_COUNT] = {
     { 32, 152 },
     { 128, 152 },
     { 224, 152 },
@@ -215,14 +215,14 @@ SelectSlotPos gCharSelectSlotPositions[SELECT_CHAR_SLOT_COUNT] = {
     { 512, 152 },
 };
 
-TexturedRectEntry gWeaponSelectTitleSprites[2] = {
+static TexturedRectEntry gWeaponSelectTitleSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 222, GET_CLUT(1008, 152), 232, 222,
         GET_TPAGE(0, 0, 960, 256), 0, 238, 232, 238 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 204, 22, 232, 16 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 222, GET_CLUT(1008, 152), 232, 222,
         GET_TPAGE(0, 0, 960, 256), 0, 238, 232, 238 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 200, 16, 232, 16 },
 };
 
-TexturedRectEntry gWeaponCardFrameSprites[4] = {
+static TexturedRectEntry gWeaponCardFrameSprites[4] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 4, 61, GET_CLUT(1008, 183), 132, 61,
         GET_TPAGE(0, 1, 960, 256), 4, 101, 132, 101 }, 1, 0, 0, 128, 40 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 131, 61, GET_CLUT(1008, 183), 3, 61,
@@ -346,7 +346,7 @@ TexturedRectEntry gGunCardArtSprite = {
 };
 #endif
 
-TexturedRectEntry *gWeaponCardArtSprites[SELECT_WEAPON_COUNT] = {
+static TexturedRectEntry *gWeaponCardArtSprites[SELECT_WEAPON_COUNT] = {
     &gKatanaCardArtSprite, &gLongSwordCardArtSprite, &gBroadswordCardArtSprite, &gSaberCardArtSprite,
     &gNaginataCardArtSprite, &gRapierCardArtSprite, &gNodachiCardArtSprite, &gSledgehammerCardArtSprite,
     &gGunCardArtSprite,
@@ -381,7 +381,7 @@ struct {
     },
 };
 
-struct {
+static struct {
     GlyphTexture texture;
     int countAndFlags;
     RECT rects[3];
@@ -396,7 +396,7 @@ struct {
     },
 };
 
-struct {
+static struct {
     GlyphTexture normalTexture;
     int normalCount;
     RECT normalRects[2];
@@ -420,7 +420,7 @@ struct {
     },
 };
 
-TexturedRectEntry gStageSelectTitleSprites[3] = {
+static TexturedRectEntry gStageSelectTitleSprites[3] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 238, GET_CLUT(1008, 171), 232, 238,
         GET_TPAGE(0, 0, 896, 256), 0, 254, 232, 254 }, 1, 204, 22, 232, 16 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 8, 186, GET_CLUT(1008, 153), 136, 186,
@@ -793,7 +793,7 @@ int UpdateAndDrawSelectScreenUi(int mode, int leftArg, int rightArg)
 #define WEAPON_STAMP_OFFSET_X    0x78
 #define WEAPON_STAMP_OFFSET_Y    0x28
 
-RotatedTexturedQuad gWeaponConfirmStampQuad = {
+static RotatedTexturedQuad gWeaponConfirmStampQuad = {
     { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 152, 194, GET_CLUT(1008, 187), 231, 194,
         GET_TPAGE(0, 0, 960, 256), 152, 217, 231, 217 },
     {
@@ -856,17 +856,17 @@ void DrawRotatedTexturedQuad(RotatedTexturedQuad *quad, int rx, int ry, int rz, 
     } while (++i < 4);
 
     setlen(poly, 9);
-    *(u_long *)&poly->r0 = attrs[0];
-    *(u_long *)&poly->u0 = attrs[1];
-    *(u_long *)&poly->u1 = attrs[2];
-    *(u_short *)&poly->u2 = attrs[3];
-    *(u_short *)&poly->u3 = attrs[3] >> 16;
+    *(u_long *)(void *)&poly->r0 = attrs[0];
+    *(u_long *)(void *)&poly->u0 = attrs[1];
+    *(u_long *)(void *)&poly->u1 = attrs[2];
+    *(u_short *)(void *)&poly->u2 = attrs[3];
+    *(u_short *)(void *)&poly->u3 = attrs[3] >> 16;
 
     ot = gCurrentOt;
-    *(u_long *)&poly->x0 = SCREEN_XY(screen[0]);
-    *(u_long *)&poly->x1 = SCREEN_XY(screen[1]);
-    *(u_long *)&poly->x2 = SCREEN_XY(screen[2]);
-    *(u_long *)&poly->x3 = SCREEN_XY(screen[3]);
+    *(u_long *)(void *)&poly->x0 = SCREEN_XY(screen[0]);
+    *(u_long *)(void *)&poly->x1 = SCREEN_XY(screen[1]);
+    *(u_long *)(void *)&poly->x2 = SCREEN_XY(screen[2]);
+    *(u_long *)(void *)&poly->x3 = SCREEN_XY(screen[3]);
 
     AddPrim(ot, poly);
     ++poly;

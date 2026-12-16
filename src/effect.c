@@ -65,7 +65,7 @@ void UpdateAndDrawEffects(void)
     } while (i < EFFECT_POOL_SIZE);
 }
 
-EffectMesh4x6 gParrySparkMesh = {
+static EffectMesh4x6 gParrySparkMesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -450, -450, 0, -1 },
@@ -90,7 +90,7 @@ EffectMesh4x6 gParrySparkMesh = {
     },
 };
 
-EffectMesh4x6 gWallHitSparkMesh = {
+static EffectMesh4x6 gWallHitSparkMesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -450, -450, 0, -1 },
@@ -113,7 +113,7 @@ EffectMesh4x6 gWallHitSparkMesh = {
     },
 };
 
-EffectMesh4x10 gDustPuffMesh = {
+static EffectMesh4x10 gDustPuffMesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -150, -150, 0, -1 },
@@ -147,7 +147,7 @@ EffectMesh4x10 gDustPuffMesh = {
 };
 
 /* Unused table slot EFFECT_UNUSED_4 in gEffectTypeTable; nothing spawns effect type 4. */
-EffectMesh4x8 gEffect4Mesh = {
+static EffectMesh4x8 gEffect4Mesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -200, -200, 0, -1 },
@@ -176,7 +176,7 @@ EffectMesh4x8 gEffect4Mesh = {
     },
 };
 
-EffectMesh4x8 gGunMuzzleFlashP1Mesh = {
+static EffectMesh4x8 gGunMuzzleFlashP1Mesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -100, -300, 0, -1 },
@@ -201,7 +201,7 @@ EffectMesh4x8 gGunMuzzleFlashP1Mesh = {
     },
 };
 
-EffectMesh4x8 gGunMuzzleFlashP2Mesh = {
+static EffectMesh4x8 gGunMuzzleFlashP2Mesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -100, -300, 0, -1 },
@@ -227,7 +227,7 @@ EffectMesh4x8 gGunMuzzleFlashP2Mesh = {
 };
 
 /* Unused table slot EFFECT_UNUSED_7 in gEffectTypeTable; nothing spawns effect type 7. */
-EffectMesh4x6 gEffect7Mesh = {
+static EffectMesh4x6 gEffect7Mesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -200, -400, 0, -1 },
@@ -252,7 +252,7 @@ EffectMesh4x6 gEffect7Mesh = {
     },
 };
 
-EffectMesh4x5 gWaterSurfaceSplashMesh = {
+static EffectMesh4x5 gWaterSurfaceSplashMesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -300, -600, 0, -1 },
@@ -275,7 +275,7 @@ EffectMesh4x5 gWaterSurfaceSplashMesh = {
     },
 };
 
-EffectMesh4x5 gWaterFootstepSplashMesh = {
+static EffectMesh4x5 gWaterFootstepSplashMesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -200, -500, 0, -1 },
@@ -298,7 +298,7 @@ EffectMesh4x5 gWaterFootstepSplashMesh = {
     },
 };
 
-EffectMesh4x7 gSprayParticleMesh = {
+static EffectMesh4x7 gSprayParticleMesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -300, -300, 0, -1 },
@@ -325,7 +325,7 @@ EffectMesh4x7 gSprayParticleMesh = {
     },
 };
 
-EffectMesh4x5 gSnowFootstepPuffMesh = {
+static EffectMesh4x5 gSnowFootstepPuffMesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -200, -500, 0, -1 },
@@ -348,7 +348,7 @@ EffectMesh4x5 gSnowFootstepPuffMesh = {
     },
 };
 
-EffectType gEffectTypeTable[EFFECT_TYPE_COUNT] = {
+static EffectType gEffectTypeTable[EFFECT_TYPE_COUNT] = {
     { 6, 1, &gParrySparkMesh },         /* EFFECT_PARRY_SPARK */
     { 5, 1, &gWallHitSparkMesh },       /* EFFECT_WALL_HIT_SPARK */
     { 10, 1, &gDustPuffMesh },          /* EFFECT_DUST_PUFF */
@@ -371,7 +371,7 @@ int *DrawEffectMesh(int *meshData)
 {
     long *screenXy;
     short *screenZ;
-    POLY_FT4 *poly;
+    PackedFT4 *poly;
     int mode;
     int depthShift;
     int endFlag;
@@ -410,19 +410,19 @@ int *DrawEffectMesh(int *meshData)
         meshData += quadStart * 5;
 
         while (count--) {
-            setlen(poly, 9);
-            *(int *)&poly->r0 = meshData[0];
-            *(int *)&poly->u0 = meshData[1];
-            *(int *)&poly->u1 = meshData[2];
-            *(short *)&poly->u2 = meshData[3];
-            *(short *)&poly->u3 = meshData[3] >> 16;
+            setlen(&poly->poly, 9);
+            poly->words.colorCode = meshData[0];
+            poly->words.uvClut = meshData[1];
+            poly->words.uvTpage = meshData[2];
+            poly->words.uv2 = meshData[3];
+            poly->words.uv3 = meshData[3] >> 16;
             meshData += 4;
             vertexIndices = *meshData++;
             v0Index = vertexIndices & 0xff;
-            *(long *)&poly->x0 = screenXy[v0Index];
-            *(long *)&poly->x1 = screenXy[(vertexIndices >> 8) & 0xff];
-            *(long *)&poly->x2 = screenXy[(vertexIndices >> 16) & 0xff];
-            *(long *)&poly->x3 = screenXy[(vertexIndices >> 24) & 0xff];
+            poly->words.xy0 = screenXy[v0Index];
+            poly->words.xy1 = screenXy[(vertexIndices >> 8) & 0xff];
+            poly->words.xy2 = screenXy[(vertexIndices >> 16) & 0xff];
+            poly->words.xy3 = screenXy[(vertexIndices >> 24) & 0xff];
             if (mode != EFFECT_MESH_BILLBOARD) {
                 depth = screenZ[v0Index];
             } else {
@@ -552,7 +552,7 @@ void UpdateSpriteEffect(EffectSlot *effect)
     }
 }
 
-EffectMesh4x1 gStage4LightGlowMesh = {
+static EffectMesh4x1 gStage4LightGlowMesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -800, -800, 0, -1 },
@@ -588,7 +588,7 @@ void SpawnStage4LightGlows(void)
     }
 }
 
-int gStage4LightGlowPositions[2][3] = {
+static int gStage4LightGlowPositions[2][3] = {
     { -26100, -1920, 3800 },
     { -19400, -1920, 3800 },
 };
@@ -628,7 +628,7 @@ void UpdateStage4LightGlow(EffectSlot *effect)
     }
 }
 
-EffectMesh9x4 gWaterRingEffectMesh = {
+static EffectMesh9x4 gWaterRingEffectMesh = {
     EFFECT_MESH_WORLD | EFFECT_MESH_LAST, { 0, 0, 0 }, 9,
     {
         { 0, 0, 0, -1 },
@@ -653,7 +653,7 @@ EffectMesh9x4 gWaterRingEffectMesh = {
             GET_TPAGE(0, 1, 832, 256), 144, 127, 159, 127, { 4, 5, 7, 8 } },
     },
 };
-EffectMesh4x8 gWaterSplashBillboardMesh = {
+static EffectMesh4x8 gWaterSplashBillboardMesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -1200, -800, 0, -1 },
@@ -783,7 +783,7 @@ void UpdateWaterSplashBillboard(EffectSlot *effect)
     }
 }
 
-EffectMesh9x16 gWaterRippleEffectMesh = {
+static EffectMesh9x16 gWaterRippleEffectMesh = {
     EFFECT_MESH_WORLD | EFFECT_MESH_LAST, { 0, 0, 0 }, 9,
     {
         { -400, 0, -400, -1 },
@@ -866,7 +866,7 @@ void UpdateWaterRippleEffect(EffectSlot *effect)
     }
 }
 
-EffectMesh4x1 gUvAnimEffectMeshes[2] = {
+static EffectMesh4x1 gUvAnimEffectMeshes[2] = {
     {
         EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
         {
@@ -916,7 +916,7 @@ static void SpawnUvAnimEffect(int variant, int x, int y, int z)
     }
 }
 
-unsigned char gUvAnimVariant0VCoords[6][2] = {
+static unsigned char gUvAnimVariant0VCoords[6][2] = {
     { 0x90, 0x98 },
     { 0x98, 0xa0 },
     { 0xa0, 0xa8 },
@@ -924,7 +924,7 @@ unsigned char gUvAnimVariant0VCoords[6][2] = {
     { 0xb0, 0xb8 },
     { 0x00, 0x00 },
 };
-unsigned char gUvAnimVariant1VCoords[8][2] = {
+static unsigned char gUvAnimVariant1VCoords[8][2] = {
     { 0x90, 0x98 },
     { 0x98, 0xa0 },
     { 0xa0, 0xa8 },
@@ -935,7 +935,7 @@ unsigned char gUvAnimVariant1VCoords[8][2] = {
     { 0xc8, 0xd0 },
 };
 
-short gUvEffectBodyJointIndices[13] = { 0, 1, 2, 4, 5, 8, 9, 11, 12, 13, 15, 16, -1 };
+static short gUvEffectBodyJointIndices[13] = { 0, 1, 2, 4, 5, 8, 9, 11, 12, 13, 15, 16, -1 };
 
 /* Nothing calls it. */
 static void SpawnBodyJointUvEffects(int fighterSlot)
@@ -986,7 +986,7 @@ void UpdateUvAnimEffect(EffectSlot *effect)
     }
 }
 
-EffectMesh4x3 gBladeLockFlashMesh[2] = {
+static EffectMesh4x3 gBladeLockFlashMesh[2] = {
     {
         EFFECT_MESH_BILLBOARD, { 0, 0, 0 }, 4,
         {
@@ -1025,7 +1025,7 @@ EffectMesh4x3 gBladeLockFlashMesh[2] = {
     },
 };
 /* Indexed by SubWeaponSlot.id - SUB_WEAPON_SURFACE_BASE. */
-EffectMesh4x5 gSurfaceDebrisParticleMeshes[4] = {
+static EffectMesh4x5 gSurfaceDebrisParticleMeshes[4] = {
     {
         EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
         {
@@ -1157,14 +1157,14 @@ void UpdateBladeLockFlashEffect(EffectSlot *effect)
     }
 }
 
-EffectMesh4x5 *gBallisticParticleMeshes[4] = {
+static EffectMesh4x5 *gBallisticParticleMeshes[4] = {
     &gSurfaceDebrisParticleMeshes[0],
     &gSurfaceDebrisParticleMeshes[1],
     &gSurfaceDebrisParticleMeshes[2],
     &gSurfaceDebrisParticleMeshes[3],
 };
 
-EffectMesh4x5 gBloodDropParticleMesh = {
+static EffectMesh4x5 gBloodDropParticleMesh = {
     EFFECT_MESH_BILLBOARD | EFFECT_MESH_LAST, { 0, 0, 0 }, 4,
     {
         { -450, -450, 0, -1 },
@@ -1282,7 +1282,7 @@ static void SpawnBloodDropParticle(int unusedKind, int x, int y, int z, int vx, 
     }
 }
 
-CVECTOR gBloodParticleColor = { 0xa0, 0x80, 0, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS };
+static CVECTOR gBloodParticleColor = { 0xa0, 0x80, 0, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS };
 
 void UpdateBloodDropParticle(EffectSlot *effect)
 {
@@ -1317,15 +1317,15 @@ NamedColor gDefaultBloodColor = { { 0xa0, 0x80, 0x00, GPU_CODE_POLY_FT4 | GPU_CO
 NamedColor gDefaultBloodColor = { { 0xe0, 0x00, 0x00, GPU_CODE_POLY_FT4 }, "BLOOD COLOR" };
 #endif
 
-short gBloodSprayLocalVelocities[3][3] = { { 0, 499, 2510 }, { 432, -249, 2510 }, { -432, -249, 2510 } };
+static short gBloodSprayLocalVelocities[3][3] = { { 0, 499, 2510 }, { 432, -249, 2510 }, { -432, -249, 2510 } };
 /* Local spray velocity tables: each sub-table is { count, vx0, vy0, vz0, ... } in Q4 units. */
-short gSprayVelocitiesPrimary[18] = {
+static short gSprayVelocitiesPrimary[18] = {
     3,    0,  499, 2510,  432, -249, 2510, -432, -249, 2510,
     1,    0, -249, 1255,
     1,    0,  131,  659,
 };
 
-short gSprayVelocitiesSecondary[14] = {
+static short gSprayVelocitiesSecondary[14] = {
     3,    0,  109, 2237,   95,  -54, 2237,  -95,  -54, 2237,
     1,    0, -137, 1255,
 };
@@ -1426,6 +1426,7 @@ void UpdateSprayParticle(EffectSlot *effect)
     effect->pos.vz += effect->params.vel.z >> 4;
 
     switch ((unsigned int)effect->variant) {
+    /* Original: SPRAY_KIND_NONE leaves frame unset; active spray particles never use variant 0 */
     case SPRAY_KIND_NONE:
         break;
 
@@ -1475,10 +1476,11 @@ void UpdateSprayParticle(EffectSlot *effect)
     }
 
     ++effect->frameOrTick;
+    /* Original: SPRAY_KIND_NONE falls through with frame unset; active sprays always set frame */
     mesh->quadStart = frame;
 }
 
-short *gSprayVelocityTables[5] = {
+static short *gSprayVelocityTables[5] = {
     &gSprayVelocitiesPrimary[0],
     &gSprayVelocitiesPrimary[10],
     &gSprayVelocitiesPrimary[14],

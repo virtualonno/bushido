@@ -10,7 +10,7 @@
 #define RESOURCE_GROUP_MAX_ITEMS 8
 #define RESOURCE_CACHE_CAPACITY  10
 
-int gCachedResourceCount = 0;     /* files cached since the last clear */
+static int gCachedResourceCount = 0;     /* files cached since the last clear */
 int gResourceCacheUnusedWord = 0; /* 4 bytes; nothing reads or writes them */
 
 void ClearCachedResources(void)
@@ -19,7 +19,7 @@ void ClearCachedResources(void)
 }
 
 /* Groups of character-file ids, each ended by RESOURCE_GROUP_END. Nothing loads groups 0 and 1. */
-unsigned char gResourceGroupIds[RESOURCE_GROUP_COUNT][RESOURCE_GROUP_MAX_ITEMS] = {
+static unsigned char gResourceGroupIds[RESOURCE_GROUP_COUNT][RESOURCE_GROUP_MAX_ITEMS] = {
     { 0, 1, 2, 3, 4, 5, RESOURCE_GROUP_END },
     { 6, 7, 8, 9, 10, 11, RESOURCE_GROUP_END },
     { 19, 20, 21, 22, RESOURCE_GROUP_END },

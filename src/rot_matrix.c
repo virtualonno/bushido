@@ -251,7 +251,7 @@ static u_long *DrawDoubleSidedPolyFt3(u_short primCount, u_long *primStream)
 {
     CVECTOR litColor;
     SVECTOR faceNormal;
-    POLY_FT3 *templateTri;
+    PackedFT3 *templateTri;
     u_long vertexIndices;
     u_long vert0, vert1, vert2;
     long screenXy0, screenXy1, screenXy2;
@@ -264,8 +264,8 @@ static u_long *DrawDoubleSidedPolyFt3(u_short primCount, u_long *primStream)
     screenZ = MESH_SCRATCH->screenZ;
     MESH_SCRATCH->packetCursor = gPacketCursor;
     while (primCount--) {
-        templateTri = (POLY_FT3 *)primStream;
-        SetRGBcd((CVECTOR *)&templateTri->r0);
+        templateTri = (PackedFT3 *)(void *)primStream;
+        SetRGBcd(&templateTri->fields.color);
         primStream += 16;
         vertexIndices = *primStream;
         sourceNormal = (SVECTOR *)(primStream + 1);
@@ -290,14 +290,14 @@ static u_long *DrawDoubleSidedPolyFt3(u_short primCount, u_long *primStream)
                 otz -= DOUBLE_SIDED_TRI_Z_BIAS;
             }
             NormalColor(&faceNormal, &litColor);
-            MESH_SCRATCH->packetCursor->tag = POLY_FT3_TAG_LEN;
-            *(CVECTOR *)&MESH_SCRATCH->packetCursor->r0 = litColor;
-            *(long *)&MESH_SCRATCH->packetCursor->x0 = screenXy0;
-            *(long *)&MESH_SCRATCH->packetCursor->x1 = screenXy1;
-            *(long *)&MESH_SCRATCH->packetCursor->x2 = screenXy2;
-            *(u_long *)&MESH_SCRATCH->packetCursor->u0 = *(u_long *)&templateTri->u0;
-            *(u_long *)&MESH_SCRATCH->packetCursor->u1 = *(u_long *)&templateTri->u1;
-            *(u_long *)&MESH_SCRATCH->packetCursor->u2 = *(u_long *)&templateTri->u2;
+            MESH_SCRATCH->packetCursor->words.tag = POLY_FT3_TAG_LEN;
+            MESH_SCRATCH->packetCursor->fields.color = litColor;
+            MESH_SCRATCH->packetCursor->words.xy0 = screenXy0;
+            MESH_SCRATCH->packetCursor->words.xy1 = screenXy1;
+            MESH_SCRATCH->packetCursor->words.xy2 = screenXy2;
+            MESH_SCRATCH->packetCursor->words.uvClut = templateTri->words.uvClut;
+            MESH_SCRATCH->packetCursor->words.uvTpage = templateTri->words.uvTpage;
+            MESH_SCRATCH->packetCursor->words.uv2Word = templateTri->words.uv2Word;
             AddPrim(MESH_SCRATCH->orderingTable + CompressDepthToOtz(otz << 2, 0), MESH_SCRATCH->packetCursor);
             MESH_SCRATCH->packetCursor++;
         }
@@ -318,7 +318,7 @@ static u_long *DrawDoubleSidedPolyFt4AsTris(u_short primCount, u_long *primStrea
 {
     CVECTOR litColor;
     SVECTOR faceNormal;
-    POLY_FT4 *templateQuad;
+    PackedFT4 *templateQuad;
     u_long vertexIndices;
     long screenXy0, screenXy1, screenXy2, screenXy3;
     long *screenXy;
@@ -330,7 +330,7 @@ static u_long *DrawDoubleSidedPolyFt4AsTris(u_short primCount, u_long *primStrea
     screenZ = MESH_SCRATCH->screenZ;
     MESH_SCRATCH->packetCursor = gPacketCursor;
     while (primCount--) {
-        templateQuad = (POLY_FT4 *)primStream;
+        templateQuad = (PackedFT4 *)(void *)primStream;
         primStream += 20;
         vertexIndices = *primStream;
         sourceNormal = (SVECTOR *)(primStream + 1);
@@ -358,14 +358,14 @@ static u_long *DrawDoubleSidedPolyFt4AsTris(u_short primCount, u_long *primStrea
             }
             NormalColor(&faceNormal, &litColor);
             litColor.cd = GPU_CODE_POLY_FT3;
-            MESH_SCRATCH->packetCursor->tag = POLY_FT3_TAG_LEN;
-            *(CVECTOR *)&MESH_SCRATCH->packetCursor->r0 = litColor;
-            *(long *)&MESH_SCRATCH->packetCursor->x0 = screenXy0;
-            *(long *)&MESH_SCRATCH->packetCursor->x1 = screenXy1;
-            *(long *)&MESH_SCRATCH->packetCursor->x2 = screenXy2;
-            *(u_long *)&MESH_SCRATCH->packetCursor->u0 = *(u_long *)&templateQuad->u0;
-            *(u_long *)&MESH_SCRATCH->packetCursor->u1 = *(u_long *)&templateQuad->u1;
-            *(u_long *)&MESH_SCRATCH->packetCursor->u2 = *(u_long *)&templateQuad->u2;
+            MESH_SCRATCH->packetCursor->words.tag = POLY_FT3_TAG_LEN;
+            MESH_SCRATCH->packetCursor->fields.color = litColor;
+            MESH_SCRATCH->packetCursor->words.xy0 = screenXy0;
+            MESH_SCRATCH->packetCursor->words.xy1 = screenXy1;
+            MESH_SCRATCH->packetCursor->words.xy2 = screenXy2;
+            MESH_SCRATCH->packetCursor->words.uvClut = templateQuad->uvWords.uv0Word;
+            MESH_SCRATCH->packetCursor->words.uvTpage = templateQuad->uvWords.uv1Word;
+            MESH_SCRATCH->packetCursor->words.uv2Word = templateQuad->uvWords.uv2Word;
             AddPrim(MESH_SCRATCH->orderingTable + CompressDepthToOtz(otz << 2, 0), MESH_SCRATCH->packetCursor);
             MESH_SCRATCH->packetCursor++;
         }
@@ -388,17 +388,17 @@ static u_long *DrawDoubleSidedPolyFt4AsTris(u_short primCount, u_long *primStrea
             }
             NormalColor(&faceNormal, &litColor);
             litColor.cd = GPU_CODE_POLY_FT3;
-            MESH_SCRATCH->packetCursor->tag = POLY_FT3_TAG_LEN;
-            *(CVECTOR *)&MESH_SCRATCH->packetCursor->r0 = litColor;
-            *(long *)&MESH_SCRATCH->packetCursor->x0 = screenXy1;
-            *(long *)&MESH_SCRATCH->packetCursor->x1 = screenXy3;
-            *(long *)&MESH_SCRATCH->packetCursor->x2 = screenXy2;
-            MESH_SCRATCH->packetCursor->tpage = templateQuad->tpage;
-            MESH_SCRATCH->packetCursor->clut = templateQuad->clut;
+            MESH_SCRATCH->packetCursor->words.tag = POLY_FT3_TAG_LEN;
+            MESH_SCRATCH->packetCursor->fields.color = litColor;
+            MESH_SCRATCH->packetCursor->words.xy0 = screenXy1;
+            MESH_SCRATCH->packetCursor->words.xy1 = screenXy3;
+            MESH_SCRATCH->packetCursor->words.xy2 = screenXy2;
+            MESH_SCRATCH->packetCursor->poly.tpage = templateQuad->poly.tpage;
+            MESH_SCRATCH->packetCursor->poly.clut = templateQuad->poly.clut;
             /* the original reads each (u, v) pair as a word and stores its low half */
-            *(u_short *)&MESH_SCRATCH->packetCursor->u0 = *(u_long *)&templateQuad->u1;
-            *(u_short *)&MESH_SCRATCH->packetCursor->u1 = *(u_long *)&templateQuad->u3;
-            *(u_short *)&MESH_SCRATCH->packetCursor->u2 = *(u_long *)&templateQuad->u2;
+            MESH_SCRATCH->packetCursor->fields.uv0 = templateQuad->uvWords.uv1Word;
+            MESH_SCRATCH->packetCursor->fields.uv1 = templateQuad->uvWords.uv3Word;
+            MESH_SCRATCH->packetCursor->fields.uv2 = templateQuad->uvWords.uv2Word;
             AddPrim(MESH_SCRATCH->orderingTable + CompressDepthToOtz(otz << 2, 0), MESH_SCRATCH->packetCursor);
             MESH_SCRATCH->packetCursor++;
         }

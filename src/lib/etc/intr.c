@@ -60,7 +60,7 @@ static int timeout = 0;
 
 int ResetCallback(void)
 {
-    return (int)(*intrCtl->start)();
+    return (int)(long)(*intrCtl->start)();
 }
 
 void (*InterruptCallback(int irq, void (*f)()))()
@@ -75,22 +75,22 @@ void *DMACallback(int ch, void (*f)())
 
 int VSyncCallback(void (*f)())
 {
-    return (int)(*intrCtl->vsync)(0, f);
+    return (int)(long)(*intrCtl->vsync)(0, f);
 }
 
 int VSyncCallbacks(int ch, void (*f)())
 {
-    return (int)(*intrCtl->vsync)(ch, f);
+    return (int)(long)(*intrCtl->vsync)(ch, f);
 }
 
 int StopCallback(void)
 {
-    return (int)(*intrCtl->stop)();
+    return (int)(long)(*intrCtl->stop)();
 }
 
 int RestartCallback(void)
 {
-    return (int)(*intrCtl->restart)();
+    return (int)(long)(*intrCtl->restart)();
 }
 
 int CheckCallback(void)
@@ -122,7 +122,7 @@ static void *startIntr(void)
     if (setjmp(intr.buf)) {
         trapIntr();
     }
-    intr.buf[JB_SP] = (int)&intr.stack[INTR_STACK - INTR_STACK_MARGIN];
+    intr.buf[JB_SP] = (int)(long)&intr.stack[INTR_STACK - INTR_STACK_MARGIN];
     HookEntryInt(intr.buf);
     intr.started = 1;
     intrCtl->vsync = startIntrVSync();

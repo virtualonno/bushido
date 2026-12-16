@@ -73,6 +73,6 @@ typedef struct CollisionScratch {
                                                                  sphere test workspace */
 } CollisionScratch;
 
-#define COLLISION_SCRATCH ((CollisionScratch *)getScratchAddr(0))
+#define COLLISION_SCRATCH ((CollisionScratch *)(void *)getScratchAddr(0))
 
 #endif

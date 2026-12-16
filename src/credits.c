@@ -94,13 +94,13 @@ CreditsScrollEntry gCreditsEntries[] = {
 };
 
 /* Scratch single-rect sprite populated per visible credits strip in DrawCreditsEntry. */
-TexturedRectEntry gCreditsEntrySprite = {
+static TexturedRectEntry gCreditsEntrySprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
     (int)(TEXTURED_RECT_LAST_GROUP | 1), 0, 0, 0, 0,
 };
 
 /* Centered 120x56 post-credits end logo sprite (faded via texture RGB after the scroll finishes). */
-TexturedRectEntry gCreditsEndLogoSprite[1] = {
+static TexturedRectEntry gCreditsEndLogoSprite[1] = {
     {
         { 128, 128, 128, GPU_CODE_POLY_FT4,
           0, 168, GET_CLUT(1008, 224),

@@ -41,7 +41,7 @@ static int gFaceBlitLastBank = -1;
 static DR_MOVE *gFaceBlitCursor;
 static DR_MOVE gFaceBlitPackets[FACE_BLIT_BANK_COUNT][FACE_BLIT_MAX_PACKETS];
 
-FaceBlitRegion gFaceRegionsModel06Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel06Normal[FACE_REGION_COUNT] = {
     { 724, 160, 17, 48, 708, 0 },
     { 744, 160, 17, 48, 708, 0 },
     { 724, 208, 17, 32, 708, 48 },
@@ -49,7 +49,7 @@ FaceBlitRegion gFaceRegionsModel06Normal[FACE_REGION_COUNT] = {
     { 704, 160, 17, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel06Injured[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel06Injured[FACE_REGION_COUNT] = {
     { FACE_REGION_NONE, 0, 0, 0, 0, 0 },
     { 768, 60, 33, 44, 704, 0 },
     { 724, 204, 17, 36, 708, 44 },
@@ -57,7 +57,7 @@ FaceBlitRegion gFaceRegionsModel06Injured[FACE_REGION_COUNT] = {
     { 704, 160, 33, 44, 704, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel07Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel07Normal[FACE_REGION_COUNT] = {
     { 720, 80, 16, 48, 708, 0 },
     { 736, 112, 16, 48, 708, 0 },
     { 720, 128, 16, 32, 708, 48 },
@@ -65,7 +65,7 @@ FaceBlitRegion gFaceRegionsModel07Normal[FACE_REGION_COUNT] = {
     { 704, 80, 16, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel07Injured[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel07Injured[FACE_REGION_COUNT] = {
     { FACE_REGION_NONE, 0, 0, 0, 0, 0 },
     { 768, 60, 34, 44, 704, 0 },
     { 720, 124, 16, 36, 708, 44 },
@@ -73,7 +73,7 @@ FaceBlitRegion gFaceRegionsModel07Injured[FACE_REGION_COUNT] = {
     { 704, 80, 34, 44, 704, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel08Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel08Normal[FACE_REGION_COUNT] = {
     { 720, 80, 15, 48, 708, 0 },
     { 736, 80, 15, 48, 708, 0 },
     { 720, 128, 16, 32, 708, 48 },
@@ -81,7 +81,7 @@ FaceBlitRegion gFaceRegionsModel08Normal[FACE_REGION_COUNT] = {
     { 704, 80, 15, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel08Injured[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel08Injured[FACE_REGION_COUNT] = {
     { FACE_REGION_NONE, 0, 0, 0, 0, 0 },
     { 768, 80, 22, 48, 704, 0 },
     { 720, 128, 16, 32, 708, 48 },
@@ -89,7 +89,7 @@ FaceBlitRegion gFaceRegionsModel08Injured[FACE_REGION_COUNT] = {
     { 704, 80, 22, 48, 704, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel09Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel09Normal[FACE_REGION_COUNT] = {
     { 720, 140, 16, 48, 708, 0 },
     { 736, 140, 16, 48, 708, 0 },
     { 720, 188, 16, 32, 708, 48 },
@@ -97,7 +97,7 @@ FaceBlitRegion gFaceRegionsModel09Normal[FACE_REGION_COUNT] = {
     { 704, 140, 16, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel09Injured[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel09Injured[FACE_REGION_COUNT] = {
     { FACE_REGION_NONE, 0, 0, 0, 0, 0 },
     { 768, 84, 34, 44, 704, 0 },
     { 720, 184, 16, 36, 708, 44 },
@@ -105,7 +105,7 @@ FaceBlitRegion gFaceRegionsModel09Injured[FACE_REGION_COUNT] = {
     { 704, 140, 34, 44, 704, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel10Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel10Normal[FACE_REGION_COUNT] = {
     { 720, 80, 16, 48, 708, 0 },
     { 736, 80, 16, 48, 708, 0 },
     { 720, 128, 16, 32, 708, 48 },
@@ -113,7 +113,7 @@ FaceBlitRegion gFaceRegionsModel10Normal[FACE_REGION_COUNT] = {
     { 704, 80, 16, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel10Injured[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel10Injured[FACE_REGION_COUNT] = {
     { FACE_REGION_NONE, 0, 0, 0, 0, 0 },
     { 768, 84, 34, 44, 704, 0 },
     { FACE_REGION_NONE, 0, 0, 0, 0, 0 },
@@ -121,7 +121,7 @@ FaceBlitRegion gFaceRegionsModel10Injured[FACE_REGION_COUNT] = {
     { 704, 80, 34, 44, 704, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel11Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel11Normal[FACE_REGION_COUNT] = {
     { 720, 80, 16, 48, 708, 0 },
     { 736, 80, 16, 48, 708, 0 },
     { 720, 128, 16, 32, 708, 48 },
@@ -129,7 +129,7 @@ FaceBlitRegion gFaceRegionsModel11Normal[FACE_REGION_COUNT] = {
     { 704, 80, 16, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel11Injured[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel11Injured[FACE_REGION_COUNT] = {
     { FACE_REGION_NONE, 0, 0, 0, 0, 0 },
     { 704, 160, 34, 44, 704, 0 },
     { 720, 124, 16, 36, 708, 44 },
@@ -137,7 +137,7 @@ FaceBlitRegion gFaceRegionsModel11Injured[FACE_REGION_COUNT] = {
     { 704, 80, 34, 44, 704, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel00Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel00Normal[FACE_REGION_COUNT] = {
     { 724, 164, 17, 48, 708, 0 },
     { 744, 164, 17, 48, 708, 0 },
     { 724, 212, 17, 32, 708, 48 },
@@ -145,7 +145,7 @@ FaceBlitRegion gFaceRegionsModel00Normal[FACE_REGION_COUNT] = {
     { 704, 164, 17, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel01Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel01Normal[FACE_REGION_COUNT] = {
     { 720, 140, 16, 48, 708, 0 },
     { 736, 140, 16, 48, 708, 0 },
     { 720, 188, 16, 32, 708, 48 },
@@ -153,7 +153,7 @@ FaceBlitRegion gFaceRegionsModel01Normal[FACE_REGION_COUNT] = {
     { 704, 140, 16, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel02Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel02Normal[FACE_REGION_COUNT] = {
     { 720, 160, 16, 48, 708, 0 },
     { 736, 160, 16, 48, 708, 0 },
     { 720, 208, 16, 32, 708, 48 },
@@ -161,7 +161,7 @@ FaceBlitRegion gFaceRegionsModel02Normal[FACE_REGION_COUNT] = {
     { 704, 160, 16, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel02Injured[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel02Injured[FACE_REGION_COUNT] = {
     { FACE_REGION_NONE, 0, 0, 0, 0, 0 },
     { 768, 80, 22, 48, 704, 0 },
     { 720, 208, 16, 32, 708, 48 },
@@ -169,7 +169,7 @@ FaceBlitRegion gFaceRegionsModel02Injured[FACE_REGION_COUNT] = {
     { 704, 160, 22, 48, 704, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel03Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel03Normal[FACE_REGION_COUNT] = {
     { 720, 88, 16, 48, 708, 0 },
     { 736, 88, 16, 48, 708, 0 },
     { 720, 136, 16, 32, 708, 48 },
@@ -177,7 +177,7 @@ FaceBlitRegion gFaceRegionsModel03Normal[FACE_REGION_COUNT] = {
     { 704, 88, 16, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel04Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel04Normal[FACE_REGION_COUNT] = {
     { 720, 80, 16, 48, 708, 0 },
     { 736, 80, 16, 48, 708, 0 },
     { 720, 128, 16, 32, 708, 48 },
@@ -185,7 +185,7 @@ FaceBlitRegion gFaceRegionsModel04Normal[FACE_REGION_COUNT] = {
     { 704, 80, 16, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel05Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel05Normal[FACE_REGION_COUNT] = {
     { 720, 140, 16, 48, 708, 0 },
     { 736, 140, 16, 48, 708, 0 },
     { 720, 188, 16, 32, 708, 48 },
@@ -193,7 +193,7 @@ FaceBlitRegion gFaceRegionsModel05Normal[FACE_REGION_COUNT] = {
     { 704, 140, 16, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel13Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel13Normal[FACE_REGION_COUNT] = {
     { 720, 168, 16, 48, 708, 0 },
     { 736, 168, 16, 48, 708, 0 },
     { 720, 216, 16, 32, 708, 48 },
@@ -201,7 +201,7 @@ FaceBlitRegion gFaceRegionsModel13Normal[FACE_REGION_COUNT] = {
     { 704, 168, 16, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel14Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel14Normal[FACE_REGION_COUNT] = {
     { 720, 140, 16, 48, 707, 0 },
     { 736, 140, 16, 48, 707, 0 },
     { 720, 188, 16, 32, 707, 48 },
@@ -209,7 +209,7 @@ FaceBlitRegion gFaceRegionsModel14Normal[FACE_REGION_COUNT] = {
     { 704, 140, 16, 80, 707, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel15Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel15Normal[FACE_REGION_COUNT] = {
     { 656, 136, 16, 48, 707, 0 },
     { 672, 136, 16, 48, 707, 0 },
     { 656, 184, 16, 32, 707, 48 },
@@ -217,7 +217,7 @@ FaceBlitRegion gFaceRegionsModel15Normal[FACE_REGION_COUNT] = {
     { 640, 136, 16, 80, 707, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel16Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel16Normal[FACE_REGION_COUNT] = {
     { 720, 140, 16, 48, 708, 0 },
     { 736, 140, 16, 48, 708, 0 },
     { 720, 188, 16, 32, 708, 48 },
@@ -225,7 +225,7 @@ FaceBlitRegion gFaceRegionsModel16Normal[FACE_REGION_COUNT] = {
     { 704, 140, 16, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsModel17Normal[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsModel17Normal[FACE_REGION_COUNT] = {
     { 740, 0, 13, 48, 708, 0 },
     { 754, 0, 13, 48, 708, 0 },
     { 740, 48, 13, 32, 708, 48 },
@@ -233,7 +233,7 @@ FaceBlitRegion gFaceRegionsModel17Normal[FACE_REGION_COUNT] = {
     { 726, 0, 13, 80, 708, 0 },
 };
 
-FaceBlitRegion gFaceRegionsEmpty[FACE_REGION_COUNT] = {
+static FaceBlitRegion gFaceRegionsEmpty[FACE_REGION_COUNT] = {
     { FACE_REGION_NONE, 0, 0, 0, 0, 0 },
     { FACE_REGION_NONE, 0, 0, 0, 0, 0 },
     { FACE_REGION_NONE, 0, 0, 0, 0, 0 },
@@ -242,7 +242,7 @@ FaceBlitRegion gFaceRegionsEmpty[FACE_REGION_COUNT] = {
 };
 
 /* Indexed by [fighterId][variant] (0..18; models 12 and 18 have no facial blits). */
-FaceBlitRegion *gFaceRegionTables[FACE_REGION_MODEL_COUNT][FACE_REGION_VARIANT_COUNT] = {
+static FaceBlitRegion *gFaceRegionTables[FACE_REGION_MODEL_COUNT][FACE_REGION_VARIANT_COUNT] = {
     { gFaceRegionsModel00Normal, gFaceRegionsEmpty },
     { gFaceRegionsModel01Normal, gFaceRegionsEmpty },
     { gFaceRegionsModel02Normal, gFaceRegionsModel02Injured },

@@ -143,13 +143,13 @@ TexturedRectEntry gOptionsValueSprites[OPTIONS_ROW_COUNT * 2] = {
         GET_TPAGE(0, 1, 832, 256), 56, 112, 92, 112 }, 1, 480, 180, 36, 14 },
 };
 #endif
-TexturedRectEntry gOptionsSideBorderTopSprites[2] = {
+static TexturedRectEntry gOptionsSideBorderTopSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 152, 40, GET_CLUT(688, 486), 200, 40,
         GET_TPAGE(0, 1, 640, 256), 152, 80, 200, 80 }, 1, 0, 24, 48, 40 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 199, 40, GET_CLUT(688, 486), 151, 40,
         GET_TPAGE(0, 1, 640, 256), 199, 80, 151, 80 }, TEXTURED_RECT_LAST_GROUP | 1, 592, 24, 48, 40 },
 };
-struct {
+static struct {
     GlyphTexture texture;
     int countAndFlags;
     RECT rects[3];
@@ -175,7 +175,7 @@ struct {
         },
     },
 };
-TexturedRectEntry gOptionsSideBorderBottomSprites[2] = {
+static TexturedRectEntry gOptionsSideBorderBottomSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 144, 80, GET_CLUT(688, 484), 192, 80,
         GET_TPAGE(0, 0, 640, 256), 144, 96, 192, 96 }, 1, 0, 184, 48, 16 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 191, 80, GET_CLUT(688, 484), 143, 80,
@@ -208,7 +208,7 @@ TexturedRectEntry gOptionsFooterBarSprites[4] = {
         GET_TPAGE(0, 0, 640, 256), 239, 144, 47, 144 }, TEXTURED_RECT_LAST_GROUP | 1, 448, 200, 192, 40 },
 };
 #endif
-struct {
+static struct {
     GlyphTexture texture;
     int countAndFlags;
     RECT rects[2];
@@ -232,13 +232,13 @@ struct {
         },
     },
 };
-TexturedRectEntry gOptionsHeaderRuleSprites[2] = {
+static TexturedRectEntry gOptionsHeaderRuleSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 144, 96, GET_CLUT(688, 510), 207, 96,
         GET_TPAGE(0, 0, 640, 256), 144, 100, 207, 100 }, 1, 192, 8, 128, 4 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 206, 96, GET_CLUT(688, 510), 143, 96,
         GET_TPAGE(0, 0, 640, 256), 206, 100, 143, 100 }, TEXTURED_RECT_LAST_GROUP | 1, 320, 8, 128, 4 },
 };
-TexturedRectEntry gOptionsTitleBannerSprites[3] = {
+static TexturedRectEntry gOptionsTitleBannerSprites[3] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 228, GET_CLUT(688, 481), 232, 228,
         GET_TPAGE(0, 1, 768, 256), 0, 244, 232, 244 }, 1, 204, 22, 232, 16 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 48, 4, GET_CLUT(688, 508), 176, 4,
@@ -289,7 +289,7 @@ GlyphTexture gOptionsChoiceTextures[OPTIONS_ROW_COUNT * 2] = {
         GET_TPAGE(0, 1, 640, 256), 200, 176, 240, 176 },
 };
 #endif
-TexturedRectEntry gOptionsMsgBoxSprite[1] = {
+static TexturedRectEntry gOptionsMsgBoxSprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 224, 228, GET_CLUT(736, 507), 231, 228,
         GET_TPAGE(0, 0, 704, 256), 224, 235, 231, 235 }, TEXTURED_RECT_LAST_GROUP | 1, 120, 98, 400, 44 },
 };
@@ -398,7 +398,7 @@ TexturedRectEntry gOptionsMsgFormatErrorSprites[1] = {
         GET_TPAGE(0, 1, 704, 256), 0, 244, 184, 244 }, TEXTURED_RECT_LAST_GROUP | 1, 228, 112, 184, 16 },
 };
 #endif
-TexturedRectEntry gOptionsMsgNoCardSprites[2] = {
+static TexturedRectEntry gOptionsMsgNoCardSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 64, GET_CLUT(736, 509), 255, 64,
         GET_TPAGE(0, 1, 704, 256), 0, 80, 255, 80 }, 1, 160, 112, 256, 16 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 64, GET_CLUT(736, 509), 64, 64,
@@ -435,7 +435,7 @@ TexturedRectEntry gOptionsMsgLoadErrorSprites[1] = {
         GET_TPAGE(0, 1, 832, 256), 0, 184, 160, 184 }, TEXTURED_RECT_LAST_GROUP | 1, 240, 112, 160, 16 },
 };
 #endif
-TexturedRectEntry gOptionsMsgNoDataSprites[2] = {
+static TexturedRectEntry gOptionsMsgNoDataSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 24, GET_CLUT(736, 508), 255, 24,
         GET_TPAGE(0, 1, 704, 256), 0, 48, 255, 48 }, 1, 140, 108, 256, 24 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 0, 24, GET_CLUT(736, 508), 104, 24,
@@ -478,18 +478,18 @@ TexturedRectEntry gOptionsMsgAutoSaveErrorSprites[1] = {
 #define OPTIONS_CONFIRM_NO_X  307
 #define OPTIONS_CONFIRM_NO_W  72
 #endif
-TexturedRectEntry gOptionsConfirmYesHighlight[1] = {
+static TexturedRectEntry gOptionsConfirmYesHighlight[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 232, 0, GET_CLUT(720, 507), 255, 0,
         GET_TPAGE(0, 1, 768, 256), 232, 15, 255, 15 }, TEXTURED_RECT_LAST_GROUP | 1,
         OPTIONS_CONFIRM_YES_X, 126, OPTIONS_CONFIRM_YES_W, 11 },
 };
-TexturedRectEntry gOptionsConfirmNoHighlight[1] = {
+static TexturedRectEntry gOptionsConfirmNoHighlight[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 232, 0, GET_CLUT(720, 507), 255, 0,
         GET_TPAGE(0, 1, 768, 256), 232, 15, 255, 15 }, TEXTURED_RECT_LAST_GROUP | 1,
         OPTIONS_CONFIRM_NO_X, 126, OPTIONS_CONFIRM_NO_W, 11 },
 };
 /* One sprite list per memory-card message, indexed by OPTIONS_MSG_*; no card status shows 15. */
-TexturedRectEntry *gOptionsMsgSprites[OPTIONS_MSG_COUNT] = {
+static TexturedRectEntry *gOptionsMsgSprites[OPTIONS_MSG_COUNT] = {
     gOptionsMsgSavingSprites, gOptionsMsgSaveOkSprites, gOptionsMsgSaveErrorSprites,
     gOptionsMsgOverwriteConfirmSprites, gOptionsMsgNoFreeBlocksSprites, gOptionsMsgCorruptDataSprites,
     gOptionsMsgFormatConfirmSprites, gOptionsMsgFormattingSprites, gOptionsMsgFormatOkSprites,
@@ -498,7 +498,7 @@ TexturedRectEntry *gOptionsMsgSprites[OPTIONS_MSG_COUNT] = {
     gOptionsMsgCheckingCardSprites, gOptionsMsgAutoSaveErrorSprites,
 };
 /* Per row: the choice a zero value shows; a nonzero value shows the other. */
-unsigned char gOptionsInvertMask[] = { 0, 1, 1, 0, 1, 0, 0, 1 };
+static unsigned char gOptionsInvertMask[] = { 0, 1, 1, 0, 1, 0, 0, 1 };
 
 void DrawOptionsMenu(int selectedRow, short **optionValues, int msgIndex, int confirmSelection)
 {

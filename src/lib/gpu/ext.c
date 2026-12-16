@@ -5,6 +5,7 @@
 #include <libetc.h>
 #include <libgte.h>
 #include <libgpu.h>
+#include "gpu_int.h"
 
 u_short LoadTPage(u_long *pix, int tp, int abr, int x, int y, int w, int h)
 {

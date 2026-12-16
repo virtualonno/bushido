@@ -1,0 +1,7 @@
+# Section layout bounds and link origins for each executable declaring them: code span, global
+# pointer, small-data end, and any explicit uninitialized-storage origin, small-common limit, or
+# interleaved data ranges.
+program	text start	text end	gp	sdata end	library
+SCUS	0x80012654	0x800789c4	0x800a0a48	0x800a0bcc	0x80064BE0-0x800789C4
+SLPM	0x800120d4	0x8007a3fc	0x800a2a84	0x800a2bd4	0x800663E8-0x8007A3FC
+SCES	0x80012654	0x80078dd4	0x800a0e34	0x800a0fb8	0x80064FF0-0x80078DD4

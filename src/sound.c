@@ -135,7 +135,7 @@ typedef struct SoundFilePair {
 } SoundFilePair;
 
 /* A pair of weapons w1, w2 is the mask (1 << (w1 + 1)) | (1 << (w2 + 1)); a zero mask ends the table. */
-SoundFilePair gWeaponPairSoundTable[46] = {
+static SoundFilePair gWeaponPairSoundTable[46] = {
     { 0x0002, 0x0000, 0x0000 },
     { 0x0006, 0x0001, 0x0000 },
     { 0x000a, 0x0002, 0x0000 },
@@ -183,12 +183,11 @@ SoundFilePair gWeaponPairSoundTable[46] = {
     { 0x0400, 0x002c, 0x0000 },
     { 0x0000, 0x0000, 0x0000 },
 };
-unsigned char gStageAmbientSoundFile[STAGE_COUNT] = {
+static unsigned char gStageAmbientSoundFile[STAGE_COUNT] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, SOUND_AMBIENT_FILE_NONE,
     18, SOUND_AMBIENT_FILE_NONE, 19, 20, SOUND_AMBIENT_FILE_NONE, 21, 22,
 };
 
-/* returns no value */
 int TickSoundVoiceCooldowns(void)
 {
     short voice;
@@ -200,6 +199,7 @@ int TickSoundVoiceCooldowns(void)
             gSoundVoiceCooldowns[voice] = timer - 1;
         }
     }
+    /* Original: non-void return with no return statement preserves register allocation */
 }
 
 int RequestSoundBankLoad(SoundLoadRequest *request)
@@ -319,7 +319,7 @@ void SelectSlashEnemySoundBank(int fighterId)
 
 int gSoundVabIds[SOUND_VAB_BANK_COUNT];
 
-SoundMapEntry gNormalSoundMap[134] = {
+static SoundMapEntry gNormalSoundMap[134] = {
     { 0x00, 0 }, { 0x00, 0 }, { 0x00, 1 }, { 0x00, 2 }, { 0x00, 3 }, { 0x00, 4 },
     { 0x00, 5 }, { 0x00, 6 }, { 0x00, 7 }, { 0x00, 8 }, { 0x00, 9 }, { 0x00, 10 },
     { 0x00, 11 }, { 0x00, 12 }, { 0x00, 13 }, { 0x00, 14 }, { 0x00, 15 }, { 0x80, 0 },
@@ -436,25 +436,25 @@ int CommitSoundBankLoad(SoundLoadRequest *request)
 
     switch (request->mode) {
     case SOUND_LOAD_WEAPON_PAIR: {
-        SoundArchive *archive;
+        SoundArchive *weaponArchive;
         dest = (unsigned int *)request->headerWork + gSoundHeaderWorkWords;
-        archive = (SoundArchive *)request->cdBuffer;
+        weaponArchive = (SoundArchive *)request->cdBuffer;
         words = gSoundHeaderWorkWords;
-        src = (unsigned int *)archive + archive->headerStart / 4;
-        end = (unsigned int *)archive + archive->headerEnd / 4;
+        src = (unsigned int *)weaponArchive + weaponArchive->headerStart / 4;
+        end = (unsigned int *)weaponArchive + weaponArchive->headerEnd / 4;
         while (src < end) {
             *dest++ = *src++;
             ++words;
         }
-        gSoundVabHeaders[0] = (unsigned char *)(archive->offsets[0] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
-        gSoundVabHeaders[3] = (unsigned char *)(archive->offsets[1] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
-        gSoundVabHeaders[4] = (unsigned char *)(archive->offsets[2] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
-        gSoundVabBodies[0] = (unsigned char *)(archive->offsets[3] + (unsigned int)request->cdBuffer);
-        gSoundVabBodies[1] = (unsigned char *)(archive->offsets[4] + (unsigned int)request->cdBuffer);
-        gSoundVabBodies[2] = (unsigned char *)(archive->offsets[5] + (unsigned int)request->cdBuffer);
+        gSoundVabHeaders[0] = (unsigned char *)(weaponArchive->offsets[0] - weaponArchive->headerStart +
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
+        gSoundVabHeaders[3] = (unsigned char *)(weaponArchive->offsets[1] - weaponArchive->headerStart +
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
+        gSoundVabHeaders[4] = (unsigned char *)(weaponArchive->offsets[2] - weaponArchive->headerStart +
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
+        gSoundVabBodies[0] = (unsigned char *)(weaponArchive->offsets[3] + (unsigned long)request->cdBuffer);
+        gSoundVabBodies[1] = (unsigned char *)(weaponArchive->offsets[4] + (unsigned long)request->cdBuffer);
+        gSoundVabBodies[2] = (unsigned char *)(weaponArchive->offsets[5] + (unsigned long)request->cdBuffer);
         TransferSoundVabSet(gSoundVabHeaders, gSoundVabBodies, SOUND_LOAD_WEAPON_PAIR);
         break;
     }
@@ -469,11 +469,11 @@ int CommitSoundBankLoad(SoundLoadRequest *request)
             ++words;
         }
         gSoundVabHeaders[1] = (unsigned char *)(archive->offsets[0] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
         gSoundVabHeaders[2] = (unsigned char *)(archive->offsets[1] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
-        gSoundVabBodies[0] = (unsigned char *)(archive->offsets[2] + (unsigned int)request->cdBuffer);
-        gSoundVabBodies[1] = (unsigned char *)(archive->offsets[3] + (unsigned int)request->cdBuffer);
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
+        gSoundVabBodies[0] = (unsigned char *)(archive->offsets[2] + (unsigned long)request->cdBuffer);
+        gSoundVabBodies[1] = (unsigned char *)(archive->offsets[3] + (unsigned long)request->cdBuffer);
         TransferSoundVabSet(gSoundVabHeaders, gSoundVabBodies, SOUND_LOAD_FIRST_FIGHTER);
         break;
     case SOUND_LOAD_SECOND_FIGHTER:
@@ -487,11 +487,11 @@ int CommitSoundBankLoad(SoundLoadRequest *request)
             ++words;
         }
         gSoundVabHeaders[5] = (unsigned char *)(archive->offsets[0] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
         gSoundVabHeaders[6] = (unsigned char *)(archive->offsets[1] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
-        gSoundVabBodies[0] = (unsigned char *)(archive->offsets[2] + (unsigned int)request->cdBuffer);
-        gSoundVabBodies[1] = (unsigned char *)(archive->offsets[3] + (unsigned int)request->cdBuffer);
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
+        gSoundVabBodies[0] = (unsigned char *)(archive->offsets[2] + (unsigned long)request->cdBuffer);
+        gSoundVabBodies[1] = (unsigned char *)(archive->offsets[3] + (unsigned long)request->cdBuffer);
         TransferSoundVabSet(gSoundVabHeaders, gSoundVabBodies, SOUND_LOAD_SECOND_FIGHTER);
         break;
     case SOUND_LOAD_DIALOGUE:
@@ -505,7 +505,7 @@ int CommitSoundBankLoad(SoundLoadRequest *request)
             ++words;
         }
         gSoundVabHeaders[7] = (unsigned char *)request->headerWork;
-        gSoundVabBodies[0] = (unsigned char *)(archive->headerEnd + (unsigned int)request->cdBuffer);
+        gSoundVabBodies[0] = (unsigned char *)(archive->headerEnd + (unsigned long)request->cdBuffer);
         TransferSoundVabSet(gSoundVabHeaders, gSoundVabBodies, SOUND_LOAD_DIALOGUE);
         break;
     case SOUND_LOAD_MENU:
@@ -519,7 +519,7 @@ int CommitSoundBankLoad(SoundLoadRequest *request)
             ++words;
         }
         gSoundVabHeaders[8] = (unsigned char *)((unsigned int *)request->headerWork + gSoundHeaderWorkWords);
-        gSoundVabBodies[0] = (unsigned char *)(archive->headerEnd + (unsigned int)request->cdBuffer);
+        gSoundVabBodies[0] = (unsigned char *)(archive->headerEnd + (unsigned long)request->cdBuffer);
         TransferSoundVabSet(gSoundVabHeaders, gSoundVabBodies, SOUND_LOAD_MENU);
         break;
     case SOUND_LOAD_STAGE_AMBIENT:
@@ -535,7 +535,7 @@ int CommitSoundBankLoad(SoundLoadRequest *request)
         ambientStartWords = gSoundHeaderWorkWords;
         gSoundVabHeaders[9] = (unsigned char *)((unsigned int *)request->headerWork + ambientStartWords);
         gSoundAmbientHeaderWordOffset = ambientStartWords;
-        gSoundVabBodies[0] = (unsigned char *)(ambientArchive->headerEnd + (unsigned int)request->cdBuffer);
+        gSoundVabBodies[0] = (unsigned char *)(ambientArchive->headerEnd + (unsigned long)request->cdBuffer);
         TransferSoundVabSet(gSoundVabHeaders, gSoundVabBodies, SOUND_LOAD_STAGE_AMBIENT);
         break;
     case SOUND_LOAD_STAGE_AMBIENT_RELOAD:
@@ -548,7 +548,7 @@ int CommitSoundBankLoad(SoundLoadRequest *request)
             *dest++ = *src++;
             ++words;
         }
-        gSoundVabBodies[0] = (unsigned char *)(ambientArchive->headerEnd + (unsigned int)request->cdBuffer);
+        gSoundVabBodies[0] = (unsigned char *)(ambientArchive->headerEnd + (unsigned long)request->cdBuffer);
         TransferSoundVabSet(gSoundVabHeaders, gSoundVabBodies, SOUND_LOAD_STAGE_AMBIENT_RELOAD);
         break;
     case SOUND_LOAD_LINK_LOBBY:
@@ -562,44 +562,45 @@ int CommitSoundBankLoad(SoundLoadRequest *request)
             ++words;
         }
         gSoundVabHeaders[10] = (unsigned char *)((unsigned int *)request->headerWork + gSoundHeaderWorkWords);
-        gSoundVabBodies[0] = (unsigned char *)(archive->headerEnd + (unsigned int)request->cdBuffer);
+        gSoundVabBodies[0] = (unsigned char *)(archive->headerEnd + (unsigned long)request->cdBuffer);
         TransferSoundVabSet(gSoundVabHeaders, gSoundVabBodies, SOUND_LOAD_LINK_LOBBY);
         break;
     case SOUND_LOAD_SLASH_MODE: {
-        SoundArchive *archive;
+        SoundArchive *slashArchive;
 
         dest = (unsigned int *)request->headerWork + gSoundHeaderWorkWords;
-        archive = (SoundArchive *)request->cdBuffer;
+        slashArchive = (SoundArchive *)request->cdBuffer;
         words = gSoundHeaderWorkWords;
-        src = (unsigned int *)archive + archive->headerStart / 4;
-        end = (unsigned int *)archive + archive->headerEnd / 4;
+        src = (unsigned int *)slashArchive + slashArchive->headerStart / 4;
+        end = (unsigned int *)slashArchive + slashArchive->headerEnd / 4;
         while (src < end) {
             *dest++ = *src++;
             ++words;
         }
-        gSoundVabBodies[0] = (unsigned char *)(archive->offsets[6] + (unsigned int)request->cdBuffer);
-        gSoundVabBodies[1] = (unsigned char *)(archive->offsets[7] + (unsigned int)request->cdBuffer);
-        gSoundVabBodies[2] = (unsigned char *)(archive->offsets[8] + (unsigned int)request->cdBuffer);
-        gSoundVabBodies[3] = (unsigned char *)(archive->offsets[9] + (unsigned int)request->cdBuffer);
-        gSoundVabBodies[4] = (unsigned char *)(archive->offsets[10] + (unsigned int)request->cdBuffer);
-        gSoundVabBodies[5] = (unsigned char *)(archive->offsets[11] + (unsigned int)request->cdBuffer);
-        gSoundVabHeaders[5] = (unsigned char *)(archive->offsets[0] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
-        gSoundVabHeaders[6] = (unsigned char *)(archive->offsets[1] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
-        gSoundVabHeaders[7] = (unsigned char *)(archive->offsets[2] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
-        gSoundVabHeaders[8] = (unsigned char *)(archive->offsets[3] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
-        gSoundVabHeaders[9] = (unsigned char *)(archive->offsets[4] - archive->headerStart +
-                                                (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
-        gSoundVabHeaders[10] = (unsigned char *)(archive->offsets[5] - archive->headerStart +
-                                                 (unsigned int)request->headerWork + gSoundHeaderWorkWords * 4U);
+        gSoundVabBodies[0] = (unsigned char *)(slashArchive->offsets[6] + (unsigned long)request->cdBuffer);
+        gSoundVabBodies[1] = (unsigned char *)(slashArchive->offsets[7] + (unsigned long)request->cdBuffer);
+        gSoundVabBodies[2] = (unsigned char *)(slashArchive->offsets[8] + (unsigned long)request->cdBuffer);
+        gSoundVabBodies[3] = (unsigned char *)(slashArchive->offsets[9] + (unsigned long)request->cdBuffer);
+        gSoundVabBodies[4] = (unsigned char *)(slashArchive->offsets[10] + (unsigned long)request->cdBuffer);
+        gSoundVabBodies[5] = (unsigned char *)(slashArchive->offsets[11] + (unsigned long)request->cdBuffer);
+        gSoundVabHeaders[5] = (unsigned char *)(slashArchive->offsets[0] - slashArchive->headerStart +
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
+        gSoundVabHeaders[6] = (unsigned char *)(slashArchive->offsets[1] - slashArchive->headerStart +
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
+        gSoundVabHeaders[7] = (unsigned char *)(slashArchive->offsets[2] - slashArchive->headerStart +
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
+        gSoundVabHeaders[8] = (unsigned char *)(slashArchive->offsets[3] - slashArchive->headerStart +
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
+        gSoundVabHeaders[9] = (unsigned char *)(slashArchive->offsets[4] - slashArchive->headerStart +
+                                                (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
+        gSoundVabHeaders[10] = (unsigned char *)(slashArchive->offsets[5] - slashArchive->headerStart +
+                                                 (unsigned long)request->headerWork + gSoundHeaderWorkWords * 4UL);
         TransferSoundVabSet(gSoundVabHeaders, gSoundVabBodies, SOUND_LOAD_SLASH_MODE);
         break;
     }
     }
     highWater = gSoundHeaderWorkPeakBytes;
+    /* Original: switch covers every valid SoundLoadMode without a default case */
     gSoundHeaderWorkWords = words;
     bytes = (unsigned int)gSoundHeaderWorkWords << 2;
     if (highWater < bytes) {
@@ -608,7 +609,6 @@ int CommitSoundBankLoad(SoundLoadRequest *request)
     return bytes;
 }
 
-/* returns no value */
 int FlushQueuedSounds(void)
 {
     short voice;
@@ -642,6 +642,7 @@ int FlushQueuedSounds(void)
             gSoundVoiceQueue[voice].volRight = SOUND_MAX_VOLUME;
         }
     }
+    /* Original: non-void return with no return statement preserves register allocation */
 }
 
 void TransferSoundVabSet(unsigned char **headers, unsigned char **bodies, int bankSet)
@@ -711,8 +712,9 @@ void TransferSoundVabSet(unsigned char **headers, unsigned char **bodies, int ba
             SsUtKeyOffV(voice);
         }
         SsVabClose(9);
-        /* fall through */
+        goto load_stage_ambient;
     case SOUND_LOAD_STAGE_AMBIENT:
+    load_stage_ambient:
         vabId = SsVabOpenHead(headers[9], 9);
         gSoundVabIds[9] = vabId;
         SsVabTransBody(bodies[0], vabId);
@@ -750,6 +752,7 @@ void TransferSoundVabSet(unsigned char **headers, unsigned char **bodies, int ba
         gSoundVabIds[10] = vabId;
         SsVabTransBody(bodies[5], vabId);
         SsVabTransCompleted(SS_WAIT_COMPLETED);
+        return;
     default:
         return;
     }

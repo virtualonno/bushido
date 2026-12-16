@@ -281,7 +281,7 @@ unsigned int *LoadCharacterArchive(unsigned int *base, int slot, int characterId
 }
 
 /* By weapon id 0 to 7, the hand weapons of characters 0 to 11; the boss weapons 8 and 9 load no weapon archive. */
-short gWeaponSecondaryMeshOffset[STANDARD_WEAPON_COUNT] = { 0, 1, 0, 1, 1, 1, 0, 0 };
+static short gWeaponSecondaryMeshOffset[STANDARD_WEAPON_COUNT] = { 0, 1, 0, 1, 1, 1, 0, 0 };
 
 /* Weapon archives (DATA1): H00..H11 by character, H13..H18 for fogged characters 0..5, H12 shared
  * by characters 26..31, H19 the cutscene weapons 16..19 of characters 6..11 (four meshes each). */
@@ -451,7 +451,9 @@ unsigned int *LoadStageArchive(unsigned int *base, int stageId, int modelSlot)
     case STAGE_ID_DOZAEMON_MOAT:
         RegisterModelTable(base + (base[STAGE_EXTRA_MODELS] >> 2), modelSlot + 1);
         InitMoatBillboards(modelSlot + 1);
+        goto load_stage_default;
     default:
+    load_stage_default:
         RegisterModelTable(modelTable, modelSlot);
         LoadTimGroup((unsigned short *)timGroup, 0);
         ParseStageSceneLayout((u_short *)sceneLayout, modelSlot);
@@ -701,22 +703,22 @@ void *GetGpuPacketBuffer(int buffer)
 
 int GetGpuPacketBufferRemaining(void)
 {
-    unsigned int bufferStart = (unsigned int)GetGpuPacketBuffer(1);
-    unsigned int cursor = (unsigned int)gPacketCursor;
-    unsigned int shiftedCursor;
+    unsigned long bufferStart = (unsigned long)GetGpuPacketBuffer(1);
+    unsigned long cursor = (unsigned long)gPacketCursor;
+    unsigned long shiftedCursor;
 
     if (cursor < bufferStart) {
         bufferStart -= GPU_PACKET_BUFFER_SIZE;
     }
     shiftedCursor = cursor - GPU_PACKET_BUFFER_SIZE;
-    return bufferStart - shiftedCursor;
+    return (int)(bufferStart - shiftedCursor);
 }
 
 void *GetAuxGpuPacketBuffer(int buffer)
 {
-    unsigned int base = (unsigned int)gAuxGpuPacketBuffers;
+    unsigned long base = (unsigned long)gAuxGpuPacketBuffers;
 
-    return (void *)(base + ((unsigned int)buffer << AUX_GPU_PACKET_BUFFER_SHIFT));
+    return (void *)(base + ((unsigned long)buffer << AUX_GPU_PACKET_BUFFER_SHIFT));
 }
 
 void *GetAuxResourceBuffer(void)

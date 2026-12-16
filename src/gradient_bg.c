@@ -24,7 +24,7 @@ typedef struct MenuGradientPalette {
     MenuGradientColor corners[4];
 } MenuGradientPalette;
 
-MenuGradientPalette gMenuGradientPalettes[MENU_GRADIENT_PALETTE_COUNT] = {
+static MenuGradientPalette gMenuGradientPalettes[MENU_GRADIENT_PALETTE_COUNT] = {
     { { { 0xc0, 0x00, 0x00 }, { 0xc0, 0x00, 0x00 }, { 0xc0, 0xc0, 0x00 }, { 0xc0, 0xc0, 0x00 } } },
     { { { 0x00, 0x00, 0x00 }, { 0x00, 0x00, 0x00 }, { 0x00, 0x00, 0x00 }, { 0x00, 0x00, 0x00 } } },
 };

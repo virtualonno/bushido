@@ -11,7 +11,7 @@
 /* memory.h would also declare memset (defined static here); stdio.h's printf
  * is cast when initializing libgpu.h's unprototyped int (*GPU_printf)(). */
 extern void *memcpy(void *dst, const void *src, unsigned int n);
-extern int printf(const char *fmt, ...);
+extern int printf(char *fmt, ...);
 
 static void memset(char *p, int c, int n);
 
@@ -105,7 +105,9 @@ int ResetGraph(int mode)
 	case 3:
 	case 0:
 		printf("ResetGraph:jtb=%08x,env=%08x\n", &jtb, &env);
+		goto reset_env;
 	case 5:
+	reset_env:
 		memset((char *)&env, 0, sizeof(env));
 		ResetCallback();
 		GPU_cw((u_long)gpu & GPU_ADDR_MASK);
@@ -328,8 +330,8 @@ DISPENV *PutDispEnv(DISPENV *de)
 	if (env.debug >= 2)
 		GPU_printf("PutDispEnv(%08x)...\n", de);
 	gpu->ctl(env.version == 1 || env.version == 2 ?
-		GP1_DISP_START | ((de->disp.y & 0xfff) << 12 | get_dx(de) & 0xfff) :
-		GP1_DISP_START | ((de->disp.y & 0x3ff) << 10 | de->disp.x & 0x3ff));
+		GP1_DISP_START | (((de->disp.y & 0xfff) << 12) | (get_dx(de) & 0xfff)) :
+		GP1_DISP_START | (((de->disp.y & 0x3ff) << 10) | (de->disp.x & 0x3ff)));
 
 	if (env.disp.screen.x != de->screen.x || env.disp.screen.y != de->screen.y ||
 	    env.disp.screen.w != de->screen.w || env.disp.screen.h != de->screen.h) {
@@ -342,8 +344,8 @@ DISPENV *PutDispEnv(DISPENV *de)
 		limitRange(he, hs + 80, 3290);
 		limitRange(vs, 16, de->pad0 ? 310 : 256);
 		limitRange(ve, vs + 2, de->pad0 ? 312 : 258);
-		gpu->ctl(GP1_DISP_HRANGE | (he & 0xfff) << 12 | hs & 0xfff);
-		gpu->ctl(GP1_DISP_VRANGE | (ve & 0x3ff) << 10 | vs & 0x3ff);
+		gpu->ctl(GP1_DISP_HRANGE | ((he & 0xfff) << 12) | (hs & 0xfff));
+		gpu->ctl(GP1_DISP_VRANGE | ((ve & 0x3ff) << 10) | (vs & 0x3ff));
 	}
 
 	if (*(u_long *)&env.disp.isinter != *(u_long *)&de->isinter ||
@@ -373,13 +375,13 @@ DISPENV *PutDispEnv(DISPENV *de)
 			mode |= GP1_DMODE_INTERLACE | GP1_DMODE_VRES_480;
 		gpu->ctl(mode);
 	}
-	memcpy(&env.disp, de, sizeof(DISPENV));
+	memcpy((void *)&env.disp, de, sizeof(DISPENV));
 	return de;
 }
 
 DISPENV *GetDispEnv(DISPENV *de)
 {
-	memcpy(de, &env.disp, sizeof(DISPENV));
+	memcpy(de, (const void *)&env.disp, sizeof(DISPENV));
 	return de;
 }
 
@@ -507,9 +509,9 @@ static u_long get_cs(short x, short y)
 	limitRange(x, 0, env.w - 1);
 	limitRange(y, 0, env.h - 1);
 	if (env.version == 1 || env.version == 2)
-		return GP0_DRAW_AREA_TL | (y & 0xfff) << 12 | x & 0xfff;
+		return GP0_DRAW_AREA_TL | ((y & 0xfff) << 12) | (x & 0xfff);
 	else
-		return GP0_DRAW_AREA_TL | (y & 0x3ff) << 10 | x & 0x3ff;
+		return GP0_DRAW_AREA_TL | ((y & 0x3ff) << 10) | (x & 0x3ff);
 }
 
 static u_long get_ce(short x, short y)
@@ -517,17 +519,17 @@ static u_long get_ce(short x, short y)
 	limitRange(x, 0, env.w - 1);
 	limitRange(y, 0, env.h - 1);
 	if (env.version == 1 || env.version == 2)
-		return GP0_DRAW_AREA_BR | (y & 0xfff) << 12 | x & 0xfff;
+		return GP0_DRAW_AREA_BR | ((y & 0xfff) << 12) | (x & 0xfff);
 	else
-		return GP0_DRAW_AREA_BR | (y & 0x3ff) << 10 | x & 0x3ff;
+		return GP0_DRAW_AREA_BR | ((y & 0x3ff) << 10) | (x & 0x3ff);
 }
 
 static u_long get_ofs(short x, short y)
 {
 	if (env.version == 1 || env.version == 2)
-		return GP0_DRAW_OFFSET | (y & 0xfff) << 12 | x & 0xfff;
+		return GP0_DRAW_OFFSET | ((y & 0xfff) << 12) | (x & 0xfff);
 	else
-		return GP0_DRAW_OFFSET | (y & 0x7ff) << 11 | x & 0x7ff;
+		return GP0_DRAW_OFFSET | ((y & 0x7ff) << 11) | (x & 0x7ff);
 }
 
 static u_long get_tw(RECT *tw)

@@ -103,6 +103,7 @@ void StCdInterrupt(void)
 	while (*DMA3_CHCR & DMA_CHCR_BUSY)
 		;
 
+	/* Original: in 2328-byte mode, loc is copied uninitialized into HeaderArea->loc */
 	((StHEADER *)HeaderArea)->loc = loc;
 	*CDROM_DELAY = CDROM_DELAY_DEFAULT;
 	*COM_DELAY = COM_DELAY_DEFAULT;

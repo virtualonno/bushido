@@ -123,9 +123,9 @@ static void SeedRandomFromLoadArea(void)
 #define SHARED_WORK_BUFFER_ADDR ((unsigned char *)0x80148000)
 #define PAD_TRANSFER_LEN 8
 
-RECT gDisplayClearRect = { 0, 0, DISPLAY_WIDTH, DISPLAY_VRAM_HEIGHT };
+static RECT gDisplayClearRect = { 0, 0, DISPLAY_WIDTH, DISPLAY_VRAM_HEIGHT };
 /* 4 bytes and a pointer to them; nothing reads either. */
-char gStringFormat[4] = "%s";
+static char gStringFormat[4] = "%s";
 char *gStringFormatPtr = gStringFormat;
 StageTransition *gStageTransitionsPtr;
 unsigned char *gSharedWorkBuffer;
@@ -135,10 +135,10 @@ short gAllMenuModesEnabled;
 static void InitSystem(void)
 {
     ResetCallback();
-    InitPAD(gPadReceiveBuffers[0], PAD_TRANSFER_LEN, gPadReceiveBuffers[1], PAD_TRANSFER_LEN);
+    InitPAD((char *)gPadReceiveBuffers[0], PAD_TRANSFER_LEN, (char *)gPadReceiveBuffers[1], PAD_TRANSFER_LEN);
     gOptionRumbleEnabled = 0;
     gRumbleOutputPackets[0][0] = gRumbleOutputPackets[1][0] = 0;
-    SendPAD(gRumbleOutputPackets[0], PAD_TRANSFER_LEN, gRumbleOutputPackets[1], PAD_TRANSFER_LEN);
+    SendPAD((char *)gRumbleOutputPackets[0], PAD_TRANSFER_LEN, (char *)gRumbleOutputPackets[1], PAD_TRANSFER_LEN);
     StartPAD();
     ChangeClearPAD(0);
     ResetGraph(0);
@@ -176,7 +176,7 @@ void WaitGpuIdle(void)
     DrawSync(0);
 }
 
-void (*gGameStateHandlers[GAME_STATE_COUNT])() = {
+static void (*gGameStateHandlers[GAME_STATE_COUNT])() = {
     RunBootVersionState, InitCombatState, UpdateCombatState,
     InitOpeningState, UpdateOpeningState, InitDemoBattle,
     UpdateDemoBattle, InitMainMenuState, UpdateMainMenuState,
@@ -199,7 +199,7 @@ void (*gGameStateHandlers[GAME_STATE_COUNT])() = {
 int gFrameCounter;
 u_long *gCurrentOt;
 
-void main(void)
+int main(void)
 {
     DisplayBuffer *displayBuffer;
 

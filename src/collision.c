@@ -385,6 +385,7 @@ static void ResolveWeaponVsBodyHits(void)
                     pointB = 3;
                 }
             }
+            /* Original: second segment only runs for naginata or sledgehammer; else-if preserves the branch */
             work->workPoints[0][0] = COLLISION_SCRATCH->weaponPoints[side == 0 ? 1 : 0][pointA];
             work->workPoints[0][1] = COLLISION_SCRATCH->weaponPoints[side == 0 ? 1 : 0][pointB];
             work->workPoints[0][2] = attacker->prevWeaponPoints[pointA];
@@ -483,6 +484,7 @@ static void ResolveWeaponVsBodyHits(void)
                 ++sphereIndex;
                 ++sphere;
             } while (sphereIndex < FIGHTER_HIT_SPHERE_COUNT);
+            /* Original: hitSphere is initialized on the clash branch or inside the hit-mask loop */
             if (hitSphere != HIT_SPHERE_NONE) {
                 if (attacker->hitActive == 0 || attacker->action != FIGHTER_ACTION_ATTACK ||
                     (animInfo = attacker->animInfo,
@@ -523,6 +525,7 @@ static void ResolveWeaponVsBodyHits(void)
                     defender->velocity.z += bladePushZ + ((tipPushZ / 2) >> 11);
                 }
             }
+            /* Original: gunHits is initialized whenever attacker->weaponId == WEAPON_ID_GUN */
             if (attacker->attackActive != 0 && attacker->hitActive != 0 &&
                 (attacker->weaponId != WEAPON_ID_GUN || gunHits != 0)) {
                 angle = defender->angles.heading - attacker->angles.heading;

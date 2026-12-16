@@ -32,7 +32,7 @@ void DumpClut(u_short clut)
 
 void *NextPrim(void *p)
 {
-	return nextPrim(p);
+	return (void *)(getaddr(p) | 0x80000000UL);
 }
 
 int IsEndPrim(void *p)
@@ -57,7 +57,7 @@ void CatPrim(void *p0, void *p1)
 
 void TermPrim(void *p)
 {
-	termPrim(p);
+	setaddr(p, GPU_DMA_END);
 }
 
 void SetSemiTrans(void *p, int abe)

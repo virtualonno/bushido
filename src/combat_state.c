@@ -105,12 +105,12 @@
 
 struct AmbientSoundTimer gAmbientSoundTimers[STAGE_AMBIENT_TIMER_COUNT];
 
-unsigned char gStoryBoutStageIds[5] = {
+static unsigned char gStoryBoutStageIds[5] = {
     STAGE_ID_PULSING_RED_LIGHT, STAGE_ID_EXECUTIONERS_COVE, STAGE_ID_STORY_BOUT_7,
     STAGE_ID_MEIKYOKAN, STAGE_ID_YAGURA_POINT
 };
-unsigned char gCombatRoundCounter = 0;
-short gMenuSoundBanksLoaded = 0;
+static unsigned char gCombatRoundCounter = 0;
+static short gMenuSoundBanksLoaded = 0;
 int gSoundVabHeaderSize;
 char gSoundVabHeaderWork[SOUND_VAB_HEADER_WORK_SIZE];
 
@@ -332,7 +332,7 @@ unsigned char gBossDefaultWeapons[12] = {
 };
 
 /* Opponent fighter id minus 6, by [character class][story bout]. */
-unsigned char gStoryOpponentTable[6][10] = {
+static unsigned char gStoryOpponentTable[6][10] = {
     { 4, 5, 2, 3, 1, 8, 10, 11, 9, 2 },
     { 0, 5, 2, 3, 4, 8, 10, 11, 9, 6 },
     { 1, 4, 5, 0, 3, 8, 10, 11, 9, 7 },
@@ -341,7 +341,7 @@ unsigned char gStoryOpponentTable[6][10] = {
     { 3, 1, 4, 0, 2, 8, 10, 11, 9, 6 },
 };
 
-unsigned char gStoryOpponentWeapons[6][5] = {
+static unsigned char gStoryOpponentWeapons[6][5] = {
     { WEAPON_ID_NODACHI, WEAPON_ID_SLEDGEHAMMER, WEAPON_ID_BROADSWORD, WEAPON_ID_KATANA, WEAPON_ID_NAGINATA },
     { WEAPON_ID_LONG_SWORD, WEAPON_ID_BROADSWORD, WEAPON_ID_RAPIER, WEAPON_ID_KATANA, WEAPON_ID_SABER },
     { WEAPON_ID_KATANA, WEAPON_ID_SABER, WEAPON_ID_BROADSWORD, WEAPON_ID_SLEDGEHAMMER, WEAPON_ID_NODACHI },
@@ -350,7 +350,7 @@ unsigned char gStoryOpponentWeapons[6][5] = {
     { WEAPON_ID_SLEDGEHAMMER, WEAPON_ID_LONG_SWORD, WEAPON_ID_KATANA, WEAPON_ID_NODACHI, WEAPON_ID_RAPIER },
 };
 
-StageAmbientSound gStage0To2AmbientSounds[9] = {
+static StageAmbientSound gStage0To2AmbientSounds[9] = {
     /* Stage 0 */
     { STAGE_AMBIENT_RANDOM, 5, 10, 127 },
     { STAGE_AMBIENT_RANDOM, 5, 10, 127 },
@@ -365,7 +365,7 @@ StageAmbientSound gStage0To2AmbientSounds[9] = {
     { STAGE_AMBIENT_PAIR_FOLLOWUP | STAGE_AMBIENT_END, 0, 10, 127 },
 };
 
-StageAmbientSound gStage3To8AmbientSounds[15] = {
+static StageAmbientSound gStage3To8AmbientSounds[15] = {
     /* Stage 3 */
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_MANUAL, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_DAY, 0, 0, 63 },
@@ -389,26 +389,26 @@ StageAmbientSound gStage3To8AmbientSounds[15] = {
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_END, 0, 0, 127 },
 };
 
-StageAmbientSound gStage9AmbientSounds[3] = {
+static StageAmbientSound gStage9AmbientSounds[3] = {
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_END, 0, 0, 95 },
 };
 
-StageAmbientSound gStage10AmbientSounds[4] = {
+static StageAmbientSound gStage10AmbientSounds[4] = {
     { STAGE_AMBIENT_LOOP, 0, 0, 95 },
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_NIGHT, 5, 10, 127 },
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_NIGHT, 5, 10, 127 },
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_NIGHT | STAGE_AMBIENT_END, 4, 10, 127 },
 };
 
-StageAmbientSound gStage11AmbientSounds[3] = {
+static StageAmbientSound gStage11AmbientSounds[3] = {
     { STAGE_AMBIENT_LOOP, 0, 0, 95 },
     { STAGE_AMBIENT_LOOP, 0, 0, 95 },
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_END, 0, 0, 127 },
 };
 
-StageAmbientSound gCoveAmbientSounds[5] = {
+static StageAmbientSound gCoveAmbientSounds[5] = {
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
@@ -416,7 +416,7 @@ StageAmbientSound gCoveAmbientSounds[5] = {
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_DAY | STAGE_AMBIENT_END, 5, 10, 63 },
 };
 
-StageAmbientSound gStage13AmbientSounds[5] = {
+static StageAmbientSound gStage13AmbientSounds[5] = {
     { STAGE_AMBIENT_RANDOM_PAIR, 10, 10, 127 },
     { STAGE_AMBIENT_PAIR_FOLLOWUP, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP, 0, 0, 111 },
@@ -424,7 +424,7 @@ StageAmbientSound gStage13AmbientSounds[5] = {
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_END, 5, 10, 127 },
 };
 
-StageAmbientSound gBambooThicketAmbientSounds[5] = {
+static StageAmbientSound gBambooThicketAmbientSounds[5] = {
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_MANUAL, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_NIGHT, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_NIGHT, 0, 0, 127 },
@@ -432,27 +432,27 @@ StageAmbientSound gBambooThicketAmbientSounds[5] = {
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_END, 0, 0, 95 },
 };
 
-StageAmbientSound gMeikyokanAmbientSounds[3] = {
+static StageAmbientSound gMeikyokanAmbientSounds[3] = {
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_END, 0, 0, 95 },
 };
 
-StageAmbientSound gCherryGroveAmbientSounds[4] = {
+static StageAmbientSound gCherryGroveAmbientSounds[4] = {
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_DAY, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_DAY, 0, 0, 63 },
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_DAY, 0, 0, 127 },
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_DAY | STAGE_AMBIENT_END, 5, 10, 127 },
 };
 
-StageAmbientSound gYaguraPointAmbientSounds[4] = {
+static StageAmbientSound gYaguraPointAmbientSounds[4] = {
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_DAY, 0, 0, 63 },
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_DAY | STAGE_AMBIENT_END, 5, 10, 63 },
 };
 
-StageAmbientSound gMoatAmbientSounds[5] = {
+static StageAmbientSound gMoatAmbientSounds[5] = {
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
     { STAGE_AMBIENT_LOOP, 0, 0, 95 },
@@ -460,7 +460,7 @@ StageAmbientSound gMoatAmbientSounds[5] = {
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_END, 0, 0, 127 },
 };
 
-StageAmbientSound gWarriorsDwellingAmbientSounds[7] = {
+static StageAmbientSound gWarriorsDwellingAmbientSounds[7] = {
     { STAGE_AMBIENT_LOOP, 0, 0, 127 },
     { STAGE_AMBIENT_RANDOM_PAIR, 5, 10, 127 },
     { STAGE_AMBIENT_PAIR_FOLLOWUP, 0, 0, 127 },
@@ -470,21 +470,21 @@ StageAmbientSound gWarriorsDwellingAmbientSounds[7] = {
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_DAY | STAGE_AMBIENT_END, 0, 0, 95 },
 };
 
-StageAmbientSound gStage22AmbientSounds[4] = {
+static StageAmbientSound gStage22AmbientSounds[4] = {
     { STAGE_AMBIENT_LOOP, 0, 0, 95 },
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_NIGHT, 5, 10, 127 },
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_NIGHT, 5, 10, 127 },
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_END, 5, 10, 127 },
 };
 
-StageAmbientSound gYahiroRoadAmbientSounds[4] = {
+static StageAmbientSound gYahiroRoadAmbientSounds[4] = {
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_DAY, 0, 0, 95 },
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_DAY, 0, 0, 95 },
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_DAY | STAGE_AMBIENT_MANUAL, 0, 0, 127 },
     { STAGE_AMBIENT_RANDOM | STAGE_AMBIENT_DAY | STAGE_AMBIENT_MANUAL | STAGE_AMBIENT_END, 0, 0, 127 },
 };
 
-StageAmbientSound gGrottoAmbientSounds[6] = {
+static StageAmbientSound gGrottoAmbientSounds[6] = {
     { STAGE_AMBIENT_RANDOM, 3, 10, 127 },
     { STAGE_AMBIENT_RANDOM, 3, 10, 127 },
     { STAGE_AMBIENT_RANDOM, 3, 10, 127 },
@@ -493,7 +493,7 @@ StageAmbientSound gGrottoAmbientSounds[6] = {
     { STAGE_AMBIENT_LOOP | STAGE_AMBIENT_END, 0, 0, 127 },
 };
 
-StageAmbientSound *gStageAmbientSoundLists[STAGE_COUNT] = {
+static StageAmbientSound *gStageAmbientSoundLists[STAGE_COUNT] = {
     gStage0To2AmbientSounds, gStage0To2AmbientSounds + 5,
     gStage0To2AmbientSounds + 7, gStage3To8AmbientSounds,
     gStage3To8AmbientSounds + 5, gStage3To8AmbientSounds + 7,
@@ -508,7 +508,7 @@ StageAmbientSound *gStageAmbientSoundLists[STAGE_COUNT] = {
     gStage22AmbientSounds, 0,
     gYahiroRoadAmbientSounds, gGrottoAmbientSounds,
 };
-unsigned short gActiveAmbientMask = 0;
+static unsigned short gActiveAmbientMask = 0;
 /* 2 bytes; nothing reads or writes them. */
 unsigned char gActiveAmbientMaskUnused0 = 0;
 unsigned char gActiveAmbientMaskUnused1 = 0;
@@ -578,8 +578,8 @@ static void StopStageAmbientSounds(void)
     }
 }
 
-WorldVector gStage0AmbientSoundPos = { 3827, 0, 36557 };
-WorldVector gStage1AmbientSoundPos = { -11112, 0, 7568 };
+static WorldVector gStage0AmbientSoundPos = { 3827, 0, 36557 };
+static WorldVector gStage1AmbientSoundPos = { -11112, 0, 7568 };
 
 void UpdateAmbientSounds(void)
 {
@@ -817,7 +817,7 @@ int CalcSlashAiClashPower(void)
     return scale;
 }
 
-CVECTOR gSlashEnemyTints[SLASH_LEVEL_COUNT + 1] = {
+static CVECTOR gSlashEnemyTints[SLASH_LEVEL_COUNT + 1] = {
     { 0xe0, 0x70, 0x30, 0x00 },
     { 0x00, 0xc0, 0x00, 0x00 },
     { 0x60, 0x60, 0x60, 0x00 },
@@ -831,16 +831,16 @@ CVECTOR gSlashEnemyTints[SLASH_LEVEL_COUNT + 1] = {
     { 0x80, 0x00, 0xff, 0x00 },
 };
 
-unsigned char gSlashBoutEnemyOffsets[SLASH_LEVEL_COUNT] = { 0, 0, 0, 0, 3, 3, 3, 0, 0, 3 };
-unsigned char gSlashFinalBoutEnemyOffsets[SLASH_LEVEL_COUNT] = { 3, 3, 3, 2, 2, 2, 2, 1, 1, 1 };
+static unsigned char gSlashBoutEnemyOffsets[SLASH_LEVEL_COUNT] = { 0, 0, 0, 0, 3, 3, 3, 0, 0, 3 };
+static unsigned char gSlashFinalBoutEnemyOffsets[SLASH_LEVEL_COUNT] = { 3, 3, 3, 2, 2, 2, 2, 1, 1, 1 };
 
-unsigned char gSlashEnemyCharacterIds[] = { 19, 20, 21, 21 };
+static unsigned char gSlashEnemyCharacterIds[] = { 19, 20, 21, 21 };
 
 #ifndef VERSION_JP
 signed char gStoryIntroTauntScripts[12] = { 0, 1, 2, 3, 4, 5, 11, 10, 6, 9, 7, 8 };
 #endif
 
-StageWind gStageWindTable[STAGE_COUNT] = {
+static StageWind gStageWindTable[STAGE_COUNT] = {
     { 1024, 1024 },
     { 2048, 0 },
     { 4096, 3072 },

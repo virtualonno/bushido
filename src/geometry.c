@@ -417,7 +417,7 @@ int BuildNonDegenerateTriangleFrame(CollisionWork *work)
 }
 
 /* Counted up by TestTriangleIntersectsAlignedTriangle at each zero-span slice; nothing else reads it. */
-int gTriSliceZeroSpanCount = 0;
+static int gTriSliceZeroSpanCount = 0;
 /* 4 bytes; nothing reads or writes them. */
 int gGeometryUnused = 0;
 

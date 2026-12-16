@@ -63,7 +63,7 @@ void InitStageGroundDecals(void)
 void UpdateAndDrawStageGroundDecals(void)
 {
     MATRIX matrix;
-    GroundDecalScratch *scratch = (GroundDecalScratch *)getScratchAddr(8);
+    GroundDecalScratch *scratch = (GroundDecalScratch *)(void *)getScratchAddr(8);
     int i, count, bucket;
     POLY_FT4 **packets;
     long *depths;

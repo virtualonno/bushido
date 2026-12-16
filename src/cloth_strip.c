@@ -4,6 +4,7 @@
 #include <libetc.h>
 #include <libgte.h>
 #include <libgpu.h>
+#include "packed_gpu.h"
 #include <inline_o.h>
 #include <rand.h>
 
@@ -58,13 +59,13 @@ typedef struct StageClothMesh {
     StageClothNormalPair normals[STAGE_CLOTH_ROWS][STAGE_CLOTH_COLS];
 } StageClothMesh;
 
-#define STAGE_CLOTH_SAVED_CTX ((StageClothRenderContext *)getScratchAddr(0xda))
+#define STAGE_CLOTH_SAVED_CTX ((StageClothRenderContext *)(void *)getScratchAddr(0xda))
 
 StageClothTexture gStageClothTexture;   /* texture page, CLUT and the 2x7 UVs */
 StageClothMesh gStageClothMesh;         /* the one simulated mesh, drawn at each origin */
 VECTOR gStageClothOrigins[STAGE_CLOTH_STRIP_COUNT]; /* the three strips' world origins */
 
-Wind *gStageClothWindPtr = &gClothWindSlots[CLOTH_WIND_SLOT_STAGE];
+static Wind *gStageClothWindPtr = &gClothWindSlots[CLOTH_WIND_SLOT_STAGE];
 
 void InitStageClothStrip(StageClothConfig *config)
 {
@@ -226,7 +227,7 @@ int UpdateAndDrawStageClothStrips(StageClothRenderContext *ctx)
     StageClothRenderContext *savedCtx;
     ClothItem item;
     int savedStrength, savedAngle;
-    POLY_GT3 *packet;
+    PackedGT3 *packet;
     StageClothMesh *mesh;
     StageClothTexture *texture;
     int index;
@@ -255,7 +256,7 @@ int UpdateAndDrawStageClothStrips(StageClothRenderContext *ctx)
     ComputeStageClothNormals(ctx, mesh);
     SetRotMatrix(&ctx->matrix);
     SetTransMatrix(&gZeroTransMatrix);
-    packet = ctx->packet;
+    packet = (PackedGT3 *)(void *)ctx->packet;
     texture = &gStageClothTexture;
     for (origin = 0; origin < STAGE_CLOTH_STRIP_COUNT; origin++) {
         ctx->work.draw.offset.vx = gStageClothOrigins[origin].vx - ctx->eye.vx;
@@ -284,18 +285,18 @@ int UpdateAndDrawStageClothStrips(StageClothRenderContext *ctx)
                 }
                 gte_ldv3(&ctx->corner[0], &ctx->corner[1], &ctx->corner[2]);
                 gte_rtpt();
-                SetPolyGT3(packet);
+                SetPolyGT3(&packet->poly);
                 index = row * STAGE_CLOTH_COLS + col;
                 gte_stsxy3(&ctx->screen[0], &ctx->screen[1], &ctx->screen[2]);
                 gte_ldv0(&ctx->corner[3]);
                 gte_rtps();
-                *(long *)&packet->x0 = ctx->screen[0];
-                *(long *)&packet->x1 = ctx->screen[1];
+                packet->words.xy0 = ctx->screen[0];
+                packet->words.xy1 = ctx->screen[1];
                 gte_stsxy(&ctx->screen[3]);
                 gte_avsz4();
-                *(unsigned short *)&packet->u0 = texture->uv[index];
-                *(unsigned short *)&packet->u1 = texture->uv[index + 1];
-                *(unsigned short *)&packet->u2 = texture->uv[index + STAGE_CLOTH_COLS];
+                packet->texture.uv0 = texture->uv[index];
+                packet->texture.uv1 = texture->uv[index + 1];
+                packet->texture.uv2 = texture->uv[index + STAGE_CLOTH_COLS];
                 gte_stotz(&ctx->work.draw.depth);
                 /* Piecewise-logarithmic compression of GTE OTZ into 4096 OT buckets. */
                 depth = ctx->work.draw.depth;
@@ -305,43 +306,43 @@ int UpdateAndDrawStageClothStrips(StageClothRenderContext *ctx)
                 if (ctx->work.draw.depth < OTZ_BUCKET_COUNT) {
                     gte_ldsxy3(ctx->screen[0], ctx->screen[1], ctx->screen[2]);
                     gte_nclip();
-                    *(long *)&packet->x2 = ctx->screen[2];
+                    packet->words.xy2 = ctx->screen[2];
                     gte_stopz(&ctx->work.draw.normalSide);
                     ctx->work.draw.normalSide = (unsigned long)ctx->work.draw.normalSide >> 31;
                     gte_ldv3(&mesh->normals[row][col].side[ctx->work.draw.normalSide],
                              &mesh->normals[row][col + 1].side[ctx->work.draw.normalSide],
                              &mesh->normals[row + 1][col].side[ctx->work.draw.normalSide]);
                     gte_nct();
-                    packet->tpage = gStageClothTexture.tpage;
-                    packet->clut = gStageClothTexture.clut;
-                    gte_strgb3(&packet->r0, &packet->r1, &packet->r2);
-                    packet->code = GPU_CODE_POLY_GT3;
+                    packet->poly.tpage = gStageClothTexture.tpage;
+                    packet->poly.clut = gStageClothTexture.clut;
+                    gte_strgb3(&packet->poly.r0, &packet->poly.r1, &packet->poly.r2);
+                    packet->poly.code = GPU_CODE_POLY_GT3;
                     AddPrim(&gCurrentOt[ctx->work.draw.depth], packet++);
 
-                    SetPolyGT3(packet);
+                    SetPolyGT3(&packet->poly);
                     gte_ldsxy3(ctx->screen[2], ctx->screen[1], ctx->screen[3]);
                     gte_nclip();
-                    *(long *)&packet->x0 = ctx->screen[1];
-                    *(long *)&packet->x1 = ctx->screen[2];
-                    *(long *)&packet->x2 = ctx->screen[3];
+                    packet->words.xy0 = ctx->screen[1];
+                    packet->words.xy1 = ctx->screen[2];
+                    packet->words.xy2 = ctx->screen[3];
                     gte_stopz(&ctx->work.draw.normalSide);
                     ctx->work.draw.normalSide = (unsigned long)ctx->work.draw.normalSide >> 31;
                     gte_ldv3(&mesh->normals[row][col + 1].side[ctx->work.draw.normalSide],
                              &mesh->normals[row + 1][col].side[ctx->work.draw.normalSide],
                              &mesh->normals[row + 1][col + 1].side[ctx->work.draw.normalSide]);
                     gte_nct();
-                    *(unsigned short *)&packet->u0 = texture->uv[index + 1];
-                    *(unsigned short *)&packet->u1 = texture->uv[index + STAGE_CLOTH_COLS];
-                    *(unsigned short *)&packet->u2 = texture->uv[index + STAGE_CLOTH_COLS + 1];
-                    packet->tpage = gStageClothTexture.tpage;
-                    packet->clut = gStageClothTexture.clut;
-                    gte_strgb3(&packet->r0, &packet->r1, &packet->r2);
-                    packet->code = GPU_CODE_POLY_GT3;
+                    packet->texture.uv0 = texture->uv[index + 1];
+                    packet->texture.uv1 = texture->uv[index + STAGE_CLOTH_COLS];
+                    packet->texture.uv2 = texture->uv[index + STAGE_CLOTH_COLS + 1];
+                    packet->poly.tpage = gStageClothTexture.tpage;
+                    packet->poly.clut = gStageClothTexture.clut;
+                    gte_strgb3(&packet->poly.r0, &packet->poly.r1, &packet->poly.r2);
+                    packet->poly.code = GPU_CODE_POLY_GT3;
                     AddPrim(&gCurrentOt[ctx->work.draw.depth], packet++);
                 }
             }
         }
     }
-    ctx->packet = packet;
+    ctx->packet = &packet->poly;
     return 0;
 }

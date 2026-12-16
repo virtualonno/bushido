@@ -89,6 +89,7 @@ static void TraceSightlineGrid(int startX, int startZ, int endX, int endZ)
         alongZ = 0;
     }
 
+    /* Original: dx == 0 && dz == 0 returned above; after abs and swap dx > 0 for all stage coordinates */
     slope = (dz << SIGHTLINE_SLOPE_SHIFT) / dx;
     targetX += STAGE_CELL_HALF_SIZE;
     x += STAGE_CELL_HALF_SIZE;

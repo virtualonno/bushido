@@ -49,12 +49,12 @@ typedef struct MoatFloorRect {
 } MoatFloorRect;
 
 /* Where the floor is the sunken one (Y 1200), and where it is the upper ground (Y 0). */
-MoatFloorRect gMoatLowerRects[MOAT_LOWER_RECT_COUNT] = {
+static MoatFloorRect gMoatLowerRects[MOAT_LOWER_RECT_COUNT] = {
     { -19200, -12800, -12800, 0 },
     { -12800, -12800, 0, -3200 },
     { 0, -12800, 12800, 9600 },
 };
-MoatFloorRect gMoatUpperRects[MOAT_UPPER_RECT_COUNT] = {
+static MoatFloorRect gMoatUpperRects[MOAT_UPPER_RECT_COUNT] = {
     { -12800, -3200, 0, 3200 },
     { -3200, 3200, 0, 12800 },
     { 0, 9600, 19200, 19200 },
@@ -149,7 +149,6 @@ void ConfigureSemiTransQuadPrims(int meshIndex, int modelSlot, CVECTOR *color)
     } while (0);
 }
 
-/* returns no value */
 int InitMoatBillboardNodes(int modelSlot)
 {
     int i;
@@ -168,6 +167,7 @@ int InitMoatBillboardNodes(int modelSlot)
         node->rotation.vz = 0;
         gRotMatrixBuilders[node->rotOrder](&node->rotation, &node->worldMatrix);
     }
+    /* Original: non-void return with no return statement preserves register allocation */
 }
 
 void ResetMoatBillboardFlags(void)

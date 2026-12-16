@@ -185,8 +185,9 @@ int sprintf(char *buffer, char *fmt, ...)
             spec.prec = 8;
             spec.f_prec = 1;
             spec.f_long = 1;
-            /* fall through */
+            goto do_upper_hex;
         case 'X':
+        do_upper_hex:
             digits = "0123456789ABCDEF";
             goto do_hex;
         case 'x':

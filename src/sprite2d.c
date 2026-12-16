@@ -41,7 +41,7 @@ static void DrawTexturedRectListAtOrigin(short *list)
     do {
         texture = (GlyphWords *)list;
         list += sizeof(*texture) / sizeof(*list);
-        count = *(int *)list;
+        count = *(int *)(void *)list;
         list += sizeof(count) / sizeof(*list);
         if (count < 0) {
             count &= ~TEXTURED_RECT_LAST_GROUP;
@@ -88,7 +88,7 @@ void DrawTexturedRectList(void *list, int xOffset, int yOffset, int layer)
     do {
         texture = list;
         list = texture + 1;
-        count = *(int *)list;
+        count = *(int *)(void *)list;
         list = (int *)list + 1;
         if (count < 0) {
             count &= ~TEXTURED_RECT_LAST_GROUP;
@@ -143,7 +143,7 @@ void DrawTexturedRectListImmediate(void *list, int xOffset, int yOffset)
     do {
         texture = list;
         list = texture + 1;
-        count = *(int *)list;
+        count = *(int *)(void *)list;
         list = (int *)list + 1;
         if (count < 0) {
             count &= ~TEXTURED_RECT_LAST_GROUP;

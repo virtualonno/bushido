@@ -209,12 +209,12 @@ int DecDCToutSync(int mode)
 
 int DecDCTinCallback(void (*func)())
 {
-    return (int)DMACallback(DMA_MDEC_IN, func);
+    return (int)(long)DMACallback(DMA_MDEC_IN, func);
 }
 
 int DecDCToutCallback(void (*func)())
 {
-    return (int)DMACallback(DMA_MDEC_OUT, func);
+    return (int)(long)DMACallback(DMA_MDEC_OUT, func);
 }
 
 static void MDEC_reset(int mode)

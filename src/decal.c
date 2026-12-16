@@ -4,6 +4,7 @@
 #include <libgte.h>
 #include <inline_o.h>
 #include <libgpu.h>
+#include "packed_gpu.h"
 #include "billboard.h"
 #include "gpu_code.h"
 #include "stage_id.h"
@@ -99,7 +100,7 @@ int UpdateAndBuildGroundDecals(GroundDecalScratch *scratch)
     long depths[GROUND_DECAL_MAX];
     POLY_FT4 *polys[GROUND_DECAL_MAX];
     struct GroundDecal *decal;
-    POLY_FT4 *poly;
+    PackedFT4 *poly;
     int count;
     int i;
     int j;
@@ -113,7 +114,7 @@ int UpdateAndBuildGroundDecals(GroundDecalScratch *scratch)
     count = 0;
     SetTransMatrix(&gZeroTransMatrix);
     decal = gGroundDecals;
-    poly = scratch->packets;
+    poly = (PackedFT4 *)(void *)scratch->packets;
     for (i = 0; i < GROUND_DECAL_MAX; i++, decal++) {
         if (decal->life == 0)
             continue;
@@ -131,36 +132,36 @@ int UpdateAndBuildGroundDecals(GroundDecalScratch *scratch)
         }
         gte_ldv3(&scratch->corners[0], &scratch->corners[1], &scratch->corners[2]);
         gte_rtpt();
-        SetPolyFT4(poly);
-        polys[count] = poly;
-        poly->tpage = texture->tpage;
-        poly->clut = texture->clut;
+        SetPolyFT4(&poly->poly);
+        polys[count] = &poly->poly;
+        poly->poly.tpage = texture->tpage;
+        poly->poly.clut = texture->clut;
         gte_nclip();
         gte_stopz(&scratch->opz);
         if (scratch->opz < 0) {
-            gte_stsxy3(&poly->x0, &poly->x1, &poly->x2);
+            gte_stsxy3(&poly->poly.x0, &poly->poly.x1, &poly->poly.x2);
             gte_ldv0(&scratch->corners[3]);
             gte_rtps();
-            *(u_short *)&poly->u0 = gGroundDecalTileUvs[decal->uvIndex][0];
-            *(u_short *)&poly->u1 = gGroundDecalTileUvs[decal->uvIndex][1];
-            *(u_short *)&poly->u2 = gGroundDecalTileUvs[decal->uvIndex][2];
-            *(u_short *)&poly->u3 = gGroundDecalTileUvs[decal->uvIndex][3];
-            gte_stsxy(&poly->x3);
+            poly->texture.uv0 = gGroundDecalTileUvs[decal->uvIndex][0];
+            poly->texture.uv1 = gGroundDecalTileUvs[decal->uvIndex][1];
+            poly->words.uv2 = gGroundDecalTileUvs[decal->uvIndex][2];
+            poly->words.uv3 = gGroundDecalTileUvs[decal->uvIndex][3];
+            gte_stsxy(&poly->poly.x3);
             gte_avsz4();
             shade = decal->life;
             if (shade > GROUND_DECAL_FULL_SHADE)
                 shade = GROUND_DECAL_FULL_SHADE;
-            *(long *)&poly->r0 = GPU_CODE_WORD(GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS) |
+            poly->words.colorCode = GPU_CODE_WORD(GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS) |
                 shade << 16 | shade << 8 | shade;
             gte_stotz(&depths[count++]);
             poly++;
         }
     }
     /* Append deferred packet pointers and GTE OTZ depths immediately after the POLY_FT4s. */
-    scratch->packets = poly;
+    scratch->packets = &poly->poly;
     depthList = (long *)poly + count;
     for (k = 0; k < count; k++)
-        ((POLY_FT4 **)poly)[k] = polys[k];
+        ((POLY_FT4 **)(void *)poly)[k] = polys[k];
     for (k = 0; k < count; k++)
         depthList[k] = depths[k];
     return count;

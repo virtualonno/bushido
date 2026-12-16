@@ -54,8 +54,9 @@ void ScaleModelMeshVertices(int scaleX, int scaleY, int scaleZ)
 }
 #endif
 
-void RegisterModelTable(int *table, int slot)
+void RegisterModelTable(void *tableArg, int slot)
 {
+    int *table = (int *)tableArg;
     int *base = table;
     short slotIndex = (short)slot;
     int header;
@@ -69,7 +70,7 @@ void RegisterModelTable(int *table, int slot)
     if (!(header & MODEL_TABLE_RELOCATED)) {
         count = header;
         for (i = 0; i < count; i++) {
-            *table++ += (int)base;
+            *table++ += (int)(long)base;
         }
     }
 }
@@ -260,7 +261,7 @@ static void DrawFlatTriangleNode(FlatPrimNode *tri)
                          (long *)&((POLY_F3 *)gPacketCursor)->x0, (long *)&((POLY_F3 *)gPacketCursor)->x1,
                          (long *)&((POLY_F3 *)gPacketCursor)->x2,
                          &p, &otz, &flag) > 0) {
-        *(CVECTOR *)&((POLY_F3 *)gPacketCursor)->r0 = tri->color;
+        ((PackedF3 *)gPacketCursor)->fields.color = tri->color;
         if (otz > 0 && otz < BILLBOARD_MAX_VIEW_DEPTH) {
             ((POLY_F3 *)gPacketCursor)->tag = 0x04000000;
             ((POLY_F3 *)gPacketCursor)->code = gPolyF3Code;
@@ -291,7 +292,7 @@ static void DrawFlatQuadNode(FlatPrimNode *quad)
                          (long *)&((POLY_F4 *)gPacketCursor)->x2, (long *)&((POLY_F4 *)gPacketCursor)->x0,
                          (long *)&((POLY_F4 *)gPacketCursor)->x1, (long *)&((POLY_F4 *)gPacketCursor)->x3,
                          &p, &otz, &flag) > 0) {
-        *(CVECTOR *)&((POLY_F4 *)gPacketCursor)->r0 = quad->color;
+        ((PackedF4 *)gPacketCursor)->fields.color = quad->color;
         otz <<= 2;
         if (otz > 0 && otz < BILLBOARD_MAX_VIEW_DEPTH) {
             ((POLY_F4 *)gPacketCursor)->tag = 0x05000000;
@@ -319,7 +320,7 @@ static void DrawFlatLineNode(FlatPrimNode *line)
     SetLineF2(gPacketCursor);
     RotTransPers(&corners[0], (long *)&((LINE_F2 *)gPacketCursor)->x0, &p, &flag);
     RotTransPers(&corners[1], (long *)&((LINE_F2 *)gPacketCursor)->x1, &p, &flag);
-    *(CVECTOR *)&((LINE_F2 *)gPacketCursor)->r0 = line->color;
+    ((PackedLineF2 *)gPacketCursor)->fields.color = line->color;
     ((LINE_F2 *)gPacketCursor)->code = gLineF2Code;
     {
         LINE_F2 *prim = (LINE_F2 *)gPacketCursor;

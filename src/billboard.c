@@ -3,6 +3,7 @@
 #include <sys/types.h>
 #include <libgte.h>
 #include <libgpu.h>
+#include "packed_gpu.h"
 #include "combat_state.h"
 #include <inline_o.h>
 #include "billboard.h"
@@ -22,11 +23,11 @@ void ClearBillboardEffects(void)
 }
 
 /* The per-kind tables are indexed by kind - 1. */
-u_char gBillboardFrameCounts[16] = { 7, 6, 6, 6, 3, 8, 8, 7, 6, 5, 5, 7, 5, 5, 0, 0 };
-u_char gBillboardFrameWidths[16] = {
+static u_char gBillboardFrameCounts[16] = { 7, 6, 6, 6, 3, 8, 8, 7, 6, 5, 5, 7, 5, 5, 0, 0 };
+static u_char gBillboardFrameWidths[16] = {
     0x20, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x20, 0x30, 0x30, 0x20, 0x20, 0x20, 0x00, 0x00,
 };
-u_char gBillboardFrameHeights[16] = {
+static u_char gBillboardFrameHeights[16] = {
     0x10, 0x18, 0x18, 0x18, 0x18, 0x18, 0x18, 0x18, 0x10, 0x18, 0x18, 0x10, 0x10, 0x10, 0x00, 0x00,
 };
 /* Kinds 1 and 8..14 have no textures and nothing spawns them on any build; they keep their kind numbers. */
@@ -44,13 +45,13 @@ u_short gBillboard11Uvs[5][4];
 u_short gBillboard12Uvs[7][4];
 u_short gBillboard13Uvs[5][4];
 u_short gBillboard14Uvs[5][4];
-u_short *gBillboardUvBuffers[BILLBOARD_EFFECT_KIND_COUNT] = {
+static u_short *gBillboardUvBuffers[BILLBOARD_EFFECT_KIND_COUNT] = {
     gBillboard1Uvs[0], gLimbWoundBillboardUvs[0], gOrangeSparkBillboardUvs[0], gFatalHitPrimaryBillboardUvs[0],
     gWeaponClashBillboardUvs[0], gFatalHitSecondaryBillboardUvs[0], gTorsoWoundBillboardUvs[0], gBillboard8Uvs[0],
     gBillboard9Uvs[0], gBillboard10Uvs[0], gBillboard11Uvs[0], gBillboard12Uvs[0],
     gBillboard13Uvs[0], gBillboard14Uvs[0],
 };
-u_char gBillboardSheetLayouts[16] = {
+static u_char gBillboardSheetLayouts[16] = {
     BILLBOARD_SHEET_VERTICAL,
     BILLBOARD_SHEET_VERTICAL,
     BILLBOARD_SHEET_VERTICAL,
@@ -68,7 +69,7 @@ u_char gBillboardSheetLayouts[16] = {
     0,
     0,
 };
-unsigned char gBillboardLinearFrames[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+static unsigned char gBillboardLinearFrames[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 
 void BuildEffectTextureUVs(EffectTextureEntry *textures)
 {
@@ -76,7 +77,7 @@ void BuildEffectTextureUVs(EffectTextureEntry *textures)
     int u, v;
     int base;
 
-    gBillboardTextures = *(EffectTextureTable *)textures;
+    gBillboardTextures = *(EffectTextureTable *)(void *)textures;
 
     for (i = 0; i < 15; i++, textures++) { /* one pass more than the kinds: frame count 14 is 0 */
         for (frame = 0; frame < gBillboardFrameCounts[i]; frame++) {
@@ -98,6 +99,7 @@ void BuildEffectTextureUVs(EffectTextureEntry *textures)
                         v = textures->v + (1 - y) * (gBillboardFrameHeights[i] - 1) + frame * gBillboardFrameHeights[i];
                         break;
                     }
+                    /* Original: switch covers all active layouts without a default; adding one changes code size */
                     gBillboardUvBuffers[i][base + y * 2 + x] = u | (v << 8);
                 }
             }
@@ -128,7 +130,7 @@ int SpawnBillboardEffect(int kind, const VECTOR *position)
 int UpdateAndDrawBillboardEffect(BillboardEffectWork *work, BillboardEffectSlot *slot, int primCount,
                                  POLY_FT4 **nextPrim, SpriteDesc *desc)
 {
-    POLY_FT4 *prim;
+    PackedFT4 *prim;
     int turn;
     int sine, cosine;
     int row, col;
@@ -137,7 +139,7 @@ int UpdateAndDrawBillboardEffect(BillboardEffectWork *work, BillboardEffectSlot 
     long *depths;
     POLY_FT4 **prims;
 
-    prim = *nextPrim;
+    prim = (PackedFT4 *)(void *)*nextPrim;
     depths = work->depths;
     prims = work->prims;
     work->delta.vx = slot->pos.vx - work->eye.vx;
@@ -156,27 +158,27 @@ int UpdateAndDrawBillboardEffect(BillboardEffectWork *work, BillboardEffectSlot 
     }
     gte_ldv3(&work->corners[0], &work->corners[1], &work->corners[2]);
     gte_rtpt();
-    SetPolyFT4(prim);
-    prims[primCount] = prim;
-    *(u_long *)&prim->r0 = desc->colorAndCode;
-    gte_stsxy3(&prim->x0, &prim->x1, &prim->x2);
+    SetPolyFT4(&prim->poly);
+    prims[primCount] = &prim->poly;
+    prim->words.colorCode = desc->colorAndCode;
+    gte_stsxy3(&prim->poly.x0, &prim->poly.x1, &prim->poly.x2);
     gte_ldv0(&work->corners[3]);
     gte_rtps();
     frame = desc->frames[slot->age];
-    *(u_short *)&prim->u0 = desc->uvs[frame][0];
-    *(u_short *)&prim->u1 = desc->uvs[frame][1];
-    *(u_short *)&prim->u2 = desc->uvs[frame][2];
-    *(u_short *)&prim->u3 = desc->uvs[frame][3];
-    gte_stsxy(&prim->x3);
+    prim->texture.uv0 = desc->uvs[frame][0];
+    prim->texture.uv1 = desc->uvs[frame][1];
+    prim->words.uv2 = desc->uvs[frame][2];
+    prim->words.uv3 = desc->uvs[frame][3];
+    gte_stsxy(&prim->poly.x3);
     gte_avsz4();
-    prim->tpage = desc->texture->tpage;
-    prim->clut = desc->texture->clut;
+    prim->poly.tpage = desc->texture->tpage;
+    prim->poly.clut = desc->texture->clut;
     gte_stotz(&depths[primCount++]);
     prim++;
     if (++slot->age >= desc->frameCount) {
         slot->kind = BILLBOARD_EFFECT_FREE;
     }
-    *nextPrim = prim;
+    *nextPrim = &prim->poly;
     return primCount;
 }
 
@@ -188,7 +190,7 @@ static int SpawnBillboard1(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_KIND_1, position);
 }
 
-SpriteDesc gBillboard1Desc = {
+static SpriteDesc gBillboard1Desc = {
     400,
     400,
     7,
@@ -200,7 +202,7 @@ SpriteDesc gBillboard1Desc = {
     0,
 };
 
-unsigned char gLimbWoundBillboardFrames[12] = { 0, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5 };
+static unsigned char gLimbWoundBillboardFrames[12] = { 0, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5 };
 
 static int UpdateAndDrawBillboard1(BillboardEffectWork *work, BillboardEffectSlot *slot, int primCount,
                                    POLY_FT4 **nextPrim)
@@ -213,7 +215,7 @@ static int SpawnLimbWoundBillboard(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_LIMB_WOUND, position);
 }
 
-SpriteDesc gLimbWoundBillboardDesc = {
+static SpriteDesc gLimbWoundBillboardDesc = {
     400,
     400,
     12,
@@ -236,7 +238,7 @@ static int SpawnOrangeSparkBillboard(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_ORANGE_SPARK, position);
 }
 
-SpriteDesc gOrangeSparkBillboardDesc = {
+static SpriteDesc gOrangeSparkBillboardDesc = {
     800,
     800,
     6,
@@ -259,7 +261,7 @@ static int SpawnFatalHitPrimaryBillboard(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_FATAL_HIT_PRIMARY, position);
 }
 
-SpriteDesc gFatalHitPrimaryBillboardDesc = {
+static SpriteDesc gFatalHitPrimaryBillboardDesc = {
     800,
     800,
     6,
@@ -282,7 +284,7 @@ static int SpawnWeaponClashBillboard(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_WEAPON_CLASH, position);
 }
 
-SpriteDesc gWeaponClashBillboardDesc = {
+static SpriteDesc gWeaponClashBillboardDesc = {
     800,
     800,
     3,
@@ -305,7 +307,7 @@ static int SpawnFatalHitSecondaryBillboard(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_FATAL_HIT_SECONDARY, position);
 }
 
-SpriteDesc gFatalHitSecondaryBillboardDesc = {
+static SpriteDesc gFatalHitSecondaryBillboardDesc = {
     800,
     800,
     8,
@@ -328,7 +330,7 @@ static int SpawnTorsoWoundBillboard(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_TORSO_WOUND, position);
 }
 
-SpriteDesc gTorsoWoundBillboardDesc = {
+static SpriteDesc gTorsoWoundBillboardDesc = {
     800,
     800,
     8,
@@ -351,7 +353,7 @@ static int SpawnBillboard8(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_KIND_8, position);
 }
 
-SpriteDesc gBillboard8Desc = {
+static SpriteDesc gBillboard8Desc = {
     800,
     800,
     7,
@@ -374,7 +376,7 @@ static int SpawnBillboard9(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_KIND_9, position);
 }
 
-SpriteDesc gBillboard9Desc = {
+static SpriteDesc gBillboard9Desc = {
     400,
     400,
     6,
@@ -397,7 +399,7 @@ static int SpawnBillboard10(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_KIND_10, position);
 }
 
-SpriteDesc gBillboard10Desc = {
+static SpriteDesc gBillboard10Desc = {
     800,
     800,
     5,
@@ -420,7 +422,7 @@ static int SpawnBillboard11(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_KIND_11, position);
 }
 
-SpriteDesc gBillboard11Desc = {
+static SpriteDesc gBillboard11Desc = {
     800,
     800,
     5,
@@ -443,7 +445,7 @@ static int SpawnBillboard12(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_KIND_12, position);
 }
 
-SpriteDesc gBillboard12Desc = {
+static SpriteDesc gBillboard12Desc = {
     400,
     400,
     7,
@@ -466,7 +468,7 @@ static int SpawnBillboard13(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_KIND_13, position);
 }
 
-SpriteDesc gBillboard13Desc = {
+static SpriteDesc gBillboard13Desc = {
     400,
     400,
     5,
@@ -489,7 +491,7 @@ static int SpawnBillboard14(const VECTOR *position)
     return SpawnBillboardEffect(BILLBOARD_EFFECT_KIND_14, position);
 }
 
-SpriteDesc gBillboard14Desc = {
+static SpriteDesc gBillboard14Desc = {
     800,
     800,
     5,
@@ -507,7 +509,7 @@ static int UpdateAndDrawBillboard14(BillboardEffectWork *work, BillboardEffectSl
     return UpdateAndDrawBillboardEffect(work, slot, primCount, nextPrim, &gBillboard14Desc);
 }
 
-short gAmbientTriggerCycle = 0; /* counts 0 to 2; nothing else reads it */
+static short gAmbientTriggerCycle = 0; /* counts 0 to 2; nothing else reads it */
 
 /* Called through gBillboardEffectHandlers, so variant is a pointer to the caller's stack: negative
  * as an int, and the sound is always ambient slot 0. */
@@ -527,7 +529,7 @@ static int UpdateDelayedAmbientTrigger(BillboardEffectWork *work, BillboardEffec
     return primCount;
 }
 
-BillboardEffectHandler gBillboardEffectHandlers[BILLBOARD_EFFECT_DELAYED_AMBIENT + 1] = {
+static BillboardEffectHandler gBillboardEffectHandlers[BILLBOARD_EFFECT_DELAYED_AMBIENT + 1] = {
     0,
     UpdateAndDrawBillboard1,
     UpdateAndDrawLimbWoundBillboard,
@@ -571,7 +573,7 @@ int UpdateAndBuildBillboardEffects(BillboardEffectWork *work)
     work->packets = packets;
     depthList = (long *)packets + count;
     for (j = 0; j < count; j++)
-        ((POLY_FT4 **)packets)[j] = primitives[j];
+        ((POLY_FT4 **)(void *)packets)[j] = primitives[j];
     for (j = 0; j < count; j++)
         depthList[j] = depths[j];
     return count;

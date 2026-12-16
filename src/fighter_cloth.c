@@ -25,7 +25,7 @@
 
 /* Each character's cloth weights: for each of its meshes in order, runs of { count, weight,
  * vertex index... } ended by CLOTH_WEIGHT_END_MESH; the list ended by CLOTH_WEIGHT_END_LIST. */
-short gClothWeightsKannuki[44] = {
+static short gClothWeightsKannuki[44] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     5, 0, 0, 1, 2, 3, 4, CLOTH_WEIGHT_END_MESH,
     5, 0, 0, 1, 2, 3, 4, CLOTH_WEIGHT_END_MESH,
@@ -34,7 +34,7 @@ short gClothWeightsKannuki[44] = {
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsMikado[74] = {
+static short gClothWeightsMikado[74] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     10, 0, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 3, -170, 3, 4, 5, 3, -80, 0, 1, 2, 1, -25, 16, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_MESH,
@@ -45,7 +45,7 @@ short gClothWeightsMikado[74] = {
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsBlackLotus[48] = {
+static short gClothWeightsBlackLotus[48] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     4, 0, 0, 1, 2, 3, CLOTH_WEIGHT_END_MESH,
     6, 0, 0, 1, 2, 3, 10, 11, CLOTH_WEIGHT_END_MESH,
@@ -60,7 +60,7 @@ short gClothWeightsUnused[6] = {
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsRedShadow[82] = {
+static short gClothWeightsRedShadow[82] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     8, 0, 0, 1, 2, 3, 4, 5, 6, 7, CLOTH_WEIGHT_END_MESH,
     8, 0, 0, 1, 2, 3, 4, 5, 6, 7, CLOTH_WEIGHT_END_MESH,
@@ -71,21 +71,21 @@ short gClothWeightsRedShadow[82] = {
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsUtsusemi[24] = {
+static short gClothWeightsUtsusemi[24] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     3, 0, 0, 1, 2, 3, -170, 3, 4, 5, CLOTH_WEIGHT_END_MESH,
     6, 0, 4, 5, 6, 7, 12, 13, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsKannukiAlt[32] = {
+static short gClothWeightsKannukiAlt[32] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     8, 0, 0, 2, 4, 6, 8, 10, 12, 14, 8, 128, 1, 3, 5, 7, 9, 11, 13, 15,
         5, -170, 16, 20, 21, 22, 23, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsMikadoAlt[68] = {
+static short gClothWeightsMikadoAlt[68] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     8, 0, 0, 1, 2, 3, 4, 5, 6, 7, 3, -170, 8, 9, 10, 3, -80, 12, 13, 14, 1, -25, 11, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_MESH,
@@ -97,7 +97,7 @@ short gClothWeightsMikadoAlt[68] = {
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsBlackLotusAlt[54] = {
+static short gClothWeightsBlackLotusAlt[54] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     10, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, CLOTH_WEIGHT_END_MESH,
@@ -108,14 +108,14 @@ short gClothWeightsBlackLotusAlt[54] = {
     0,
 };
 
-short gClothWeightsTatsumiAlt[22] = {
+static short gClothWeightsTatsumiAlt[22] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     12, 0, 0, 1, 10, 11, 20, 21, 22, 23, 24, 25, 26, 27, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsRedShadowAlt[74] = {
+static short gClothWeightsRedShadowAlt[74] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     16, 0, 0, 1, 2, 3, 4, 5, 6, 7, 22, 23, 24, 25, 26, 27, 28, 29,
         4, -170, 18, 19, 20, 21, 4, -170, 8, 10, 13, 30, 4, -256, 11, 12, 14, 31, 4, -256, 9, 15, 16, 32,
@@ -126,14 +126,14 @@ short gClothWeightsRedShadowAlt[74] = {
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsUtsusemiAlt[34] = {
+static short gClothWeightsUtsusemiAlt[34] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     5, 0, 0, 1, 3, 5, 6, CLOTH_WEIGHT_END_MESH,
     18, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 21, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsFinalBoss[46] = {
+static short gClothWeightsFinalBoss[46] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
@@ -144,7 +144,7 @@ short gClothWeightsFinalBoss[46] = {
     0,
 };
 
-short gClothWeightsFinalBossAlt[50] = {
+static short gClothWeightsFinalBossAlt[50] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     5, 0, 0, 1, 2, 3, 4, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
@@ -155,7 +155,7 @@ short gClothWeightsFinalBossAlt[50] = {
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsBout8Boss[16] = {
+static short gClothWeightsBout8Boss[16] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     5, 0, 0, 1, 2, 3, 4, CLOTH_WEIGHT_END_MESH,
@@ -163,7 +163,7 @@ short gClothWeightsBout8Boss[16] = {
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsBout6Boss[54] = {
+static short gClothWeightsBout6Boss[54] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     12, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, CLOTH_WEIGHT_END_MESH,
     8, 0, 0, 1, 2, 3, 4, 5, 6, 7, CLOTH_WEIGHT_END_MESH,
@@ -175,7 +175,7 @@ short gClothWeightsBout6Boss[54] = {
     0,
 };
 
-short gClothWeightsBout7Boss[40] = {
+static short gClothWeightsBout7Boss[40] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     29, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 19, 20, 21, 26, 27, 28, 31, 33, 37, 38, 39, 40, 47, 48,
         CLOTH_WEIGHT_END_MESH,
@@ -184,14 +184,14 @@ short gClothWeightsBout7Boss[40] = {
     0,
 };
 
-short gClothWeightsFourthSlashEnemy[22] = {
+static short gClothWeightsFourthSlashEnemy[22] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     12, 0, 0, 1, 6, 7, 12, 13, 14, 15, 16, 17, 18, 19, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     CLOTH_WEIGHT_END_LIST,
 };
 
-short gClothWeightsDemoKannuki[48] = {
+static short gClothWeightsDemoKannuki[48] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     5, 0, 0, 1, 2, 3, 4, CLOTH_WEIGHT_END_MESH,
     5, 0, 0, 1, 2, 3, 4, CLOTH_WEIGHT_END_MESH,
@@ -202,7 +202,7 @@ short gClothWeightsDemoKannuki[48] = {
     0,
 };
 
-short gClothWeightsDemoBlackLotus[52] = {
+static short gClothWeightsDemoBlackLotus[52] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     5, 0, 0, 1, 2, 3, 6, CLOTH_WEIGHT_END_MESH,
     6, 0, 0, 1, 2, 3, 10, 11, CLOTH_WEIGHT_END_MESH,
@@ -212,7 +212,7 @@ short gClothWeightsDemoBlackLotus[52] = {
     0,
 };
 
-short gClothWeightsDemoRedShadow[86] = {
+static short gClothWeightsDemoRedShadow[86] = {
     CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH, CLOTH_WEIGHT_END_MESH,
     8, 0, 0, 1, 2, 3, 4, 5, 6, 7, CLOTH_WEIGHT_END_MESH,
     8, 0, 0, 1, 2, 3, 4, 5, 6, 7, CLOTH_WEIGHT_END_MESH,
@@ -252,7 +252,7 @@ static int gClothWindBaseAngle;
 static int sUnusedClothWindWord; /* 4 bytes; nothing reads or writes them */
 
 /* Indexed by character archive (0..40). */
-short *gCharClothMeshLists[41] = {
+static short *gCharClothMeshLists[41] = {
     gClothWeightsKannuki, gClothWeightsMikado,
     gClothWeightsBlackLotus, gClothWeightsEmpty,
     gClothWeightsRedShadow, gClothWeightsUtsusemi,
@@ -276,9 +276,9 @@ short *gCharClothMeshLists[41] = {
     gClothWeightsEmpty,
 };
 /* Halfword offset to the packed 4-byte vertex-index word in a mesh primitive record, indexed by (primType >> 2) & 7. */
-short gPrimVertexIndexOffsets[8] = { 20, 32, 24, 40, 28, 40, 36, 52 };
+static short gPrimVertexIndexOffsets[8] = { 20, 32, 24, 40, 28, 40, 36, 52 };
 
-int gFighterClothActive[FIGHTER_CLOTH_SLOT_COUNT] = { 0, 0, 0 };
+static int gFighterClothActive[FIGHTER_CLOTH_SLOT_COUNT] = { 0, 0, 0 };
 
 void ResetClothWindWithJitter(void)
 {
@@ -479,7 +479,7 @@ void InitClothPartFromMesh(int slot, struct SceneNode *node, short *weightStream
     }
     spec.workBuffer = gClothWorkBufferCursor;
     gClothWorkBufferCursor += CalcClothWorkSize(spec.pointCount, maxLinkCount);
-    gClothWorkBufferCursor = (char *)AlignUp4((int)gClothWorkBufferCursor);
+    gClothWorkBufferCursor = (char *)AlignUp4((long)gClothWorkBufferCursor);
     spec.faceLinkLists = faceLinkOut;
     meshCursor = primStream;
     while ((count = *meshCursor++) != 0) {
@@ -555,10 +555,10 @@ void ApplyClothVertexWeights(SVECTOR *vertices, int vertexCount, short *weightSt
     }
 }
 
-int AlignUp4(int size)
+long AlignUp4(long size)
 {
     if (size & 3)
-        size = (size + 3) & ~3;
+        size = (size + 3) & ~3L;
 
     return size;
 }
@@ -668,6 +668,7 @@ void FreeFighterClothSlot(int slot)
         }
 
         for (i = 0; i < FIGHTER_CLOTH_SLOT_COUNT; i++) {
+            /* Original: when nodeCount[slot] is 0, start is unset and subtracting 0 is a no-op */
             if (gFighterClothNodeCounts[i] > 0 && gFighterClothItemStarts[i] > start) {
                 gFighterClothItemStarts[i] -= gFighterClothNodeCounts[slot];
             }

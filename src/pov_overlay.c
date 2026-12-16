@@ -45,7 +45,7 @@ static int gPovOverlayFighterSlot;               /* 0 = P1, 1 = P2 */
 static struct SceneNode *gPovOverlayModelParts; /* the 15-part POV mannequin */
 u_long *gOverlayOt;                              /* active 256-entry overlay OT;
                                                     also read by pov_tex.s and pov_flat.s */
-short gOverlayModelBoneMap[16] = { 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, -1 };
+static short gOverlayModelBoneMap[16] = { 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, -1 };
 
 struct SceneNode *LoadPovOverlayModel(int fighterSlot, char *resource)
 {

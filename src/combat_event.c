@@ -100,7 +100,7 @@
  *   bits 4..6: throwable surface debris type returned by GetStageSurfaceParticleType (0 = none)
  *   bit  7:    footstep splash/snow puff flag (also suppresses dust puff events 0x80/0x81)
  */
-unsigned char gStageSurfaceEffectTable[STAGE_COUNT][8] = {
+static unsigned char gStageSurfaceEffectTable[STAGE_COUNT][8] = {
     { SURFACE_EFFECT(3, 0, 0), 0, 0, 0, SURFACE_EFFECT(4, 0, 0), 0, 0, 0 },
     { SURFACE_EFFECT(7, 3, 0), 0, SURFACE_EFFECT(7, 3, 0), SURFACE_EFFECT(3, 4, 0), 0, 0, 0, 0 },
     { SURFACE_EFFECT(7, 3, 0), SURFACE_EFFECT(3, 0, 0), 0, 0, 0, 0, 0, 0 },
@@ -300,7 +300,7 @@ int GetStageSurfaceParticleType(int surfaceIndex)
 
 /* Ground-impact sound by gStageSurfaceEffectTable's low nibble (0..7; the one 8, stage 4's surface 1, is taken by
  * the case before the lookup). */
-unsigned char gSurfaceGroundSound[8] = { 1, 1, 1, 4, 1, 1, 1, 2 };
+static unsigned char gSurfaceGroundSound[8] = { 1, 1, 1, 4, 1, 1, 1, 2 };
 
 int ShouldSuppressRemoteEffects(int player)
 {
@@ -571,6 +571,7 @@ void DispatchCombatEventEffect(int player, int event, VECTOR *position)
         SpawnEffect(EFFECT_WATER_SURFACE_SPLASH, position->vx, MOAT_WATER_SURFACE_Y, position->vz);
         eventSoundId = SOUND_COMBAT_WATER_SPLASH;
         PlaySpatialSound(eventSoundId, position);
+        return;
     default:
         return;
     }

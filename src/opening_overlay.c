@@ -4,6 +4,7 @@
 #include <sys/types.h>
 #include <libgte.h>
 #include <libgpu.h>
+#include "packed_gpu.h"
 
 #include "packet_build.h"
 #include "gpu_code.h"
@@ -52,7 +53,7 @@ typedef struct OpeningBannerState {
 } OpeningBannerState;
 
 /* Position, frame count, and scroll direction for opening title banners 0..5. */
-TitleEntry gOpeningBannerEntries[6] = {
+static TitleEntry gOpeningBannerEntries[6] = {
     { 0x30, 5, 0x170, 0x30, 1 },
     { 0x28, 5, 0x40, 0x30, 1 },
     { 0x40, 5, 0x40, 0x30, -1 },
@@ -78,7 +79,7 @@ void InitOpeningOverlaySystem(OverlayTex *texTable)
 #define OPENING_CARD_OVERLAY_HOLD 0x6c
 #endif
 
-OverlayDesc gOpeningOverlayDescs[17] = {
+static OverlayDesc gOpeningOverlayDescs[17] = {
     { 142, 110, { 0x80, 0x80, 0x80, 0x96 }, SLASH_OVERLAY_WIDE_FADE, 0 },
     { 300, 150, { 0x04, 0x40, 0x18, 0x45 }, SLASH_OVERLAY_HORIZONTAL_FAST, 0 },
     { 300, 150, { 0x04, 0x40, 0x18, 0x45 }, SLASH_OVERLAY_HORIZONTAL_FAST, 0 },
@@ -98,8 +99,8 @@ OverlayDesc gOpeningOverlayDescs[17] = {
     { 92, 190, { 0x80, 0x80, 0x80, 0xf0 }, SLASH_OVERLAY_WIDE_FLASH, 0 },
 };
 /* Banner index (0..5, or -1) by opening overlay cue 0..9; nothing reads entries 10 and 11. */
-signed char gOpeningOverlayToBanner[12] = { -1, -1, -1, 0, 1, 2, 3, 4, 5, -1, 0, 0 };
-signed char gOpeningOverlayGroups[10][4] = {
+static signed char gOpeningOverlayToBanner[12] = { -1, -1, -1, 0, 1, 2, 3, 4, 5, -1, 0, 0 };
+static signed char gOpeningOverlayGroups[10][4] = {
     { 0, -1, -1, -1 },
     { 2, 1, -1, -1 },
     { 3, -1, -1, -1 },
@@ -300,20 +301,20 @@ int AllocSlashOverlaySlot(const SlashOverlayPayload *source)
 }
 
 
-static void BuildSemiTransLineG2(LINE_G2 *line, short x0, short y0, short x1,
+static void BuildSemiTransLineG2(PackedLineG2 *line, short x0, short y0, short x1,
                    short y1, unsigned long rgb0, unsigned long rgb1)
 {
-    SetLineG2(line);
-    line->x0 = x0;
-    line->y0 = y0;
-    line->x1 = x1;
-    line->y1 = y1;
-    *(unsigned long *)&line->r0 = (rgb0 & GPU_RGB_MASK) | GPU_CODE_WORD(GPU_CODE_LINE_G2 | GPU_CODE_SEMITRANS);
-    *(unsigned long *)&line->r1 = (rgb1 & GPU_RGB_MASK) | GPU_CODE_WORD(GPU_CODE_LINE_G2 | GPU_CODE_SEMITRANS);
+    SetLineG2(&line->line);
+    line->line.x0 = x0;
+    line->line.y0 = y0;
+    line->line.x1 = x1;
+    line->line.y1 = y1;
+    line->words.colorCode = (rgb0 & GPU_RGB_MASK) | GPU_CODE_WORD(GPU_CODE_LINE_G2 | GPU_CODE_SEMITRANS);
+    line->words.endColor = (rgb1 & GPU_RGB_MASK) | GPU_CODE_WORD(GPU_CODE_LINE_G2 | GPU_CODE_SEMITRANS);
 }
 
 static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, int index, char **cursor,
-                  CVECTOR *glow, CVECTOR *edge)
+                  PackedColor *glow, PackedColor *edge)
 {
     char *p;
     int quarterW;
@@ -326,55 +327,55 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
     case SLASH_OVERLAY_HORIZONTAL_ALT:
     case SLASH_OVERLAY_HORIZONTAL_FAST:
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x - 64, desc->payload.y + desc->payload.height / 2,
             desc->payload.x + desc->payload.width / 2 - 1, desc->payload.y + desc->payload.height / 2,
-            0, *(unsigned long *)glow);
+            0, glow->word);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x + desc->payload.width / 2, desc->payload.y + desc->payload.height / 2,
             desc->payload.x + desc->payload.width + 64, desc->payload.y + desc->payload.height / 2,
-            *(unsigned long *)glow, 0);
+            glow->word, 0);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x, desc->payload.y + desc->payload.height / 2 + 1,
             desc->payload.x + desc->payload.width / 2 - 1, desc->payload.y + desc->payload.height / 2 + 1,
-            0, *(unsigned long *)edge);
+            0, edge->word);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x + desc->payload.width / 2, desc->payload.y + desc->payload.height / 2 + 1,
             desc->payload.x + desc->payload.width, desc->payload.y + desc->payload.height / 2 + 1,
-            *(unsigned long *)edge, 0);
+            edge->word, 0);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x, desc->payload.y + desc->payload.height / 2 - 1,
             desc->payload.x + desc->payload.width / 2 - 1, desc->payload.y + desc->payload.height / 2 - 1,
-            0, *(unsigned long *)edge);
+            0, edge->word);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x + desc->payload.width / 2, desc->payload.y + desc->payload.height / 2 - 1,
             desc->payload.x + desc->payload.width, desc->payload.y + desc->payload.height / 2 - 1,
-            *(unsigned long *)edge, 0);
+            edge->word, 0);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
@@ -391,55 +392,55 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         quarterH = desc->payload.height / 4;
         slant = desc->payload.width / desc->payload.height / 2;
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x - quarterW, desc->payload.y + desc->payload.height + quarterH,
             desc->payload.x + desc->payload.width / 2 - 1, desc->payload.y + desc->payload.height / 2,
-            0, *(unsigned long *)glow);
+            0, glow->word);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x + desc->payload.width / 2, desc->payload.y + desc->payload.height / 2,
             desc->payload.x + desc->payload.width + quarterW, desc->payload.y - quarterH,
-            *(unsigned long *)glow, 0);
+            glow->word, 0);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x - quarterW - slant, desc->payload.y + desc->payload.height + quarterH,
             desc->payload.x + desc->payload.width / 2 - 1 - slant, desc->payload.y + desc->payload.height / 2,
-            0, *(unsigned long *)edge);
+            0, edge->word);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x + desc->payload.width / 2 - slant, desc->payload.y + desc->payload.height / 2,
             desc->payload.x + desc->payload.width + quarterW - slant, desc->payload.y - quarterH,
-            *(unsigned long *)edge, 0);
+            edge->word, 0);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x - quarterW + slant, desc->payload.y + desc->payload.height + quarterH,
             desc->payload.x + desc->payload.width / 2 - 1 + slant, desc->payload.y + desc->payload.height / 2,
-            0, *(unsigned long *)edge);
+            0, edge->word);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (LINE_G2 *)p,
+            (PackedLineG2 *)(void *)p,
             desc->payload.x + desc->payload.width / 2 + slant, desc->payload.y + desc->payload.height / 2,
             desc->payload.x + desc->payload.width + quarterW + slant, desc->payload.y - quarterH,
-            *(unsigned long *)edge, 0);
+            edge->word, 0);
         build->packets[index] = p;
         build->depths[index] = 0;
         index++;
@@ -517,7 +518,7 @@ static void CalcOverlaySlashColors(int phase, int timer, CVECTOR *baseColor,
 
 static int EmitHorizontalSplitQuad(PacketBuilder *build, SlashOverlaySlot *desc, int index, char **cursor)
 {
-    POLY_FT4 *quad;
+    PackedFT4 *quad;
     int rows;
     int halfHeight;
     int yShift;
@@ -525,7 +526,7 @@ static int EmitHorizontalSplitQuad(PacketBuilder *build, SlashOverlaySlot *desc,
     int xShift;
     u_long rgbCode;
 
-    quad = (POLY_FT4 *)*cursor;
+    quad = (PackedFT4 *)(void *)*cursor;
     halfHeight = desc->payload.height / 2;
     rows = desc->timer;
     yShift = halfHeight - rows;
@@ -534,60 +535,60 @@ static int EmitHorizontalSplitQuad(PacketBuilder *build, SlashOverlaySlot *desc,
     }
     stripHeight = halfHeight - yShift;
 
-    SetPolyFT4(quad);
+    SetPolyFT4(&quad->poly);
     xShift = yShift * 2;
-    quad->x0 = desc->payload.x + xShift;
-    quad->y0 = desc->payload.y + yShift;
-    quad->x1 = desc->payload.x + xShift + desc->payload.width - 1;
-    quad->y1 = desc->payload.y + yShift;
-    quad->x2 = desc->payload.x + xShift;
-    quad->y2 = desc->payload.y + yShift + stripHeight;
-    quad->x3 = desc->payload.x + xShift + desc->payload.width - 1;
-    quad->y3 = desc->payload.y + yShift + stripHeight;
-    quad->tpage = desc->payload.tpage;
-    quad->clut = desc->payload.clut;
-    quad->u0 = desc->payload.u;
-    quad->v0 = desc->payload.v;
-    quad->u1 = desc->payload.u + desc->payload.width - 1;
-    quad->v1 = desc->payload.v;
-    quad->u2 = desc->payload.u;
-    quad->v2 = desc->payload.v + stripHeight;
-    quad->u3 = desc->payload.u + desc->payload.width - 1;
-    quad->v3 = desc->payload.v + stripHeight;
+    quad->poly.x0 = desc->payload.x + xShift;
+    quad->poly.y0 = desc->payload.y + yShift;
+    quad->poly.x1 = desc->payload.x + xShift + desc->payload.width - 1;
+    quad->poly.y1 = desc->payload.y + yShift;
+    quad->poly.x2 = desc->payload.x + xShift;
+    quad->poly.y2 = desc->payload.y + yShift + stripHeight;
+    quad->poly.x3 = desc->payload.x + xShift + desc->payload.width - 1;
+    quad->poly.y3 = desc->payload.y + yShift + stripHeight;
+    quad->poly.tpage = desc->payload.tpage;
+    quad->poly.clut = desc->payload.clut;
+    quad->poly.u0 = desc->payload.u;
+    quad->poly.v0 = desc->payload.v;
+    quad->poly.u1 = desc->payload.u + desc->payload.width - 1;
+    quad->poly.v1 = desc->payload.v;
+    quad->poly.u2 = desc->payload.u;
+    quad->poly.v2 = desc->payload.v + stripHeight;
+    quad->poly.u3 = desc->payload.u + desc->payload.width - 1;
+    quad->poly.v3 = desc->payload.v + stripHeight;
     /* Neutral RGB texture modulation and the FT4 opcode share one word. */
     rgbCode = GPU_CODE_WORD(GPU_CODE_POLY_FT4) | GPU_RGB_NEUTRAL;
-    *(u_long *)&quad->r0 = rgbCode;
+    quad->words.colorCode = rgbCode;
     if (((desc->payload.tpage >> TPAGE_ABR_SHIFT) & TPAGE_ABR_MASK) != 0) {
-        *(u_long *)&quad->r0 = GPU_CODE_WORD(GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS) | GPU_RGB_NEUTRAL;
+        quad->words.colorCode = GPU_CODE_WORD(GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS) | GPU_RGB_NEUTRAL;
     }
 
     build->packets[index] = quad;
     build->depths[index] = 0;
     quad++;
 
-    SetPolyFT4(quad);
-    quad->x0 = desc->payload.x - xShift;
-    quad->y0 = desc->payload.y - yShift + desc->payload.height - stripHeight;
-    quad->x1 = desc->payload.x - xShift + desc->payload.width - 1;
-    quad->y1 = desc->payload.y - yShift + desc->payload.height - stripHeight;
-    quad->x2 = desc->payload.x - xShift;
-    quad->y2 = desc->payload.y - yShift + desc->payload.height - 1;
-    quad->x3 = desc->payload.x - xShift + desc->payload.width - 1;
-    quad->y3 = desc->payload.y - yShift + desc->payload.height - 1;
-    quad->tpage = desc->payload.tpage;
-    quad->clut = desc->payload.clut;
-    quad->u0 = desc->payload.u;
-    quad->v0 = desc->payload.v + desc->payload.height - stripHeight;
-    quad->u1 = desc->payload.u + desc->payload.width - 1;
-    quad->v1 = desc->payload.v + desc->payload.height - stripHeight;
-    quad->u2 = desc->payload.u;
-    quad->v2 = desc->payload.v + desc->payload.height - 1;
-    quad->u3 = desc->payload.u + desc->payload.width - 1;
-    quad->v3 = desc->payload.v + desc->payload.height - 1;
-    *(u_long *)&quad->r0 = rgbCode;
+    SetPolyFT4(&quad->poly);
+    quad->poly.x0 = desc->payload.x - xShift;
+    quad->poly.y0 = desc->payload.y - yShift + desc->payload.height - stripHeight;
+    quad->poly.x1 = desc->payload.x - xShift + desc->payload.width - 1;
+    quad->poly.y1 = desc->payload.y - yShift + desc->payload.height - stripHeight;
+    quad->poly.x2 = desc->payload.x - xShift;
+    quad->poly.y2 = desc->payload.y - yShift + desc->payload.height - 1;
+    quad->poly.x3 = desc->payload.x - xShift + desc->payload.width - 1;
+    quad->poly.y3 = desc->payload.y - yShift + desc->payload.height - 1;
+    quad->poly.tpage = desc->payload.tpage;
+    quad->poly.clut = desc->payload.clut;
+    quad->poly.u0 = desc->payload.u;
+    quad->poly.v0 = desc->payload.v + desc->payload.height - stripHeight;
+    quad->poly.u1 = desc->payload.u + desc->payload.width - 1;
+    quad->poly.v1 = desc->payload.v + desc->payload.height - stripHeight;
+    quad->poly.u2 = desc->payload.u;
+    quad->poly.v2 = desc->payload.v + desc->payload.height - 1;
+    quad->poly.u3 = desc->payload.u + desc->payload.width - 1;
+    quad->poly.v3 = desc->payload.v + desc->payload.height - 1;
+    quad->words.colorCode = rgbCode;
     ++index;
     if (((desc->payload.tpage >> TPAGE_ABR_SHIFT) & TPAGE_ABR_MASK) != 0) {
-        *(u_long *)&quad->r0 = GPU_CODE_WORD(GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS) | GPU_RGB_NEUTRAL;
+        quad->words.colorCode = GPU_CODE_WORD(GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS) | GPU_RGB_NEUTRAL;
     }
 
     build->packets[index] = quad;
@@ -599,7 +600,7 @@ static int EmitHorizontalSplitQuad(PacketBuilder *build, SlashOverlaySlot *desc,
 
 static int EmitDiagonalSplitTriangles(PacketBuilder *build, SlashOverlaySlot *desc, int index, char **cursor)
 {
-    POLY_FT3 *poly = (POLY_FT3 *)*cursor;
+    PackedFT3 *poly = (PackedFT3 *)(void *)*cursor;
     int yInset = desc->payload.height - 2 * desc->timer;
     int xInset;
     unsigned int color;
@@ -608,44 +609,44 @@ static int EmitDiagonalSplitTriangles(PacketBuilder *build, SlashOverlaySlot *de
         yInset = 0;
     }
     xInset = (desc->payload.width - 1) * (desc->payload.height - yInset) / desc->payload.height;
-    SetPolyFT3(poly);
-    poly->x0 = desc->payload.x;
-    poly->y0 = desc->payload.y + yInset;
-    poly->x1 = desc->payload.x + xInset;
-    poly->y1 = desc->payload.y + yInset;
-    poly->x2 = desc->payload.x;
-    poly->y2 = desc->payload.y + desc->payload.height;
-    poly->tpage = desc->payload.tpage;
-    poly->clut = desc->payload.clut;
-    poly->u0 = desc->payload.u;
-    poly->v0 = desc->payload.v;
-    poly->u1 = desc->payload.u + xInset;
-    poly->v1 = desc->payload.v;
-    poly->u2 = desc->payload.u;
-    poly->v2 = desc->payload.v + desc->payload.height - yInset;
+    SetPolyFT3(&poly->poly);
+    poly->poly.x0 = desc->payload.x;
+    poly->poly.y0 = desc->payload.y + yInset;
+    poly->poly.x1 = desc->payload.x + xInset;
+    poly->poly.y1 = desc->payload.y + yInset;
+    poly->poly.x2 = desc->payload.x;
+    poly->poly.y2 = desc->payload.y + desc->payload.height;
+    poly->poly.tpage = desc->payload.tpage;
+    poly->poly.clut = desc->payload.clut;
+    poly->poly.u0 = desc->payload.u;
+    poly->poly.v0 = desc->payload.v;
+    poly->poly.u1 = desc->payload.u + xInset;
+    poly->poly.v1 = desc->payload.v;
+    poly->poly.u2 = desc->payload.u;
+    poly->poly.v2 = desc->payload.v + desc->payload.height - yInset;
     color = GPU_CODE_WORD(GPU_CODE_POLY_FT3 | GPU_CODE_SEMITRANS) | GPU_RGB_NEUTRAL;
-    *(unsigned int *)&poly->r0 = color;
+    poly->words.colorCode = color;
     build->packets[index] = poly;
     build->depths[index] = 0;
     ++poly;
 
-    SetPolyFT3(poly);
-    poly->x0 = desc->payload.x + desc->payload.width - 1;
-    poly->y0 = desc->payload.y + desc->payload.height - yInset;
-    poly->x1 = desc->payload.x + desc->payload.width - 1 - xInset;
-    poly->y1 = desc->payload.y + desc->payload.height - yInset;
-    poly->x2 = desc->payload.x + desc->payload.width - 1;
-    poly->y2 = desc->payload.y;
-    poly->tpage = desc->payload.tpage;
-    poly->clut = desc->payload.clut;
-    poly->u0 = desc->payload.u + desc->payload.width - 1;
-    poly->v0 = desc->payload.v + desc->payload.height;
-    poly->u1 = desc->payload.u + desc->payload.width - 1 - xInset;
-    poly->v1 = desc->payload.v + desc->payload.height;
-    poly->u2 = desc->payload.u + desc->payload.width - 1;
-    poly->v2 = desc->payload.v + yInset;
+    SetPolyFT3(&poly->poly);
+    poly->poly.x0 = desc->payload.x + desc->payload.width - 1;
+    poly->poly.y0 = desc->payload.y + desc->payload.height - yInset;
+    poly->poly.x1 = desc->payload.x + desc->payload.width - 1 - xInset;
+    poly->poly.y1 = desc->payload.y + desc->payload.height - yInset;
+    poly->poly.x2 = desc->payload.x + desc->payload.width - 1;
+    poly->poly.y2 = desc->payload.y;
+    poly->poly.tpage = desc->payload.tpage;
+    poly->poly.clut = desc->payload.clut;
+    poly->poly.u0 = desc->payload.u + desc->payload.width - 1;
+    poly->poly.v0 = desc->payload.v + desc->payload.height;
+    poly->poly.u1 = desc->payload.u + desc->payload.width - 1 - xInset;
+    poly->poly.v1 = desc->payload.v + desc->payload.height;
+    poly->poly.u2 = desc->payload.u + desc->payload.width - 1;
+    poly->poly.v2 = desc->payload.v + yInset;
     ++index;
-    *(unsigned int *)&poly->r0 = color;
+    poly->words.colorCode = color;
     build->packets[index] = poly;
     build->depths[index] = 0;
     *cursor = (char *)(++poly);
@@ -655,7 +656,7 @@ static int EmitDiagonalSplitTriangles(PacketBuilder *build, SlashOverlaySlot *de
 static int EmitWideOverlaySprites(PacketBuilder *build, SlashOverlaySlot *desc, int index, char **cursor, int level)
 {
     char *p;
-    SPRT *sprite;
+    PackedSprt *sprite;
     POLY_FT4 *quad;
     int x;
     int covered;
@@ -664,17 +665,17 @@ static int EmitWideOverlaySprites(PacketBuilder *build, SlashOverlaySlot *desc, 
     p = *cursor;
     x = desc->payload.x;
     covered = TPAGE_WIDTH - desc->payload.u;
-    sprite = (SPRT *)p;
-    SetSprt(sprite);
+    sprite = (PackedSprt *)(void *)p;
+    SetSprt(&sprite->sprt);
     page = 1;
-    sprite->x0 = x;
-    sprite->y0 = desc->payload.y;
-    sprite->w = covered;
-    sprite->h = desc->payload.height;
-    sprite->u0 = desc->payload.u;
-    sprite->v0 = desc->payload.v;
-    sprite->clut = desc->payload.clut;
-    *(u_long *)&sprite->r0 = GPU_CODE_WORD(GPU_CODE_SPRT) | level << 16 | level << 8 | level;
+    sprite->sprt.x0 = x;
+    sprite->sprt.y0 = desc->payload.y;
+    sprite->sprt.w = covered;
+    sprite->sprt.h = desc->payload.height;
+    sprite->sprt.u0 = desc->payload.u;
+    sprite->sprt.v0 = desc->payload.v;
+    sprite->sprt.clut = desc->payload.clut;
+    sprite->words.colorCode = GPU_CODE_WORD(GPU_CODE_SPRT) | level << 16 | level << 8 | level;
     build->packets[index] = p;
     build->depths[index++] = 0;
     p += sizeof(SPRT);
@@ -684,16 +685,16 @@ static int EmitWideOverlaySprites(PacketBuilder *build, SlashOverlaySlot *desc, 
     build->depths[index++] = 0;
     p += sizeof(DR_MODE);
     while (desc->payload.width - covered > TPAGE_WIDTH) {
-        sprite = (SPRT *)p;
-        SetSprt(sprite);
-        sprite->x0 = x;
-        sprite->y0 = desc->payload.y;
-        sprite->w = TPAGE_WIDTH;
-        sprite->h = desc->payload.height;
-        sprite->u0 = 0;
-        sprite->v0 = desc->payload.v;
-        sprite->clut = desc->payload.clut;
-        *(u_long *)&sprite->r0 = GPU_CODE_WORD(GPU_CODE_SPRT) | level << 16 | level << 8 | level;
+        sprite = (PackedSprt *)(void *)p;
+        SetSprt(&sprite->sprt);
+        sprite->sprt.x0 = x;
+        sprite->sprt.y0 = desc->payload.y;
+        sprite->sprt.w = TPAGE_WIDTH;
+        sprite->sprt.h = desc->payload.height;
+        sprite->sprt.u0 = 0;
+        sprite->sprt.v0 = desc->payload.v;
+        sprite->sprt.clut = desc->payload.clut;
+        sprite->words.colorCode = GPU_CODE_WORD(GPU_CODE_SPRT) | level << 16 | level << 8 | level;
         build->packets[index] = p;
         build->depths[index++] = 0;
         p += sizeof(SPRT);
@@ -705,16 +706,16 @@ static int EmitWideOverlaySprites(PacketBuilder *build, SlashOverlaySlot *desc, 
         x += TPAGE_WIDTH;
         covered += TPAGE_WIDTH;
     }
-    sprite = (SPRT *)p;
-    SetSprt(sprite);
-    sprite->x0 = x;
-    sprite->y0 = desc->payload.y;
-    sprite->w = desc->payload.width - covered;
-    sprite->h = desc->payload.height;
-    sprite->u0 = 0;
-    sprite->v0 = desc->payload.v;
-    sprite->clut = desc->payload.clut;
-    *(u_long *)&sprite->r0 = GPU_CODE_WORD(GPU_CODE_SPRT) | level << 16 | level << 8 | level;
+    sprite = (PackedSprt *)(void *)p;
+    SetSprt(&sprite->sprt);
+    sprite->sprt.x0 = x;
+    sprite->sprt.y0 = desc->payload.y;
+    sprite->sprt.w = desc->payload.width - covered;
+    sprite->sprt.h = desc->payload.height;
+    sprite->sprt.u0 = 0;
+    sprite->sprt.v0 = desc->payload.v;
+    sprite->sprt.clut = desc->payload.clut;
+    sprite->words.colorCode = GPU_CODE_WORD(GPU_CODE_SPRT) | level << 16 | level << 8 | level;
     build->packets[index] = p;
     build->depths[index++] = 0;
     p += sizeof(SPRT);
@@ -818,6 +819,7 @@ int UpdateSlashOverlays(PacketBuilder *build)
                     desc->state = SLASH_OVERLAY_STATE_IDLE;
                 }
             }
+            /* Original: active wide overlays are always INTRO, HOLD, or FADEOUT; else-if preserves the branch */
             index = EmitWideOverlaySprites(build, desc, index, &cursor, level);
         } else {
             if (desc->state == SLASH_OVERLAY_STATE_INTRO) {
@@ -825,7 +827,8 @@ int UpdateSlashOverlays(PacketBuilder *build)
                     desc->payload.kind == SLASH_OVERLAY_HORIZONTAL_FAST ? SLASH_COLOR_PHASE_FAST_INTRO
                                                                         : SLASH_COLOR_PHASE_INTRO,
                     desc->timer, &desc->payload.color, &glow, &edge);
-                index = EmitOverlaySlashBeams(build, desc, index, &cursor, &glow, &edge);
+                index = EmitOverlaySlashBeams(build, desc, index, &cursor,
+                                              (PackedColor *)(void *)&glow, (PackedColor *)(void *)&edge);
                 desc->timer = 0;
                 desc->state = SLASH_OVERLAY_STATE_HOLD;
             } else if (desc->state == SLASH_OVERLAY_STATE_HOLD) {
@@ -833,7 +836,8 @@ int UpdateSlashOverlays(PacketBuilder *build)
                     desc->payload.kind == SLASH_OVERLAY_HORIZONTAL_FAST ? SLASH_COLOR_PHASE_FAST_HOLD
                                                                         : SLASH_COLOR_PHASE_HOLD,
                     desc->timer, &desc->payload.color, &glow, &edge);
-                index = EmitOverlaySlashBeams(build, desc, index, &cursor, &glow, &edge);
+                index = EmitOverlaySlashBeams(build, desc, index, &cursor,
+                                              (PackedColor *)(void *)&glow, (PackedColor *)(void *)&edge);
                 switch (desc->payload.kind) {
                 case SLASH_OVERLAY_HORIZONTAL:
                 case SLASH_OVERLAY_DIAG_HORIZONTAL:
@@ -852,30 +856,30 @@ int UpdateSlashOverlays(PacketBuilder *build)
                 }
             } else if (desc->state == SLASH_OVERLAY_STATE_FADEOUT) {
                 fade = 16 - desc->timer;
-                SetPolyFT4((POLY_FT4 *)cursor);
-                ((POLY_FT4 *)cursor)->x0 = desc->payload.x;
-                ((POLY_FT4 *)cursor)->y0 = desc->payload.y;
-                ((POLY_FT4 *)cursor)->x1 = desc->payload.x + desc->payload.width - 1;
-                ((POLY_FT4 *)cursor)->y1 = desc->payload.y;
-                ((POLY_FT4 *)cursor)->x2 = desc->payload.x;
-                ((POLY_FT4 *)cursor)->y2 = desc->payload.y + desc->payload.height - 1;
-                ((POLY_FT4 *)cursor)->x3 = desc->payload.x + desc->payload.width - 1;
-                ((POLY_FT4 *)cursor)->y3 = desc->payload.y + desc->payload.height - 1;
-                ((POLY_FT4 *)cursor)->tpage = desc->payload.tpage;
-                ((POLY_FT4 *)cursor)->clut = desc->payload.clut;
-                ((POLY_FT4 *)cursor)->u0 = desc->payload.u;
-                ((POLY_FT4 *)cursor)->v0 = desc->payload.v;
-                ((POLY_FT4 *)cursor)->u1 = desc->payload.u + desc->payload.width - 1;
-                ((POLY_FT4 *)cursor)->v1 = desc->payload.v;
-                ((POLY_FT4 *)cursor)->u2 = desc->payload.u;
-                ((POLY_FT4 *)cursor)->v2 = desc->payload.v + desc->payload.height - 1;
-                ((POLY_FT4 *)cursor)->u3 = desc->payload.u + desc->payload.width - 1;
-                ((POLY_FT4 *)cursor)->v3 = desc->payload.v + desc->payload.height - 1;
+                SetPolyFT4(&((PackedFT4 *)(void *)cursor)->poly);
+                ((PackedFT4 *)(void *)cursor)->poly.x0 = desc->payload.x;
+                ((PackedFT4 *)(void *)cursor)->poly.y0 = desc->payload.y;
+                ((PackedFT4 *)(void *)cursor)->poly.x1 = desc->payload.x + desc->payload.width - 1;
+                ((PackedFT4 *)(void *)cursor)->poly.y1 = desc->payload.y;
+                ((PackedFT4 *)(void *)cursor)->poly.x2 = desc->payload.x;
+                ((PackedFT4 *)(void *)cursor)->poly.y2 = desc->payload.y + desc->payload.height - 1;
+                ((PackedFT4 *)(void *)cursor)->poly.x3 = desc->payload.x + desc->payload.width - 1;
+                ((PackedFT4 *)(void *)cursor)->poly.y3 = desc->payload.y + desc->payload.height - 1;
+                ((PackedFT4 *)(void *)cursor)->poly.tpage = desc->payload.tpage;
+                ((PackedFT4 *)(void *)cursor)->poly.clut = desc->payload.clut;
+                ((PackedFT4 *)(void *)cursor)->poly.u0 = desc->payload.u;
+                ((PackedFT4 *)(void *)cursor)->poly.v0 = desc->payload.v;
+                ((PackedFT4 *)(void *)cursor)->poly.u1 = desc->payload.u + desc->payload.width - 1;
+                ((PackedFT4 *)(void *)cursor)->poly.v1 = desc->payload.v;
+                ((PackedFT4 *)(void *)cursor)->poly.u2 = desc->payload.u;
+                ((PackedFT4 *)(void *)cursor)->poly.v2 = desc->payload.v + desc->payload.height - 1;
+                ((PackedFT4 *)(void *)cursor)->poly.u3 = desc->payload.u + desc->payload.width - 1;
+                ((PackedFT4 *)(void *)cursor)->poly.v3 = desc->payload.v + desc->payload.height - 1;
                 level = fade << 3;
                 code = GPU_CODE_WORD(GPU_CODE_POLY_FT4) | (level << 16) | (level << 8) | level;
-                *(u_long *)&((POLY_FT4 *)cursor)->r0 = code;
+                ((PackedFT4 *)(void *)cursor)->words.colorCode = code;
                 if (((desc->payload.tpage >> TPAGE_ABR_SHIFT) & TPAGE_ABR_MASK) != 0) {
-                    *(u_long *)&((POLY_FT4 *)cursor)->r0 = code | GPU_CODE_WORD(GPU_CODE_SEMITRANS);
+                    ((PackedFT4 *)(void *)cursor)->words.colorCode = code | GPU_CODE_WORD(GPU_CODE_SEMITRANS);
                 }
                 depths[index] = 0;
                 packets[index] = cursor;

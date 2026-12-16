@@ -78,7 +78,7 @@ typedef enum OpeningSceneCommand {
 #define OPENING_FADE_STOP (-1)
 
 /* Demo scripts: <delayFrames>, <opcode>, <arg> [, 0, <opcode>, <arg> ...], ended by OPENING_OP_END. */
-short gOpeningDemoScriptRedShadow[102] = {
+static short gOpeningDemoScriptRedShadow[102] = {
     0, OPENING_OP_OVERLAY, 0,
     190, OPENING_OP_FADE, SCREEN_FADE_IN_FROM_BLACK_MED, 0, OPENING_OP_FIGHTER_SCENE, OPENING_SCENE_START,
     60, OPENING_OP_OVERLAY, 1,
@@ -103,7 +103,7 @@ short gOpeningDemoScriptRedShadow[102] = {
     OPENING_DEMO_END_DELAY, OPENING_OP_END, 0,
 };
 
-short gOpeningDemoScriptKannuki[90] = {
+static short gOpeningDemoScriptKannuki[90] = {
     0, OPENING_OP_OVERLAY, 0,
     190, OPENING_OP_FADE, SCREEN_FADE_IN_FROM_BLACK_MED, 0, OPENING_OP_FIGHTER_SCENE, OPENING_SCENE_START,
     60, OPENING_OP_OVERLAY, 1,
@@ -128,7 +128,7 @@ short gOpeningDemoScriptKannuki[90] = {
     OPENING_DEMO_END_DELAY, OPENING_OP_END, 0,
 };
 
-short gOpeningDemoScriptBlackLotus[90] = {
+static short gOpeningDemoScriptBlackLotus[90] = {
     0, OPENING_OP_OVERLAY, 0,
     190, OPENING_OP_FADE, SCREEN_FADE_IN_FROM_BLACK_MED, 0, OPENING_OP_FIGHTER_SCENE, OPENING_SCENE_START,
     60, OPENING_OP_OVERLAY, 1,
@@ -153,7 +153,7 @@ short gOpeningDemoScriptBlackLotus[90] = {
     OPENING_DEMO_END_DELAY, OPENING_OP_END, 0,
 };
 
-short *gOpeningDemoScripts[OPENING_DEMO_VARIANT_COUNT] = {
+static short *gOpeningDemoScripts[OPENING_DEMO_VARIANT_COUNT] = {
     gOpeningDemoScriptRedShadow,
     gOpeningDemoScriptKannuki,
     gOpeningDemoScriptBlackLotus,
@@ -388,7 +388,7 @@ short *StepOpeningDemoScript(short *commands, int frame)
 }
 
 /* By variant (0 to 2): DATA6\a09.DAT, a07.DAT, a08.DAT; nothing reads the last two entries. */
-int gOpeningDemoModels[5] = {
+static int gOpeningDemoModels[5] = {
     CHAR_ARCHIVE_DEMO_RED_SHADOW, CHAR_ARCHIVE_DEMO_KANNUKI, CHAR_ARCHIVE_DEMO_BLACK_LOTUS, -1, 0
 };
 
@@ -520,7 +520,7 @@ void UpdateOpeningDemoCameraScene(void)
                               gCameraNode.localMatrix.t[2]));
 }
 
-int gOpeningDemoBoneOrder[17] = { 8, 9, 14, 15, 16, 17, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7 };
+static int gOpeningDemoBoneOrder[17] = { 8, 9, 14, 15, 16, 17, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7 };
 
 void ApplyOpeningDemoPose(struct SceneNode *parts)
 {
@@ -576,7 +576,7 @@ static void OpeningDemoNoOp(void)
 
 /* The opening's overlay textures: entries 0..29 are the six title banners' five frames each, 30..46
  * the 17 slash-cut and wide overlays (OPENING_OVERLAY_TEX_BASE). */
-OverlayTex gOpeningOverlayTextures[47] = {
+static OverlayTex gOpeningOverlayTextures[47] = {
     { GET_TPAGE(1, 0, 832, 0), GET_CLUT(320, 480), 0, 0, 192, 144 },
     { GET_TPAGE(1, 0, 896, 0), GET_CLUT(320, 480), 64, 0, 256, 32 },
     { GET_TPAGE(1, 0, 896, 0), GET_CLUT(320, 480), 64, 32, 256, 64 },
@@ -663,7 +663,7 @@ void SubmitOpeningOverlayPrims(int count)
     for (i = 0; i < count; i++) {
         bucket = CompressDepthToOtz(depths[i] * 4, 0);
         if (bucket < OTZ_BUCKET_COUNT) {
-            AddPrim(&gCurrentOt[bucket], (void *)prims[i]);
+            AddPrim(&gCurrentOt[bucket], (void *)(long)prims[i]);
         }
     }
 }
@@ -691,7 +691,7 @@ static void InitOpeningTitleMenu(void)
     gOpeningTitleScrollRemaining = 0;
 }
 
-TexturedRectEntry gOpeningTitleLogoSprites[3] = {
+static TexturedRectEntry gOpeningTitleLogoSprites[3] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(960, 252), 255, 0,
         GET_TPAGE(0, 0, 832, 0), 0, 144, 255, 144 }, 1, 44, 20, 256, 144 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(960, 252), 255, 0,
@@ -700,55 +700,55 @@ TexturedRectEntry gOpeningTitleLogoSprites[3] = {
         GET_TPAGE(0, 0, 960, 0), 0, 144, 40, 144 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 556, 20, 40, 144 },
 };
 
-TexturedRectEntry gOpeningTitleArrowSprites[2] = {
+static TexturedRectEntry gOpeningTitleArrowSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 160, 224, GET_CLUT(976, 244), 192, 224,
         GET_TPAGE(0, 0, 832, 0), 160, 240, 192, 240 }, 1, 304, 171, 32, 16 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 192, 224, GET_CLUT(992, 244), 224, 224,
         GET_TPAGE(0, 0, 832, 0), 192, 240, 224, 240 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 304, 208, 32, 16 },
 };
 
-TexturedRectEntry gOpeningTitleMenuItem0Sprite[1] = {
+static TexturedRectEntry gOpeningTitleMenuItem0Sprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 208, GET_CLUT(976, 248), 224, 208,
         GET_TPAGE(0, 0, 832, 0), 0, 224, 224, 224 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 208, 188, 224, 16 },
 };
 
-TexturedRectEntry gOpeningTitleMenuItem1Sprite[1] = {
+static TexturedRectEntry gOpeningTitleMenuItem1Sprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 224, GET_CLUT(992, 248), 160, 224,
         GET_TPAGE(0, 0, 832, 0), 0, 240, 160, 240 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 240, 188, 160, 16 },
 };
 
-TexturedRectEntry gOpeningTitleMenuItem2Sprites[2] = {
+static TexturedRectEntry gOpeningTitleMenuItem2Sprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 160, GET_CLUT(992, 252), 255, 160,
         GET_TPAGE(0, 0, 832, 0), 0, 176, 255, 176 }, 1, 144, 188, 255, 16 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 160, GET_CLUT(992, 252), 96, 160,
         GET_TPAGE(0, 0, 896, 0), 0, 176, 96, 176 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 399, 188, 96, 16 },
 };
 
-TexturedRectEntry gOpeningTitleMenuItem3Sprites[2] = {
+static TexturedRectEntry gOpeningTitleMenuItem3Sprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 176, GET_CLUT(1008, 252), 255, 176,
         GET_TPAGE(0, 0, 832, 0), 0, 192, 255, 192 }, 1, 168, 188, 255, 16 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 176, GET_CLUT(1008, 252), 48, 176,
         GET_TPAGE(0, 0, 896, 0), 0, 192, 48, 192 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 423, 188, 48, 16 },
 };
 
-TexturedRectEntry gOpeningTitleMenuItem4Sprite[1] = {
+static TexturedRectEntry gOpeningTitleMenuItem4Sprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 208, GET_CLUT(1008, 248), 184, 208,
         GET_TPAGE(0, 0, 896, 0), 0, 224, 184, 224 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 228, 188, 184, 16 },
 };
 
-TexturedRectEntry gOpeningTitleMenuItem5Sprites[2] = {
+static TexturedRectEntry gOpeningTitleMenuItem5Sprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 192, GET_CLUT(960, 248), 255, 192,
         GET_TPAGE(0, 0, 832, 0), 0, 208, 255, 208 }, 1, 176, 188, 255, 16 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 192, GET_CLUT(960, 248), 32, 192,
         GET_TPAGE(0, 0, 896, 0), 0, 208, 32, 208 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 431, 188, 32, 16 },
 };
 
-TexturedRectEntry gOpeningTitleMenuItem6Sprite[1] = {
+static TexturedRectEntry gOpeningTitleMenuItem6Sprite[1] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 32, 192, GET_CLUT(960, 244), 160, 192,
         GET_TPAGE(0, 0, 896, 0), 32, 208, 160, 208 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 256, 188, 128, 16 },
 };
 
-TexturedRectEntry *gOpeningTitleMenuSprites[OPENING_TITLE_MENU_ITEM_COUNT] = {
+static TexturedRectEntry *gOpeningTitleMenuSprites[OPENING_TITLE_MENU_ITEM_COUNT] = {
     gOpeningTitleMenuItem0Sprite,
     gOpeningTitleMenuItem1Sprite,
     gOpeningTitleMenuItem2Sprites,
@@ -795,6 +795,7 @@ static int UpdateAndDrawOpeningTitleMenu(int move)
         if (move != 0) {
             gOpeningTitleScrollDir = move;
             gOpeningTitleScrollRemaining = OPENING_TITLE_ITEM_HEIGHT;
+            /* Original: move is only 0, SCROLL_DOWN, or SCROLL_UP, so oldIndex is set before use */
             gOpeningTitleOutgoingItem = gOpeningTitleMenuSprites[oldIndex];
             gOpeningTitleIncomingItem = gOpeningTitleMenuSprites[gOpeningTitleMenuSelection];
         }

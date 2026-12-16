@@ -228,9 +228,9 @@ void DelCOMB(void)
 	FlushCache();
 }
 
-/* returns no value */
 int ChangeClearSIO(long val)
 {
+    /* Original: header declares implicit int, library routine returns immediately with no value */
 }
 
 static long SioAnsyncRead(u_char *buf, long count)
@@ -463,7 +463,7 @@ int _comb_control(u_long cmd, u_long arg, u_long param)
 	case COMB_CTRL_SET_CALLBACK:
 		if (arg == 0) {
 			CombWaitFunc *cb = &CombWaitCallback;
-			ret = (int)*cb;
+			ret = (long)*cb;
 			*cb = (CombWaitFunc)param;
 		}
 		break;

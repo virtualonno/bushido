@@ -12,8 +12,8 @@
 
 
 /* Camera distance thresholds (world units) and matching width-subdivision LODs (3..0 -> 8, 4, 2, 1 slices). */
-int gRibbonTrailLodDists[RIBBON_TRAIL_LOD_BANDS] = { 500, 1000, 2000, 4000 };
-int gRibbonTrailLodLevels[RIBBON_TRAIL_LOD_BANDS] = { 3, 2, 1, 0 };
+static int gRibbonTrailLodDists[RIBBON_TRAIL_LOD_BANDS] = { 500, 1000, 2000, 4000 };
+static int gRibbonTrailLodLevels[RIBBON_TRAIL_LOD_BANDS] = { 3, 2, 1, 0 };
 
 void InitRibbonTrailUvs(RibbonTrail *trail)
 {
@@ -142,7 +142,7 @@ static void InterpolateRibbonMidpoint(RibbonDraw *work, VECTOR *first, VECTOR *m
 }
 
 /* For each LOD 0..3, indices into RibbonTrail.uvs ended by 0xff. */
-unsigned char gRibbonTrailUvSteps[4][16] = {
+static unsigned char gRibbonTrailUvSteps[4][16] = {
     {
         0x00, 0x10, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
         0xff,
@@ -254,26 +254,26 @@ int UpdateAndBuildRibbonPackets(RibbonDraw *work)
                 gte_stsxy3(&poly->x0, &poly->x1, &poly->x2);
                 gte_ldv0(&work->corners[3]);
                 gte_rtps();
-                *(unsigned short *)&poly->u0 = ribbon->uvs[nearUv];
-                *(unsigned short *)&poly->u1 = ribbon->uvs[farUv];
-                *(unsigned short *)&poly->u2 = ribbon->uvs[nearUv];
-                *(unsigned short *)&poly->u3 = ribbon->uvs[farUv];
+                *(unsigned short *)(void *)&poly->u0 = ribbon->uvs[nearUv];
+                *(unsigned short *)(void *)&poly->u1 = ribbon->uvs[farUv];
+                *(unsigned short *)(void *)&poly->u2 = ribbon->uvs[nearUv];
+                *(unsigned short *)(void *)&poly->u3 = ribbon->uvs[farUv];
                 gte_stsxy(&poly->x3);
                 gte_avsz4();
                 poly->tpage = ribbon->tpage;
                 poly->clut = ribbon->clut;
                 gte_stotz(&depths[count++]);
-                *(long *)&poly->r0 = topColor;
-                *(long *)&poly->r1 = topColor;
-                *(long *)&poly->r2 = bottomColor;
-                *(long *)&poly->r3 = bottomColor;
+                *(long *)(void *)&poly->r0 = topColor;
+                *(long *)(void *)&poly->r1 = topColor;
+                *(long *)(void *)&poly->r2 = bottomColor;
+                *(long *)(void *)&poly->r3 = bottomColor;
                 poly++;
             }
         }
         work->packets = poly;
         depthList = (long *)poly + count;
         for (i = 0; i < count; i++)
-            ((POLY_GT4 **)poly)[i] = polys[i];
+            ((POLY_GT4 **)(void *)poly)[i] = polys[i];
         for (i = 0; i < count; i++)
             depthList[i] = depths[i];
     }

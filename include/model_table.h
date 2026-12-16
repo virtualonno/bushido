@@ -15,7 +15,7 @@
 extern unsigned short **gModelTables[MODEL_TABLE_COUNT];
 extern unsigned short gModelTableCounts[MODEL_TABLE_COUNT];
 
-void RegisterModelTable(int *table, int slot);
+void RegisterModelTable(void *table, int slot);
 void RelocateModelTable(int slot, int delta);
 void *CompactArchiveSubset(int *archive, ...);
 void ClearModelSlotCounts(void);

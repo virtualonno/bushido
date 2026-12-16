@@ -281,6 +281,7 @@ int CD_cw(u_char com, u_char *param, u_char *result, int async)
 	if (Com.ready[com])
 		Intr[1] = CdlNoIntr;
 	*CD_REG0 = CD_BANK_COMMAND;
+	/* Original: Com.nparam[com] was already checked against param == 0 before CD_sync */
 	for (i = 0; i < Com.nparam[com]; i++)
 		*CD_REG2 = param[i];
 	CD_com = com;

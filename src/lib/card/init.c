@@ -18,19 +18,19 @@ void InitCARD(long val)
     ExitCriticalSection();
 }
 
-/* returns no value */
 long StartCARD(void)
 {
     EnterCriticalSection();
     StartCARD2();
     ChangeClearPAD(0);
     ExitCriticalSection();
+    /* Original: header declares long, object returns without writing a value */
 }
 
-/* returns no value */
 long StopCARD(void)
 {
     StopCARD2();
     _patch_card2();
     _ExitCard();
+    /* Original: header declares long, object returns without writing a value */
 }

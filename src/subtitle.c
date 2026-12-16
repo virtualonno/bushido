@@ -94,7 +94,7 @@ char **StartSubtitleFromBank(int bank, int index)
 {
     char **script;
 
-    script = (char **)gSubtitleBanks[bank][index];
+    script = (char **)(long)gSubtitleBanks[bank][index];
     gSubtitleFrame = 0;
     gSubtitleCursor = script;
     return script;
@@ -191,14 +191,14 @@ static int DrawWrappedSubtitleText(unsigned char *text, int x, int y)
     while ((*out++ = *text++) != '\0') {
         if (++count == SUBTITLE_CHUNK_LEN) {
             *out = '\0';
-            DrawFormattedText(chunk, SUBTITLE_TEXT_COLOR);
+            DrawFormattedText((char *)chunk, SUBTITLE_TEXT_COLOR);
             out = chunk + 2;
             count = 0;
         }
     }
 
     *out = '\0';
-    DrawFormattedText(chunk, SUBTITLE_TEXT_COLOR);
+    DrawFormattedText((char *)chunk, SUBTITLE_TEXT_COLOR);
     return 1;
 }
 
@@ -207,19 +207,19 @@ static int DrawWrappedSubtitleText(unsigned char *text, int x, int y)
 void RelocateSubtitleBank(int *data, int slot)
 {
     int count;
-    int base;
+    long base;
 
     gSubtitleBanks[slot] = data + 1;
     count = *data++;
-    base = (int)(data + count + 1);
+    base = (long)(data + count + 1);
     while (count--) {
-        *data = *data * 4 + base;
+        *data = *data * 4 + (int)base;
         data++;
     }
     count = *data++;
-    base = (int)data;
+    base = (long)data;
     while (count--) {
-        *data += base;
+        *data += (int)base;
         data++;
     }
 }

@@ -4,7 +4,7 @@
 
 #include "pose_stream.h"
 
-int gPoseReuseModes = 0; /* set while DecodePoseFramePair decodes its second frame */
+static int gPoseReuseModes = 0; /* set while DecodePoseFramePair decodes its second frame */
 
 unsigned long *gPoseStreamBase;
 int gPoseCacheSerial;            /* serial of the last decode; picks the cache slot */
@@ -256,6 +256,7 @@ decode:
                 break;
             }
             if (deltaStep == 0) {
+                /* Original: non-NONE modes are always 1, 2, or 3; switch without default preserves the branch */
                 work->vel[component + POSE_ROOT_COMPONENTS] = change;
                 work->pose[component + POSE_ROOT_COMPONENTS] += change;
             } else {

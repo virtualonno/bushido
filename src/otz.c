@@ -30,7 +30,7 @@ PrimRenderFn gPrimRenderDispatch[38] = {
     /* 36..37  */ TrapInvalidPrimType, DrawPolyF4WithDrawMode,
 };
 
-PrimRenderFn gSkinnedPrimRenderDispatch[42] = {
+static PrimRenderFn gSkinnedPrimRenderDispatch[42] = {
     /*  0: F3  */ IgnoreSkinnedPolyF3, TrapInvalidPrimType, TrapInvalidPrimType, TrapInvalidPrimType,
     /*  4: FT3 */ TrapInvalidPrimType,     TrapInvalidPrimType, TrapInvalidPrimType, TrapInvalidPrimType,
     /*  8: F4  */ IgnoreSkinnedPolyF4, TrapInvalidPrimType, TrapInvalidPrimType, TrapInvalidPrimType,

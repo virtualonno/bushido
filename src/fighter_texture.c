@@ -37,7 +37,7 @@ enum {
 };
 
 /* Whether each story alternate (characters 6..11) has an alternate texture file (DATA4\D00..D05). */
-short gAltTextureEnabled[PLAYABLE_CHARACTER_COUNT] = { 1, 1, 1, 1, 1, 1 };
+static short gAltTextureEnabled[PLAYABLE_CHARACTER_COUNT] = { 1, 1, 1, 1, 1, 1 };
 
 void LoadFighterAltTextures(int player)
 {
@@ -112,7 +112,7 @@ void LoadFighterBaseTextures(int player, int injuryMask)
 
 /* Injury overlay bitmask available per character (0..11) and archive mode (base, alt).
  * Bit 4 (0x10) is the head/torso overlay; bits 3..0 (0x0F) are the four limb overlays. */
-unsigned char gFighterOverlayMasks[FIGHTER_OVERLAY_CHAR_COUNT * FIGHTER_TEXTURE_MODE_COUNT] = {
+static unsigned char gFighterOverlayMasks[FIGHTER_OVERLAY_CHAR_COUNT * FIGHTER_TEXTURE_MODE_COUNT] = {
     0, 0,
     0, 0,
     0, 0,

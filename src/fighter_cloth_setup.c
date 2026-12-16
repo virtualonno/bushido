@@ -9,10 +9,10 @@
 #include "fighter_cloth_setup.h"
 #include "model_arena.h"
 
-struct SceneNode *gFighterClothSkeletonBases[2] = { 0, 0 };
+static struct SceneNode *gFighterClothSkeletonBases[2] = { 0, 0 };
 /* 8 bytes; nothing reads or writes them. */
 int gFighterClothSetupUnusedWords[2] = { 0, 1 };
-int gFighterClothDirty[3] = { 1, 1, 1 };
+static int gFighterClothDirty[3] = { 1, 1, 1 };
 
 static void SetupFighterClothAndColliders(int slot, int characterId, struct SceneNode *skeleton)
 {

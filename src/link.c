@@ -24,14 +24,14 @@
 /* InitLinkCable clears it; nothing reads it. */
 PadInputFrame gLinkPadState;
 
-short gLinkConnected = 0;
-short gLocalPort2Enabled = 1;
+static short gLinkConnected = 0;
+static short gLocalPort2Enabled = 1;
 short gLinkSyncPhase = 0;
 short gLinkErrorFlag = 0;
 /* Set bits of the received and the sent buttons, summed; nothing reads them. */
-int gLinkRxButtonBitCount = 0;
-int gLinkTxButtonBitCount = 0;
-char gLinkDeviceName[8] = "sio:";
+static int gLinkRxButtonBitCount = 0;
+static int gLinkTxButtonBitCount = 0;
+static char gLinkDeviceName[8] = "sio:";
 int gLinkReadFd;
 int gLinkReadEvent;
 int gLinkWriteFd;
@@ -196,7 +196,7 @@ static int SendLinkPacket(LinkPacket *packet)
 
     _comb_control(COMB_CTRL_SET, COMB_PARAM_CONTROL, COMB_BIT_DTR);
     gLinkWriteOk = 1;
-    _comb_control(COMB_CTRL_SET_CALLBACK, COMB_ASYNC_WRITE, (int)CheckLinkWriteTimeout);
+    _comb_control(COMB_CTRL_SET_CALLBACK, COMB_ASYNC_WRITE, (long)CheckLinkWriteTimeout);
     write(gLinkWriteFd, &gLinkTxPacket, sizeof(gLinkTxPacket));
     _comb_control(COMB_CTRL_SET_CALLBACK, COMB_ASYNC_WRITE, 0);
     _comb_control(COMB_CTRL_SET, COMB_PARAM_CONTROL, 0);
@@ -304,6 +304,7 @@ void ExchangeLinkInputPacket(PadInputFrame *input)
                  (gOptionDaytime & 1) << LINK_HEADER_DAYTIME_SHIFT |
                  (unsigned int)input->type[0] << LINK_HEADER_PAD_TYPE_SHIFT | txButtons;
         gLinkTxPacket.header.word = header;
+        /* Original: ExchangeIdleLinkPacket leaves analog bytes unset for digital idle frames */
         data = (unsigned int)input->analog[0][2] << 24 | input->analog[0][3] << 16;
         gLinkTxPacket.data.word = data | ((header ^ (header >> 16) ^ ((int)data >> 16)) & 0xffff);
 

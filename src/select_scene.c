@@ -294,7 +294,7 @@ char *InitCharacterSelectScene(int costumeLayout, int selectMode, char *mainCurs
     return mainCursor;
 }
 
-int gSelectPeakPacketBytes = 0; /* read only by its own update */
+static int gSelectPeakPacketBytes = 0; /* read only by its own update */
 
 #ifdef VERSION_JP
 int UpdateCharacterSelectFrame(int p1Move, int p2Move, int p1Confirm, int p2Confirm)
@@ -1288,7 +1288,6 @@ void UpdateMenuAnimScript(int slot, int twoPlayer)
     }
 }
 
-/* returns no value */
 int ReloadSelectFighterModels(int reloadP1, int reloadP2)
 {
     int handMesh;
@@ -1319,6 +1318,7 @@ int ReloadSelectFighterModels(int reloadP1, int reloadP2)
         parts[FIGHTER_NODE_RIGHT_HAND].meshIndex = handMesh;
         parts[FIGHTER_NODE_LEFT_HAND].meshIndex = handMesh + 1;
     }
+    /* Original: non-void return with no return statement preserves register allocation */
 }
 
 unsigned int *LoadSelectAuxModel(unsigned int *cursor)

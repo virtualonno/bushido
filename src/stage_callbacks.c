@@ -44,9 +44,9 @@ typedef struct {
     short clutX, clutY;
 } ImageRect;
 
-#define WEATHER_SCRATCH         ((WeatherScratch *)getScratchAddr(8))
-#define STAGE_CLOTH_SCRATCH     ((StageClothRenderContext *)getScratchAddr(8))
-#define SWAYING_FOLIAGE_SCRATCH ((SwayingFoliageScratch *)getScratchAddr(8))
+#define WEATHER_SCRATCH         ((WeatherScratch *)(void *)getScratchAddr(8))
+#define STAGE_CLOTH_SCRATCH     ((StageClothRenderContext *)(void *)getScratchAddr(8))
+#define SWAYING_FOLIAGE_SCRATCH ((SwayingFoliageScratch *)(void *)getScratchAddr(8))
 
 #define STAGE9_PROP_COUNT         15
 #define STAGE11_PROP_COUNT        6
@@ -66,7 +66,7 @@ static MATRIX gAspectCorrectedCameraMatrix;
  * stage 9 sets up fifteen that nothing queues. */
 static struct SceneNode gStagePropNodes[20];
 static char gSnowWorkStorage[WEATHER_WORK_BYTES];
-ImageRect gStage9ClothImage = { 864, 320, 64, 64, 288, 480 };
+static ImageRect gStage9ClothImage = { 864, 320, 64, 64, 288, 480 };
 /* 184 bytes; nothing reads or writes them. */
 int gUnusedGroundPath[1 + 15 * 3] = {
     0,
@@ -87,13 +87,13 @@ int gUnusedGroundPath[1 + 15 * 3] = {
     -32000, -600, -16000,
 };
 
-WorldVector gStage9ClothOrigins[STAGE_CLOTH_STRIP_COUNT] = {
+static WorldVector gStage9ClothOrigins[STAGE_CLOTH_STRIP_COUNT] = {
     { 10800, -5600, -2000 },
     { 10800, -5600, -5850 },
     { 10800, -5600, -9700 },
 };
 
-int gStage11PropPositions[STAGE11_PROP_COUNT][3] = {
+static int gStage11PropPositions[STAGE11_PROP_COUNT][3] = {
     { -33270, 287,   802 },
     { -24356, 287, 16473 },
     {  -8915, 287, 25521 },
@@ -103,11 +103,11 @@ int gStage11PropPositions[STAGE11_PROP_COUNT][3] = {
 };
 
 /* 4096-unit sine phase of stage 11's pulsing red light. */
-unsigned short gStage11LightPhase = 0;
+static unsigned short gStage11LightPhase = 0;
 
 CVECTOR gRainColorTop;
 
-int gYaguraPointPropPositions[YAGURA_POINT_PROP_COUNT][3] = {
+static int gYaguraPointPropPositions[YAGURA_POINT_PROP_COUNT][3] = {
     { 38400, -600, -44800 },
     { 32000, -600, -44800 },
     { 25600, -600, -44800 },
@@ -389,6 +389,7 @@ void UpdateStage11PropsAndLight(void)
             break;
         }
 
+        /* Original: slotIndex is 0..2; switch without default preserves the branch layout */
         slot->directions[LIGHT_DIR_PRIMARY].pitch = STAGE11_LIGHT_PITCH;
         slot->directions[LIGHT_DIR_PRIMARY].yaw = 0;
         slot->directions[LIGHT_DIR_PRIMARY].active = 1;

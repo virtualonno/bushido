@@ -46,8 +46,8 @@ typedef struct StageCallbackEntry {
     void (*frameBegin)(void);
 } StageCallbackEntry;
 
-int gVisibilityMaskPreset = 0;
-int gPeakStageCellListCount = 0;
+static int gVisibilityMaskPreset = 0;
+static int gPeakStageCellListCount = 0;
 static int gStageModelSlot;
 static int gStageTileCount;
 static SceneTile gStageTiles[430];
@@ -61,7 +61,7 @@ static short gStageUnreadPairs[4][2]; /* stage loading sets each [k][0] to -1; n
 
 /* Row k is the 31x31 cell mask for heading k * 64, a word per row with column 0 in the top bit; row
  * 64 repeats row 0. DATA3\O16.dat and O17.dat (first person) replace it. */
-int gStageVisibilityMask[65][32] = {
+static int gStageVisibilityMask[65][32] = {
     {
         0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
         0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -454,7 +454,7 @@ int gStageVisibilityMask[65][32] = {
     },
 };
 
-StageCallbackEntry gStageCallbacks[STAGE_COUNT] = {
+static StageCallbackEntry gStageCallbacks[STAGE_COUNT] = {
     { InitStageSnowAndDecals, UpdateStageSnowAndDecals, 0 },
     { InitStage1Waterfall, UpdateStage1Waterfall, 0 },
     { InitStageSnowAndDecals, UpdateStageSnowAndDecals, 0 },
@@ -772,7 +772,7 @@ void HideStageTilesBeyondZ(void)
 
 /* 16x16 cells around the camera, two bits each, first cell in the top bits (0 coarse, 1 medium,
  * 2 fine); words 16 to 31 are not read. */
-int gCameraCellLodStamp[32] = {
+static int gCameraCellLodStamp[32] = {
     0x00000000, 0x00000000, 0x00155500, 0x01555550,
     0x01555550, 0x0556a554, 0x055aa954, 0x056aaa54,
     0x056aaa54, 0x056aaa54, 0x055aa954, 0x0556a554,
@@ -928,7 +928,7 @@ static void HideStageObjectZone(short *zoneList, int activeZone)
 }
 
 /* Stage 10 hideable-object zones: each zone's header, then the indices of the objects it hides. */
-short gStage10ObjectZones[20] = {
+static short gStage10ObjectZones[20] = {
     STAGE_ZONE_HEADER(0), 0x013c, 0x013d, 0x013e, 0x013f, 0x0140, 0x0141, 0x014a, 0x014b, 0x014c, 0x014d,
     STAGE_ZONE_HEADER(1), 0x0142, 0x0143, 0x0144, 0x0146, 0x0147, 0x0148, 0x0149,
     STAGE_ZONE_END,
@@ -950,7 +950,7 @@ static void UpdateStage10ObjectZones(void)
 }
 
 /* Two slots past the last stage, which no stage id reaches. */
-void (*gStagePreCullCallbacks[STAGE_COUNT + 2])(void) = {
+static void (*gStagePreCullCallbacks[STAGE_COUNT + 2])(void) = {
     0, 0, 0,
     0, 0, 0,
     0, 0, 0,

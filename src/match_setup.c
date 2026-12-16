@@ -65,7 +65,7 @@ void AssignFighterPairSlots(void)
 
 /* Symmetric lookup table of CD_CATEGORY_MOTION file indices by [P2 weapon][P1 weapon].
  * Weapon 9 takes the naginata's row and column; the gun against the gun has none (255). */
-unsigned char gWeaponPairMotionFiles[WEAPON_ID_COUNT][WEAPON_ID_COUNT] = {
+static unsigned char gWeaponPairMotionFiles[WEAPON_ID_COUNT][WEAPON_ID_COUNT] = {
     { 0, 1, 2, 3, 4, 5, 6, 7, 36, 4 },
     { 1, 8, 9, 10, 11, 12, 13, 14, 37, 11 },
     { 2, 9, 15, 16, 17, 18, 19, 20, 38, 17 },

@@ -35,11 +35,11 @@
         "matched_code_percent": 100.0,
         "matched_data": 0,
         "matched_data_percent": 100.0,
-        "matched_functions": 81,
+        "matched_functions": 82,
         "matched_functions_percent": 100.0,
         "total_code": 35264,
         "total_data": 0,
-        "total_functions": 81,
+        "total_functions": 82,
         "total_units": 5
       },
       "name": "Assembly"
@@ -78,11 +78,11 @@
     "matched_code_percent": 100.0,
     "matched_data": 174252,
     "matched_data_percent": 100.0,
-    "matched_functions": 1487,
+    "matched_functions": 1488,
     "matched_functions_percent": 100.0,
     "total_code": 426792,
     "total_data": 174252,
-    "total_functions": 1487,
+    "total_functions": 1488,
     "total_units": 288
   },
   "units": [
@@ -3361,7 +3361,7 @@
         },
         {
           "fuzzy_match_percent": 100.0,
-          "name": "DrawPolyFt3DoubleLit (held in its extent, SLPM:8002AE98)",
+          "name": "DrawPolyFt3DoubleLit",
           "size": 456
         },
         {
@@ -3736,11 +3736,11 @@
         "matched_code_percent": 100.0,
         "matched_data": 0,
         "matched_data_percent": 100.0,
-        "matched_functions": 74,
+        "matched_functions": 75,
         "matched_functions_percent": 100.0,
         "total_code": 32376,
         "total_data": 0,
-        "total_functions": 74,
+        "total_functions": 75,
         "total_units": 1
       },
       "metadata": {
@@ -4637,7 +4637,7 @@
         },
         {
           "fuzzy_match_percent": 100.0,
-          "name": "ConvertUintToBcd",
+          "name": "src/font_hud.c::ConvertUintToBcd",
           "size": 112
         },
         {

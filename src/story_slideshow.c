@@ -128,6 +128,7 @@ int UpdateStorySlideshow(void)
         status = DrawBadEndingSlide();
         break;
     }
+    /* Original: gSlideshowMode is always PROLOGUE or BAD_ENDING; switch without default preserves code size */
     return status;
 }
 
@@ -237,6 +238,7 @@ static int UpdateStoryPrologue(void)
             break;
         case PROLOGUE_STATE_INTRO_FADE_IN:
             gPrologueCard0Sprites[0].texture.r = gPrologueCard0Sprites[0].texture.g =
+                /* Original: off-by-one write into gPrologueCard1Sprites[0] in adjacent .data */
                 gPrologueCard0Sprites[0].texture.b = gPrologueCard0Sprites[1].texture.r =
                     gPrologueCard0Sprites[1].texture.g = gPrologueCard0Sprites[1].texture.b = 0;
             gPrologueCardBrightness = 0;
@@ -245,6 +247,7 @@ static int UpdateStoryPrologue(void)
             gPrologueCard1Sprites[0].texture.r = gPrologueCard1Sprites[0].texture.g =
                 gPrologueCard1Sprites[0].texture.b = gPrologueCard1Sprites[1].texture.r =
                     gPrologueCard1Sprites[1].texture.g = gPrologueCard1Sprites[1].texture.b =
+                        /* Original: off-by-one write into gPrologueCard2Sprites[0] in adjacent .data */
                         gPrologueCard1Sprites[2].texture.r = gPrologueCard1Sprites[2].texture.g =
                             gPrologueCard1Sprites[2].texture.b = 0;
             gPrologueCardBrightness = 0;
@@ -253,6 +256,7 @@ static int UpdateStoryPrologue(void)
             gPrologueCard2Sprites[0].texture.r = gPrologueCard2Sprites[0].texture.g =
                 gPrologueCard2Sprites[0].texture.b = gPrologueCard2Sprites[1].texture.r =
                     gPrologueCard2Sprites[1].texture.g = gPrologueCard2Sprites[1].texture.b =
+                        /* Original: off-by-one write into the bad-ending sprite entry in adjacent .data */
                         gPrologueCard2Sprites[2].texture.r = gPrologueCard2Sprites[2].texture.g =
                             gPrologueCard2Sprites[2].texture.b = 0;
             gPrologueCardBrightness = 0;
@@ -271,7 +275,7 @@ static int UpdateStoryPrologue(void)
             packets = BuildTiledPolyFt4Grid(packets, 640, 256, DISPLAY_WIDTH, 304,
                                             TPAGE_MODE_8BIT, DISPLAY_WIDTH, 496, 0, 0);
             gWipePacketsEven = packets;
-            RecordPrologueBufferHighWater((void *)((int)packets * 2 - (int)gProloguePackets));
+            RecordPrologueBufferHighWater((void *)((long)packets * 2 - (long)gProloguePackets));
             gPrologueWipeOffset = 0;
             DrawSync(0);
             break;
@@ -280,8 +284,9 @@ static int UpdateStoryPrologue(void)
             break;
         case PROLOGUE_STATE_SKIP_FLASH:
             gPrologueState = PROLOGUE_STATE_FLASH_TO_CHAR;
-            /* fall through */
+            goto flash_to_char;
         case PROLOGUE_STATE_FLASH_TO_CHAR:
+        flash_to_char:
             DrawSync(0);
             status = PROLOGUE_STATUS_START_CHAR_XA;
             LoadTimGroup(gPrologueCharacterTims, 0);
@@ -301,8 +306,9 @@ static int UpdateStoryPrologue(void)
             break;
         case PROLOGUE_STATE_DONE:
             status = PROLOGUE_STATUS_STOP_INTRO_XA;
-            /* fall through */
+            goto wipe_hold;
         case PROLOGUE_STATE_WIPE_HOLD:
+        wipe_hold:
             StartScreenFade(SCREEN_FADE_FLASH_TO_WHITE);
             break;
         }
@@ -322,6 +328,7 @@ static int UpdateStoryPrologue(void)
         break;
     case PROLOGUE_STATE_CARD0_FADE_IN:
         gPrologueCard0Sprites[0].texture.r = gPrologueCard0Sprites[0].texture.g =
+            /* Original: off-by-one write into gPrologueCard1Sprites[0] in adjacent .data */
             gPrologueCard0Sprites[0].texture.b = gPrologueCard0Sprites[1].texture.r =
                 gPrologueCard0Sprites[1].texture.g = gPrologueCard0Sprites[1].texture.b = gPrologueCardBrightness;
         gPrologueCardBrightness = CLAMP_MAX(gPrologueCardBrightness + PROLOGUE_CARD_BRIGHTNESS_STEP,
@@ -333,6 +340,7 @@ static int UpdateStoryPrologue(void)
         gPrologueCard1Sprites[0].texture.r = gPrologueCard1Sprites[0].texture.g =
             gPrologueCard1Sprites[0].texture.b = gPrologueCard1Sprites[1].texture.r =
                 gPrologueCard1Sprites[1].texture.g = gPrologueCard1Sprites[1].texture.b =
+                    /* Original: off-by-one write into gPrologueCard2Sprites[0] in adjacent .data */
                     gPrologueCard1Sprites[2].texture.r = gPrologueCard1Sprites[2].texture.g =
                         gPrologueCard1Sprites[2].texture.b = gPrologueCardBrightness;
         gPrologueCardBrightness = CLAMP_MAX(gPrologueCardBrightness + PROLOGUE_CARD_BRIGHTNESS_STEP,
@@ -345,6 +353,7 @@ static int UpdateStoryPrologue(void)
         gPrologueCard2Sprites[0].texture.r = gPrologueCard2Sprites[0].texture.g =
             gPrologueCard2Sprites[0].texture.b = gPrologueCard2Sprites[1].texture.r =
                 gPrologueCard2Sprites[1].texture.g = gPrologueCard2Sprites[1].texture.b =
+                    /* Original: off-by-one write into the bad-ending sprite entry in adjacent .data */
                     gPrologueCard2Sprites[2].texture.r = gPrologueCard2Sprites[2].texture.g =
                         gPrologueCard2Sprites[2].texture.b = gPrologueCardBrightness;
         gPrologueCardBrightness = CLAMP_MAX(gPrologueCardBrightness + PROLOGUE_CARD_BRIGHTNESS_STEP,
@@ -395,6 +404,7 @@ static int UpdateStoryPrologue(void)
     default:
         break;
     }
+    /* Original: gSlideshowMode is always PROLOGUE or BAD_ENDING; switch without default preserves code size */
     return status;
 }
 
@@ -456,7 +466,7 @@ static POLY_FT4 *BuildTiledPolyFt4Grid(POLY_FT4 *packets, int texX, int texY, in
     dstY = screenY;
     for (remainingRows = height; remainingRows > 0; remainingRows -= tileHeight) {
         remainingCols = width;
-        /* pageY is not yet set on the first row, so that row's height depends on whatever it holds */
+        /* Original: pageY is not yet set on the first row, so that row's height depends on whatever it holds */
         tileHeight = 64 - pageY % 64;
         if (remainingRows < tileHeight) {
             tileHeight = remainingRows;

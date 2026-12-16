@@ -5,6 +5,7 @@
 #include <libetc.h>
 #include <libgte.h>
 #include <libgpu.h>
+#include "packed_gpu.h"
 #include <inline_o.h>
 
 #include "weapon_trail.h"
@@ -42,16 +43,16 @@ typedef struct WeaponTrailWork {
     unsigned int depth;
 } WeaponTrailWork;
 
-#define WEAPON_TRAIL_WORK ((WeaponTrailWork *)getScratchAddr(0))
+#define WEAPON_TRAIL_WORK ((WeaponTrailWork *)(void *)getScratchAddr(0))
 
 #define PACK_TRAIL_COLOR(r, g, b) \
     (GPU_CODE_WORD(GPU_CODE_POLY_GT4 | GPU_CODE_SEMITRANS) | ((unsigned int)(b) << 16) | ((unsigned int)(g) << 8) | (r))
 
 /* LOD 3 to 0: 8, 4, 2 and 1 slices. */
-unsigned int gWeaponTrailLodDists[WEAPON_TRAIL_LOD_BANDS] = { 500, 1000, 2000, 4000 };
+static unsigned int gWeaponTrailLodDists[WEAPON_TRAIL_LOD_BANDS] = { 500, 1000, 2000, 4000 };
 
 /* For each LOD 0..3, indices into WeaponTrailState.uvRamp ended by 0xff. */
-unsigned char gWeaponTrailUvSteps[4][16] = {
+static unsigned char gWeaponTrailUvSteps[4][16] = {
     {
         0x00, 0x10, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
         0xff,
@@ -243,7 +244,7 @@ static void DrawWeaponTrail(WeaponTrailWork *work)
     unsigned int trailFlags = trail->flags;
     int age, slice;
     int lod, scale, parts, newestIndex;
-    POLY_GT4 *packet;
+    PackedGT4 *packet;
     unsigned int startColor, endColor;
 
     if (trailFlags & WEAPON_TRAIL_FLAG_RESET) {
@@ -279,7 +280,7 @@ static void DrawWeaponTrail(WeaponTrailWork *work)
     parts = 1 << lod;
     scale = 12 - lod;
     newestIndex = trail->cursor - 1;
-    packet = work->nextPacket;
+    packet = (PackedGT4 *)(void *)work->nextPacket;
     for (age = 0; age < WEAPON_TRAIL_VISIBLE_SEGMENTS; ++age) {
         if (gOptionMonochrome == 0) {
             if (work->redTrail != 0) {
@@ -370,13 +371,13 @@ static void DrawWeaponTrail(WeaponTrailWork *work)
             edge = (newestIndex - age - 1) & WEAPON_TRAIL_HISTORY_MASK;
             ++vertex;
             if (left == 0) {
-                *(u_long *)&packet->r0 = startColor;
+                packet->words.color0 = startColor;
                 vertex->vx = (trail->edges + edge)->last.x - work->origin.vx;
                 vertex->vy = (trail->edges + edge)->last.y - work->origin.vy;
                 left = (unsigned int)-1 << scale;
                 vertex->vz = (trail->edges + edge)->last.z - work->origin.vz;
             } else if ((right = (unsigned int)(slice) << scale) == 0) {
-                *(u_long *)&packet->r0 = startColor;
+                packet->words.color0 = startColor;
                 vertex->vx = (trail->edges + edge)->first.x - work->origin.vx;
                 vertex->vy = (trail->edges + edge)->first.y - work->origin.vy;
                 left = (unsigned int)(parts - (slice + 1)) << scale;
@@ -389,7 +390,7 @@ static void DrawWeaponTrail(WeaponTrailWork *work)
                 gte_lddp(right);
                 gte_ldlvl(&trail->edges[edge].last);
                 gte_gpl12();
-                *(u_long *)&packet->r0 = startColor;
+                packet->words.color0 = startColor;
                 gte_stlvl(&work->firstDelta);
                 vertex->vx = work->firstDelta.x - work->origin.vx;
                 vertex->vy = work->firstDelta.y - work->origin.vy;
@@ -398,14 +399,14 @@ static void DrawWeaponTrail(WeaponTrailWork *work)
 
             ++vertex;
             if (left == 0) {
-                *(u_long *)&packet->r1 = startColor;
-                *(u_long *)&packet->r2 = endColor;
+                packet->words.color1 = startColor;
+                packet->words.color2 = endColor;
                 vertex->vx = (trail->edges + edge)->last.x - work->origin.vx;
                 vertex->vy = (trail->edges + edge)->last.y - work->origin.vy;
                 vertex->vz = (trail->edges + edge)->last.z - work->origin.vz;
             } else if ((right = (unsigned int)(slice + 1) << scale) == 0) {
-                *(u_long *)&packet->r1 = startColor;
-                *(u_long *)&packet->r2 = endColor;
+                packet->words.color1 = startColor;
+                packet->words.color2 = endColor;
                 vertex->vx = (trail->edges + edge)->first.x - work->origin.vx;
                 vertex->vy = (trail->edges + edge)->first.y - work->origin.vy;
                 vertex->vz = (trail->edges + edge)->first.z - work->origin.vz;
@@ -413,11 +414,11 @@ static void DrawWeaponTrail(WeaponTrailWork *work)
                 gte_lddp(left);
                 gte_ldlvl(&trail->edges[edge].first);
                 gte_gpf12();
-                *(u_long *)&packet->r1 = startColor;
+                packet->words.color1 = startColor;
                 gte_lddp(right);
                 gte_ldlvl(&trail->edges[edge].last);
                 gte_gpl12();
-                *(u_long *)&packet->r2 = endColor;
+                packet->words.color2 = endColor;
                 gte_stlvl(&work->firstDelta);
                 vertex->vx = work->firstDelta.x - work->origin.vx;
                 vertex->vy = work->firstDelta.y - work->origin.vy;
@@ -426,16 +427,16 @@ static void DrawWeaponTrail(WeaponTrailWork *work)
 
             gte_ldv3(&work->vertices[0], &work->vertices[1], &work->vertices[2]);
             gte_rtpt();
-            *(u_short *)&packet->u0 = trail->uvRamp[u0];
-            *(u_short *)&packet->u1 = trail->uvRamp[u1];
-            gte_stsxy3(&packet->x0, &packet->x1, &packet->x2);
+            packet->texture.uv0 = trail->uvRamp[u0];
+            packet->texture.uv1 = trail->uvRamp[u1];
+            gte_stsxy3(&packet->poly.x0, &packet->poly.x1, &packet->poly.x2);
             gte_ldv0(&work->vertices[3]);
             gte_rtps();
-            *(u_short *)&packet->u2 = trail->uvRamp[u0];
-            *(u_short *)&packet->u3 = trail->uvRamp[u1];
-            gte_stsxy(&packet->x3);
+            packet->texture.uv2 = trail->uvRamp[u0];
+            packet->texture.uv3 = trail->uvRamp[u1];
+            gte_stsxy(&packet->poly.x3);
             gte_avsz4();
-            *(u_long *)&packet->r3 = endColor;
+            packet->words.color3 = endColor;
             gte_stotz(&work->depth);
             high = work->depth;
             low = high >> 1;
@@ -448,7 +449,7 @@ static void DrawWeaponTrail(WeaponTrailWork *work)
             ++packet;
         }
     }
-    work->nextPacket = packet;
+    work->nextPacket = &packet->poly;
 }
 
 void ResetFighterWeaponTrails(int player)

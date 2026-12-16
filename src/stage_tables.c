@@ -7,7 +7,7 @@
 #include "stage_id.h"
 
 /* { stageA, stageB, width, depth, { sourceAnchor, destAnchor } } */
-StageTransition gStageTransitions[STAGE_TRANSITION_TABLE_COUNT] = {
+static StageTransition gStageTransitions[STAGE_TRANSITION_TABLE_COUNT] = {
     {  0, 10,  6400,  6400, { {   -3200,      0,  -48000 }, {   -6400,  -4000,   16000 } } },
     { 10,  0,  6400,  6400, { {   -6400,  -4000,   22400 }, {   -3200,      0,  -41600 } } },
     {  1, 10,  6400,  8800, { {   22400,   2000,    6400 }, {  -38400,   2000,   -6400 } } },
@@ -44,7 +44,7 @@ StageTransition *GetStageTransitionTable(void)
 }
 
 /* Four (P1, P2) spawn pairs per stage. */
-WorldVector gStageSpawnPositions[STAGE_COUNT][STAGE_SPAWN_PAIR_COUNT][2] = {
+static WorldVector gStageSpawnPositions[STAGE_COUNT][STAGE_SPAWN_PAIR_COUNT][2] = {
     /* Stage 0 */
     {
         { {       0,      0,   32000 }, {    4000,      0,   32000 } },

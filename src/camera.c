@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "match_setup.h"
 
-#define BATTLE_CAMERA_SCRATCH ((BattleCameraScratch *)getScratchAddr(0))
+#define BATTLE_CAMERA_SCRATCH ((BattleCameraScratch *)(void *)getScratchAddr(0))
 
 enum {
     CAMERA_LIVE_MIN_DISTANCE = 5000,

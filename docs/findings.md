@@ -1,6 +1,6 @@
 # What the program holds that play does not reach
 
-A finding here is a fact about the three shipped executables (Japan `SLPM_860.20`, North America `SCUS_941.80`, Europe `SCES_008.99`) or their retail discs that play does not show or that contradicts what play suggests, proven directly from the decompiled source, its tables, and the retail disc images. Every finding holds for all three builds unless a build is named, and every finding stands on the proof given; some were known to players before this decompilation. Throughout, **no caller** means no call instruction, no address taken, and no table or callback reference in the linked executable, counted over the game's own compiled and assembled routines (`984` in North America, `0x80012654`–`0x80064BE0`, and Europe, `0x80012654`–`0x80064FF0`; `1,006` in Japan, `0x800120D4`–`0x800663E8`, listed in `config/bushidoblade/reports/*.json` and ordered by `config/bushidoblade/SCUS.LNK`).
+A finding here is a fact about the three shipped executables (Japan `SLPM_860.20`, North America `SCUS_941.80`, Europe `SCES_008.99`) or their retail discs that play does not show or that contradicts what play suggests, proven directly from the decompiled source, its tables, and the retail disc images. Every finding holds for all three builds unless a build is named, and every finding stands on the proof given; some were known to players before this decompilation. Throughout, **no caller** means no call instruction, no address taken, and no table or callback reference in the linked executable, counted over the game's own compiled and assembled routines (984 in North America, `0x80012654`–`0x80064BE0`, and Europe, `0x80012654`–`0x80064FF0`; 1,006 in Japan, `0x800120D4`–`0x800663E8`, listed in `config/bushidoblade/reports/*.json` and ordered by `config/bushidoblade/SCUS.LNK`).
 
 ## Code nothing reaches
 
@@ -36,7 +36,7 @@ Proof: `src/main.c` (`SeedRandomFromLoadArea`, `main` frame-pacing loop), `src/m
 
 ### Debug traps, host polling, and console `printf` messages remain linked in retail executables
 
-`TriggerDebugTrap` (`src/render.s`) halts by storing `0` to `0x1F800400` (the word immediately past the 1 KB scratchpad) and is called from 26 error-check call sites across 10 C units (plus a jump in `src/render.s`)—including `TriggerDebugTrap("Multipul Model")` in `InitClothPartFromMesh`—and fills unused slots of `gSceneNodeRenderDispatch`. `LoadCombatSoundBanks` checks `headerSize > SOUND_VAB_HEADER_WORK_SIZE`; if exceeded, it prints `"SE HEADER SIZR:%08x\n"` and `"SE HEADER SIZE OVER FLOW\n"` via `printf` and enters an infinite `pollhost()` loop. `RunBootVersionState` prints each build's version banner via `printf` at boot, and `WaitLinkPacketRead` prints `"\nREAD ERROR\n"` and `"\nREAD TIME OUT:%d\n"` on link-cable read failures.
+`TriggerDebugTrap` (`src/render.s`) halts by storing `0` to `0x1F800400` (the word immediately past the 1 KB scratchpad) and is called from 26 error-check call sites across 10 C units (plus a jump in `src/render.s`)—including `TriggerDebugTrap("Multipul Model")` in `InitClothPartFromMesh`—and fills unused slots of `gSceneNodeRenderDispatch`. `LoadCombatSoundBanks` checks `headerSize > SOUND_VAB_HEADER_WORK_SIZE`; if exceeded, it prints `"SE HEADER SIZR:%08x\n"` and `"SE HEADER SIZE OVER FLOW\n"` via `printf` and enters an infinite loop calling the `LIBSN.H` `pollhost` macro. `RunBootVersionState` prints each build's version banner via `printf` at boot, and `WaitLinkPacketRead` prints `"\nREAD ERROR\n"` and `"\nREAD TIME OUT:%d\n"` on link-cable read failures.
 
 Proof: `src/render.s` (`TriggerDebugTrap`, `gSceneNodeRenderDispatch`), `src/fighter_cloth.c` (`InitClothPartFromMesh`, `"Multipul Model"` call), `src/combat_state.c` (`LoadCombatSoundBanks`, `headerSize > SOUND_VAB_HEADER_WORK_SIZE` block), `src/main.c` (`RunBootVersionState`), `src/link.c` (`WaitLinkPacketRead`).
 
@@ -105,8 +105,6 @@ Proof: `src/otz.c` (`CompressDepthToOtz`), `src/stage_callbacks.c` (`InsertDefer
 Fifteen of the sixteen quad drawers in `src/render.s` reject quads wholly above or left of the screen by ANDing all four screen-coordinate words (`t0`, `t1`, `t2`, `t7`). `DrawPolyFt4Unlit` instead ANDs `t0`, `t1`, `t2`, and `t3`, where `t3` holds the first vertex's index multiplied by 4—a small non-negative integer with neither bit 31 nor bit 15 set. As read from the code, the sign/bit-15 test never succeeds, so every unlit textured quad proceeds to the back-face check and off-screen quads are submitted for the GPU to clip.
 
 Proof: `src/render.s` (`DrawPolyFt4Unlit`).
-
----
 
 ## Table rows and disc content nothing references
 
@@ -196,8 +194,6 @@ Proof: `src/resource_cache.c` (`gResourceGroupIds`, `LoadResourceGroup`), `src/s
 `gWeaponEdgePointCounts` gives `WEAPON_ID_NAGINATA` (4) four control points, whereas `gNaginataEdgeOffsets` holds only three entries. `UpdateFighterHitGeometry` reads the fourth point from the memory immediately following `gNaginataEdgeOffsets`, which is the first entry of `gRapierEdgeOffsets`. As read from the code, the naginata's clash, hit, and trail tests read only points 0 to 2, so the fourth point has no effect in play.
 
 Proof: `src/fighter.c` (`gWeaponEdgePointCounts`, `gNaginataEdgeOffsets`, `gRapierEdgeOffsets`), `src/fighter_hit.c` (`UpdateFighterHitGeometry`).
-
----
 
 ## Rare and conditional behaviour
 
@@ -363,8 +359,6 @@ Proof: `src/stage_callbacks.c` (`InitStageSnowIfEnabled`), `src/stage_cull.c` (`
 
 Proof: `src/effect.c` (`gGunMuzzleFlashP1Mesh`, `gGunMuzzleFlashP2Mesh`).
 
----
-
 ## What differs between the three builds
 
 ### Three sequential builds share one source tree, with 200 routine differences from Japan to North America and 8 to Europe
@@ -451,8 +445,6 @@ In Europe alone, `RunMoviePlaybackLoop` aborts movie playback with `MOVIE_PLAYBA
 
 Proof: `src/movie.c` (`SetupMovieWorkspace`, `FetchNextMovieFrame`, `RunMoviePlaybackLoop`, `gMovieSectorData`), `src/opening_demo.c` (`OPENING_DEMO_CARD_DELAY`, `OPENING_DEMO_END_DELAY`), `src/opening_overlay.c` (`OPENING_CARD_OVERLAY_HOLD`, `TITLE_FADE_OUT`), `src/subtitle.c` (`gCombatSubtitleScripts`), `src/credits.c` (`gCreditsEntries`), disc files `DATA3/O01.DAT`, `DATA3/O05.DAT`, `DATA3/O14.DAT`, `DATA3/O18.DAT`, and `DATA3/O20.DAT`.
 
----
-
 ## How the game was built
 
 ### Mixed Sony Runtime Library releases, an unreleased LIBCOMB 3.7a, and an interim LIBAPI
@@ -487,6 +479,6 @@ Proof: `src/memcard.c` (`BuildMemoryCardHeader`), `src/model_arena.c` (`LoadChar
 
 ### Unread counters and buffers remain actively written at run time
 
-Multiple runtime structures are maintained every frame or bout and read by nothing else: `gFighterInputHistory` (8 frames of held buttons per player, updated in `BuildFighterInput`), `gStoryFallCount` (incremented on ring-outs in `UpdateCombatState`), `gLinkRxButtonBitCount` and `gLinkTxButtonBitCount` (set-bit totals in `ExchangeLinkInputPacket`), `gStageLitColor` (computed in `ApplyLightSlotToGte`), `gAmbientTriggerCycle` (cycled 0 to 2 in `UpdateDelayedAmbientTrigger`), `gArenaUsedBytes` (`LoadArenaGroup`), `gCameraStageCell` (`src/stage_cull.c`), and `gSightlineBitmask` (zeroed every frame by `ClearSightlineGrid`). Alongside them sit completely unread static allocations, notably `gModelArenaUnused[1336]` (`src/model_arena.c`), `gPointLightUnusedBss[444]` (`src/point_light.c`), and `gStringFormat` (`"%s"`, `src/main.c`).
+Multiple runtime structures are maintained every frame or bout and read by nothing else: `gFighterInputHistory` (8 frames of held buttons per player, updated in `BuildFighterInput`), `gStoryFallCount` (incremented on ring-outs in `UpdateCombatState`), `gLinkRxButtonBitCount` and `gLinkTxButtonBitCount` (set-bit totals in `ExchangeLinkInputPacket`), `gStageLitColor` (computed in `ApplyLightSlotToGte`), `gAmbientTriggerCycle` (cycled 0 to 2 in `UpdateDelayedAmbientTrigger`), `gArenaUsedBytes` (`LoadArenaGroup`), `gCameraStageCell` (`src/stage_cull.c`), and `gSightlineBitmask` (zeroed every frame by `ClearSightlineGrid`). Alongside them sit completely unread static allocations, including `gModelArenaUnused[1336]` (`src/model_arena.c`), `gPointLightUnusedBss[444]` (`src/point_light.c`), and `gStringFormat` (`"%s"`, `src/main.c`).
 
 Proof: `src/combat_state.c` (`gFighterInputHistory`, `BuildFighterInput`, `gStoryFallCount`, `UpdateCombatState`), `src/link.c` (`gLinkRxButtonBitCount`, `gLinkTxButtonBitCount`, `ExchangeLinkInputPacket`), `src/stage_cull.c` (`gStageLitColor`, `ApplyLightSlotToGte`, `gCameraStageCell`), `src/billboard.c` (`gAmbientTriggerCycle`, `UpdateDelayedAmbientTrigger`), `src/model_arena.c` (`gArenaUsedBytes`, `gModelArenaUnused`), `src/sightline.c` (`gSightlineBitmask`, `ClearSightlineGrid`), `src/point_light.c` (`gPointLightUnusedBss`), `src/main.c` (`gStringFormat`, `gStringFormatPtr`).

@@ -3,6 +3,7 @@
 
 #include <libetc.h>
 #include <libgpu.h>
+#include "packed_gpu.h"
 
 /* Stage-tile near-clip compressed OTZ thresholds tested in RenderSceneDisplayList. */
 #define STAGE_TILE_NEAR_CLIP_OTZ    0x182
@@ -26,7 +27,7 @@ typedef struct RenderScratch {
     unsigned short screenZ[60]; /* +0x110 (0x1F800110): ReadSZfifo3 screen Z depths */
 } RenderScratch;
 
-#define RENDER_SCRATCH ((RenderScratch *)getScratchAddr(0))
+#define RENDER_SCRATCH ((RenderScratch *)(void *)getScratchAddr(0))
 
 /* The same word at 0x1F800000 seen by the routines that walk a mesh stream in place: their cursor. */
 typedef union MeshStreamScratch {
@@ -38,7 +39,7 @@ typedef union MeshStreamScratch {
     POLY_FT4 *texturedQuads;
 } MeshStreamScratch;
 
-#define MESH_STREAM_SCRATCH ((MeshStreamScratch *)getScratchAddr(0))
+#define MESH_STREAM_SCRATCH ((MeshStreamScratch *)(void *)getScratchAddr(0))
 #define MESH_CURSOR         (MESH_STREAM_SCRATCH->cursor)
 
 #define MESH_SCRATCH_MAX_VERTICES 165
@@ -46,7 +47,7 @@ typedef union MeshStreamScratch {
 /* The same header with the 165-entry screen buffers of every mesh drawer (render_scratch.inc), of the
  * Japanese build's double-sided drawers in C and of the effect meshes. */
 typedef struct MeshScratch {
-    POLY_FT3 *packetCursor;                   /* +0x000: active GPU packet cursor
+    PackedFT3 *packetCursor;                  /* +0x000: active GPU packet cursor
                                                  (the word of RenderScratch.vertices) */
     int dispatchReturn;                       /* +0x004: DispatchMeshPrimitiveGroups's return address */
     int scaleShift;                           /* +0x008: the drawers' depth shift */
@@ -59,14 +60,14 @@ typedef struct MeshScratch {
     short screenZ[MESH_SCRATCH_MAX_VERTICES]; /* +0x2B4 (0x1F8002B4): screen Z depths */
 } MeshScratch;
 
-#define MESH_SCRATCH ((MeshScratch *)getScratchAddr(0))
+#define MESH_SCRATCH ((MeshScratch *)(void *)getScratchAddr(0))
 
 /* From 0x1F800020 (getScratchAddr(8)) the scratchpad holds, while each runs, one effect drawer's working
  * record: StageClothRenderContext, SwayingFoliageScratch, WeatherScratch, GroundDecalScratch, RibbonDraw or
  * BillboardEffectWork. */
 
 /* Scratchpad slots at 0x1F800020 / 0x1F800028 used by DrawBillboardQuadNode. */
-#define BILLBOARD_CAMERA_OFFSET ((SVECTOR *)getScratchAddr(8))
-#define BILLBOARD_ROT_MATRIX    ((MATRIX *)getScratchAddr(10))
+#define BILLBOARD_CAMERA_OFFSET ((SVECTOR *)(void *)getScratchAddr(8))
+#define BILLBOARD_ROT_MATRIX    ((MATRIX *)(void *)getScratchAddr(10))
 
 #endif

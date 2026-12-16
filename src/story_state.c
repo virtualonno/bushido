@@ -432,7 +432,7 @@ void UpdateContinueScreenState(void)
     }
 }
 
-WorldVector gApproachCutsceneSpawns[2][2] = {
+static WorldVector gApproachCutsceneSpawns[2][2] = {
     { { -20736, 0, 4096 }, { 17408, 0, -4096 } },
     { { 6144, 0, 12632 }, { -10483, 0, 14806 } },
 };
@@ -455,12 +455,12 @@ void GetApproachCutscenePositions(int side, WorldVector *first, WorldVector *sec
 #define APPROACH_STAGE_INNER 9
 #define APPROACH_PART_FRAMES 150
 
-WorldVector gApproachCutsceneCameras[2] = {
+static WorldVector gApproachCutsceneCameras[2] = {
     { -5000, -500, 0 },
     { -10656, -500, 1555 },
 };
 /* Indexed by the stage bout 3 ends on; 255 only for stages bouts 0 to 3 cannot reach. */
-unsigned char gApproachCutsceneStartPart[STAGE_COUNT] = {
+static unsigned char gApproachCutsceneStartPart[STAGE_COUNT] = {
     0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 255, 255, 255, 255, 255, 255, 255, 255,
     255, 255, 255, 0, 255, 255, 255,
 };
@@ -606,7 +606,7 @@ void UpdateApproachCutsceneState(void)
     }
 }
 
-WorldVector gSlashClearSpawns[2] = {
+static WorldVector gSlashClearSpawns[2] = {
     { 0, 0, 0 },
     { 1536, 0, 0 },
 };
@@ -1023,6 +1023,7 @@ void UpdateAnalogControllerMenuState(void)
         sticks[6] = gPadState.analog[1][0];
         sticks[7] = gPadState.analog[1][1];
     }
+    /* Original: DrawAnalogControllerMenu only reads each stick group when its flag bit is set */
     DrawAnalogControllerMenu(flags, sticks[0], sticks[1], sticks[2], sticks[3],
                              sticks[4], sticks[5], sticks[6], sticks[7]);
     if (gPadState.pressed & BOTH_PADS(PADLup)) {
@@ -1109,7 +1110,7 @@ enum {
     MOVIE_THEATER_SOUND_EXIT = 0x1e
 };
 
-unsigned char gMovieTheaterSlotToCharacter[8] = { 0, 4, 3, 1, 2, 5, 0, 0 };
+static unsigned char gMovieTheaterSlotToCharacter[8] = { 0, 4, 3, 1, 2, 5, 0, 0 };
 static POLY_F4 sMovieTheaterFadeQuads[2];
 static DR_TPAGE sMovieTheaterFadeTPages[2];
 

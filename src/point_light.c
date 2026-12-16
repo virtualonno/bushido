@@ -25,7 +25,7 @@ static unsigned char gPointLightUnusedBss[444];
  * (4096 = 1.0); fadeRate < 0 marks an unused preset. Rows 0..14 match the
  * billboard effect kinds (TriggerPointLightFlash) and rows 15..19 the 3D
  * combat effect types (TriggerAltPointLightFlash). */
-short gPointLightFlashPresets[POINT_LIGHT_PRESET_COUNT][POINT_LIGHT_PRESET_FIELDS] = {
+static short gPointLightFlashPresets[POINT_LIGHT_PRESET_COUNT][POINT_LIGHT_PRESET_FIELDS] = {
     { 4096, 0, 0, 0, 0, 0, 204 },
     { 0, 4096, 0, 0, 0, 0, 204 },
     { 4096, 0, 0, 0, 0, 0, 227 },       /* limb wound */
@@ -48,7 +48,7 @@ short gPointLightFlashPresets[POINT_LIGHT_PRESET_COUNT][POINT_LIGHT_PRESET_FIELD
     { 0, 0, 0, 0, 0, 0, -1 },
 };
 
-int gPointLightFadeRate = 0; /* Q12 fade step per frame (0 = inactive) */
+static int gPointLightFadeRate = 0; /* Q12 fade step per frame (0 = inactive) */
 /* Start and end Q12 RGB flash colors (interpolated with LoadAverageShort12). */
 static SVECTOR gPointLightStartColor;
 static SVECTOR gPointLightEndColor;
@@ -203,6 +203,7 @@ void ApplyPointLightToTargets(void)
         return;
     case POINT_LIGHT_TARGET_BOTH:
         UpdatePointLight(gPointLightTargets[0], gPointLightTargets[1]);
+        return;
     default:
         return;
     }

@@ -84,7 +84,7 @@ static void HandleCdDataReadyIrq(u_char event, u_char *response)
  * bit 7 of the second marks a time within the track rather than on the disc. */
 u_char result[8];
 
-u_char gXaTrackVolumes[4][XA_CHANNELS_PER_FILE] = {
+static u_char gXaTrackVolumes[4][XA_CHANNELS_PER_FILE] = {
     { 0x70, 0x70, 0x70, 0x70 },
     { 0x70, 0x70, 0x70, 0x70 },
     { 0x70, 0x70, 0x7f, 0x7f },
@@ -530,7 +530,7 @@ short gCdCategoryFirstFile[CD_CATEGORY_COUNT] = { 0, 137, 183, 330, 330, 334 };
 short gCdCategoryFirstFile[CD_CATEGORY_COUNT] = { 0, 137, 182, 329, 329, 333 };
 #endif
 
-int gBgmTrackSectorCounts[4] = { 16762, 18938, 18825, 24487 };
+static int gBgmTrackSectorCounts[4] = { 16762, 18938, 18825, 24487 };
 
 int StartXaTrack(int track)
 {
@@ -602,7 +602,7 @@ void WaitCdStreamPlaying(void)
 
 int StopAndWaitCdIdle(void)
 {
-    int result;
+    int status;
 
     if (gLinkSyncPhase == 0) {
         BeginLinkSyncPause();
@@ -610,12 +610,12 @@ int StopAndWaitCdIdle(void)
             AbortCdOperation();
         }
         WaitCdIdle();
-        result = WaitLinkSyncBarrier();
+        status = WaitLinkSyncBarrier();
     } else {
         if (gCdDrive.stream.state != CD_STREAM_IDLE) {
             AbortCdOperation();
         }
-        result = WaitCdIdle();
+        status = WaitCdIdle();
     }
-    return result;
+    return status;
 }

@@ -31,7 +31,7 @@ typedef struct PoseWork {
     unsigned short mode[POSE_TOTAL_COMPONENTS];
 } PoseWork;
 
-#define POSE_DECODE_WORK ((PoseWork *)getScratchAddr(0))
+#define POSE_DECODE_WORK ((PoseWork *)(void *)getScratchAddr(0))
 
 typedef struct PoseBitState {
     unsigned long *ptr;

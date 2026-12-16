@@ -225,8 +225,8 @@ int StartMemoryCardWrite(int port, int slot, char *filename, char *data, long bl
     return 0;
 }
 
-int gMemoryCardLoaded = 0;
-int gMemoryCardProbeStep = MEMORY_CARD_PROBE_STEP_INFO;
+static int gMemoryCardLoaded = 0;
+static int gMemoryCardProbeStep = MEMORY_CARD_PROBE_STEP_INFO;
 int card_sts_tmp;
 int card_sts;
 

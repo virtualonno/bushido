@@ -85,7 +85,7 @@ static void LoadAiAttackTables(Fighter *fighter)
 }
 
 /* AI input scripts executed by StepAiInputScript (press/release button bit, hold N frames, end). */
-unsigned char gAiScriptLeapForward[] = {
+static unsigned char gAiScriptLeapForward[] = {
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(4),
     AI_SCRIPT_PRESS(AI_BTN_R2), AI_SCRIPT_HOLD(4),
     AI_SCRIPT_PRESS(AI_BTN_R1), AI_SCRIPT_END
@@ -95,45 +95,45 @@ unsigned char gAiScriptLeapForwardQuick[] = {
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_PRESS(AI_BTN_R2), AI_SCRIPT_HOLD(4),
     AI_SCRIPT_PRESS(AI_BTN_R1), AI_SCRIPT_END
 };
-unsigned char gAiScriptBackForwardAttack[] = {
+static unsigned char gAiScriptBackForwardAttack[] = {
     AI_SCRIPT_PRESS(AI_BTN_BACK), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_RELEASE(AI_BTN_BACK), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_CROSS), AI_SCRIPT_END
 };
-unsigned char gAiScriptSidestepDown[] = {
+static unsigned char gAiScriptSidestepDown[] = {
     AI_SCRIPT_PRESS(AI_BTN_DOWN), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_RELEASE(AI_BTN_DOWN), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_DOWN), AI_SCRIPT_END
 };
-unsigned char gAiScriptSidestepUp[] = {
+static unsigned char gAiScriptSidestepUp[] = {
     AI_SCRIPT_PRESS(AI_BTN_UP), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_RELEASE(AI_BTN_UP), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_UP), AI_SCRIPT_END
 };
-unsigned char gAiScriptBackstep[] = {
+static unsigned char gAiScriptBackstep[] = {
     AI_SCRIPT_PRESS(AI_BTN_BACK), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_RELEASE(AI_BTN_BACK), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_BACK), AI_SCRIPT_END
 };
-unsigned char gAiScriptDashForward[] = {
+static unsigned char gAiScriptDashForward[] = {
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_RELEASE(AI_BTN_FORWARD), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_END
 };
-unsigned char gAiScriptBackflipRetreat[] = {
+static unsigned char gAiScriptBackflipRetreat[] = {
     AI_SCRIPT_PRESS(AI_BTN_BACK), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_RELEASE(AI_BTN_BACK), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_BACK), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_RELEASE(AI_BTN_BACK), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_BACK), AI_SCRIPT_END
 };
-unsigned char gAiScriptThrowSubWeapon[] = {
+static unsigned char gAiScriptThrowSubWeapon[] = {
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_R2), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptThrowSurfaceDebris[] = {
+static unsigned char gAiScriptThrowSurfaceDebris[] = {
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_R2), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_RELEASE(AI_BTN_R2), AI_SCRIPT_HOLD(2),
@@ -143,105 +143,105 @@ unsigned char gAiScriptThrowSurfaceDebris[] = {
 unsigned char gAiScriptSingleTriangle[] = {
     AI_SCRIPT_PRESS(AI_BTN_TRIANGLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptGroundedRetreatAttack[] = {
+static unsigned char gAiScriptGroundedRetreatAttack[] = {
     AI_SCRIPT_PRESS(AI_BTN_BACK), AI_SCRIPT_HOLD(8),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptCrouchTriangle[] = {
+static unsigned char gAiScriptCrouchTriangle[] = {
     AI_SCRIPT_PRESS(AI_BTN_TRIANGLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptCrouchCircle[] = {
+static unsigned char gAiScriptCrouchCircle[] = {
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptCrouchCross[] = {
+static unsigned char gAiScriptCrouchCross[] = {
     AI_SCRIPT_PRESS(AI_BTN_CROSS), AI_SCRIPT_END
 };
-unsigned char gAiScriptCrouchR1Triangle[] = {
+static unsigned char gAiScriptCrouchR1Triangle[] = {
     AI_SCRIPT_PRESS(AI_BTN_R1), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_TRIANGLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptCrouchForwardR2[] = {
+static unsigned char gAiScriptCrouchForwardR2[] = {
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_R2), AI_SCRIPT_END
 };
-unsigned char gAiScriptCrouchThrowSubWeapon[] = {
+static unsigned char gAiScriptCrouchThrowSubWeapon[] = {
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptKatzeTriangle[] = {
+static unsigned char gAiScriptKatzeTriangle[] = {
     AI_SCRIPT_PRESS(AI_BTN_TRIANGLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptKatzeCircle[] = {
+static unsigned char gAiScriptKatzeCircle[] = {
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptKatzeCross[] = {
+static unsigned char gAiScriptKatzeCross[] = {
     AI_SCRIPT_PRESS(AI_BTN_CROSS), AI_SCRIPT_END
 };
-unsigned char gAiScriptKatzeDoubleCircle[] = {
+static unsigned char gAiScriptKatzeDoubleCircle[] = {
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_RELEASE(AI_BTN_CIRCLE), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptKatzeR1Triangle[] = {
+static unsigned char gAiScriptKatzeR1Triangle[] = {
     AI_SCRIPT_PRESS(AI_BTN_R1), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_TRIANGLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptKatzeR1Circle[] = {
+static unsigned char gAiScriptKatzeR1Circle[] = {
     AI_SCRIPT_PRESS(AI_BTN_R1), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptKatzeR2Circle[] = {
+static unsigned char gAiScriptKatzeR2Circle[] = {
     AI_SCRIPT_PRESS(AI_BTN_R2), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptSlashTriangle[] = {
+static unsigned char gAiScriptSlashTriangle[] = {
     AI_SCRIPT_PRESS(AI_BTN_TRIANGLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptSlashCircle[] = {
+static unsigned char gAiScriptSlashCircle[] = {
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptSlashCross[] = {
+static unsigned char gAiScriptSlashCross[] = {
     AI_SCRIPT_PRESS(AI_BTN_CROSS), AI_SCRIPT_END
 };
-unsigned char gAiScriptSlashBackForwardTriangle[] = {
+static unsigned char gAiScriptSlashBackForwardTriangle[] = {
     AI_SCRIPT_PRESS(AI_BTN_BACK), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_RELEASE(AI_BTN_BACK), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_TRIANGLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptSlashDashCircle[] = {
+static unsigned char gAiScriptSlashDashCircle[] = {
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_RELEASE(AI_BTN_FORWARD), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptSlashDashTriangle[] = {
+static unsigned char gAiScriptSlashDashTriangle[] = {
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_RELEASE(AI_BTN_FORWARD), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_TRIANGLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptSlashDashCross[] = {
+static unsigned char gAiScriptSlashDashCross[] = {
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_RELEASE(AI_BTN_FORWARD), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_FORWARD), AI_SCRIPT_HOLD(1),
     AI_SCRIPT_PRESS(AI_BTN_CROSS), AI_SCRIPT_END
 };
-unsigned char gAiScriptSlashTripleCircle[] = {
+static unsigned char gAiScriptSlashTripleCircle[] = {
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_RELEASE(AI_BTN_CIRCLE), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_RELEASE(AI_BTN_CIRCLE), AI_SCRIPT_HOLD(8),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptSlashTriangleDoubleCircle[] = {
+static unsigned char gAiScriptSlashTriangleDoubleCircle[] = {
     AI_SCRIPT_PRESS(AI_BTN_TRIANGLE), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_RELEASE(AI_BTN_TRIANGLE), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_RELEASE(AI_BTN_CIRCLE), AI_SCRIPT_HOLD(8),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_END
 };
-unsigned char gAiScriptSlashTriangleCircleTriangle[] = {
+static unsigned char gAiScriptSlashTriangleCircleTriangle[] = {
     AI_SCRIPT_PRESS(AI_BTN_TRIANGLE), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_RELEASE(AI_BTN_TRIANGLE), AI_SCRIPT_HOLD(2),
     AI_SCRIPT_PRESS(AI_BTN_CIRCLE), AI_SCRIPT_HOLD(2),
@@ -249,7 +249,7 @@ unsigned char gAiScriptSlashTriangleCircleTriangle[] = {
     AI_SCRIPT_PRESS(AI_BTN_TRIANGLE), AI_SCRIPT_END
 };
 /* Indexed by gSlashLevelIndex 0..8; level 9 scores the stance's list, so the last entry is never read. */
-unsigned char *gAiSlashAttackScripts[] = {
+static unsigned char *gAiSlashAttackScripts[] = {
     gAiScriptSlashTriangle,
     gAiScriptSlashCircle,
     gAiScriptSlashCross,
@@ -263,7 +263,7 @@ unsigned char *gAiSlashAttackScripts[] = {
 };
 
 /* Per-character AI tendencies as Q12 chances (4096 = always), indexed by Fighter.characterClass. */
-AiCharParams gAiCharParamTable[FIGHTER_CLASS_COUNT] = {
+static AiCharParams gAiCharParamTable[FIGHTER_CLASS_COUNT] = {
     { 1024, 1024, 2304, 2048, 4096, 0, 256 },
     { 3072, 2304, 1792, 2048, 2048, 4096, 1536 },
     { 1792, 1024, 1536, 2304, 1024, 4096, 1280 },
@@ -537,7 +537,7 @@ int ProbeAiTerrain(Fighter *fighter, int distance, int angleOffset)
     return terrainKind;
 }
 
-unsigned char *gAiKatzeAttackScripts[] = {
+static unsigned char *gAiKatzeAttackScripts[] = {
     gAiScriptKatzeTriangle,
     gAiScriptKatzeCircle,
     gAiScriptKatzeCross,
@@ -547,7 +547,7 @@ unsigned char *gAiKatzeAttackScripts[] = {
     gAiScriptKatzeR2Circle,
     gAiScriptKatzeDoubleCircle,
 };
-unsigned char *gAiCrouchedAttackScripts[8] = {
+static unsigned char *gAiCrouchedAttackScripts[8] = {
     gAiScriptCrouchTriangle,
     gAiScriptCrouchTriangle,
     gAiScriptCrouchCircle,
@@ -558,7 +558,7 @@ unsigned char *gAiCrouchedAttackScripts[8] = {
     gAiScriptCrouchForwardR2,
 };
 /* Indexed by RunAiDefendOrEvade's choice minus 1; a null entry starts no script. */
-unsigned char *gAiEvadeScripts[7] = {
+static unsigned char *gAiEvadeScripts[7] = {
     0,
     gAiScriptSidestepDown,
     gAiScriptSidestepUp,
@@ -589,7 +589,7 @@ int ShouldAiDefendAttack(Fighter *fighter)
     return RollAiDefenseChance(fighter, 100);
 }
 
-int gAiLastCycleIndex = -1;
+static int gAiLastCycleIndex = -1;
 int gAiMoveCycleMode;
 
 static void SelectAiAttackScript(Fighter *fighter)
@@ -1170,7 +1170,7 @@ static int RunAiWaitOpponentDown(Fighter *fighter)
     return 0;
 }
 
-int gAiGroundedAttackButtons[4] = { PADRup, PADRright, PADRdown, PADRright };
+static int gAiGroundedAttackButtons[4] = { PADRup, PADRright, PADRdown, PADRright };
 
 static int RunAiGroundedAction(Fighter *fighter)
 {
@@ -1346,7 +1346,7 @@ static int RunAiWalkBackward(Fighter *fighter)
     return PADLleft;
 }
 
-int (*gAiStateHandlers[])(Fighter *) = {
+static int (*gAiStateHandlers[])(Fighter *) = {
     RunAiIdleDecision, RunAiDefendOrEvade, RunAiExecuteAttack,
     RunAiWaitOpponentDown, RunAiGroundedAction, RunAiCrouchedDecision,
     RunAiRollDown, RunAiRollUp, RunAiGetUpForward,

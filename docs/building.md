@@ -37,8 +37,8 @@ stopping at the first input or output whose SHA-256 does not match the tables:
 
 1. **Check the tools and headers.** Every tool in `config/bushidoblade/tools.tsv` is checked by file name and
    SHA-256, and every Runtime Library 3.6 header by `config/bushidoblade/headers.sha256`.
-2. **Extract the loading-screen picture.** The TIM array (`1,472` bytes in `SCUS_941.80` and `SCES_008.99`,
-   `2,240` bytes in `SLPM_860.20`) is read from each retail executable at the address and size
+2. **Extract the loading-screen picture.** The TIM array (1,472 bytes in `SCUS_941.80` and `SCES_008.99`,
+   2,240 bytes in `SLPM_860.20`) is read from each retail executable at the address and size
    `config/bushidoblade/assets.tsv` gives, checked by SHA-256, and written as the include file `src/font_hud.c`
    reads.
 3. **Compile and archive all 12 libraries.** Each library under `src/lib/` is built from its source modules by
@@ -55,9 +55,9 @@ every option and variable). A clean run ends with `Verified 3 executable(s) clea
 ### What it proves, and what it does not
 
 A pass proves that every game unit and every linked Runtime Library module in this tree, built with the period
-tools and linked with the declared commons order, reproduces `SCUS_941.80` (`595,968` B), `SLPM_860.20`
-(`604,160` B) and `SCES_008.99` (`595,968` B) byte for byte. Of each executable, only the single loading-screen
-TIM array (`1,472` B in USA and Europe; `2,240` B in Japan) is extracted from the retail binary rather than
+tools and linked with the declared commons order, reproduces `SCUS_941.80` (595,968 B), `SLPM_860.20`
+(604,160 B) and `SCES_008.99` (595,968 B) byte for byte. Of each executable, only the single loading-screen
+TIM array (1,472 B in USA and Europe; 2,240 B in Japan) is extracted from the retail binary rather than
 compiled from source.
 
 It does not prove that the uninitialized globals' order comes from source: `config/bushidoblade/commons.tsv`
@@ -67,8 +67,8 @@ the same bytes.
 
 ## Bounded runtime and shiftability verification
 
-Alongside byte-for-byte executable verification and rebuilt-track SHA-256 verification against authenticated
-retail disc images (the gameplay runs below verify executable behaviour on authenticated retail discs, not disc
+Alongside byte-for-byte executable verification and rebuilt-track SHA-256 verification against retail disc
+images (the gameplay runs below verify executable behaviour on retail discs, not disc
 track reconstruction itself), all three rebuilt executables were exercised on a deterministic headless
 PlayStation machine (two independent cold-boot runs of each retail scenario verified identical across display,
 GPU, SPU, CD, and memory card planes before comparing retail against rebuilt):
@@ -81,8 +81,8 @@ GPU, SPU, CD, and memory card planes before comparing retail against rebuilt):
 | `usa_slash_mode` | `SCUS_941.80`, NTSC 60 Hz | 2,700 | Boot → Main Menu (entry 2, `gPlayMode = 3` Slash mode) → 1P Character/Weapon select → 3D Slash arena combat against a live AI opponent (`UpdateFighterAiInput`, 566,400 GP0 polygons, 565 distinct frames). |
 
 Across these four scenarios, every rebuilt executable matched its retail counterpart across all observable
-hardware planes, reaching **2,100 of 4,398 catalogued regional routine entries** (1,384 of 2,971 game entries
-and 716 of 1,427 library entries — counted per regional Program, where the runtime coverage catalogue lists
+hardware planes, reaching 2,100 of 4,398 catalogued regional routine entries (1,384 of 2,971 game entries
+and 716 of 1,427 library entries, counted per regional Program, where the runtime coverage catalogue lists
 983 / 1,005 / 983 game routines across North America / Japan / Europe against 984 / 1,006 / 984 non-library rows
 in the region symbol tables), 57 observed states, and 46 of 369 disc files.
 
@@ -92,7 +92,7 @@ menu, or unreachable code ([findings.md](findings.md)). Runtime replay provides 
 not in place of, byte-exact executable verification.
 
 **Shifted-layout shiftability probe.** To test whether the decompiled source carries hidden hardcoded addresses
-across code and mutable storage, a disposable `+4,096`-byte (`+0x1000`) pad was inserted at the start of `.text`
+across code and mutable storage, a disposable +4,096-byte (`+0x1000`) pad was inserted at the start of `.text`
 in `SCUS_941.80`. That shifted `.text` (`0x80012654..0x800799C3`, e.g. `InitStageClothStrip`
 `0x80012654`→`0x80013654` and `__SN_ENTRY_POINT` `0x8006F004`→`0x80070004`), `.data`, `.sdata` (`$gp`
 `0x800A0A48`→`0x800A1A48`), `.sbss`, and `.bss` (`bss_end` `0x801466D0`→`0x801476D0`, including all 329 SCUS
@@ -101,15 +101,15 @@ The ordinary `usa_vs_combat` scenario watches unadjusted retail RAM virtual addr
 `differs` on fixed-VA RAM selectors (such as `0x800A101C` at frame 0) as well as relocated CD caller/destination
 addresses, Sony SDK boot diagnostic pointers (`ResetGraph`, `CD_init`), and raw GPU command-stream word digests
 (first differing at frame 2). Under a separate shift-invariant hardware comparison across all 3,100 frames of
-`usa_vs_combat` (`--allow-shifted-layout --watch-vacated-range 0x80012654..0x80013654`, without fixed-VA RAM
+`usa_vs_combat` (watching the vacated `0x80012654..0x80013654` range without fixed-VA RAM
 selectors), the shifted build produced **3,100/3,100 identical display hashes**, **3,100/3,100 identical
 per-frame GP0 primitive counts (1,006,235 polygons)**, **equal SPU register-write and Sound RAM digests**,
 **equal CD and memory card digests across the same 29 distinct logical disc filenames**, and **0 stale-pointer
 accesses** in the watched `0x80012654..0x80013654` range. Upward growth without moving the fixed arenas
 `gSharedWorkBuffer` (`0x80148000`) and `DYNAMIC_LOAD_BUFFER` (`0x8014C000`) is bounded by the headroom below
 `0x80148000` (6,448 B in North America, 1,496 B in Japan, and 5,432 B in Europe;
-[program-map.md](program-map.md#layout-in-memory)), so `+4,096` B of upward growth fits in North America and
-Europe whereas Japan's 1,496 B headroom bounds growth there below `+4,096` B.
+[program-map.md](program-map.md#layout-in-memory)), so +4,096 B of upward growth fits in North America and
+Europe whereas Japan's 1,496 B headroom bounds growth there below +4,096 B.
 
 ## The tools
 

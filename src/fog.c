@@ -11,12 +11,12 @@
 #include "stage_id.h"
 #include "render.h"
 
-unsigned int gStageFogDepthSpans[STAGE_COUNT] = {
+static unsigned int gStageFogDepthSpans[STAGE_COUNT] = {
     32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000,
     32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000,
 };
 
-FogStageConfig gStageFogConfigs[STAGE_COUNT] = {
+static FogStageConfig gStageFogConfigs[STAGE_COUNT] = {
     { 1, 0 },
     { 1, 0 },
     { 1, 0 },
@@ -45,10 +45,10 @@ FogStageConfig gStageFogConfigs[STAGE_COUNT] = {
     { 1, 0 },
 };
 
-int gCharFogEnabled = 0;
+static int gCharFogEnabled = 0;
 /* The fighter slot drawn with the fogged CLUT (-1 none, 0/1 fighter). */
-int gCharFogFighterSlot = FOG_CHAR_SLOT_NONE;
-int gCharFogTableReady = 0;
+static int gCharFogFighterSlot = FOG_CHAR_SLOT_NONE;
+static int gCharFogTableReady = 0;
 static int gMainFogStepCount;
 static int gFogFarOtzBucket;           /* OTZ bucket of the last linked fog move, FOG_FAR_OTZ_NONE if none */
 

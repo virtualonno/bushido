@@ -140,7 +140,7 @@ typedef struct FighterStatTable {
     short boss[6];
 } FighterStatTable;
 
-FighterStatTable gFighterClashPower = {
+static FighterStatTable gFighterClashPower = {
     {
         { 4341, 4218, 4833, 4096, 4587, 3522, 4587, 4915 },
         { 4014, 3932, 4096, 3768, 4587, 3276, 4341, 4751 },
@@ -152,7 +152,7 @@ FighterStatTable gFighterClashPower = {
     { 5120, 4915, 3891, 4874, 4751, 4505 },
 };
 
-FighterStatTable gFighterAnimSpeed = {
+static FighterStatTable gFighterAnimSpeed = {
     {
         { 3891, 3686, 4096, 3686, 3481, 3481, 4096, 4096 },
         { 3686, 3891, 3481, 4096, 4096, 3686, 4096, 3891 },
@@ -196,38 +196,38 @@ FighterHitSphere gBaseHitSpheres[22] = {
     { 0, 16, { 287, 0, 0 }, 0, 130, 16900, 0, 0 },
 };
 
-SVECTOR gKatanaEdgeOffsets[2] = {
+static SVECTOR gKatanaEdgeOffsets[2] = {
     { -24, 105, 72, 0 }, { -24, 14, 996, 0 },
 };
-SVECTOR gLongSwordEdgeOffsets[2] = {
+static SVECTOR gLongSwordEdgeOffsets[2] = {
     { -17, 72, 89, 0 }, { -17, 72, 800, 0 },
 };
-SVECTOR gFinalBossAltWeaponEdgeOffsets[2] = {
+static SVECTOR gFinalBossAltWeaponEdgeOffsets[2] = {
     { -27, 85, 72, 0 }, { -24, 14, 996, 0 },
 };
-SVECTOR gBroadswordEdgeOffsets[2] = {
+static SVECTOR gBroadswordEdgeOffsets[2] = {
     { -13, 85, 325, 0 }, { -13, 85, 1051, 0 },
 };
-SVECTOR gSaberEdgeOffsets[2] = {
+static SVECTOR gSaberEdgeOffsets[2] = {
     { -17, 98, 100, 0 }, { -17, 48, 755, 0 },
 };
 /* Three points where gWeaponEdgePointCounts gives the naginata four: the fourth is read from gRapierEdgeOffsets[0]. */
-SVECTOR gNaginataEdgeOffsets[3] = {
+static SVECTOR gNaginataEdgeOffsets[3] = {
     { -20, 65, 737, 0 }, { -21, -1, 1319, 0 }, { -21, 66, -1201, 0 },
 };
-SVECTOR gRapierEdgeOffsets[2] = {
+static SVECTOR gRapierEdgeOffsets[2] = {
     { -18, 74, 123, 0 }, { -18, 74, 848, 0 },
 };
-SVECTOR gNodachiEdgeOffsets[3] = {
+static SVECTOR gNodachiEdgeOffsets[3] = {
     { -24, 88, 72, 0 }, { -24, -32, 1253, 0 }, { -24, 52, 945, 0 },
 };
-SVECTOR gSledgehammerEdgeOffsets[4] = {
+static SVECTOR gSledgehammerEdgeOffsets[4] = {
     { -15, -62, 652, 0 }, { -15, 174, 652, 0 }, { -15, 55, -621, 0 }, { -15, 55, 662, 0 },
 };
-SVECTOR gGunEdgeOffsets[2] = {
+static SVECTOR gGunEdgeOffsets[2] = {
     { -34, 59, 105, 0 }, { -34, 508, 100, 0 },
 };
-SVECTOR gWeapon9EdgeOffsets[4] = {
+static SVECTOR gWeapon9EdgeOffsets[4] = {
     { -34, 63, 591, 0 }, { -34, -54, 1247, 0 }, { -34, 194, -1247, 0 }, { -34, 71, -674, 0 },
 };
 
@@ -256,25 +256,25 @@ SVECTOR *gWeaponEdgeOffsets[11] = {
     gGunEdgeOffsets, gWeapon9EdgeOffsets, gFinalBossAltWeaponEdgeOffsets,
 };
 
-unsigned char gWeaponGripTypes[12] = {
+static unsigned char gWeaponGripTypes[12] = {
     FIGHTER_GRIP_TWO_HANDED, FIGHTER_GRIP_ONE_HANDED, FIGHTER_GRIP_TWO_HANDED,
     FIGHTER_GRIP_ONE_HANDED, FIGHTER_GRIP_TWO_HANDED, FIGHTER_GRIP_ONE_HANDED,
     FIGHTER_GRIP_TWO_HANDED, FIGHTER_GRIP_TWO_HANDED, FIGHTER_GRIP_ONE_HANDED,
     FIGHTER_GRIP_TWO_HANDED, 0, 0,
 };
-unsigned short gWeaponTractionWeights[10] = { 15, 14, 41, 12, 22, 9, 19, 45, 7, 22 };
+static unsigned short gWeaponTractionWeights[10] = { 15, 14, 41, 12, 22, 9, 19, 45, 7, 22 };
 unsigned char gCharClimbActionOffset[FIGHTER_CLASS_COUNT] = { 2, 2, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0 };
 
-unsigned char gFighterIdToClass[24] = {
+static unsigned char gFighterIdToClass[24] = {
     0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 4, 5, 0, 1, 0,
 };
-short gCharJumpHorizontalSpeed[FIGHTER_CLASS_COUNT] = {
+static short gCharJumpHorizontalSpeed[FIGHTER_CLASS_COUNT] = {
     3840, 4080, 4080, 3968, 3840, 4080, 4096, 4096, 4096, 4096, 4096, 4096,
 };
-short gCharJumpVerticalSpeed[FIGHTER_CLASS_COUNT] = {
+static short gCharJumpVerticalSpeed[FIGHTER_CLASS_COUNT] = {
     -510, -520, -520, -520, -530, -520, -540, -540, -540, -540, -540, -540,
 };
-unsigned short gCharTractionWeights[FIGHTER_CLASS_COUNT] = {
+static unsigned short gCharTractionWeights[FIGHTER_CLASS_COUNT] = {
     900, 590, 810, 650, 690, 850, 900, 860, 730, 840, 900, 610,
 };
 static short gPracticeRespawnFound;
@@ -448,6 +448,7 @@ void InitFighterForScene(int stageId, int prevStageId, int side, int isCpu,
         fighter->position.vy = anchorY + offsetY;
         fighter->position.vz = anchorZ + offsetZ;
         fighter->angles.pitch = 0;
+        /* Original: side is always 0 or 1 at runtime, so lookAt is set on every reachable path */
         heading = ratan2(lookAt.x - fighter->position.vx,
                          lookAt.z - fighter->position.vz);
         fighter->angleToOpponent = heading;
@@ -715,7 +716,7 @@ void StartFighterFallFromLedge(Fighter *fighter)
     AdjustFighterTurnTarget(fighter, angle);
 }
 
-short gDpadAngleTable[3][3] = {
+static short gDpadAngleTable[3][3] = {
     { -512, 0, 512 },
     { -1024, 0, 1024 },
     { -1536, 2048, 1536 },
@@ -753,6 +754,7 @@ static void UpdateFighterRunSteering(Fighter *fighter)
                 }
             }
             if (analog) {
+                /* Original: axisX and axisY are initialized in the preceding analog block */
                 delta = (ANGLE_QUARTER - ratan2(axisX, axisY)) & ANGLE_MASK;
                 if (delta >= ANGLE_HALF) {
                     delta -= ANGLE_FULL;
@@ -963,6 +965,7 @@ int SlideFighterAlongObstacle(Fighter *fighter, FighterMotionScratch *contact, i
         contact->dest.z -= contact->slideVz;
         return WALL_SLIDE_DONE;
     }
+    /* Original: branches past WALL_SLIDE_UNDO_Z and returns without setting a return value */
 }
 
 static void ResolveFighterFloorMovement(Fighter *fighter, FighterMotionScratch *contact,
@@ -1169,7 +1172,7 @@ static void SnapFighterToNearestFloor(Fighter *fighter)
 #ifndef VERSION_JP
 unsigned char gCharTauntSubtitleOffset[] = { 0, 2, 3, 4, 5, 6 };
 #endif
-short gMoatWaterDrag = 2048;
+static short gMoatWaterDrag = 2048;
 
 void UpdateFighterFrame(int player, PadInputFrame *input)
 {
@@ -1390,7 +1393,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
             for (trigger = triggerPlacement->triggers; trigger->mask != 0; trigger++) {
                 triggerMask = trigger->mask;
                 if ((triggerMask & MOTION_TRIGGER_CLASS_MASK) != 0) {
-                    classBit = 1 << fighter->characterClass + MOTION_TRIGGER_CLASS_SHIFT;
+                    classBit = 1 << (fighter->characterClass + MOTION_TRIGGER_CLASS_SHIFT);
                     if ((triggerMask & classBit) == 0) {
                         continue;
                     }
@@ -1409,6 +1412,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
                     value = fighter->currentInput.notHeld;
                     break;
                 }
+                /* Original: 2-bit switch covers all four values 0..3 with no default case */
                 if ((value & trigger->mask) != 0) {
                     activePlacement = fighter->placement;
                     if (activePlacement->canQueue != 0) {
@@ -1483,7 +1487,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
             if (fighter->nearWallContact != 0) {
                 if ((fighter->currentInput.held & PAD_DPAD_MASK) != 0 && (fighter->currentInput.held & PADR1) != 0) {
                     if (fighter->action == FIGHTER_ACTION_NEUTRAL ||
-                        fighter->lastForcedAction == FORCED_ACTION_HEAD_ON_STUMBLE && fighter->motionJustChanged != 0) {
+                        (fighter->lastForcedAction == FORCED_ACTION_HEAD_ON_STUMBLE && fighter->motionJustChanged != 0)) {
                         if (CanClimbRecordedLedge(fighter) != 0) {
                             fighter->climbState = FIGHTER_CLIMB_START;
                             climbHeading = ratan2(fighter->wallContactNormal.vx,
@@ -1607,8 +1611,8 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
         }
         if (fighter->motionJustChanged != 0 &&
             (facingMode = fighter->placement->facingMode) != MOTION_FACING_INVERTED) {
-            if (fighter->action == FIGHTER_ACTION_GUARD && fighter->prevAction != FIGHTER_ACTION_GUARD ||
-                fighter->action == FIGHTER_ACTION_ATTACK && facingMode == MOTION_FACING_ON_ENTRY) {
+            if ((fighter->action == FIGHTER_ACTION_GUARD && fighter->prevAction != FIGHTER_ACTION_GUARD) ||
+                (fighter->action == FIGHTER_ACTION_ATTACK && facingMode == MOTION_FACING_ON_ENTRY)) {
                 SetFighterTurnTarget(fighter, fighter->angleToOpponent);
             }
         } else if (fighter->animFrameStalled == 0 &&
@@ -1643,6 +1647,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
             fighter->savedAngles.heading = fighter->angles.heading;
         }
     }
+    /* Original: lastFrame is unset on the pose-blend path, where the later check still reads it */
     if (fighter->poseBlendWeight > 0) {
         blendPlacement = fighter->placement;
         if ((blendPlacement->flags & MOTION_FLAG_FORWARD) != 0) {
@@ -1721,8 +1726,8 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
     }
     stature = fighter->statureScale;
     if (fighter->action == FIGHTER_ACTION_SPECIAL ||
-        fighter->action == FIGHTER_ACTION_NEUTRAL &&
-        (fighter->animInfo->flags & (ANIM_FLAG_WALK | ANIM_FLAG_DOWNED)) != 0 ||
+        (fighter->action == FIGHTER_ACTION_NEUTRAL &&
+        (fighter->animInfo->flags & (ANIM_FLAG_WALK | ANIM_FLAG_DOWNED)) != 0) ||
         fighter->action == FIGHTER_ACTION_ATTACK) {
         work = fighter->lockedMoveHeading;
     } else {
@@ -1748,8 +1753,8 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
         }
     } else {
         if (fighter->action == FIGHTER_ACTION_SPECIAL ||
-            fighter->action == FIGHTER_ACTION_NEUTRAL &&
-            (fighter->animInfo->flags & (ANIM_FLAG_WALK | ANIM_FLAG_DOWNED)) != 0 ||
+            (fighter->action == FIGHTER_ACTION_NEUTRAL &&
+            (fighter->animInfo->flags & (ANIM_FLAG_WALK | ANIM_FLAG_DOWNED)) != 0) ||
             fighter->action == FIGHTER_ACTION_ATTACK) {
             work = fighter->lockedMoveHeading;
         } else {
@@ -1760,6 +1765,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
         scratch->nextRoot.y = -pose[1].joint[POSE_JOINT_ROOT].x;
         scratch->nextRoot.z = (unsigned short)pose[1].joint[POSE_JOINT_ROOT].z *
             gSinLutQ12[(unsigned short)pose[1].joint[POSE_JOINT_ROOT].y - ANGLE_QUARTER - work & ANGLE_MASK] >> 12;
+        /* Original: lastFrame is always initialized on this non-blended branch */
         if (lastFrame != 0) {
             fighter->rootOffset.x = scratch->currentRoot.x +
                 ((scratch->currentRoot.x - fighter->prevRawRoot.x) * fighter->animFrac >> 12);
@@ -1769,9 +1775,9 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
                 ((scratch->currentRoot.z - fighter->prevRawRoot.z) * fighter->animFrac >> 12);
         } else {
             work = ONE - fighter->animFrac;
-            fighter->rootOffset.x = scratch->currentRoot.x * work + scratch->nextRoot.x * fighter->animFrac >> 12;
-            fighter->rootOffset.y = scratch->currentRoot.y * work + scratch->nextRoot.y * fighter->animFrac >> 12;
-            fighter->rootOffset.z = scratch->currentRoot.z * work + scratch->nextRoot.z * fighter->animFrac >> 12;
+            fighter->rootOffset.x = (scratch->currentRoot.x * work + scratch->nextRoot.x * fighter->animFrac) >> 12;
+            fighter->rootOffset.y = (scratch->currentRoot.y * work + scratch->nextRoot.y * fighter->animFrac) >> 12;
+            fighter->rootOffset.z = (scratch->currentRoot.z * work + scratch->nextRoot.z * fighter->animFrac) >> 12;
         }
     }
     fighter->rootOffset.x = fighter->rootOffset.x * stature >> 12;
@@ -2300,7 +2306,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
         }
     }
     if (fighter->animFrameStalled == 0) {
-        if (fighter->action == FIGHTER_ACTION_PICKUP && fighter->animFrame == fighter->animInfo->activeStartFrame ||
+        if ((fighter->action == FIGHTER_ACTION_PICKUP && fighter->animFrame == fighter->animInfo->activeStartFrame) ||
             fighter->action == FIGHTER_ACTION_DOWNED ||
             fighter->action == FIGHTER_ACTION_CROUCH) {
             PickupNearbySubWeapons(fighter);
@@ -2327,7 +2333,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
         }
         fighter->velocityRetention = work;
     }
-    /* nextFrame is unset on the blend path, where RecordFighterReplayFrame records lastSampledFrame instead. */
+    /* Original: nextFrame is unset on the blend path, where RecordFighterReplayFrame records lastSampledFrame instead */
     RecordFighterReplayFrame(player, nextFrame);
     if (gCurrentStageId == STAGE_ID_DOZAEMON_MOAT) {
         if (prevPos.vy < 700 && fighter->position.vy >= 700) {
@@ -2448,7 +2454,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
 }
 
 /* Rumble presets (duration in frames, Q12 PWM duty step); indices 1..5 also drive gOpponentRumbleTable. */
-RumblePreset gPrimaryRumbleTable[12] = {
+static RumblePreset gPrimaryRumbleTable[12] = {
     { 0,  0x0000 }, /* none */
     { 10, 0x1000 }, /* RUMBLE_FATAL_HIT */
     { 6,  0x0c00 }, /* RUMBLE_WOUND */
@@ -2462,7 +2468,7 @@ RumblePreset gPrimaryRumbleTable[12] = {
     { 10, 0x0800 }, /* RUMBLE_PROP_CUT */
     { 3,  0x0800 }, /* RUMBLE_WEAPON_ENV_HIT */
 };
-RumblePreset gOpponentRumbleTable[RUMBLE_OPPONENT_PATTERN_COUNT] = {
+static RumblePreset gOpponentRumbleTable[RUMBLE_OPPONENT_PATTERN_COUNT] = {
     { 0, 0x0000 }, /* none */
     { 8, 0x0c00 }, /* RUMBLE_FATAL_HIT */
     { 4, 0x0800 }, /* RUMBLE_WOUND */

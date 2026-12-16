@@ -150,13 +150,16 @@ int QueryFloorHeight(int x, int y, int z)
         }
     }
     if (hitVerticalWall) {
+        /* Original: nx, nz, and flags are always set before hitVerticalWall becomes 1 */
         gLastFloorNormal.vx = nx;
         gLastFloorNormal.vy = FLOOR_VERTICAL_WALL_NORMAL_Y;
+        /* Original: nz and flags are set together with nx when hitVerticalWall is set */
         gLastFloorNormal.vz = nz;
         gLastFloorAttr = FLOOR_ATTR(flags);
         bestHeight = FLOOR_VERTICAL_WALL_HEIGHT;
     } else if (bestHeight == FLOOR_QUERY_MISS && fallbackHeight != FLOOR_HEIGHT_NONE) {
         bestHeight = fallbackHeight;
+        /* Original: fallbackAttr is always written whenever fallbackHeight changes from FLOOR_HEIGHT_NONE */
         gLastFloorAttr = fallbackAttr;
         gLastFloorNormal.vx = fallbackNormal.vx;
         gLastFloorNormal.vy = fallbackNormal.vy;

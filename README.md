@@ -33,12 +33,12 @@ one MODE2/2352 data track:
   symbol-table rows in the North American and European builds and 1,006 in the Japanese, corresponding to
   983 / 1,005 / 983 game routines in the runtime coverage catalogue), all its initialized data, and the Runtime
   Library modules the game links. All three builds are also verified in bounded multi-region headless
-  PlayStation gameplay runs (NTSC-U, NTSC-J, PAL 50 Hz), alongside a `+4,096`-byte shifted-layout probe of
+  PlayStation gameplay runs (NTSC-U, NTSC-J, PAL 50 Hz), alongside a +4,096-byte shifted-layout probe of
   `SCUS_941.80` moving `.text`, `.data`, `.sdata`, `.sbss`, and `.bss` while `.rdata` stays at the load base
   ([docs/building.md](docs/building.md#bounded-runtime-and-shiftability-verification)).
-- **Source composition:** 98 C units (97 game units plus `src/globals.c`) and 5 genuine hand-written MIPS
+- **Source composition:** 98 C units (97 game units plus `src/globals.c`) and 5 hand-written MIPS
   assembly units (`src/call_thunk.s`, `src/render.s`, `src/pov_tex.s`, `src/cuttable_fade.s`, `src/pov_flat.s`,
-  documented in [docs/assembly.md](docs/assembly.md)), with zero compiled-C assembly units remaining. Linked
+  documented in [docs/assembly.md](docs/assembly.md)), with no compiled-C assembly units remaining. Linked
   Sony Runtime Library modules are decompiled to C and assembly in `src/lib/`.
 - **Non-source inputs:** the order in which the linker placed the game's uninitialized globals
   (`config/bushidoblade/commons.tsv`, derived from the original link order; [docs/building.md](docs/building.md))
@@ -52,27 +52,12 @@ one MODE2/2352 data track:
   sound, movies) is data the game loads and is not part of this tree; [docs/formats.md](docs/formats.md)
   describes it.
 
-## Architectural Highlights
+## Architecture
 
-- **22-sphere body-part combat and stance-driven motion placements:** `gBaseHitSpheres` (scaled per fighter into
-  RAM, transformed onto the 1 KB scratchpad each frame) are intersected against swept blade trajectories
-  (`src/collision.c`, `src/combat_hit.c`) while `MotionPlacement` trigger graphs in the loaded motion archive drive
-  every attack, guard, wound reaction, and blade lock ([docs/systems/combat.md](docs/systems/combat.md),
-  [docs/systems/fighter.md](docs/systems/fighter.md)).
-- **Hand-written GTE/MIPS scratchpad renderer and palette-swap fog:** four rendering units, plus a fifth
-  hand-written callback thunk (`src/call_thunk.s`) ([docs/assembly.md](docs/assembly.md)); the four rendering
-  units transform and sort scene-graph meshes through the PlayStation's 1 KB scratchpad (`0x1F800000`) with
-  perspective subdivision, first-person mannequin drawers, cuttable-prop fades, and VRAM palette-swap distance
-  fog ([docs/systems/rendering.md](docs/systems/rendering.md),
-  [docs/systems/lighting.md](docs/systems/lighting.md)).
-- **Mass-spring cloth simulation and cuttable stage portals:** a real-time cloth solver animates fighter garments
-  and stage banners against limb colliders ([docs/systems/cloth.md](docs/systems/cloth.md)), while stages link
-  through arena portals and support cuttable props ([docs/systems/stages.md](docs/systems/stages.md)).
-- **Regional movie paths and single-tree multi-region builds:** Japan (`SLPM-86020`), North America (`SCUS-94180`),
-  and Europe (`SCES-00899`) build from one source tree (`#ifdef VERSION_JP` / `VERSION_EU`), preserving Japan's
-  24-bit direct-display `STR/` movie path and analog-controller menu alongside the Western 16-bit textured-strip
-  `STR16/` subtitled movie player and PAL video timing ([docs/history.md](docs/history.md),
-  [docs/systems/movies.md](docs/systems/movies.md)).
+- Combat has no hit points: `gBaseHitSpheres` (scaled per fighter into RAM and transformed onto the 1 KB scratchpad each frame) are intersected against swept blade trajectories (`src/collision.c`, `src/combat_hit.c`), while `MotionPlacement` trigger graphs in the loaded motion archive drive every attack, guard, wound reaction, and blade lock ([docs/systems/combat.md](docs/systems/combat.md), [docs/systems/fighter.md](docs/systems/fighter.md)).
+- Four hand-written MIPS/GTE assembly units (alongside a fifth callback thunk, `src/call_thunk.s`; [docs/assembly.md](docs/assembly.md)) transform and sort scene-graph meshes through the PlayStation's 1 KB scratchpad (`0x1F800000`) with perspective subdivision, first-person mannequin drawers, cuttable-prop fades, and VRAM palette-swap distance fog ([docs/systems/rendering.md](docs/systems/rendering.md), [docs/systems/lighting.md](docs/systems/lighting.md)).
+- A real-time mass-spring cloth solver animates fighter garments and stage banners against limb colliders ([docs/systems/cloth.md](docs/systems/cloth.md)), while stages connect through arena portals and support cuttable props ([docs/systems/stages.md](docs/systems/stages.md)).
+- Japan (`SLPM-86020`), North America (`SCUS-94180`), and Europe (`SCES-00899`) build from one source tree (`#ifdef VERSION_JP` / `VERSION_EU`), preserving Japan's 24-bit direct-display `STR/` movie path and analog-controller menu alongside the Western 16-bit textured-strip `STR16/` subtitled movie player and PAL video timing ([docs/history.md](docs/history.md), [docs/systems/movies.md](docs/systems/movies.md)).
 
 ## The build
 
@@ -122,7 +107,7 @@ through `sh build.sh`; the period toolchains and retail executables are not in t
 | `config/bushidoblade/` | The build as tables (`tools.tsv`, `flags.tsv`, `builds.tsv`, `libraries.tsv`, `assets.tsv`, `headers.sha256`), the linker command file `SCUS.LNK`, the declared commons order `commons.tsv`, and the per-executable match reports under `reports/`. |
 | `build.sh` | Standalone POSIX shell script generated from `config/bushidoblade/` that verifies inputs, compiles every library and game unit, links all three executables, and checks each SHA-256. |
 | `docs/` | The documents below. |
-| `assets/` | Cover art; the progress images live on the `pages` branch. |
+| `assets/` | Redrawn PC-98 style pixel-art covers; the progress images live on the `pages` branch. |
 
 Where the builds differ, the source says so with `#ifdef VERSION_JP` (Japan) or `VERSION_EU` (Europe); the
 North American build is the unconditioned text.
@@ -142,9 +127,10 @@ North American build is the unconditioned text.
 ## Licence
 
 Original game: **Bushido Blade** © 1997 Square / Lightweight, published by Sony Computer Entertainment. No
-original game files are in this repository.
+original game files are in this repository; the cover images in `assets/` are redrawn PC-98 style pixel art,
+not scans or downsampled photographs of retail box art.
 
-The material authored here — reconstructed source text, names, comments, documentation and build
-configuration — is licensed under both the Viral Public License ([LICENSE-VPL](LICENSE-VPL)) and the Source
+The material authored here (reconstructed source text, names, comments, documentation, and build
+configuration) is licensed under both the Viral Public License ([LICENSE-VPL](LICENSE-VPL)) and the Source
 Seppuku License ([LICENSE-SSL](LICENSE-SSL)). That grant covers only what is authored here; the original game
 and Sony's PlayStation SDK remain their respective owners'.

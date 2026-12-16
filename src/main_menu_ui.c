@@ -28,13 +28,13 @@
 #define MAIN_MENU_SCROLL_DOWN       1
 
 /* Static main-menu layers: title logo (2 halves), 8-piece item frame, inner/fullscreen backdrop, up/down arrows. */
-TexturedRectEntry gMainMenuLogoSprites[2] = {
+static TexturedRectEntry gMainMenuLogoSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(1008, 424), 255, 0,
         GET_TPAGE(0, 0, 896, 256), 0, 128, 255, 128 }, 1, 83, 33, 256, 128 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(1008, 424), 224, 0,
         GET_TPAGE(0, 0, 960, 256), 0, 128, 224, 128 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 339, 33, 225, 128 },
 };
-TexturedRectEntry gMainMenuFrameSprites[8] = {
+static TexturedRectEntry gMainMenuFrameSprites[8] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 152, 142, GET_CLUT(1008, 427), 168, 142,
         GET_TPAGE(0, 0, 960, 256), 152, 150, 168, 150 }, 1, 112, 180, 16, 8 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 167, 142, GET_CLUT(1008, 427), 151, 142,
@@ -52,13 +52,13 @@ TexturedRectEntry gMainMenuFrameSprites[8] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 175, 142, GET_CLUT(1008, 428), 167, 142,
         GET_TPAGE(0, 0, 960, 256), 175, 145, 167, 145 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 520, 188, 8, 20 },
 };
-TexturedRectEntry gMainMenuBackdropSprites[2] = {
+static TexturedRectEntry gMainMenuBackdropSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 136, 128, GET_CLUT(992, 434), 143, 128,
         GET_TPAGE(0, 0, 960, 256), 136, 135, 143, 135 }, 1, 120, 184, 400, 28 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 144, 128, GET_CLUT(1008, 435), 151, 128,
         GET_TPAGE(0, 0, 960, 256), 144, 135, 151, 135 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 0, 0, 640, 240 },
 };
-TexturedRectEntry gMainMenuArrowSprites[4] = {
+static TexturedRectEntry gMainMenuArrowSprites[4] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 144, 150, GET_CLUT(992, 428), 152, 150,
         GET_TPAGE(0, 0, 960, 256), 144, 162, 152, 162 }, 1, 312, 174, 8, 12 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 151, 150, GET_CLUT(992, 428), 143, 150,
@@ -156,7 +156,7 @@ TexturedRectEntry gMainMenuMovieTheaterSprite[1] = {
 #endif
 
 /* Indexed by main-menu selection 0..8 (matching gMainMenuEntries[0..8]). */
-TexturedRectEntry *gMainMenuItemSprites[MAIN_MENU_ITEM_COUNT_ANALOG] = {
+static TexturedRectEntry *gMainMenuItemSprites[MAIN_MENU_ITEM_COUNT_ANALOG] = {
     gMainMenuStorySprite,
     gMainMenuVsSprite,
     gMainMenuSlashSprite,
@@ -206,6 +206,7 @@ int UpdateAndDrawMainMenu(int move, int confirm, int analog)
         if (move != 0) {
             gMainMenuScrollDir = move;
             gMainMenuScrollRemaining = MAIN_MENU_ITEM_HEIGHT;
+            /* Original: move is only 0, SCROLL_DOWN, or SCROLL_UP, so oldIndex is set before use */
             gMainMenuOutgoingItem = gMainMenuItemSprites[oldIndex];
             gMainMenuIncomingItem = gMainMenuItemSprites[gMainMenuIndex];
         }

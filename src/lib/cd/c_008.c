@@ -6,7 +6,6 @@
 #define CD_STREAM_MODULE
 #include "cd_int.h"
 
-/* returns no value */
 int init_ring_status(int start, u_long n)
 {
 	u_long i;
@@ -16,4 +15,5 @@ int init_ring_status(int start, u_long n)
 		header = StRingAddr + (i + start) * HEADER_SIZE;
 		*header = StFREE;
 	}
+	/* Original: non-void return with no return statement preserves register allocation */
 }

@@ -4,7 +4,7 @@
 #include <libgpu.h>
 #include "vram_backup.h"
 
-RECT gVramStripRect = { 320, 480, 256, 5 };
+static RECT gVramStripRect = { 320, 480, 256, 5 };
 
 static u_long *gVramStripBackupBuffer;
 

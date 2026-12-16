@@ -22,7 +22,7 @@
 
 /* Kinds 1 to 14, each { vramX, vramY, clutX, clutY, semi-transparency rate } or
  * BILLBOARD_TEX_SKIP; ended by BILLBOARD_TEX_END. */
-short gEffectTextureSources[40] = {
+static short gEffectTextureSources[40] = {
     BILLBOARD_TEX_SKIP,                     /* 1 */
     0x398, 0x100, 0x380, 0x1f8, 1,          /* 2:  LIMB_WOUND */
     0x380, 0x100, 0x380, 0x1ff, 1,          /* 3:  ORANGE_SPARK */
@@ -40,7 +40,7 @@ short gEffectTextureSources[40] = {
 void UpdateAndDrawBillboardEffects(void)
 {
     MATRIX matrix;
-    BillboardEffectWork *work = (BillboardEffectWork *)getScratchAddr(8);
+    BillboardEffectWork *work = (BillboardEffectWork *)(void *)getScratchAddr(8);
     POLY_FT4 **prims;
     long *depths;
     int i, count, bucket;

@@ -25,7 +25,7 @@ void FreeFighterClothSlot(int slot);
 void TransformClothColliders(void);
 void InitClothPartFromMesh(int slot, struct SceneNode *node, short *weightStream);
 void ApplyClothVertexWeights(SVECTOR *vertices, int vertexCount, short *weightStream);
-int AlignUp4(int size);
+long AlignUp4(long size);
 void SetAllClothResetFlags(void);
 void ClearAllClothResetFlags(void);
 

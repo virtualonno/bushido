@@ -105,7 +105,7 @@ static int gMovieFirstSlice;
 static int gMoviePlaybackState;
 
 /* XA volume per movie: 0 the opening, 1 to 12 the endings. */
-u_char gMovieCdVolumes[16] = {
+static u_char gMovieCdVolumes[16] = {
     127, 159, 175, 175, 191, 255, 127, 159, 127, 159, 159, 127, 159, 0, 0, 0,
 };
 #ifdef VERSION_JP
@@ -219,6 +219,7 @@ void BuildMovieTileQuads(void)
                    2 * u, bottom, right, bottom);
             setUV4(tile, u % 256, v, u % 256 + 31, v,
                    u % 256, bottom, u % 256 + 31, bottom);
+            /* Original: frameRectIndex is never set before reading dec->frameRects[frameRectIndex] */
             tile->tpage = GetTPage(2, 0,
                 dec->frameRects[frameRectIndex].x + u / 256 * 256,
                 dec->frameRects[frameRectIndex].y);
@@ -236,6 +237,7 @@ void BuildMovieTileQuads(void)
                2 * u, bottomEnd, bottomRight, bottomEnd);
         setUV4(tile, u % 256, bottomTop, u % 256 + 31, bottomTop,
                u % 256, bottomEnd, u % 256 + 31, bottomEnd);
+        /* Original: frameRectIndex is never set before reading dec->frameRects[frameRectIndex] */
         tile->tpage = GetTPage(2, 0,
             dec->frameRects[frameRectIndex].x + u / 256 * 256,
             dec->frameRects[frameRectIndex].y);
@@ -639,6 +641,7 @@ int RunMoviePlaybackLoop(DISPENV *disp)
 
     movie = &gMovieStreams[gCdDrive.movie.movieId];
     do {
+        /* Original: cdResult is never initialized before CdSync writes the 8-byte status through it */
         if (CdSync(1, cdResult) == CdlDiskError) {
             gMoviePlaybackState = MOVIE_PLAYBACK_ERROR;
             break;

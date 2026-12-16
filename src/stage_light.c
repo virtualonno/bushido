@@ -15,7 +15,7 @@
 #include "stage_light.h"
 #include "tim.h"
 
-SceneLightPreset gStageLightPresetsNight[STAGE_LIGHT_PRESET_COUNT][STAGE_LIGHT_TARGET_COUNT] = {
+static SceneLightPreset gStageLightPresetsNight[STAGE_LIGHT_PRESET_COUNT][STAGE_LIGHT_TARGET_COUNT] = {
     {
         { 3601, 458, 2516, 2064, 672, 1672, 3650 },
         { 2726, 1379, 2387, 2809, 976, 1800, 3650 },
@@ -116,7 +116,7 @@ SceneLightPreset gStageLightPresetsNight[STAGE_LIGHT_PRESET_COUNT][STAGE_LIGHT_T
     },
     { { 0, 0, 2048, 0, 0, 2048, 3650 }, { 0, 0, 2048, 0, 0, 2048, 3650 } },
 };
-SceneLightPreset gStageLightPresetsDay[STAGE_LIGHT_PRESET_COUNT][STAGE_LIGHT_TARGET_COUNT] = {
+static SceneLightPreset gStageLightPresetsDay[STAGE_LIGHT_PRESET_COUNT][STAGE_LIGHT_TARGET_COUNT] = {
     { { 3605, 442, 2320, 2930, 629, 1392, 3650 }, { 0, 0, 0, 0, 0, 2174, 3650 } },
     { { 3605, 442, 2320, 2930, 629, 1392, 3650 }, { 0, 0, 0, 0, 0, 2174, 3650 } },
     { { 3605, 442, 2320, 2930, 629, 1392, 3650 }, { 0, 0, 0, 0, 0, 2174, 3650 } },
@@ -170,18 +170,18 @@ SceneLightPreset gStageLightPresetsDay[STAGE_LIGHT_PRESET_COUNT][STAGE_LIGHT_TAR
     { { 0, 0, 2048, 0, 0, 2048, 3650 }, { 0, 0, 2048, 0, 0, 2048, 3650 } },
 };
 /* Per-stage daytime sky/fog clear colors packed as 24-bit 0xRRGGBB. */
-int gStageSkyClearRgb[STAGE_LIGHT_PRESET_COUNT] = {
+static int gStageSkyClearRgb[STAGE_LIGHT_PRESET_COUNT] = {
     0x9d9d9d, 0x9d9d9d, 0x9d9d9d, 0x9d9d9d, 0x9d9d9d, 0x9d9d9d, 0x9d9d9d, 0x9d9d9d, 0x9d9d9d,
     0x9d9d9d, 0x9d9d9d, 0x000000, 0x8b3006, 0x9d9d9d, 0x9d9d9d, 0x000000, 0x9d9d9d, 0x9d9d9d,
     0x000000, 0x222424, 0x000000, 0x9d9d9d, 0x9d9d9d, 0x000000, 0x140400, 0x0e0014, 0x000000,
 };
 /* Per-stage primary directional light azimuth angles (4096 = 360 deg). */
-unsigned short gStageLightYaws[STAGE_LIGHT_YAW_COUNT] = {
+static unsigned short gStageLightYaws[STAGE_LIGHT_YAW_COUNT] = {
     0x0180, 0x0180, 0x0180, 0x0180, 0x0180, 0x0180, 0x0180, 0x0180, 0x0180, 0x0180, 0x0180, 0x0180,
     0x0400, 0x0180, 0x0180, 0x0180, 0x0180, 0x0180, 0x0180, 0x0180, 0x0200, 0x0180, 0x0180, 0x0180,
     0x0180, 0x0180, 0x0a00, 0x0000, 0x0000, 0x0000,
 };
-int gRendererDaytime = 0;
+static int gRendererDaytime = 0;
 
 void ApplyStageLighting(int scene)
 {
@@ -321,8 +321,10 @@ void ConvertHsvToRgbQ12(int *hsv, int *rgb)
         }
 
     }
+    /* Original: sector (hue >> 12) is 0..5; switch without default preserves the jump table */
     rgb[0] = red;
     rgb[1] = green;
+    /* Original: sector (hue >> 12) is 0..5; blue is set in all 6 cases */
     rgb[2] = blue;
 }
 
@@ -378,6 +380,7 @@ void ConvertRgbToHsvQ12(const int *rgb, int *hsv)
             hue = db - dg;
         } else if (g == max) {
             hue = 2 * ONE + dr - db;
+        /* Original: max is max(r, g, b), so else-if always matches when reached; else removes a branch */
         } else if (b == max) {
             hue = 4 * ONE + dg - dr;
         }
@@ -410,7 +413,7 @@ int IsRendererDaytime(void)
 
 /* Read as a SceneLightPreset. Japan reads seven ints: no direct light, a dim ambient (H 1683,
  * S 3384, V 725), pitch 3650. USA and Europe read the words as shorts: no light, no ambient, pitch 1683. */
-int gSpecialLightPreset[7] = { 0, 0, 0, 1683, 3384, 725, 3650 };
+static int gSpecialLightPreset[7] = { 0, 0, 0, 1683, 3384, 725, 3650 };
 
 void InitSpecialLightSlot(void)
 {

@@ -46,7 +46,7 @@ typedef struct MovieTheaterArchiveHeader {
     int subtitleOffset;
 } MovieTheaterArchiveHeader;
 
-TexturedRectEntry gMovieTheaterHeaderSprites[3] = {
+static TexturedRectEntry gMovieTheaterHeaderSprites[3] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 162, GET_CLUT(752, 250), 232, 162,
         GET_TPAGE(0, 1, 640, 0), 0, 178, 232, 178 }, 1, 204, 22, 232, 16 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 4, 194, GET_CLUT(752, 222), 132, 194,
@@ -55,7 +55,7 @@ TexturedRectEntry gMovieTheaterHeaderSprites[3] = {
         GET_TPAGE(0, 0, 640, 0), 131, 193, 3, 193 }, TEXTURED_RECT_LAST_GROUP | 1, 320, 12, 128, 36 },
 };
 
-TexturedRectEntry gMovieTheaterBackdropSprites[3] = {
+static TexturedRectEntry gMovieTheaterBackdropSprites[3] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 224, GET_CLUT(752, 252), 32, 224,
         GET_TPAGE(0, 0, 704, 0), 0, 240, 32, 240 }, 1, 0, 0, 224, 240 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 224, GET_CLUT(752, 252), 32, 224,
@@ -64,7 +64,7 @@ TexturedRectEntry gMovieTheaterBackdropSprites[3] = {
         GET_TPAGE(0, 0, 704, 0), 0, 240, 32, 240 }, TEXTURED_RECT_LAST_GROUP | 1, 448, 0, 192, 240 },
 };
 
-TexturedRectEntry gMovieTheaterPanelSprites[2] = {
+static TexturedRectEntry gMovieTheaterPanelSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 200, 138, GET_CLUT(752, 221), 215, 138,
         GET_TPAGE(0, 0, 640, 0), 200, 153, 215, 153 }, 1, 96, 56, 416, 32 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4 | GPU_CODE_SEMITRANS, 200, 138, GET_CLUT(752, 221), 215, 138,
@@ -79,19 +79,19 @@ TexturedRectEntry gMovieTheaterPanelSprites[2] = {
 #define MOVIE_THEATER_ENDING_LABEL_W  128
 #endif
 
-TexturedRectEntry gMovieTheaterOpeningLabelSprite = {
+static TexturedRectEntry gMovieTheaterOpeningLabelSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 138, GET_CLUT(752, 249), MOVIE_THEATER_OPENING_LABEL_W, 138,
         GET_TPAGE(0, 1, 640, 0), 0, 162, MOVIE_THEATER_OPENING_LABEL_W, 162 },
     TEXTURED_RECT_LAST_GROUP | 1, 120, 60, MOVIE_THEATER_OPENING_LABEL_W, 24,
 };
 
-TexturedRectEntry gMovieTheaterEndingLabelSprite = {
+static TexturedRectEntry gMovieTheaterEndingLabelSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 114, GET_CLUT(752, 248), MOVIE_THEATER_ENDING_LABEL_W, 114,
         GET_TPAGE(0, 1, 640, 0), 0, 138, MOVIE_THEATER_ENDING_LABEL_W, 138 },
     TEXTURED_RECT_LAST_GROUP | 1, 120, 104, MOVIE_THEATER_ENDING_LABEL_W, 24,
 };
 
-TexturedRectEntry gMovieTheaterEndingRowBarSprites[4] = {
+static TexturedRectEntry gMovieTheaterEndingRowBarSprites[4] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(752, 253), 255, 0,
         GET_TPAGE(0, 1, 640, 0), 0, 21, 255, 21 }, 1, 192, 132, 256, 21 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(752, 253), 104, 0,
@@ -102,19 +102,19 @@ TexturedRectEntry gMovieTheaterEndingRowBarSprites[4] = {
         GET_TPAGE(0, 1, 704, 0), 0, 21, 104, 21 }, TEXTURED_RECT_LAST_GROUP | 1, 447, 151, 104, 21 },
 };
 
-TexturedRectEntry gMovieTheaterEnding1PromptSprite = {
+static TexturedRectEntry gMovieTheaterEnding1PromptSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 181, GET_CLUT(752, 255), 128, 181,
         GET_TPAGE(0, 1, 704, 0), 0, 197, 128, 197 },
     TEXTURED_RECT_LAST_GROUP | 1, 196, 134, 128, 16,
 };
 
-TexturedRectEntry gMovieTheaterEnding2PromptSprite = {
+static TexturedRectEntry gMovieTheaterEnding2PromptSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 197, GET_CLUT(752, 254), 128, 197,
         GET_TPAGE(0, 1, 704, 0), 0, 213, 128, 213 },
     TEXTURED_RECT_LAST_GROUP | 1, 196, 153, 128, 16,
 };
 
-TexturedRectEntry gMovieTheaterLockedEndingSprite = {
+static TexturedRectEntry gMovieTheaterLockedEndingSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 178, GET_CLUT(752, 251), 220, 178,
         GET_TPAGE(0, 1, 640, 0), 0, 194, 220, 194 },
     TEXTURED_RECT_LAST_GROUP | 1, 328, 134, 220, 16,
@@ -194,7 +194,7 @@ TexturedRectEntry gMovieTheaterNameKannukiSprite = {
 };
 #endif
 
-TexturedRectEntry *gMovieTheaterNameSprites[PLAYABLE_CHARACTER_COUNT] = {
+static TexturedRectEntry *gMovieTheaterNameSprites[PLAYABLE_CHARACTER_COUNT] = {
     &gMovieTheaterNameRedShadowSprite,
     &gMovieTheaterNameTatsumiSprite,
     &gMovieTheaterNameMikadoSprite,
@@ -203,49 +203,49 @@ TexturedRectEntry *gMovieTheaterNameSprites[PLAYABLE_CHARACTER_COUNT] = {
     &gMovieTheaterNameKannukiSprite,
 };
 
-TexturedRectEntry gMovieTheaterOpeningThumbSprite = {
+static TexturedRectEntry gMovieTheaterOpeningThumbSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 132, 194, GET_CLUT(752, 223), 212, 194,
         GET_TPAGE(0, 1, 640, 0), 132, 240, 212, 240 },
     TEXTURED_RECT_LAST_GROUP | 1, 512, 44, 80, 46,
 };
 
-TexturedRectEntry gMovieTheaterPortraitRedShadowSprite = {
+static TexturedRectEntry gMovieTheaterPortraitRedShadowSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 84, 22, GET_CLUT(752, 229), 168, 22,
         GET_TPAGE(0, 0, 640, 0), 84, 68, 168, 68 },
     TEXTURED_RECT_LAST_GROUP | 1, 32, 176, 84, 46,
 };
 
-TexturedRectEntry gMovieTheaterPortraitTatsumiSprite = {
+static TexturedRectEntry gMovieTheaterPortraitTatsumiSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 168, 22, GET_CLUT(752, 228), 252, 22,
         GET_TPAGE(0, 0, 640, 0), 168, 68, 252, 68 },
     TEXTURED_RECT_LAST_GROUP | 1, 128, 176, 84, 46,
 };
 
-TexturedRectEntry gMovieTheaterPortraitMikadoSprite = {
+static TexturedRectEntry gMovieTheaterPortraitMikadoSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 168, 68, GET_CLUT(752, 227), 252, 68,
         GET_TPAGE(0, 0, 640, 0), 168, 114, 252, 114 },
     TEXTURED_RECT_LAST_GROUP | 1, 224, 176, 84, 46,
 };
 
-TexturedRectEntry gMovieTheaterPortraitBlackLotusSprite = {
+static TexturedRectEntry gMovieTheaterPortraitBlackLotusSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 22, GET_CLUT(752, 226), 84, 22,
         GET_TPAGE(0, 0, 640, 0), 0, 68, 84, 68 },
     TEXTURED_RECT_LAST_GROUP | 1, 320, 176, 84, 46,
 };
 
-TexturedRectEntry gMovieTheaterPortraitUtsusemiSprite = {
+static TexturedRectEntry gMovieTheaterPortraitUtsusemiSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 68, GET_CLUT(752, 225), 84, 68,
         GET_TPAGE(0, 0, 640, 0), 0, 114, 84, 114 },
     TEXTURED_RECT_LAST_GROUP | 1, 416, 176, 84, 46,
 };
 
-TexturedRectEntry gMovieTheaterPortraitKannukiSprite = {
+static TexturedRectEntry gMovieTheaterPortraitKannukiSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 84, 68, GET_CLUT(752, 224), 168, 68,
         GET_TPAGE(0, 0, 640, 0), 84, 114, 168, 114 },
     TEXTURED_RECT_LAST_GROUP | 1, 512, 176, 84, 46,
 };
 
-TexturedRectEntry *gMovieTheaterPortraitSprites[PLAYABLE_CHARACTER_COUNT] = {
+static TexturedRectEntry *gMovieTheaterPortraitSprites[PLAYABLE_CHARACTER_COUNT] = {
     &gMovieTheaterPortraitRedShadowSprite,
     &gMovieTheaterPortraitTatsumiSprite,
     &gMovieTheaterPortraitMikadoSprite,
@@ -400,7 +400,7 @@ TexturedRectEntry gMovieTheaterEnding2KannukiSprite = {
 };
 #endif
 
-TexturedRectEntry *gMovieTheaterEndingTitleSprites[PLAYABLE_CHARACTER_COUNT][MOVIE_THEATER_ENDING_COUNT] = {
+static TexturedRectEntry *gMovieTheaterEndingTitleSprites[PLAYABLE_CHARACTER_COUNT][MOVIE_THEATER_ENDING_COUNT] = {
     { &gMovieTheaterEnding1RedShadowSprite, &gMovieTheaterEnding2RedShadowSprite },
     { &gMovieTheaterEnding1TatsumiSprite, &gMovieTheaterEnding2TatsumiSprite },
     { &gMovieTheaterEnding1MikadoSprite, &gMovieTheaterEnding2MikadoSprite },

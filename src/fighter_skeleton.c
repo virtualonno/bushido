@@ -28,15 +28,15 @@ static struct SceneNode *gSkeletonPartByMesh[CHAR_SLOT_COUNT][SKELETON_PART_SLOT
  *  0 root, 1 torso, 2 head, 3..6 right shoulder/upper arm/forearm/hand,
  *  7..10 left shoulder/upper arm/forearm/hand, 11 pelvis,
  *  12..14 right thigh/shin/foot, 15..17 left thigh/shin/foot. */
-short gShadowJointMeshMap[FIGHTER_JOINT_COUNT] = {
+static short gShadowJointMeshMap[FIGHTER_JOINT_COUNT] = {
     SCENE_MESH_NONE, 0, 1, SCENE_MESH_NONE, 2, 3, 4, SCENE_MESH_NONE, 5,
     6, 7, 8, 9, 10, 11, 12, 13, 14
 };
-short gSkeletonParentIndices[FIGHTER_JOINT_COUNT] = {
+static short gSkeletonParentIndices[FIGHTER_JOINT_COUNT] = {
     SKELETON_NO_PARENT, 0, 1, 1, 3, 4, 5, 1, 7, 8, 9, 0, 11, 12, 13, 11, 15, 16
 };
 /* Rest-pose bone offsets from each joint's parent, scaled by gCharHeightScales. */
-BoneOffset gSkeletonRestOffsets[FIGHTER_JOINT_COUNT] = {
+static BoneOffset gSkeletonRestOffsets[FIGHTER_JOINT_COUNT] = {
     { 0, 0, 0 },
     { 0, 10, 0 },
     { 468, 0, 0 },
@@ -56,7 +56,7 @@ BoneOffset gSkeletonRestOffsets[FIGHTER_JOINT_COUNT] = {
     { 390, 0, 0 },
     { 444, 0, 0 },
 };
-PoseAngles gSkeletonRestAngles[FIGHTER_JOINT_COUNT] = {
+static PoseAngles gSkeletonRestAngles[FIGHTER_JOINT_COUNT] = {
     { 0, 0, 0 },
     { 1241, -209, 1023 },
     { 966, 210, 846 },

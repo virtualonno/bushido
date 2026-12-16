@@ -3,6 +3,7 @@
 #include <sys/types.h>
 #include <libgte.h>
 #include <libgpu.h>
+#include "packed_gpu.h"
 #include <rand.h>
 #include <inline_o.h>
 
@@ -14,7 +15,7 @@
 
 /* Rest-pose vertices of the two crossed sheets (4x simulation scale; .pad = 0 rigid pin,
  * -256 free dynamic vertex). */
-SVECTOR gMoatFoliageVerts[SWAYING_FOLIAGE_VERT_COUNT] = {
+static SVECTOR gMoatFoliageVerts[SWAYING_FOLIAGE_VERT_COUNT] = {
     { -800, 0, 0, 0 },
     { 0, 0, 0, 0 },
     { 800, 0, 0, 0 },
@@ -36,7 +37,7 @@ SVECTOR gMoatFoliageVerts[SWAYING_FOLIAGE_VERT_COUNT] = {
 };
 /* The cloth's face links, { vertexCount, stiffnessDiv, vertices... }, ending in 0: four
  * quads across the two crossed sheets, then eight triangles down to the hanging tips. */
-short gMoatFoliageFaces[66] = {
+static short gMoatFoliageFaces[66] = {
     4, 3, 0, 1, 3, 4,
     4, 3, 1, 2, 4, 5,
     4, 3, 9, 1, 11, 4,
@@ -51,7 +52,7 @@ short gMoatFoliageFaces[66] = {
     3, 3, 12, 14, 17,
     0, 0,
 };
-short gMoatFoliageQuads[SWAYING_FOLIAGE_QUAD_COUNT][4] = {
+static short gMoatFoliageQuads[SWAYING_FOLIAGE_QUAD_COUNT][4] = {
     { 0, 1, 3, 4 },
     { 1, 2, 4, 5 },
     { 3, 4, 6, 7 },
@@ -62,8 +63,8 @@ short gMoatFoliageQuads[SWAYING_FOLIAGE_QUAD_COUNT][4] = {
     { 4, 12, 17, 14 },
 };
 
-Wind *gSwayWindPtr = &gClothWindSlots[CLOTH_WIND_SLOT_STAGE];
-int gSwayWavePhase = 123456789;
+static Wind *gSwayWindPtr = &gClothWindSlots[CLOTH_WIND_SLOT_STAGE];
+static int gSwayWavePhase = 123456789;
 SwayingFoliageTexture gMoatFoliageTexture;
 VECTOR gMoatFoliageOrigins[SWAYING_FOLIAGE_COUNT];
 SwayingFoliageBody *gMoatFoliageBody;
@@ -153,7 +154,7 @@ int UpdateAndDrawSwayingFoliage(SwayingFoliageScratch *scratch)
     SwayingFoliageTexture *texture;
     short *quadVerts;
     VECTOR *origin;
-    POLY_FT4 *poly;
+    PackedFT4 *poly;
     long *depthList;
     int savedWindStrength;
     int windWave;
@@ -191,7 +192,7 @@ int UpdateAndDrawSwayingFoliage(SwayingFoliageScratch *scratch)
     rgbCode = (scratch->tint.rgb & GPU_RGB_MASK) | GPU_CODE_WORD(GPU_CODE_POLY_FT4);
     SetRotMatrix(&scratch->viewMatrix);
     SetTransMatrix(&gZeroTransMatrix);
-    poly = scratch->packetCursor;
+    poly = (PackedFT4 *)(void *)scratch->packetCursor;
     body = gMoatFoliageBody;
     origin = gMoatFoliageOrigins;
     for (instance = 0, polyCount = 0; instance < SWAYING_FOLIAGE_COUNT; instance++, origin++) {
@@ -211,29 +212,29 @@ int UpdateAndDrawSwayingFoliage(SwayingFoliageScratch *scratch)
             }
             gte_ldv3(&scratch->corners[0], &scratch->corners[1], &scratch->corners[2]);
             gte_rtpt();
-            SetPolyFT4(poly);
-            polys[polyCount] = poly;
-            gte_stsxy3(&poly->x0, &poly->x1, &poly->x2);
+            SetPolyFT4(&poly->poly);
+            polys[polyCount] = &poly->poly;
+            gte_stsxy3(&poly->poly.x0, &poly->poly.x1, &poly->poly.x2);
             gte_ldv0(&scratch->corners[3]);
             gte_rtps();
-            poly->tpage = texture->tpage;
-            poly->clut = texture->clut;
-            *(long *)&poly->r0 = rgbCode;
-            gte_stsxy(&poly->x3);
+            poly->poly.tpage = texture->tpage;
+            poly->poly.clut = texture->clut;
+            poly->words.colorCode = rgbCode;
+            gte_stsxy(&poly->poly.x3);
             gte_avsz4();
-            *(unsigned short *)&poly->u0 = texture->uv[quadVerts[0]];
-            *(unsigned short *)&poly->u1 = texture->uv[quadVerts[1]];
-            *(unsigned short *)&poly->u2 = texture->uv[quadVerts[2]];
-            *(unsigned short *)&poly->u3 = texture->uv[quadVerts[3]];
+            poly->texture.uv0 = texture->uv[quadVerts[0]];
+            poly->texture.uv1 = texture->uv[quadVerts[1]];
+            poly->words.uv2 = texture->uv[quadVerts[2]];
+            poly->words.uv3 = texture->uv[quadVerts[3]];
             gte_stotz(&depths[polyCount++]);
             poly++;
         }
     }
 
-    scratch->packetCursor = poly;
+    scratch->packetCursor = &poly->poly;
     depthList = (long *)poly + polyCount;
     for (deferredIndex = 0; deferredIndex < polyCount; deferredIndex++)
-        ((POLY_FT4 **)poly)[deferredIndex] = polys[deferredIndex];
+        ((POLY_FT4 **)(void *)poly)[deferredIndex] = polys[deferredIndex];
     for (deferredIndex = 0; deferredIndex < polyCount; deferredIndex++)
         depthList[deferredIndex] = depths[deferredIndex];
     return polyCount;

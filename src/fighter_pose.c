@@ -43,7 +43,7 @@ static MATRIX *gFighterSkinMatrices[2][40];
 static MATRIX *gFighterJointWorldMatrices[2][40];
 
 /* Skeleton joint j (1..17) takes pose joint gAnimToSkeletonJointMap[j - 1]. */
-int gAnimToSkeletonJointMap[FIGHTER_JOINT_COUNT - 1] = {
+static int gAnimToSkeletonJointMap[FIGHTER_JOINT_COUNT - 1] = {
     8, 9, 14, 15, 16, 17, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7,
 };
 
@@ -53,21 +53,21 @@ int gUnusedJointIdentityMap[FIGHTER_JOINT_COUNT - 1] = {
 };
 
 /* CLUT rows (x within the 192-column VRAM block, y) of each Slash enemy (IDs 19..22), ended by x < 0. */
-VramClutCoord gSlashEnemyChar19Cluts[] = {
+static VramClutCoord gSlashEnemyChar19Cluts[] = {
     { 688, 252 }, { 640, 250 }, { 656, 250 }, { 672, 250 }, { 640, 248 }, { -1, 0 },
 };
-VramClutCoord gSlashEnemyChar20Cluts[] = {
+static VramClutCoord gSlashEnemyChar20Cluts[] = {
     { 640, 250 }, { 656, 250 }, { -1, 0 },
 };
-VramClutCoord gSlashEnemyChar21Cluts[] = {
+static VramClutCoord gSlashEnemyChar21Cluts[] = {
     { 656, 250 }, { -1, 0 },
 };
-VramClutCoord gSlashEnemyChar22Cluts[] = {
+static VramClutCoord gSlashEnemyChar22Cluts[] = {
     { 672, 248 }, { 688, 248 }, { 640, 246 }, { 688, 252 }, { -1, 0 },
 };
 
 /* Indexed by characterId - SLASH_ENEMY_CHAR_FIRST (Slash enemies 19..22). */
-VramClutCoord *gSlashEnemyClutLists[SLASH_ENEMY_CHAR_COUNT] = {
+static VramClutCoord *gSlashEnemyClutLists[SLASH_ENEMY_CHAR_COUNT] = {
     gSlashEnemyChar19Cluts, gSlashEnemyChar20Cluts, gSlashEnemyChar21Cluts, gSlashEnemyChar22Cluts,
 };
 
@@ -115,6 +115,7 @@ void UpdateAndEnqueueFighterPose(int side, int mode, long *position,
         joints->rotation.vy = 0;
         joints->rotation.vz = 0;
         do {
+            /* Original: FIGHTER_POSE_MODE_ANGLES is only used for sides 0 and 1 where angles is set */
             joints[i].rotation.vx = angles[*jointMap].x;
             joints[i].rotation.vy = -angles[*jointMap].y;
             joints[i].rotation.vz = -angles[*jointMap].z;
@@ -385,6 +386,7 @@ void TintSlashEnemyCluts(int red, int green, int blue)
         archive = GetCachedResourceBase(characterId);
         if (archive == 0)
             TriggerDebugTrap();
+        /* Original: TriggerDebugTrap halts on missing archive; the binary falls through without a return */
         LoadTimGroupWithOffset((const unsigned short *)((const unsigned int *)archive + archive->timGroupOffset / 4),
                                0, TPAGE_P2_X_OFFSET, 0);
         DrawSync(0);

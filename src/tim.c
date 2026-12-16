@@ -172,6 +172,7 @@ void UploadTimToVram(tim, x, y, clutX, clutY)
     if (!hasClut)
         return;
 
+    /* Original: clut is always initialized in the earlier if (hasClut) block */
     ++clut;
     rect.x = clutX;
     rect.y = clutY;
@@ -250,7 +251,7 @@ static void ReadTimTextureInfo(unsigned long *tim, TextureInfo *out,
 /* Nothing calls it. */
 static int GetTimGroupEntryInfo(unsigned short *cursor, int groupIndex, unsigned int entryIndex, TextureInfo *out)
 {
-    unsigned int base = (unsigned int)cursor;
+    unsigned long base = (unsigned long)cursor;
     unsigned int count, timOffset;
     unsigned short x, y, clutX, clutY;
     int result;

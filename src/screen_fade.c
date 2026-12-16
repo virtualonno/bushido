@@ -7,7 +7,7 @@
 #include "main.h"
 #include "screen_fade.h"
 
-ScreenFadePreset gScreenFadePresets[SCREEN_FADE_PRESET_COUNT] = {
+static ScreenFadePreset gScreenFadePresets[SCREEN_FADE_PRESET_COUNT] = {
     {   0,   0,   0, 255, 255, 255,  216, SCREEN_FADE_ABR_ADD, 0 },
     { 255, 255, 255,   0,   0,   0,  216, SCREEN_FADE_ABR_ADD, 0 },
     { 255, 255, 255,   0,   0,   0,  216, SCREEN_FADE_ABR_SUB, 0 },

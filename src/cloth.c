@@ -78,9 +78,9 @@ typedef struct ClothScratch {
     int linkForces[67][3]; /* to the end of the 1 KB scratchpad */
 } ClothScratch;
 
-#define SCRATCHPAD_BASE  ((int *)getScratchAddr(0))
+#define SCRATCHPAD_BASE  ((int *)(void *)getScratchAddr(0))
 #define SCRATCHPAD_WORDS 0x100
-#define CLOTH_SCRATCH    ((ClothScratch *)getScratchAddr(0))
+#define CLOTH_SCRATCH    ((ClothScratch *)(void *)getScratchAddr(0))
 
 #define CLOTH_DRIFT_MAX_DIST    500
 #define CLOTH_DRIFT_MAX_DIST_SQ (CLOTH_DRIFT_MAX_DIST * CLOTH_DRIFT_MAX_DIST)
@@ -95,8 +95,8 @@ typedef struct ClothScratch {
 ClothModel gClothModels[CLOTH_MODEL_COUNT];
 Wind gClothWindSlots[CLOTH_WIND_SLOT_COUNT];
 int gScratchpadBackup[SCRATCHPAD_WORDS];
-int gStageClothGravity = 400;
-u_char gMaxClothModelSlot = 0;
+static int gStageClothGravity = 400;
+static u_char gMaxClothModelSlot = 0;
 
 static int RegisterPointConstraint(ClothModel *model, int stiffnessDiv, int from, int to)
 {
@@ -171,6 +171,7 @@ static void InitClothPointsAndLinks(ClothModelSpec *spec, ClothModel *model)
         point->inLinkCount = 0;
     }
 
+    /* Original: all cloth meshes carry at least one pinned point; no zero-check before dividing */
     center.vx /= pinnedCount;
     center.vy /= pinnedCount;
     center.vz /= pinnedCount;
@@ -466,7 +467,7 @@ void SolveStageClothLinks(ClothModel *model)
 }
 
 /* 16x16 tiled radial wind gust profile (0..65535, symmetric around peak [8][8]). */
-unsigned short gClothWindFieldLut[256] = {
+static unsigned short gClothWindFieldLut[256] = {
         0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
         0,     0,     0,     0,     0,   575,  1935,  3135,  3599,  3135,  1935,   575,     0,     0,     0,     0,
         0,     0,     0,   143,  2303,  5775,  9215, 11663, 12543, 11663,  9215,  5775,  2303,   143,     0,     0,
@@ -1045,8 +1046,8 @@ void StepFighterClothModel(ClothItem *item, ClothModel *model)
                 point->x = CLOTH_SCRATCH->pointPos[0] + point->vx;
                 CLOTH_SCRATCH->pointPos[1] += CLOTH_SCRATCH->rootDrift[1];
                 point->vy = point->vy / 2 +
-                    (((CLOTH_SCRATCH->forceOrTarget[1] << 7) - CLOTH_SCRATCH->pointPos[1]) * point->massOrPin +
-                     (256 - point->massOrPin) * 25 >> 8);
+                    ((((CLOTH_SCRATCH->forceOrTarget[1] << 7) - CLOTH_SCRATCH->pointPos[1]) * point->massOrPin +
+                      (256 - point->massOrPin) * 25) >> 8);
                 point->y = CLOTH_SCRATCH->pointPos[1] + point->vy;
                 CLOTH_SCRATCH->pointPos[2] += CLOTH_SCRATCH->rootDrift[2];
                 point->vz = point->vz / 2 + CLOTH_SCRATCH->windForceZ +

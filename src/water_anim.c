@@ -47,22 +47,22 @@ typedef struct VramAnimDesc {
     VramCoord source[VRAM_ANIM_FRAME_COUNT];
 } VramAnimDesc;
 
-int gWaterScrollOffset = 0;
+static int gWaterScrollOffset = 0;
 
 /* Mipmapped VRAM scroll descriptors: [0] Stage 25 stream, [1] Stage 1 waterfall. */
-VramScrollDesc gWaterScrollDescs[WATER_SCROLL_DESC_COUNT] = {
+static VramScrollDesc gWaterScrollDescs[WATER_SCROLL_DESC_COUNT] = {
     { 736, 256, 32, 128, 672, 256, 1 },
     { 784, 384, 16, 64, 768, 384, 4 },
 };
 
 /* World positions of Stage 1's two waterfall splash columns (paired with fighter 0 and 1). */
-VECTOR gStage1WaterfallColumns[STAGE1_WATERFALL_COLUMN_COUNT] = {
+static VECTOR gStage1WaterfallColumns[STAGE1_WATERFALL_COLUMN_COUNT] = {
     { -12000, WATERFALL_POOL_Y, 8150, 0 },
     { -12000, WATERFALL_POOL_Y, 7850, 0 },
 };
 
 /* 3-level mipmap 3-frame VRAM animation tables: [0..1] Stage 1, [2] Stage 10, [3] Stage 22. */
-VramAnimDesc gVramAnimDescs[VRAM_ANIM_DESC_COUNT][VRAM_MIP_LEVELS] = {
+static VramAnimDesc gVramAnimDescs[VRAM_ANIM_DESC_COUNT][VRAM_MIP_LEVELS] = {
     {
         { 736, 256, 16, 64, { { 800, 256 }, { 800, 320 }, { 800, 384 } } },
         { 720, 256, 8, 32, { { 784, 256 }, { 784, 288 }, { 784, 320 } } },

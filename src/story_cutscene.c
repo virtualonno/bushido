@@ -75,7 +75,7 @@ static VECTOR gCutsceneAnchorPos;
 
 /* Packed weapon-override nibbles per (scene * PLAYABLE_CHARACTER_COUNT + variant): high nibble = P1,
  * low nibble = P2 (0..3 overrides the fighter's weapon for the cutscene; 5 keeps the current weapon). */
-unsigned char gCutsceneWeaponPairs[CUTSCENE_SCENE_COUNT * PLAYABLE_CHARACTER_COUNT] = {
+static unsigned char gCutsceneWeaponPairs[CUTSCENE_SCENE_COUNT * PLAYABLE_CHARACTER_COUNT] = {
     0x55, 0x55, 0x00, 0x05, 0x23, 0x00,
     0x55, 0x55, 0x50, 0x30, 0x25, 0x53,
     0x05, 0x00, 0x05, 0x55, 0x03, 0x50,
@@ -279,6 +279,7 @@ void SelectCutsceneAnchorPoint(void)
                 bestDistance = distance;
                 best = i;
                 firstEligible = 0;
+            /* Original: bestDistance is set when firstEligible transitions from 1 to 0 */
             } else if (distance < bestDistance) {
                 bestDistance = distance;
                 best = i;
@@ -288,6 +289,7 @@ void SelectCutsceneAnchorPoint(void)
     if (firstEligible) {
         best = 0;
     }
+    /* Original: best is set on the first eligible candidate or defaulted to 0 above */
     gCutsceneAnchorPos = candidates[best];
 }
 
@@ -367,7 +369,7 @@ int UpdateStoryCutscene(void)
     return p1FaceCommand;
 }
 
-int gCutsceneBoneOrder[17] = { 8, 9, 14, 15, 16, 17, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7 };
+static int gCutsceneBoneOrder[17] = { 8, 9, 14, 15, 16, 17, 10, 11, 12, 13, 1, 2, 3, 4, 5, 6, 7 };
 
 void ApplyCutsceneFighterPose(int side, SceneNode *base)
 {

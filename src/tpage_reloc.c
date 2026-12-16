@@ -101,8 +101,8 @@ void OffsetMeshStreamTPageClut(short pageDx, short pageDy, short clutDx, short c
             isIndexed = 1;
             streamKind = MESH_STREAM_STANDARD;
             MESH_CURSOR = MESH_CURSOR + (count & MESH_HEADER_COUNT_MASK) + 1;
-            if ((int)MESH_CURSOR & 3)
-                MESH_CURSOR = (unsigned short *)((int)MESH_CURSOR + (4 - ((int)MESH_CURSOR & 3)));
+            if ((long)MESH_CURSOR & 3)
+                MESH_CURSOR = (unsigned short *)((long)MESH_CURSOR + (4 - ((long)MESH_CURSOR & 3)));
         } else {
             streamKind = *MESH_CURSOR++;
             isIndexed = 0;
@@ -112,7 +112,7 @@ void OffsetMeshStreamTPageClut(short pageDx, short pageDy, short clutDx, short c
                 MESH_CURSOR += count * 3;
         }
         if (streamKind == MESH_STREAM_COMPACT) {
-            if ((unsigned int)MESH_CURSOR & 3)
+            if ((unsigned long)MESH_CURSOR & 3)
                 MESH_CURSOR++;
         }
         while ((count = *MESH_CURSOR++) != 0) {

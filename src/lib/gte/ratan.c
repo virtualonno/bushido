@@ -95,6 +95,7 @@ long ratan2(long y, long x)
         if (y & RATAN_OVERFLOW_MASK) {
             ratio = y / (x >> 10);
         } else {
+            /* Original: x == 0 && y == 0 returned above; x > y >= 0 for all valid fixed-point inputs */
             ratio = (y << 10) / x;
         }
         angle = ratan_tbl[ratio];

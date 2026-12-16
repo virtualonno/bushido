@@ -41,7 +41,7 @@ void UpdateAndDrawRibbonTrail(int trailIndex, VECTOR *hilt, VECTOR *tip)
 
     BuildNegatedNodeRotation(&gCameraNode);
     matrix = gCameraNode.worldMatrix;
-    work = (RibbonDraw *)getScratchAddr(8);
+    work = (RibbonDraw *)(void *)getScratchAddr(8);
 
     work->ribbon = &gRibbonTrails[trailIndex];
     /* Halve Y row for 640x240 non-square pixels. */

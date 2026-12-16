@@ -51,7 +51,7 @@ typedef struct {
     signed char minX, minY, maxX, maxY;
 } SnowQuadExtent;
 
-SnowQuadExtent gSnowQuadExtents[32] = {
+static SnowQuadExtent gSnowQuadExtents[32] = {
     { -1, -1, 1, 1 },
     { -1, -1, 1, 1 },
     { -1, -1, 1, 1 },
@@ -85,11 +85,11 @@ SnowQuadExtent gSnowQuadExtents[32] = {
     { -7, -3, 7, 4 },
     { -8, -4, 8, 4 },
 };
-short gStageSnowGroundY[STAGE_COUNT] = {
+static short gStageSnowGroundY[STAGE_COUNT] = {
     0, 2000, 2000, 0, 8000, 0, 6000, 2000, 0, 0, 2000, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
-Wind *gWindState = &gClothWindSlots[CLOTH_WIND_SLOT_STAGE];
+static Wind *gWindState = &gClothWindSlots[CLOTH_WIND_SLOT_STAGE];
 WeatherWork *gParticleWork;
 
 void InitSnowSystem(SnowInit *init)
@@ -228,7 +228,7 @@ int UpdateAndDrawSnow(WeatherScratch *scratch)
                 poly->x3 = gSnowQuadExtents[sizeIndex].maxX + screenX;
                 poly->y3 = gSnowQuadExtents[sizeIndex].maxY + screenY;
                 otShift = scratch->depth >> 12;
-                scratch->depth = (u_int)((scratch->depth >> 1) & 0x7ff | 0xfffff000) >> otShift & 0xfff;
+                scratch->depth = (u_int)(((scratch->depth >> 1) & 0x7ff) | 0xfffff000) >> otShift & 0xfff;
                 if (scratch->depth < OTZ_BUCKET_COUNT) {
                     AddPrim(gCurrentOt + scratch->depth, poly++);
                     drawnCount++;
@@ -267,7 +267,7 @@ int UpdateAndDrawSnow(WeatherScratch *scratch)
                         poly->x3 = gSnowQuadExtents[sizeIndex].maxX + screenX;
                         poly->y3 = gSnowQuadExtents[sizeIndex].maxY + screenY;
                         otShift = scratch->depth >> 12;
-                        scratch->depth = (u_int)((scratch->depth >> 1) & 0x7ff | 0xfffff000) >> otShift & 0xfff;
+                        scratch->depth = (u_int)(((scratch->depth >> 1) & 0x7ff) | 0xfffff000) >> otShift & 0xfff;
                         if (scratch->depth < OTZ_BUCKET_COUNT) {
                             AddPrim(gCurrentOt + scratch->depth, poly++);
                             drawnCount++;
@@ -347,7 +347,7 @@ int UpdateAndDrawRain(WeatherScratch *scratch)
     scratch->windZ = rsin(gWindState->angle) * gWindState->strength >> 15;
     SetRotMatrix(&scratch->viewMatrix);
     SetTransMatrix(&gZeroTransMatrix);
-    lineRgb0 = scratch->lineColor[0].rgb & GPU_RGB_MASK | GPU_CODE_WORD(GPU_CODE_LINE_G2);
+    lineRgb0 = (scratch->lineColor[0].rgb & GPU_RGB_MASK) | GPU_CODE_WORD(GPU_CODE_LINE_G2);
     line = scratch->packetCursor;
     lineRgb1 = scratch->lineColor[1].rgb & GPU_RGB_MASK;
     if (work->lastCamera.tracked.valid != 0) {
@@ -487,7 +487,7 @@ int UpdateAndDrawRain(WeatherScratch *scratch)
                     splashPoly->words.uv2 = splashUv + 0xf00;
                     splashPoly->words.uv3 = splashUv + 0xf0f;
                     otShift = scratch->depth >> 12;
-                    scratch->depth = (u_int)((scratch->depth >> 1) & 0x7ff | 0xfffff000) >> otShift & 0xfff;
+                    scratch->depth = (u_int)(((scratch->depth >> 1) & 0x7ff) | 0xfffff000) >> otShift & 0xfff;
                     if (scratch->depth < OTZ_BUCKET_COUNT) {
                         AddPrim(gCurrentOt + scratch->depth, splashPoly++);
                         drawnCount++;
@@ -527,7 +527,7 @@ int UpdateAndDrawRain(WeatherScratch *scratch)
                 particle->offscreen = 0;
                 gte_stsxy(&line->words.xy1);
                 otShift = scratch->depth >> 12;
-                scratch->depth = (u_int)((scratch->depth >> 1) & 0x7ff | 0xfffff000) >> otShift & 0xfff;
+                scratch->depth = (u_int)(((scratch->depth >> 1) & 0x7ff) | 0xfffff000) >> otShift & 0xfff;
                 if (scratch->depth < OTZ_BUCKET_COUNT) {
                     AddPrim(gCurrentOt + scratch->depth, line++);
                     drawnCount++;

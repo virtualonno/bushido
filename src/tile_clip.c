@@ -5,7 +5,7 @@
 
 #include "tile_clip.h"
 
-int gStageTileNearClipEnabled = 1;
+static int gStageTileNearClipEnabled = 1;
 
 void DisableStageTileNearClip(void)
 {

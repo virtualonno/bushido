@@ -104,13 +104,13 @@ instructions and 27 GTE operations.
 The game's assembly units share seven assembler include files under `include/` defining GTE word encodings
 and record offsets kept in sync with the C headers:
 
-- `include/gte_word.inc` — raw GTE macro encodings (`wAVSZ3`, `wGPF`, `wGPL`, `nRTPT`, `nMVMVA`)
-- `include/libgpu.inc` — GPU primitive packet offsets and tags (`POLY_F3`..`POLY_GT4`, `OT_ADDR_MASK`)
-- `include/libgte.inc` — `MATRIX`, `SVECTOR`, `VECTOR`, and `CVECTOR` field offsets
-- `include/mesh_prims.inc` — static and dynamic mesh face record layouts (`MF3`, `MF4`, `MFT3`, `MFT4`, `DTRI`, `DQUAD`)
-- `include/pov_overlay.inc` — POV overlay ordering-table length constant
-- `include/render_scratch.inc` — scratchpad (`0x1F800000`) vertex, depth, and dispatch buffer layout
-- `include/scene_node.inc` — `SceneNode` struct offsets read by the renderer and fading drawers
+- `include/gte_word.inc`: raw GTE macro encodings (`wAVSZ3`, `wGPF`, `wGPL`, `nRTPT`, `nMVMVA`)
+- `include/libgpu.inc`: GPU primitive packet offsets and tags (`POLY_F3`..`POLY_GT4`, `OT_ADDR_MASK`)
+- `include/libgte.inc`: `MATRIX`, `SVECTOR`, `VECTOR`, and `CVECTOR` field offsets
+- `include/mesh_prims.inc`: static and dynamic mesh face record layouts (`MF3`, `MF4`, `MFT3`, `MFT4`, `DTRI`, `DQUAD`)
+- `include/pov_overlay.inc`: POV overlay ordering-table length constant
+- `include/render_scratch.inc`: scratchpad (`0x1F800000`) vertex, depth, and dispatch buffer layout
+- `include/scene_node.inc`: `SceneNode` struct offsets read by the renderer and fading drawers
 
 ## Sony Runtime Library assembly (`src/lib/`)
 

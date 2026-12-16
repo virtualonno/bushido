@@ -4,8 +4,15 @@
 
 #include <sys/types.h>
 
+/* PlayStation 1 KiB fast scratchpad RAM (D-cache mapped). */
+#define PSX_SCRATCHPAD_ADDR     0x1f800000
+
 #define INTR_STAT_ADDR          0x1f801070
 #define INTR_MASK_ADDR          0x1f801074
+
+/* Bus delay/size registers: the CD-ROM controller's, and the common one */
+#define CDROM_DELAY_ADDR        0x1f801018
+#define COM_DELAY_ADDR          0x1f801020
 
 /* Interrupt numbers: bits of the status and mask registers. */
 #define PSX_IRQ_VBLANK          0
@@ -91,6 +98,9 @@ struct Sio1Reg {
 #define DMA4_MADR_ADDR          0x1f8010c0
 #define DMA4_BCR_ADDR           0x1f8010c4
 #define DMA4_CHCR_ADDR          0x1f8010c8
+#define DMA5_MADR_ADDR          0x1f8010d0
+#define DMA5_BCR_ADDR           0x1f8010d4
+#define DMA5_CHCR_ADDR          0x1f8010d8
 #define DMA_DPCR_ADDR           0x1f8010f0
 #define DMA_DICR_ADDR           0x1f8010f4
 
@@ -109,6 +119,17 @@ struct DmaChReg {
     u_long chcr;
     u_long unused;              /* nothing reads or writes it */
 };
+
+#define PSX_DMA_CHANNELS        ((volatile struct DmaChReg *)DMA0_MADR_ADDR)
+
+struct PsxDmaPorts {
+    struct DmaChReg ch[DMA_CH_COUNT];
+    u_long dpcr;
+    u_long dicr;
+};
+
+#define PSX_DMA_PORTS           ((volatile struct PsxDmaPorts *)(DMA0_MADR_ADDR))
+#define PSX_DMA_WORDS           ((volatile unsigned int *)(DMA0_MADR_ADDR))
 
 /* DICR: bits 24..30 are the channels' interrupt flags, cleared by writing 1. */
 #define DICR_BUS_ERROR          0x8000
@@ -159,6 +180,9 @@ struct RCntReg {
     u_long unused3;
 };
 
+#define PSX_ROOT_COUNTER(n) \
+    ((volatile struct RCntReg *)(RCNT_REG_BASE + (n) * sizeof(struct RCntReg)))
+
 #define CDROM_REG0_ADDR         0x1f801800
 #define CDROM_REG1_ADDR         0x1f801801
 #define CDROM_REG2_ADDR         0x1f801802
@@ -169,6 +193,7 @@ struct RCntReg {
 
 /* GPU status bits */
 #define GPUSTAT_VRES_480        0x00080000
+#define GPUSTAT_INTERLACE_ENABLED 0x00400000
 #define GPUSTAT_INTERLACE_FIELD 0x80000000
 
 #define MDEC_DATA_ADDR          0x1f801820
@@ -176,7 +201,10 @@ struct RCntReg {
 
 /* SPU registers (0x1f801c00..0x1f801dff, 16 bits each) and the SPU's bus delay register. */
 #define SPU_REG_BASE            0x1f801c00
+#define SPU_REVERB_REG_BASE     0x1f801dc0
 #define SPU_DELAY_ADDR          0x1f801014
+#define PSX_SPU_HALFWORDS       ((volatile unsigned short *)(SPU_REG_BASE))
+#define PSX_SPU_DELAY           ((volatile unsigned int *)(SPU_DELAY_ADDR))
 
 /* SPU sound RAM, in bytes. */
 #define SPU_RAM_SIZE            0x80000
@@ -191,6 +219,7 @@ struct RCntReg {
 #define SPU_VREG_ADSR1          4
 #define SPU_VREG_ADSR2          5
 #define SPU_VREG_ENVX           6
+#define SPU_VREG_LOOP_ADDR      7
 
 /* Halfword offsets from SPU_REG_BASE; a _L/_H pair holds voices 0..15 and 16..23. */
 #define SPU_REG_MVOL_L          0xc0
@@ -208,6 +237,7 @@ struct RCntReg {
 #define SPU_REG_EON_L           0xcc
 #define SPU_REG_EON_H           0xcd
 #define SPU_REG_MBASE           0xd1
+#define SPU_REG_IRQ_ADDR        0xd2
 #define SPU_REG_TSA             0xd3
 #define SPU_REG_DATA            0xd4
 #define SPU_REG_SPUCNT          0xd5
@@ -217,6 +247,8 @@ struct RCntReg {
 #define SPU_REG_CDVOL_R         0xd9
 #define SPU_REG_EXTVOL_L        0xda
 #define SPU_REG_EXTVOL_R        0xdb
+#define SPU_REG_CUR_MVOL_L      0xdc
+#define SPU_REG_CUR_MVOL_R      0xdd
 
 #define SPUCNT_CD_MIX           0x0001
 #define SPUCNT_EXT_MIX          0x0002
@@ -226,6 +258,7 @@ struct RCntReg {
 #define SPUCNT_TRANS_IO         0x0010
 #define SPUCNT_TRANS_DMAW       0x0020
 #define SPUCNT_TRANS_DMAR       0x0030
+#define SPUCNT_IRQ_ENABLE       0x0040
 #define SPUCNT_REVERB_SHIFT     7
 #define SPUCNT_REVERB_ENABLE    0x0080
 #define SPUCNT_NOISE_CLK_SHIFT  8
@@ -233,7 +266,11 @@ struct RCntReg {
 #define SPUCNT_NOISE_CLK_BITS   (SPUCNT_NOISE_CLK_MASK << SPUCNT_NOISE_CLK_SHIFT)
 #define SPUCNT_UNMUTE           0x4000
 #define SPUCNT_ENABLE           0x8000
-#define SPUSTAT_MASK            0x07ff
-#define SPUSTAT_DMA_BUSY        0x0400
+/* SPUSTAT bits 0..10: current mode echo (0..5), IRQ (6), DMA req (7..9),
+ * and bit 10 data transfer busy (set during manual I/O or DMA transfers). */
+#define SPUSTAT_MASK                0x07ff
+#define SPUSTAT_DATA_TRANSFER_BUSY  0x0400
+#define SPUSTAT_DMA_BUSY            SPUSTAT_DATA_TRANSFER_BUSY
+#define SPUSTAT_CAPTURE_HALF        0x0800  /* capture buffers: 1 while the second half is written */
 
 #endif /* _PSX_HW_H_ */

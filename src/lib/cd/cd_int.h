@@ -36,16 +36,12 @@
 #define CD_INT_MAX		8
 
 /* bus delay registers and the timings written to them */
-#define CDROM_DELAY_ADDR	0x1f801018
-#define COM_DELAY_ADDR		0x1f801020
 #define CDROM_DELAY_DMA		0x20943
 #define CDROM_DELAY_DEFAULT	0x20843
 #define CDROM_DELAY_CHOP	0x21020843
 #define COM_DELAY_DMA		0x1323
 #define COM_DELAY_DEFAULT	0x1325
 
-#define DMA5_MADR_ADDR		0x1f8010d0
-#define DMA5_CHCR_ADDR		0x1f8010d8
 #define DMA_DPCR_CDROM_EN	0x00008000	/* DMA3 (CD-ROM) enable */
 #define DMA_BCR_SINGLE_BLOCK	0x00010000	/* one block */
 #define DMA_CHCR_CDROM_READ	0x11000000	/* CD-ROM -> RAM, start, trigger */
@@ -53,8 +49,6 @@
 #define DMA_WAIT_TIMEOUT	0x10000
 
 /* SPU registers only CD audio initialization reads */
-#define SPU_REG_CUR_MVOL_L	0xdc
-#define SPU_REG_CUR_MVOL_R	0xdd
 #define SPUCNT_CD_INIT		(SPUCNT_ENABLE | SPUCNT_UNMUTE | SPUCNT_CD_MIX)
 #define SPU_VOL_MAX		0x3fff
 

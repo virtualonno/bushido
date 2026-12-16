@@ -43,10 +43,10 @@
 #define BLADE_LOCK_SPARK_Y_OFFSET 200
 #define FIGHTER_SPRINT_THRESHOLD  3000
 
-short gBladeLockMashButtons[] = { PADRup, PADRright, PADRdown };
+static short gBladeLockMashButtons[] = { PADRup, PADRright, PADRdown };
 short gBladeLockWinner;
 /* Body separation sphere radii: [0] torso (FIGHTER_SPHERE_TORSO), [1] lower body (midpoint of lower thigh spheres). */
-int gFighterBodyRadii[2] = { 350, 420 };
+static int gFighterBodyRadii[2] = { 350, 420 };
 
 static void MarkFighterInjuredRegion(int slot, int sphere)
 {

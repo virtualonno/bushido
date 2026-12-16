@@ -79,7 +79,7 @@ void PlayCharacterSelectSound(int soundIndex)
 }
 
 /* The cursor wraps after entry 7 (8 with a Japanese analog pad): entries 9..11 are never selected. */
-MainMenuEntry gMainMenuEntries[MAIN_MENU_ENTRY_COUNT] = {
+static MainMenuEntry gMainMenuEntries[MAIN_MENU_ENTRY_COUNT] = {
     { PLAY_MODE_STORY, 0, GAME_STATE_INIT_CHARACTER_SELECT, 1, 1 },
     { PLAY_MODE_VS, 0, GAME_STATE_INIT_CHARACTER_SELECT, 2, 1 },
     { PLAY_MODE_SLASH, 0, GAME_STATE_INIT_CHARACTER_SELECT, 1, 1 },
@@ -94,7 +94,7 @@ MainMenuEntry gMainMenuEntries[MAIN_MENU_ENTRY_COUNT] = {
     { PLAY_MODE_STORY, 0, GAME_STATE_INIT_CHARACTER_SELECT, 1, 0 },
 };
 /* Indexed by play mode (0..4): 0 = Story/Slash costume bank, 1 = VS/Practice/Link; nothing reads entries 5 to 7. */
-unsigned char gModeCharSelectLayout[] = { 0, 1, 1, 0, 1, 0, 0, 0 };
+static unsigned char gModeCharSelectLayout[] = { 0, 1, 1, 0, 1, 0, 0, 0 };
 short gCharSelectMenuType;        /* SelectGameMode (0..7) */
 short gCharSelectLayout;          /* 0 = Story/Slash costume bank, 1 = VS/Practice/Link */
 
@@ -286,19 +286,19 @@ short gOptionsMemoryCardAction; /* Options row 6 Save/Load selection */
 short gOptionsCursor;           /* active Options row (0..7) */
 
 /* Stage IDs selectable in Link, VS, POV VS, and Practice character select. */
-unsigned char gLinkStageSelectTable[8] = {
+static unsigned char gLinkStageSelectTable[8] = {
     STAGE_ID_WARRIORS_DWELLING, STAGE_ID_YAHIRO_ROAD, STAGE_ID_BAMBOO_THICKET, STAGE_ID_CHERRY_BLOSSOM_GROVE,
     STAGE_ID_LINK_POV_MOAT_SLOT, STAGE_ID_EXECUTIONERS_COVE, STAGE_ID_MEIKYOKAN, 0
 };
-unsigned char gVsStageSelectTable[8] = {
+static unsigned char gVsStageSelectTable[8] = {
     STAGE_ID_YAGURA_POINT, STAGE_ID_YAHIRO_ROAD, STAGE_ID_UNDERGROUND_GROTTO, STAGE_ID_BAMBOO_THICKET,
     STAGE_ID_CHERRY_BLOSSOM_GROVE, STAGE_ID_DOZAEMON_MOAT, STAGE_ID_EXECUTIONERS_COVE, STAGE_ID_MEIKYOKAN
 };
-unsigned char gPovStageSelectTable[8] = {
+static unsigned char gPovStageSelectTable[8] = {
     STAGE_ID_YAGURA_POINT, STAGE_ID_YAHIRO_ROAD, STAGE_ID_UNDERGROUND_GROTTO, STAGE_ID_BAMBOO_THICKET,
     STAGE_ID_CHERRY_BLOSSOM_GROVE, STAGE_ID_LINK_POV_MOAT_SLOT, STAGE_ID_EXECUTIONERS_COVE, STAGE_ID_MEIKYOKAN
 };
-unsigned char gPracticeStageSelectTable[4] = {
+static unsigned char gPracticeStageSelectTable[4] = {
     STAGE_ID_MEIKYOKAN, STAGE_ID_CHERRY_BLOSSOM_GROVE, STAGE_ID_EXECUTIONERS_COVE, 0
 };
 
@@ -486,11 +486,11 @@ int GetDaytimeOption(void)
 }
 
 /* The options menu rows: each points at its option variable. */
-short *gOptionValuePtrs[OPTIONS_ROW_COUNT] = {
+static short *gOptionValuePtrs[OPTIONS_ROW_COUNT] = {
     &gOptionDifficulty, &gOptionWallBump, &gOptionBgmEnabled, &gOptionMonochrome,
     &gOptionContinueEnabled, &gOptionDaytime, &gOptionsMemoryCardAction, &gOptionAutoSave,
 };
-unsigned char gMemoryCardStatusToMsg[MEMORY_CARD_STATUS_COUNT] = {
+static unsigned char gMemoryCardStatusToMsg[MEMORY_CARD_STATUS_COUNT] = {
     OPTIONS_MSG_NONE_BYTE,
     OPTIONS_MSG_SAVING,
     OPTIONS_MSG_SAVE_OK,
@@ -606,7 +606,7 @@ void UpdateOptionsMenu(void)
                 gOptionsCardSoundState = OPTIONS_CARD_SOUND_OK_PLAYED;
                 PlayMenuSound(OPTIONS_SOUND_CARD_SUCCESS);
             }
-            /* fall through */
+            goto card_status_dismiss;
         case MEMORY_CARD_STATUS_SAVE_ERROR:
         case MEMORY_CARD_STATUS_LOAD_ERROR:
         case MEMORY_CARD_STATUS_NO_FREE_BLOCKS:
@@ -614,6 +614,7 @@ void UpdateOptionsMenu(void)
         case MEMORY_CARD_STATUS_FORMAT_ERROR:
         case MEMORY_CARD_STATUS_NO_DATA:
         case MEMORY_CARD_STATUS_CORRUPT_DATA:
+        card_status_dismiss:
             if (gOptionsCardSoundState == OPTIONS_CARD_SOUND_PENDING) {
                 gOptionsCardSoundState = OPTIONS_CARD_SOUND_ERROR_PLAYED;
                 PlayMenuSound(OPTIONS_SOUND_CARD_ERROR);
@@ -675,10 +676,10 @@ typedef struct DemoFighterPair {
 } DemoFighterPair;
 
 /* Stage IDs and fighter pairs cycled by attract-mode Demo Battles (11 stages, then an entry nothing reads; 6 pairs). */
-unsigned char gDemoStageOrder[12] = {
+static unsigned char gDemoStageOrder[12] = {
     0, 1, 2, 3, STAGE_ID_CHERRY_BLOSSOM_GROVE, 4, 5, STAGE_ID_YAGURA_POINT, STAGE_ID_DOZAEMON_MOAT, 8, 10, 0
 };
-DemoFighterPair gDemoFighterPairs[DEMO_FIGHTER_PAIR_COUNT] = {
+static DemoFighterPair gDemoFighterPairs[DEMO_FIGHTER_PAIR_COUNT] = {
     { 10, 7 }, { 11, 9 }, { 8, 6 }, { 4, 1 }, { 5, 3 }, { 2, 0 },
 };
 int gDemoFighterP1;

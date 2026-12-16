@@ -5,6 +5,7 @@
 #include <libetc.h>
 #include <libgte.h>
 #include <libgpu.h>
+#include "packed_gpu.h"
 #include <memory.h>
 #include <inline_o.h>
 
@@ -47,7 +48,7 @@ typedef struct SubWeaponTrailScratch {
 SubWeaponSlot gSubWeaponSlots[SUB_WEAPON_MAX];
 
 /* Launch and trail parameters indexed by sub-weapon ID: 0 none, 1..5 character sub-weapons, 8..11 surface debris. */
-SubWeaponParams gSubWeaponParams[12] = {
+static SubWeaponParams gSubWeaponParams[12] = {
     {   0,   0,    0, 100, 0x000000 },
     { 512, -50, 2048, 107, 0x383818 },
     { 300, -60, 1152, 250, 0x183030 },
@@ -64,16 +65,16 @@ SubWeaponParams gSubWeaponParams[12] = {
 
 short gSubWeaponHistoryIndex[SUB_WEAPON_MAX];
 SubWeaponHistoryEntry gSubWeaponHistory[SUB_WEAPON_MAX][SUB_WEAPON_HISTORY_COUNT];
-POLY_G4 gSubWeaponTrailG4[2][SUB_WEAPON_MAX];
-POLY_F4 gSubWeaponTrailF4[2][SUB_WEAPON_MAX];
+PackedG4 gSubWeaponTrailG4[2][SUB_WEAPON_MAX];
+PackedF4 gSubWeaponTrailF4[2][SUB_WEAPON_MAX];
 DR_TPAGE gSubWeaponTrailTPage[2][SUB_WEAPON_MAX];
 unsigned char gSubWeaponModelOwner[16];
 
 static void DrawSubWeaponTrail(int slotIndex, SubWeaponSlot *slot, int trailRgb)
 {
     SubWeaponTrailScratch *scratch;
-    POLY_G4 *trailQuad;
-    POLY_F4 *tipQuad;
+    PackedG4 *trailQuad;
+    PackedF4 *tipQuad;
     DR_TPAGE *tpage;
     int dx, dz;
     int trailWidth;
@@ -88,7 +89,7 @@ static void DrawSubWeaponTrail(int slotIndex, SubWeaponSlot *slot, int trailRgb)
     dx = slot->motion.prevPosition.x - slot->motion.position.x;
     dz = slot->motion.prevPosition.z - slot->motion.position.z;
     trailWidth = gSubWeaponParams[slot->id].trailWidth;
-    scratch = (SubWeaponTrailScratch *)getScratchAddr(0);
+    scratch = (SubWeaponTrailScratch *)(void *)getScratchAddr(0);
     if (dx * dx + dz * dz < trailWidth * trailWidth / 4) {
         return;
     }
@@ -119,27 +120,27 @@ static void DrawSubWeaponTrail(int slotIndex, SubWeaponSlot *slot, int trailRgb)
     SetTransMatrix(&gZeroTransMatrix);
     gte_ldv3(&scratch->verts[0], &scratch->verts[1], &scratch->verts[2]);
     gte_rtpt();
-    SetPolyG4(trailQuad);
+    SetPolyG4(&trailQuad->poly);
     scratch->verts[3].vx = slot->motion.prevPosition.x - offsetX + dx - scratch->cameraOrigin.vx;
     scratch->verts[3].vy = slot->motion.prevPosition.y - scratch->cameraOrigin.vy;
     scratch->verts[3].vz = slot->motion.prevPosition.z - offsetZ + dz - scratch->cameraOrigin.vz;
-    gte_stsxy3(&scratch->screenXY[0], &scratch->screenXY[1], &trailQuad->x2);
-    *(long *)&trailQuad->x0 = scratch->screenXY[0];
-    *(long *)&trailQuad->x1 = scratch->screenXY[1];
+    gte_stsxy3(&scratch->screenXY[0], &scratch->screenXY[1], &trailQuad->poly.x2);
+    trailQuad->words.xy0 = scratch->screenXY[0];
+    trailQuad->words.xy1 = scratch->screenXY[1];
     gte_ldv0(&scratch->verts[3]);
     gte_rtps();
     trailRgb |= GPU_CODE_WORD(GPU_CODE_POLY_G4 | GPU_CODE_SEMITRANS);
-    *(long *)&trailQuad->r0 = trailRgb;
-    *(long *)&trailQuad->r1 = trailRgb;
-    gte_stsxy(&trailQuad->x3);
+    trailQuad->words.color0 = trailRgb;
+    trailQuad->words.color1 = trailRgb;
+    gte_stsxy(&trailQuad->poly.x3);
     gte_avsz4();
-    *(long *)&trailQuad->r2 = 0;
-    *(long *)&trailQuad->r3 = 0;
+    trailQuad->words.color2 = 0;
+    trailQuad->words.color3 = 0;
     gte_stotz(&scratch->otz);
     /* Non-linear OTZ compression into 4096 ordering-table buckets. */
     halfDepth = scratch->otz >> 1;
     depthShift = scratch->otz >> 12;
-    scratch->otz = (halfDepth & 0x7ff | 0xfffff000) >> depthShift & 0xfff;
+    scratch->otz = ((halfDepth & 0x7ff) | 0xfffff000) >> depthShift & 0xfff;
     if (scratch->otz >= DISPLAY_OT_LEN) {
         return;
     }
@@ -166,11 +167,11 @@ static void DrawSubWeaponTrail(int slotIndex, SubWeaponSlot *slot, int trailRgb)
     scratch->verts[3].vz = slot->motion.position.z - offsetZ - scratch->cameraOrigin.vz;
     gte_ldv3(&scratch->verts[2], &scratch->verts[3], &scratch->verts[3]);
     gte_rtpt();
-    SetPolyF4(tipQuad);
-    *(long *)&tipQuad->x0 = scratch->screenXY[0];
-    *(long *)&tipQuad->x1 = scratch->screenXY[1];
-    *(long *)&tipQuad->r0 = (trailRgb & GPU_RGB_MASK) | GPU_CODE_WORD(GPU_CODE_POLY_F4 | GPU_CODE_SEMITRANS);
-    gte_stsxy3(&tipQuad->x2, &tipQuad->x3, &scratch->screenXY[0]);
+    SetPolyF4(&tipQuad->poly);
+    tipQuad->words.xy0 = scratch->screenXY[0];
+    tipQuad->words.xy1 = scratch->screenXY[1];
+    tipQuad->words.colorCode = (trailRgb & GPU_RGB_MASK) | GPU_CODE_WORD(GPU_CODE_POLY_F4 | GPU_CODE_SEMITRANS);
+    gte_stsxy3(&tipQuad->poly.x2, &tipQuad->poly.x3, &scratch->screenXY[0]);
     AddPrim(gCurrentOt + scratch->otz, tipQuad);
     SetDrawTPage(tpage, 0, 1, TRAIL_TPAGE_ADDITIVE);
     AddPrim(gCurrentOt + scratch->otz, tpage);
@@ -411,6 +412,7 @@ void RewindSubWeaponsForReplay(void)
         if (entry->frame != SUB_WEAPON_HISTORY_EMPTY &&
             slot->hitState != SUB_WEAPON_HISTORY_CLEARED &&
             slot->hitState != SUB_WEAPON_HISTORY_SETTLED) {
+            /* Original: delta is initialized on the while loop whenever entry->frame != SUB_WEAPON_HISTORY_EMPTY */
             while (delta < 0) {
                 StepReplaySubWeapon(slotIndex);
                 ++delta;
@@ -442,7 +444,7 @@ void ResetSubWeaponHistory(void)
 }
 
 /* Starting carried sub-weapon IDs indexed by Fighter.characterClass (0..5 playable, 6..11 bosses). */
-unsigned char gCharacterSubWeapons[FIGHTER_CLASS_COUNT][SUB_WEAPON_LOADOUT_MAX] = {
+static unsigned char gCharacterSubWeapons[FIGHTER_CLASS_COUNT][SUB_WEAPON_LOADOUT_MAX] = {
     { 2, 0, 0, 0, 0 }, /* Kannuki */
     { 5, 0, 0, 0, 0 }, /* Mikado */
     { 4, 0, 0, 0, 0 }, /* Black Lotus */
@@ -492,6 +494,7 @@ static void SpawnSubWeapon(Fighter *fighter, int subWeaponId)
             break;
     }
 
+    /* Original: SUB_WEAPON_MAX > 0 guarantees the loop initializes slot; do-while alters code size */
     slot->id = subWeaponId;
     slot->hitState = SUB_WEAPON_HIT_ACTIVE;
     slot->owner = fighter->side;
@@ -535,6 +538,7 @@ static void SpawnSubWeapon(Fighter *fighter, int subWeaponId)
     } else {
         EmitCombatEvent(slot->owner, COMBAT_EVENT_SUB_WEAPON_THROW, position);
     }
+    /* Original: SUB_WEAPON_MAX > 0 guarantees the loop initializes slotIndex; do-while alters code size */
     RecordSubWeaponHistory(slotIndex, SUB_WEAPON_HISTORY_THROWN);
 }
 
@@ -720,7 +724,7 @@ static void SetSubWeaponIdentityRotMatrix(MATRIX *matrix)
 }
 
 /* Deflection yaw angles indexed by FighterHitSphere. */
-unsigned short gSubWeaponDeflectYaw[FIGHTER_HIT_SPHERE_COUNT] = {
+static unsigned short gSubWeaponDeflectYaw[FIGHTER_HIT_SPHERE_COUNT] = {
     0x0780, 0xf880, 0xfa00, 0x0600, 0xfa80, 0x0580, 0xfb00, 0xfb80, 0xfe00, 0xfe80, 0x0500, 0x0480,
     0x0200, 0x0180, 0xfd00, 0xfd80, 0xff00, 0xff80, 0x0300, 0x0280, 0x0100, 0x0080,
 };

@@ -17,17 +17,17 @@
 #include "globals.h"
 
 /* Bitmap font state. */
-int gFontGlyphWidth = 15;
-int gFontGlyphHeight = 15; /* also the line-feed step */
-int gFontCursorX = 0;      /* pixels */
-int gFontCursorY = 0;      /* pixels */
-int gFontGlyphScale = 0;   /* Q12; 0 draws glyphs 1:1 */
+static int gFontGlyphWidth = 15;
+static int gFontGlyphHeight = 15; /* also the line-feed step */
+static int gFontCursorX = 0;      /* pixels */
+static int gFontCursorY = 0;      /* pixels */
+static int gFontGlyphScale = 0;   /* Q12; 0 draws glyphs 1:1 */
 #ifndef VERSION_JP
 int gFontGlyphBank = 0;    /* glyph table offset: 0 = bank 0, 57 = bank 1 */
 #endif
-unsigned char gFontTintR = 0x80;
-unsigned char gFontTintG = 0x80;
-unsigned char gFontTintB = 0x80;
+static unsigned char gFontTintR = 0x80;
+static unsigned char gFontTintG = 0x80;
+static unsigned char gFontTintB = 0x80;
 unsigned char gFontTintUnused = 0xff; /* nothing reads or writes it */
 static char gFontGlyphBuffer[608];
 static TexturedRectEntry *gFontGlyphWritePtr; /* Write cursor into gFontGlyphBuffer */
@@ -82,6 +82,7 @@ void DrawFormattedText(char *format, ...)
                 } else {
                     switch (ch) {
                     case 'x': {
+                        /* Original: digits is initialized to 4 whenever mode enters TEXT_FMT_PERCENT */
                         operand = va_arg(args, unsigned int) << ((8 - digits) * 4);
                         while (digits--) {
                             unsigned int nibble = (unsigned int)operand >> 28;
@@ -516,7 +517,7 @@ void AppendBitmapGlyph(unsigned char glyph)
     }
 }
 
-unsigned int ConvertUintToBcd(unsigned int value)
+static unsigned int ConvertUintToBcd(unsigned int value)
 {
     unsigned int divisor = 100000000;
     unsigned int packed = 0;
@@ -569,15 +570,15 @@ void DrawVersusWinCounts(int p1Wins, int p2Wins)
 #endif
 }
 
-char gSlashKillsFmt3Digit[] = "%3x";
-char gSlashKillsFmt2Digit[] = " %2x";
-char gSlashKillsFmt1Digit[] = "  %1x";
+static char gSlashKillsFmt3Digit[] = "%3x";
+static char gSlashKillsFmt2Digit[] = " %2x";
+static char gSlashKillsFmt1Digit[] = "  %1x";
 /* 2 bytes; nothing reads or writes them. */
 unsigned char gFontHudUnused0 = 0;
 unsigned char gFontHudUnused1 = 0;
 
 /* Slash-mode kill-count label sprite (drawn on JP; unused on US/EU, which draw "KILLS" as text). */
-TexturedRectEntry gSlashKillsLabelSprite = {
+static TexturedRectEntry gSlashKillsLabelSprite = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 216, 208, GET_CLUT(896, 474), 248, 208,
         GET_TPAGE(0, 0, 896, 256), 216, 224, 248, 224 },
     TEXTURED_RECT_LAST_GROUP | 1, 516, 31, 32, 16,
@@ -641,27 +642,27 @@ void DrawReplayOverlayText(void)
 #define HUD_SLASH_VICTORY_H   17
 #endif
 
-TexturedRectEntry gHudContinueBannerSprites[2] = {
+static TexturedRectEntry gHudContinueBannerSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 192, GET_CLUT(896, 479), 159, 192,
         GET_TPAGE(0, 1, 960, 256), 0, 223, 159, 223 }, 1, 160, 88, 319, 63 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 160, 192, GET_CLUT(896, 477), 175, 192,
         GET_TPAGE(0, 1, 960, 256), 160, 223, 175, 223 }, TEXTURED_RECT_LAST_GROUP | 1, HUD_CONTINUE_BANG_X, 88, 31, 63 },
 };
-TexturedRectEntry gHudChallengerBannerSprites[2] = {
+static TexturedRectEntry gHudChallengerBannerSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 224, GET_CLUT(896, 478), 159, 224,
         GET_TPAGE(0, 0, 960, 256), 0, 255, 159, 255 }, 1, 160, HUD_CHALLENGER_Y, 319, 63 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 160, 192, GET_CLUT(896, 477), 175, 192,
         GET_TPAGE(0, 1, 960, 256), 160, 223, 175, 223 }, TEXTURED_RECT_LAST_GROUP | 1,
         HUD_CHALLENGER_BANG_X, HUD_CHALLENGER_BANG_Y, 31, 63 },
 };
-TexturedRectEntry gHudChallengerSelectBannerSprites[2] = {
+static TexturedRectEntry gHudChallengerSelectBannerSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 114, GET_CLUT(1008, 172), 159, 114,
         GET_TPAGE(0, 0, 960, 256), 0, 145, 159, 145 }, 1, 160, HUD_CHALLENGER_Y, 319, 63 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 192, 203, GET_CLUT(1008, 186), 207, 203,
         GET_TPAGE(0, 0, 896, 256), 192, 234, 207, 234 }, TEXTURED_RECT_LAST_GROUP | 1,
         HUD_CHALLENGER_BANG_X, HUD_CHALLENGER_BANG_Y, 31, 63 },
 };
-TexturedRectEntry gHudSlashVictoryBannerSprites[2] = {
+static TexturedRectEntry gHudSlashVictoryBannerSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(768, 304), 255, 0,
         GET_TPAGE(0, 1, 768, 256), 0, HUD_SLASH_VICTORY_H, 255, HUD_SLASH_VICTORY_H },
         1, 64, 108, 256, HUD_SLASH_VICTORY_H },
@@ -669,13 +670,13 @@ TexturedRectEntry gHudSlashVictoryBannerSprites[2] = {
         GET_TPAGE(0, 1, 832, 256), 0, HUD_SLASH_VICTORY_H, 255, HUD_SLASH_VICTORY_H },
         TEXTURED_RECT_LAST_GROUP | 1, 320, 108, 256, HUD_SLASH_VICTORY_H },
 };
-TexturedRectEntry gHudSlashClearBannerSprites[2] = {
+static TexturedRectEntry gHudSlashClearBannerSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(768, 304), 255, 0,
         GET_TPAGE(0, 1, 768, 256), 0, 48, 255, 48 }, 1, 64, 96, 256, 48 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(768, 304), 255, 0,
         GET_TPAGE(0, 1, 832, 256), 0, 48, 255, 48 }, TEXTURED_RECT_LAST_GROUP | 1, 320, 96, 256, 48 },
 };
-TexturedRectEntry gHudLinkLobbyBannerSprites[5] = {
+static TexturedRectEntry gHudLinkLobbyBannerSprites[5] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(640, 240), 128, 0,
         GET_TPAGE(1, 1, 640, 0), 0, 240, 128, 240 }, 1, 0, 0, 128, 240 },
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 0, GET_CLUT(640, 240), 128, 0,
@@ -703,7 +704,7 @@ TexturedRectEntry gNowLoadingOverlaySprites[2] = {
         GET_TPAGE(0, 1, 896, 256), 80, 239, 255, 239 }, TEXTURED_RECT_LAST_GROUP | 1, 372, 192, 175, 15 },
 };
 #endif
-TexturedRectEntry *gHudBannerSprites[6] = {
+static TexturedRectEntry *gHudBannerSprites[6] = {
     gHudContinueBannerSprites, gHudChallengerBannerSprites, gHudChallengerSelectBannerSprites,
     gHudSlashVictoryBannerSprites, gHudSlashClearBannerSprites, gHudLinkLobbyBannerSprites,
 };
