@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files and memory — Bushido Blade</title>
+<meta name="description" content="Files and memory — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Files and memory — Bushido Blade">
+<meta property="og:description" content="Files and memory — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Files and memory — Bushido Blade">
+<meta name="twitter:description" content="Files and memory — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html" class="active" aria-current="page"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;10 Files and memory</span></nav>
+<article class="prose">
+<h1 id="files-and-memory">Files and memory</h1>
+<p>The list of the disc&#39;s files and the outer layout of each format are in <a href="formats.html">formats.md</a>.</p>
+<h2 id="finding-a-file">Finding a file</h2>
+<p>The game has no file system code. <code>gCdFileTable</code> (<code>src/cd.c</code>) gives each file the game reads its start on the
+disc (a <code>CdlLOC</code>: BCD minute, second, sector) and its size in bytes (<code>CdFileEntry</code>, <code>include/cd.h</code>). A file is
+named by a category and an index: <code>ResolveCdFileHandle</code> adds the index to the category&#39;s first entry, taken
+from a table that differs per build (<code>gCdCategoryFirstFile</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th class="align-right">Category</th><th></th><th class="align-right">North America</th><th class="align-right">Japan</th><th class="align-right">Europe</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-right">0</td><td>Data (<code>CD_CATEGORY_DATA</code>)</td><td class="align-right">0</td><td class="align-right">0</td><td class="align-right">0</td></tr>
+<tr><td class="align-right">1</td><td>Motion archives</td><td class="align-right">137</td><td class="align-right">136</td><td class="align-right">137</td></tr>
+<tr><td class="align-right">2</td><td>Sound archives</td><td class="align-right">182</td><td class="align-right">180</td><td class="align-right">183</td></tr>
+<tr><td class="align-right">3</td><td>(empty: starts where 4 does)</td><td class="align-right">329</td><td class="align-right">327</td><td class="align-right">330</td></tr>
+<tr><td class="align-right">4</td><td>XA music</td><td class="align-right">329</td><td class="align-right">327</td><td class="align-right">330</td></tr>
+<tr><td class="align-right">5</td><td>Movies</td><td class="align-right">333</td><td class="align-right">331</td><td class="align-right">334</td></tr>
+</tbody>
+</table>
+</div>
+<p>The lengths in sectors of the four music tracks that loop in bouts follow it (<code>gBgmTrackSectorCounts</code>,
+<a href="systems--audio.html">audio.md</a>).</p>
+<p>Data files are numbered from 0 in a fixed order (<code>gCdFileNames</code>, <code>src/asset_load.c</code>, a table of names nothing
+reads): characters 0 to 34, weapons 35 to 54, stages 55 to 80, the interface and effect files from 81, then the
+fighters&#39; texture archives, the first-person mannequin and the story cutscenes, which in Japan are numbered one
+lower (its interface group has one file fewer). <code>ReadCdFileSync</code> reads a data file by that number.
+<code>LoadCharacterFile</code> first asks the resource cache (below).</p>
+<h2 id="reading">Reading</h2>
+<p><code>StartCdFileRead(handle, buffer)</code> (<code>src/cd.c</code>) only records the request; the work is done by <code>UpdateCdSubsystem</code>,
+one state per call, from the top of every frame or from <code>WaitCdIdle</code>, which loops on it, exchanging an idle
+packet with the link cable and waiting <code>VSync(2)</code> between steps. The states of a read (<code>CdStreamState</code>):</p>
+<ol>
+<li>Set double speed and whole sectors with their headers (<code>CdlSetmode</code>, <code>CdlModeSpeed | CdlModeSize1</code>); wait for the drive, up to 60 polls.</li>
+<li>Wait three steps, then seek (<code>CdlSetloc</code>) and start reading (<code>CdlReadN</code>) with <code>HandleCdDataReadyIrq</code> as the data-ready callback.</li>
+<li>For each sector the callback reads the 12-byte header, compares its position with the sector expected and copies the 2,048 bytes to the buffer; a sector out of order marks the read failed. After the last sector the drive is paused.</li>
+<li>Done, or on an error: if the lid is open, wait for it with <code>CdlNop</code>; then <code>CdlGetTN</code> and start again from the first state.</li>
+</ol>
+<p>A read covers whole sectors, so a buffer receives the file rounded up to 2,048 bytes. The drive does one thing
+at a time: while music streams no read can start, and loading code stops the stream first
+(<code>StopAndWaitCdIdle</code>). Music streaming is in <a href="systems--audio.html">audio.md</a>.</p>
+<p>The resource cache (<code>src/resource_cache.c</code>) keeps groups of character files loaded back to back in a buffer, up
+to ten files, so they can be copied in memory instead of read again: the four Slash-mode enemies
+(<code>PreloadSlashEnemyGroup</code>, loaded to 0x801B3000) and the select screen&#39;s characters. Seven groups are listed in
+<code>gResourceGroupIds</code>; nothing loads the first two.</p>
+<h2 id="inside-the-archives">Inside the archives</h2>
+<p><strong>Model tables.</strong> A word count with each mesh&#39;s byte offset after it. <code>RegisterModelTable</code> adds the archive&#39;s
+address to each offset and sets bit 15 of the count; <code>RelocateModelTable</code> adds a distance when the archive moves
+(<a href="systems--models.html">models.md</a>).</p>
+<p><strong>Character archives</strong> (<code>CharacterArchiveHeader</code>, <code>include/model_arena.h</code>): a section count, then
+the offsets of the meshes, the override table, the shadow meshes, the texture group, and the end. The override
+table pairs a mesh index with a joint index, two halfwords an entry, ended by 0xFFFF
+(<code>CountFighterOverrideEntries</code>).</p>
+<p><strong>Weapon archives</strong> (<code>WeaponArchiveHeader</code>): the meshes and a texture group. <code>CompactArchiveSubset</code>
+(<code>src/model_table.c</code>) rewrites the mesh table and its data in place so only the listed meshes remain, in the
+order listed, and returns the end of what it kept; the arena keeps only that much.</p>
+<p><strong>Stage archives</strong>: <a href="systems--stages.html">stages.md</a>.</p>
+<p><strong>Motion archives</strong> are read whole to 0x8014C000 and never relocated: every pointer in them is already an
+address in that buffer. <code>MotionFileHeader</code> (<code>include/motion_file.h</code>) holds the start placements, the clip table,
+each clip&#39;s first pose frame, the pose stream, the story intro and victory placements and the computer&#39;s attack
+tables; <code>LoadWeaponPairMotions</code> (<code>src/match_setup.c</code>) picks the archive from <code>gWeaponPairMotionFiles</code> by the
+two weapons, weapon 9 counting as 4. The motion graph is <a href="systems--fighter.html">fighter.md</a>&#39;s, the pose stream
+<a href="systems--models.html">models.md</a>&#39;s.</p>
+<p><strong>Sound archives</strong> (<code>SoundArchive</code>, <code>src/sound.c</code>): two offsets bounding the block of VAB headers, then up to
+twelve offsets of headers and bodies, as many as the archive&#39;s bank set needs (<a href="systems--audio.html">audio.md</a>).</p>
+<p><strong>Texture groups</strong> are uploaded by <code>LoadTimGroup</code> and its variants (<code>src/tim.c</code>), each with an optional offset
+for the image and the palette, which is how player two&#39;s textures land three pages to the right and a fogged
+fighter&#39;s palettes in the fog block (<a href="systems--lighting.html">lighting.md</a>). The space a group occupied is then free for
+other use.</p>
+<h2 id="movies">Movies</h2>
+<p>The movie player (<code>src/movie.c</code>) streams STR files from category 5 into a workspace at 0x8014C000: its state, a
+ring buffer of 32 sectors, the decoder&#39;s buffers and, outside Japan, the strips the picture is drawn with. While
+a movie plays the CD driver is idle and the player keeps its own fields in the driver&#39;s record (<code>MovieCdSlot</code> in
+<code>gCdDrive</code>); <a href="systems--movies.html">movies.md</a> follows the player. <a href="history.html">history.md</a> explains why the Japanese
+build decodes straight to the screen and the
+others do not.</p>
+<h2 id="the-memory-map">The memory map</h2>
+<p>Main memory is 2 MB, 0x80000000 to 0x80200000; the console&#39;s kernel keeps the first 64 KB. The executable is
+loaded at 0x80010000 and the startup clears the uninitialised data. The rest of memory is used at fixed
+addresses the code names; nothing allocates.</p>
+<pre><code>0x80010000  read-only data, then code, data, small data          (the executable image)
+            uninitialised data, including:
+              gModelArena            167,936 B   characters, weapons, stage
+              gAuxGpuPacketBuffers    2 x 32 KB  the select scene&#39;s packets
+              gAuxRegion             0x32800 B   the select scene&#39;s files; the two GPU packet buffers
+                                                 (2 x 0x15800 B) are its last 176,128 B
+0x80148000  gSharedWorkBuffer, 16 KB: the replay, memory card transfers, character select, subtitles
+0x8014C000  the dynamic load area, to the top of memory: sound archives while loading, then the motion
+            archive; the select screen, the opening demo, the splash screen and movies use it in turn
+0x801B3000  Slash mode&#39;s preloaded enemies
+0x801EF000  Slash mode&#39;s VAB headers
+0x801FFFF0  top of the stack (0x801FFF00 in Japan, set by main)
+</code></pre>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th></th><th>North America</th><th>Japan</th><th>Europe</th></tr>
+</thead>
+<tbody>
+<tr><td>Image ends</td><td>0x800A1000</td><td>0x800A3000</td><td>0x800A1000</td></tr>
+<tr><td>Code</td><td>0x80012654 to 0x800789C4</td><td>0x800120D4 to 0x8007A3FC</td><td>0x80012654 to 0x80078DD4</td></tr>
+<tr><td>Uninitialised data ends</td><td>0x801466D0</td><td>0x80147A28</td><td>0x80146AC8</td></tr>
+<tr><td><code>gModelArena</code></td><td>0x800AC6F0</td><td>0x800AE6C0</td><td>0x800ACAE8</td></tr>
+<tr><td><code>gAuxGpuPacketBuffers</code></td><td>0x800D56F0</td><td>0x800D76C0</td><td>0x800D5AE8</td></tr>
+<tr><td><code>gAuxRegion</code></td><td>0x800E56F0</td><td>0x800E76C0</td><td>0x800E5AE8</td></tr>
+<tr><td>GPU packet buffer 0 (<code>gAuxRegion.packets.buffers</code>)</td><td>0x800ECEF0</td><td>0x800EEEC0</td><td>0x800ED2E8</td></tr>
+<tr><td>Effect textures (<code>gAuxRegion.effectTextures.words</code>)</td><td>0x800F7EF0</td><td>0x800F9EC0</td><td>0x800F82E8</td></tr>
+</tbody>
+</table>
+</div>
+<p>The source declares <code>gAuxRegion</code> as one union with three views of the same 0x32800 bytes: <code>resourceBuffer</code>, all
+of it; <code>packets.buffers</code>, the two frame buffers of 0x15800 bytes that take its last 176,128 bytes
+(<code>GetGpuPacketBuffer(n)</code> returns the n-th); and <code>effectTextures.words</code>, its last 131,072 bytes. The effect
+textures are loaded there and uploaded to VRAM before any frame uses the bytes as packets. The canary in their
+last word (<code>CheckModelArenaCanary</code>) is thereby also the last word of packet buffer 1. <code>GetAuxResourceBuffer</code>
+returns the whole region and <code>GetAuxResourceBufferSize</code> its 0x32800 bytes, which the select scene can use
+because it draws from the auxiliary packet buffers.</p>
+<p>The scratchpad, 1 KB at 0x1F800000, is borrowed in turn by the renderer, the collision tests, the battle camera,
+the cloth solver, the weather and the trails, each with its own layout (<code>RenderScratch</code>, <code>ClothScratch</code>,
+<code>BattleCameraScratch</code> and others).</p>
+<h2 id="the-memory-card">The memory card</h2>
+<p>A save is one block (8 KB) on the card in the first port, named <code>BASCUS-94180BUSHIDO1</code> in North America,
+<code>BISLPM-86020BUSHIDO1</code> in Japan and <code>BESCES-00899BUSHIDO1</code> in Europe (<code>gMemoryCardFilename</code>, <code>src/memcard.c</code>). It
+holds 0x2A0 bytes:</p>
+<ul>
+<li><strong>The header</strong> (<code>MemoryCardSaveHeader</code>, <code>include/memcard.h</code>, 0x200 bytes) the console&#39;s card screen reads: &quot;SC&quot;, the icon format, one block, a 64-byte title in Shift JIS, a 16-colour palette and three 16 by 16 icon frames of 4 bits a pixel (<code>BuildMemoryCardHeader</code>). Every build writes the three frames; the format, 0x11 outside Japan, shows the first alone, and Japan&#39;s 0x13 cycles through all three. The title changes once Katze is unlocked: &quot;Bushido Blade&quot; becomes &quot;Bushido Blade [+Katze (VS mode)]&quot; in full-width letters, and Japan&#39;s ブシドーブレード gains ［対戦モードにカッツェ見参！］ (<code>gMemoryCardTitles</code>).</li>
+<li><strong>The save word</strong>, 0xA0 bytes. Everything saved fits one 32-bit word (<code>PackSaveFlags</code>): bit 0 difficulty, 1 wall bump, 2 music, 3 monochrome, 4 continue, 5 daytime, 6 auto-save, 7 rumble, 8 Katze unlocked, and from bit 16 the unlocked movies (bits 0 to 5 the six endings, 6 to 11 the six true endings). <code>EncodeSavePayload</code> writes 32 random key bytes and then 32 copies of the word, copy <code>i</code> rotated right by <code>(key[i] + i) &amp; 31</code> bits and inverted when <code>key[i] &amp; i</code> is not zero. <code>DecodeSavePayload</code> undoes each copy and accepts a value 17 copies agree on; otherwise the load ends as <code>MEMORY_CARD_STATUS_CORRUPT_DATA</code>.</li>
+</ul>
+<p>The card is driven through the kernel&#39;s card events in <code>src/memcard_io.c</code> (<a href="systems--memory-card.html">memory-card.md</a>), and
+the save, load and format
+machine is <code>UpdateMemoryCard</code> (<code>src/memcard.c</code>); when the game saves and loads is <a href="systems--game-flow.html">game-flow.md</a>.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--effects.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;9</span> Effects</span></a>
+<a class="pager-link pager-next" href="systems--combat-events.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;11</span> Frame events and combat events &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

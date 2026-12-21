@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloth — Bushido Blade</title>
+<meta name="description" content="Cloth — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cloth — Bushido Blade">
+<meta property="og:description" content="Cloth — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloth — Bushido Blade">
+<meta name="twitter:description" content="Cloth — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html" class="active" aria-current="page"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;7 Cloth</span></nav>
+<article class="prose">
+<h1 id="cloth">Cloth</h1>
+<p>Fighters&#39; garments, stage 9&#39;s cloth strips and the hanging foliage of Dozaemon Moat (stage 19) are mass-spring
+cloth, stepped once a frame with the GTE&#39;s help (<code>src/cloth.c</code>; the fighters&#39; side in <code>src/fighter_cloth.c</code> and
+<code>src/fighter_cloth_setup.c</code>). The renderer draws a cloth part from its simulated points
+(<code>RenderClothSoftbodyNode</code>, <a href="systems--rendering.html">rendering.md</a>); the skeleton that carries it is in
+<a href="systems--models.html">models.md</a>. The source has no code specific to hair: any part of a character that its cloth weight
+list names is cloth.</p>
+<h2 id="models-points-and-links">Models, points and links</h2>
+<p>Up to 16 <code>ClothModel</code>s (<code>gClothModels</code>, <code>include/cloth.h</code>) run at once. A model&#39;s work buffer holds its
+points and then its links:</p>
+<ul>
+<li><code>ClothPoint</code>, 64 bytes: position and velocity in units of 1/128 of a world unit, a weight (<code>massOrPin</code>), up to eight links out and eight in by index, and a wind weight.</li>
+<li><code>ClothLink</code>, 16 bytes: the rest length, the two ends, a limit of three times the rest, and a stiffness divisor (3 for stage cloth; 2 for fighters, whose solver halves without reading it).</li>
+</ul>
+<p>A point&#39;s weight says what it is:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Weight</th><th>The point</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td>Pinned: placed on its rest position on the bone every frame</td></tr>
+<tr><td>1 to 256</td><td>Soft-pinned: keeps half its velocity and is pulled toward its rest position by weight/256; springs do not move it</td></tr>
+<tr><td>-255 to -1</td><td>Simulated, and drawn toward its rest position by the weight&#39;s magnitude/256</td></tr>
+<tr><td>-256</td><td>Simulated freely</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="a-fighters-cloth-parts">A fighter&#39;s cloth parts</h2>
+<p>Which meshes of a character are cloth, and the weight of each of their vertices, is a table per character in
+<code>src/fighter_cloth.c</code> (<code>gClothWeightsKannuki</code> and the others, through <code>gCharClothMeshLists</code>): for each mesh of
+the character&#39;s model in order, runs of a count, a weight and that many vertex indices, ended by -1 (a mesh
+with nothing is just -1), the list ended by -2. Vertices not named are free (-256). The weight is stored in
+the unused fourth halfword of each vertex in the model itself (<code>ApplyClothVertexWeights</code>).</p>
+<p><code>BuildFighterClothParts</code> turns each named mesh into a cloth model when the fighter is set up
+(<code>InitClothPartFromMesh</code>). Every vertex of the mesh becomes a point. A cloth mesh must be a single batch: a
+second one is reported to <code>TriggerDebugTrap</code> with the string &quot;Multipul Model&quot;, which does nothing on a retail
+console. The faces become lists of corner indices, written in the arena&#39;s free space past its end, and
+<code>InitClothPointsAndLinks</code> links every pair of corners of every face. No link joins two points that are both
+pinned or soft-pinned, and each link runs from the point nearer the pinned points&#39; centre to the one farther
+away. The work buffer is the space the character archive&#39;s textures occupied before they were uploaded
+(<code>CalcFighterClothWorkSize</code> reserves it, <a href="systems--models.html">models.md</a>). The mesh&#39;s node becomes render type 13.</p>
+<p>Per character, <code>SetupFighterClothAndColliders</code> (<code>src/fighter_cloth_setup.c</code>) adds up to three limb colliders to
+a cloth part (<code>AddClothLimbCollider</code>): two points in a limb&#39;s space and a radius, carried to world space each
+frame (<code>TransformClothColliders</code>). For Mikado, for one, two cloth parts each collide with both thighs and the
+pelvis.</p>
+<p><code>EndSceneFrame</code> rebuilds a fighter&#39;s cloth when it is marked dirty (<code>RebuildFighterClothIfDirty</code>) and steps
+every part (<code>UpdateAllFighterCloth</code>). <code>RequestClothSnapReset</code>, called when the bout puts the fighters back at
+their start positions, makes the next step place every point at its rest position instead of simulating
+(<code>ResetFighterClothPositions</code>).</p>
+<h2 id="a-step">A step</h2>
+<p><code>StepFighterClothModel</code> (for stage cloth, <code>StepStageClothModel</code>, with its own damping and gravity):</p>
+<ol>
+<li><strong>Carry.</strong> The cloth&#39;s bone has moved since last frame; that movement is added to every free and soft point at 75 percent, rising to 100 percent as the movement approaches 500 units a frame. Cloth therefore trails a fast move only a little.</li>
+<li><strong>Springs.</strong> <code>SolveFighterClothLinks</code> computes each link&#39;s force once: the separation scaled by <code>(length - rest) / length</code>, through the GTE. A link stretched past three times its rest on any axis first moves its free end to the midpoint and quarters that end&#39;s velocity, until it is in range.</li>
+<li><strong>Free points.</strong> A point&#39;s force is its velocity, plus the wind, plus the forces of its links out, minus those of its links in. Below the floor it is pushed up by an eighth of its depth while that depth is at most 12,800 (100 world units), and by 1,024 when it is deeper, so the push drops from 1,600 to 1,024 there. Near a limb collider it is pushed away from both of the collider&#39;s points when the sum of its distances to them is less than the radius (so the shape tested is an ellipsoid with the two points as foci), by an amount growing with the overlap. The new velocity is seven eighths of the force, plus 400 downward; the position moves by it and by the carry.</li>
+<li><strong>Soft and pinned points.</strong> A soft point keeps half its velocity, takes the wind and is pulled toward its rest position (and sags a little in Y by <code>(256 - weight) * 25 / 256</code>); a pinned point is placed on its rest position.</li>
+</ol>
+<p>The solver&#39;s working values live on the scratchpad (<code>ClothScratch</code>). <code>SaveScratchpad</code> and <code>RestoreScratchpad</code>
+would save and restore the scratchpad around it, but nothing calls them.</p>
+<h2 id="wind">Wind</h2>
+<p>There are three wind channels (<code>gClothWindSlots</code>, <code>include/cloth.h</code>): one for each fighter&#39;s cloth and one for
+the stage, which the stage cloth, the foliage and the snow and rain read. A channel has a strength, an angle,
+and an origin that moves by (153, 827) every step across a 16 by 16 gust table (<code>gClothWindFieldLut</code>). Each
+point reads the table at its position less the origin, so gusts roll across the cloth: stage cloth at (X + Y,
+Z + Y) turned into the wind&#39;s frame, a fighter&#39;s at X and height. The gust times the channel&#39;s strength gives the
+push along the wind&#39;s direction; on a fighter&#39;s cloth it is also multiplied by the point&#39;s wind weight (its
+distance from the pinned centre, up to 256), which the stage cloth stores but does not read. Pinned points take
+no wind.</p>
+<p>Each frame <code>ResetClothWindWithJitter</code> (from <code>BeginSceneFrame</code>) sets all three channels to strength 1024 and
+moves a shared angle by -8 to +7 units at random; the bout then gives the stage channel the stage&#39;s own
+strength and direction (<code>gStageWindTable</code>, <a href="systems--stages.html">stages.md</a>).</p>
+<h2 id="stage-cloth">Stage cloth</h2>
+<p>Stage 9&#39;s strips (<code>src/cloth_strip.c</code>) are one 2 by 7 mesh simulated once and drawn at three places as lit,
+double-sided <code>POLY_GT3</code> pairs. Dozaemon Moat&#39;s foliage (<code>src/foliage.c</code>) is an 18-vertex crossed mesh under a
+pulsing wind, drawn as <code>POLY_FT4</code>s. Both step through <code>UpdateClothModelsWithOutput</code>, which writes the points,
+divided by 128, to the caller&#39;s buffer for drawing.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--character-select.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;6</span> Character select</span></a>
+<a class="pager-link pager-next" href="systems--combat.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;8</span> Combat &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

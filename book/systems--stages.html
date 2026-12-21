@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stages — Bushido Blade</title>
+<meta name="description" content="Stages — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stages — Bushido Blade">
+<meta property="og:description" content="Stages — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stages — Bushido Blade">
+<meta name="twitter:description" content="Stages — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html" class="active" aria-current="page"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;19 Stages</span></nav>
+<article class="prose">
+<h1 id="stages">Stages</h1>
+<p>A stage is one archive (<code>DATA2/S00.DAT</code> to <code>S25.DAT</code>) laid over a 32 by 32 grid of square cells, 3,200 units a
+side, centred on the origin: X and Z run from -51,200 to +51,200 (<code>STAGE_CELL_SIZE</code>, <code>STAGE_GRID_ORIGIN_OFFSET</code>,
+<code>src/stage_cull.c</code>). The grid organises everything: which floor tiles and props are drawn, how finely, which are
+hidden or made see-through, and where the floor is. Code specific to one stage hangs on a table of callbacks.
+Stages are numbered by their archive. <code>include/stage_id.h</code> names the nine the stage select shows by a plate, 12
+Executioner&#39;s Cove, 14 Bamboo Thicket, 15 Meikyokan, 16 Cherry Blossom Grove, 17 Yagura Point, 19 Dozaemon Moat,
+21 Warrior&#39;s Dwelling, 24 Yahiro Road and 25 Underground Grotto, and 23, the stage only the opening demo loads;
+the others go by their numbers.</p>
+<h2 id="loading">Loading</h2>
+<p><code>LoadCombatStage</code> (<code>src/match_setup.c</code>) calls <code>LoadStageAndLighting</code> (<code>src/stage_env.c</code>): the archive into the
+model arena&#39;s stage slot (<a href="systems--files-and-memory.html">files-and-memory.md</a>), the stage&#39;s lights
+(<a href="systems--lighting.html">lighting.md</a>), its fog palettes, and stage 4&#39;s thrown-item slot. <code>LoadStageArchive</code>
+(<code>src/model_arena.c</code>) reads the sections:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Section</th><th>Kept for</th><th>Read by</th></tr>
+</thead>
+<tbody>
+<tr><td>1: stage models</td><td>the bout</td><td><code>RegisterModelTable</code>, model slot 10</td></tr>
+<tr><td>2: floor collision</td><td>the bout</td><td><code>SetFloorCollisionData</code> (<code>src/floor_collision.c</code>)</td></tr>
+<tr><td>3: camera walls</td><td>the bout</td><td><code>gStageCameraWalls</code>, the battle camera (<a href="systems--camera.html">camera.md</a>)</td></tr>
+<tr><td>4: prop markers</td><td>the bout</td><td><code>InitStagePropMarkers</code> (<code>src/stage_prop_hit.c</code>)</td></tr>
+<tr><td>5: extra models (stages 3, 9, 11, 12, 14, 17, 19)</td><td>the bout</td><td>model slot 11, or the cuttable props on stages 3 and 14</td></tr>
+<tr><td>next to last: scene layout</td><td>parsing only</td><td><code>ParseStageSceneLayout</code> (<code>src/stage_cull.c</code>)</td></tr>
+<tr><td>last: texture group</td><td>uploading only</td><td><code>LoadTimGroup</code> (<code>src/tim.c</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<p>The loader returns the address of the scene layout as the end of what it keeps, so the layout and the textures,
+once parsed and uploaded, are overwritten by whatever the arena loads next. Dozaemon Moat also registers its
+billboard models (<code>InitMoatBillboards</code>, <code>src/stage_moat.c</code>).</p>
+<h2 id="the-layout">The layout</h2>
+<p>The scene layout is three lists of halfwords, each ended by -1, which <code>ParseStageSceneLayout</code> turns into
+records:</p>
+<ol>
+<li><strong>Floor tiles</strong>, up to 430 (<code>gStageTiles</code>): a cell index (row times 32 plus column) and a mesh index; bit 15 of the mesh word makes the tile hideable (<code>SCENE_TILE_FLAG_CONDITIONAL</code>). A tile becomes a 16-byte <code>SceneTile</code> (<code>include/stage_cull.h</code>) at its cell&#39;s corner.</li>
+<li><strong>Props</strong>, up to 60 (<code>gStageObjects</code>): a mesh index, a position as three 32-bit values in halfword pairs, and three rotation words. The props are full scene nodes in the stage&#39;s light slot; a comparison of the rotation words chooses render type 0 or the world-aligned type 1 (<a href="systems--rendering.html">rendering.md</a>).</li>
+<li><strong>Cell lists</strong>: for each cell that holds anything, its index, then the indices of its tiles and props (props numbered after the tiles), the last with bit 15 set; at most 625 entries in all (<code>gStageCellLists</code>, <code>gStageCellHeads</code>). A prop standing over several cells is listed in each.</li>
+</ol>
+<p>Parsing ends by clearing the effect pool and then running the stage&#39;s init callback.</p>
+<h2 id="culling">Culling</h2>
+<p><code>CullAndEnqueueStageScene</code>, called from <code>EndSceneFrame</code> through <code>CullStageAndQueueFog</code>, decides each frame
+which tiles and props enter the render queue.</p>
+<p>The camera&#39;s cell is found from its position, and its heading from its rotation (the GTE turns a forward unit
+vector, <code>ratan2</code> gives the angle). <code>gStageVisibilityMask</code> holds, for each of 64 headings, a 31 by 31 bit mask
+centred on the camera&#39;s cell, a word per row with the leftmost column in the top bit: a set bit lets that cell
+through. The game ships two sets, loaded over the table at the start of a bout: <code>DATA3/O16.DAT</code> for the
+normal camera and <code>O17.DAT</code> for the first-person view (<code>LoadVisibilityMaskPreset</code>). The masks are data on the
+disc; how they were made is not in the code.</p>
+<p>For every cell the mask passes, the cell&#39;s list is walked. A tile takes the cell&#39;s detail level as its
+<code>lodLevel</code> and is queued, unless it is hidden (bit 15 of its type, which <code>HideStageTilesBeyondZ</code> sets on stage
+4&#39;s lower level) or hideable in an occluded cell. A prop is collected once, however many cells list it, and the
+props are queued after the tiles. The stage&#39;s post-cull callback runs last; most draw their stage&#39;s weather and
+effects there.</p>
+<h2 id="detail-and-see-through-cells">Detail and see-through cells</h2>
+<p><code>gStageCellLodGrid</code> keeps four bits per cell, rebuilt every frame:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Bits</th><th>Meaning</th><th>Set by</th></tr>
+</thead>
+<tbody>
+<tr><td>0 to 1</td><td>Detail level 0 to 2: how many times a tile&#39;s faces are split into four</td><td><code>StampPackedCellGrid</code>; <code>SetPackedCellLod</code></td></tr>
+<tr><td>2</td><td>Semi-transparent</td><td><code>MarkCellSemiTrans</code></td></tr>
+<tr><td>3</td><td>Occluded</td><td><code>MarkCellOccludedIfOpaque</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>StampPackedCellGrid</code> (from <code>BeginSceneFrame</code>) clears the grid and lays <code>gCameraCellLodStamp</code> over the 16 by 16
+cells around the camera: level 2 in a disc about two cells round the camera, level 1 in a ring beyond, 0
+elsewhere. The opening demo then sets a fixed block of cells to level 2 (<code>SetPackedCellLod</code>,
+<code>src/opening_demo.c</code>); <code>MarkCellsHighDetailAroundPoint</code>, which would raise the four cells round a point, is never
+called. The battle camera&#39;s wall markers and the camera-to-fighter sightlines then mark cells
+semi-transparent and occluded (<a href="systems--camera.html">camera.md</a>). At cull time a hideable tile is skipped in a cell that
+is occluded and not semi-transparent, and drawn semi-transparent in one that is both; an ordinary tile is drawn
+semi-transparent only where the cell is semi-transparent and not occluded.</p>
+<p>The detail level and the faces&#39; size on screen together choose the mip level of a tile&#39;s texture
+(<a href="systems--rendering.html">rendering.md</a>).</p>
+<h2 id="the-floor">The floor</h2>
+<p><code>QueryFloorHeight(x, y, z)</code> (<code>src/floor_collision.c</code>) answers what floor lies under a point. The floor section
+starts with 32 by 32 halfword offsets from its own start, -1 for an empty cell; a cell holds a count of
+polygons, each a flags word (vertex count, a 7-bit surface attribute, and two bits: a level floor with one
+height, and one covering the whole cell), then its corners in the cell&#39;s own XZ coordinates unless it covers
+the cell, then a height or a plane <code>(nx, ny, nz, d)</code> in Q12.</p>
+<p>A polygon applies when the point is inside it: no edge has the point on its outer side (a 2D cross product).
+Its height is the plane solved for Y at the point, <code>(nx x + nz z + d * 4096) / -ny</code>. World Y points down, so the
+floor wanted is the nearest one at or below the point: the smallest height not above it. If there is none,
+the nearest floor above the point is returned instead. A level floor covering the cell answers at once. A plane
+with <code>ny</code> of 0 is a wall: the query returns -30,000 with a steep normal (<code>FLOOR_VERTICAL_WALL_HEIGHT</code>). The
+normal and attribute of the floor found are kept for <code>GetLastFloorNormal</code> and <code>GetLastFloorAttr</code>; a miss returns
+<code>FLOOR_QUERY_MISS</code>. How fighters use the answer (slopes, ledges, walls, falls) is <a href="systems--fighter.html">fighter.md</a>.</p>
+<h2 id="cuttable-props">Cuttable props</h2>
+<p>Stages 3 and 14 have props a blade can cut (<code>src/cuttable_prop.c</code>). Their section 5 holds a model table, a
+table of keyframes (a count, then six halfwords a frame: a step in X, Y and Z and three angles) and the prop
+markers mark which props can be cut (<a href="systems--combat.html">combat.md</a> says when a cut happens). <code>InitCuttableProps</code>
+stands 34 scene nodes over the first 34 stage props. <code>TriggerCuttablePropFall</code> turns the stage prop into a
+stump mesh and starts its node falling: each frame <code>UpdateCuttableProps</code> applies the next keyframe, turned by
+the heading of the cut; after the last it switches to a mesh drawn by the fading drawers and fades by 64 of
+4096 a frame. On a Continue the stage is reloaded so the props stand again.</p>
+<h2 id="stage-code">Stage code</h2>
+<p><code>gStageCallbacks</code> (<code>src/stage_cull.c</code>) gives each of the 26 stages an init, a post-cull and a frame-begin
+routine, any of them empty; <code>gStagePreCullCallbacks</code> adds one run before culling. The routines are in
+<code>src/stage_callbacks.c</code> unless said otherwise.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Stages</th><th>What runs</th></tr>
+</thead>
+<tbody>
+<tr><td>0 to 8, 10, 22</td><td>Snow and footprint decals (<code>InitStageSnowAndDecals</code> and variants); stage 1 adds its waterfall, stage 4 two light glows, stages 10 and 22 animate textures in VRAM</td></tr>
+<tr><td>1</td><td>The waterfall: scrolling water textures and splash columns (<code>src/water_anim.c</code>)</td></tr>
+<tr><td>3, 14</td><td>The cuttable props (14 is Bamboo Thicket)</td></tr>
+<tr><td>9</td><td>Three wind-blown cloth strips, one simulated mesh drawn at three places (<code>src/cloth_strip.c</code>)</td></tr>
+<tr><td>10</td><td>Before culling, hides one of two groups of props by the camera&#39;s X (<code>UpdateStage10ObjectZones</code>, <code>src/stage_cull.c</code>)</td></tr>
+<tr><td>11</td><td>Six prop meshes placed at fixed points, and a red light pulsing on the fighters&#39; and the stage&#39;s light slots</td></tr>
+<tr><td>12</td><td>Executioner&#39;s Cove: the sea and shoreline (<code>src/ocean.c</code>)</td></tr>
+<tr><td>17</td><td>Yagura Point: night props</td></tr>
+<tr><td>19</td><td>Dozaemon Moat: rain with puddle splashes (<code>src/weather.c</code>), the swaying foliage run by the cloth solver (<code>src/foliage.c</code>), and the moat&#39;s water (<code>src/stage_moat.c</code>): a piecewise floor height, wading billboards, the special light slot</td></tr>
+<tr><td>25</td><td>Underground Grotto: a stream</td></tr>
+</tbody>
+</table>
+</div>
+<p>Snow and rain are particles kept around the camera (192 snow particles, 128 raindrops, wrapped in a 0x8000-unit
+box), drawn as packets linked by depth. They, the stage cloth and the foliage drift with the stage&#39;s wind: each
+stage has a strength and direction in <code>gStageWindTable</code> (<code>src/combat_state.c</code>), set every frame into cloth
+wind channel 2 (<a href="systems--cloth.html">cloth.md</a>).</p>
+<h2 id="moving-between-stages">Moving between stages</h2>
+<p>Twelve stages are joined by portals (<code>gStageTransitions</code>, <code>src/stage_tables.c</code>); which stages they join and
+when a crossing is taken are in <a href="systems--match-rules.html">match-rules.md</a>. For the engine a crossing is a fresh start: the
+bout stops presenting frames, re-enters its initial state, and that loads the other stage&#39;s archive into the
+arena, sets its lights and fog again, and places both fighters shifted by the difference of the two anchors.
+Nothing of the old stage is drawn during the change.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--rendering.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;18</span> Rendering</span></a>
+<a class="pager-link pager-next" href="systems--story.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;20</span> Story mode and the code of honour &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

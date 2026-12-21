@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combat — Bushido Blade</title>
+<meta name="description" content="Combat — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Combat — Bushido Blade">
+<meta property="og:description" content="Combat — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Combat — Bushido Blade">
+<meta name="twitter:description" content="Combat — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html" class="active" aria-current="page"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;8 Combat</span></nav>
+<article class="prose">
+<h1 id="combat">Combat</h1>
+<p>There is no health. A hit&#39;s outcome is decided by which of the defender&#39;s 22 body spheres the blade passes
+through, whether it reaches a sphere&#39;s inner vital radius, which way the two fighters face, and what the defender
+is doing. All of it runs in <code>UpdateCombatCollisions</code> (<code>src/collision.c</code>) after both fighters&#39; frames
+(<a href="systems--fighter.html">fighter.md</a>), and lands through <code>src/combat_hit.c</code>.</p>
+<h2 id="the-body-and-the-blade">The body and the blade</h2>
+<p><code>gBaseHitSpheres</code> (<code>src/fighter.c</code>) lists 22 spheres, each on a joint of the 18-joint skeleton
+(<code>FighterHitSphere</code> and <code>FighterHitSphereId</code>, <code>include/fighter_hit_sphere.h</code>; joints numbered as
+<code>FighterJointIndex</code> in <code>include/fighter_skeleton.h</code>: head 2, right arm 3 to 6, left arm 7 to 10, pelvis 11, right
+leg 12 to 14, left leg 15 to 17):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Spheres</th><th><code>FighterHitSphereId</code></th><th>Bone</th><th>Outer radius</th><th>Vital radius</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td><code>FIGHTER_SPHERE_HEAD</code></td><td>head</td><td>228</td><td>228</td></tr>
+<tr><td>1, 2, 3</td><td><code>FIGHTER_SPHERE_TORSO</code>, <code>FIGHTER_SPHERE_RIGHT_CHEST</code>, <code>FIGHTER_SPHERE_LEFT_CHEST</code></td><td>torso</td><td>210, 210, 205</td><td>210, 210, 205</td></tr>
+<tr><td>4, 5</td><td><code>FIGHTER_SPHERE_LEFT_HIP</code>, <code>FIGHTER_SPHERE_RIGHT_HIP</code></td><td>hips</td><td>174</td><td>164</td></tr>
+<tr><td>6, 7 and 8, 9</td><td><code>FIGHTER_SPHERE_LEFT_UPPER_ARM_UPPER</code>..<code>FIGHTER_SPHERE_LEFT_FOREARM_LOWER</code></td><td>left arm, second and third bones</td><td>90 and 65</td><td>none</td></tr>
+<tr><td>10, 11 and 12, 13</td><td><code>FIGHTER_SPHERE_RIGHT_UPPER_ARM_UPPER</code>..<code>FIGHTER_SPHERE_RIGHT_FOREARM_LOWER</code></td><td>right arm, second and third bones</td><td>90 and 65</td><td>none</td></tr>
+<tr><td>14, 15 and 16, 17</td><td><code>FIGHTER_SPHERE_RIGHT_THIGH_UPPER</code>..<code>FIGHTER_SPHERE_RIGHT_SHIN_LOWER</code></td><td>right thigh and lower leg</td><td>130</td><td>none</td></tr>
+<tr><td>18, 19 and 20, 21</td><td><code>FIGHTER_SPHERE_LEFT_THIGH_UPPER</code>..<code>FIGHTER_SPHERE_LEFT_SHIN_LOWER</code></td><td>left thigh and lower leg</td><td>130</td><td>none</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>gBaseHitSpheres</code> is initialized data (<code>src/fighter.c</code>); <code>ScaleFighterHitSpheres</code> (<code>src/fighter_hit.c</code>) scales
+offsets and radii by the fighter&#39;s stature into <code>gFighterHitSpheres</code> in main RAM; and <code>UpdateFighterHitGeometry</code>
+transforms those spheres into world space every frame. The same routine places the weapon&#39;s edge points: two to
+four offsets per weapon (<code>gWeaponEdgeOffsets</code>) from the right-hand weapon joint (<a href="systems--weapons.html">weapons.md</a>). Those
+per-frame working positions live on the 1 KB scratchpad (<code>CollisionScratch</code>, <code>include/collision_scratch.h</code>) as
+three-word <code>WorldVector</code> coordinates; rendering reuses the scratchpad afterward (<code>include/render_scratch.h</code>), so
+scratchpad contents are never durable post-frame state.</p>
+<p>The head and torso spheres have a vital radius equal to the outer one: any blade that touches them makes a vital
+contact. Only the hips leave a ring 10 units deep where a blade wounds instead of killing (and the naginata&#39;s
+second segment, which never tests vital radii).</p>
+<h2 id="a-frame-of-collisions">A frame of collisions</h2>
+<pre><code>blade lock under way -&gt; UpdateBladeLockState, UpdateBladeLockSeparation; nothing else is tested
+otherwise            -&gt; ResolveFighterBodyCollision        bodies push apart
+                        CheckWeaponClashAndEnvHit          weapon against props, walls, the other blade
+                        a qualifying clash                 -&gt; start a blade lock
+                        no lock                            -&gt; ResolveWeaponVsBodyHits
+then always          -&gt; keep this frame&#39;s edge points; CheckSubWeaponFighterHits; DrawAllWeaponTrails
+</code></pre>
+<div class="mermaid">flowchart TD
+    GEOM[&quot;UpdateFighterHitGeometry (src/fighter_hit.c): scale gBaseHitSpheres → gFighterHitSpheres, transform 22 spheres (6 vital: 0..5) and weapon edge points into CollisionScratch (0x1F800000)&quot;]
+    VSWING[&quot;UpdateFighterFrame (src/fighter.c): isVerticalSwing = IsWeaponSwingPlaneVertical (src/geometry.c) — unsigned normalYQ12 below 2896 and above -2896 (0xFFFFF4B0) is always 0&quot;]
+    AIBRANCH[&quot;RunAiDefendOrEvade (src/fighter_ai.c): vertical-swing evasion path never entered → always selects AI_EVADE_GUARD (0)&quot;]
+    LOCKCHK{&quot;gBladeLockState != BLADE_LOCK_NONE?&quot;}
+    LOCKRUN[&quot;UpdateBladeLockState + UpdateBladeLockSeparation (skip body/blade hit tests)&quot;]
+    BODYENV[&quot;ResolveFighterBodyCollision → CheckWeaponClashAndEnvHit (props, walls, 2-tri blade-vs-blade)&quot;]
+    QUALCLASH{&quot;Qualifying active same-stance clash, legs intact, groundDeltaY below 1000?&quot;}
+    INITLOCK[&quot;InitFighterBladeLock → gBladeLockState = BLADE_LOCK_ACTIVE&quot;]
+    SWEEP{&quot;ResolveWeaponVsBodyHits: squared tip move above 6,249,999 (at least 2,500 units)?&quot;}
+    TRI2[&quot;2 sweep triangles&quot;]
+    TRI4[&quot;4 subdivided sweep triangles (midpoint split)&quot;]
+    TEST[&quot;TestTriangleVsBodySpheres: AABB → sphere vs triangle/segment on 22 spheres (vital pass on 0..5; skips 8..11 when leftArmIntact == 0)&quot;]
+    NEAREST{&quot;Nearest contact to prev tip?&quot;}
+    CLASHRES[&quot;ResolveBladeClashReaction (stance cycle or guard parry/break) + COMBAT_EVENT_WEAPON_CLASH&quot;]
+    HITLIVE{&quot;attackActive and hitActive?&quot;}
+    PUSH[&quot;Blade push velocity only&quot;]
+    IMPACT[&quot;ApplyFighterHitImpact (src/combat_hit.c): clear hitActive&quot;]
+    GUARD{&quot;Guarding from front (not gunshot)?&quot;}
+    PARRY[&quot;Parry if clashPower ≥ attacker, else guard break&quot;]
+    VITAL{&quot;Vital hit on spheres 0..5 (or downed vital sphere)?&quot;}
+    KILL[&quot;Fatal reaction (11/12) → gMatchWinnerSide&quot;]
+    WOUND[&quot;Wound/cripple: 0..5 non-vital torsoWoundCount++, 6..9 leftArmIntact=0, 10..13 rightArmWoundCount++, 14..15/18..19 thighWoundCount++, 16..17/20..21 legsIntact=0&quot;]
+    DOWNSTREAM[&quot;Forced reaction (pendingAction), UpdateFighterAnimSpeed penalties, MarkFighterInjuredRegion, EmitCombatEvent → audio/effects/replay&quot;]
+
+    GEOM --&gt; VSWING
+    VSWING --&gt; AIBRANCH
+    GEOM --&gt; LOCKCHK
+    LOCKCHK --&gt;|&quot;Yes&quot;| LOCKRUN
+    LOCKCHK --&gt;|&quot;No&quot;| BODYENV
+    BODYENV --&gt; QUALCLASH
+    QUALCLASH --&gt;|&quot;Yes&quot;| INITLOCK
+    QUALCLASH --&gt;|&quot;No&quot;| SWEEP
+    SWEEP --&gt;|&quot;No (≤ 6,249,999)&quot;| TRI2
+    SWEEP --&gt;|&quot;Yes (≥ 2,500 units)&quot;| TRI4
+    TRI2 --&gt; TEST
+    TRI4 --&gt; TEST
+    TEST --&gt; NEAREST
+    NEAREST --&gt;|&quot;Clash nearer&quot;| CLASHRES
+    NEAREST --&gt;|&quot;Body sphere nearer&quot;| HITLIVE
+    HITLIVE --&gt;|&quot;No&quot;| PUSH
+    HITLIVE --&gt;|&quot;Yes&quot;| IMPACT
+    IMPACT --&gt; GUARD
+    GUARD --&gt;|&quot;Yes&quot;| PARRY
+    GUARD --&gt;|&quot;No&quot;| VITAL
+    VITAL --&gt;|&quot;Yes&quot;| KILL
+    VITAL --&gt;|&quot;No&quot;| WOUND
+    KILL --&gt; DOWNSTREAM
+    WOUND --&gt; DOWNSTREAM</div>
+<p><strong>Against the stage</strong> (<code>CheckWeaponClashAndEnvHit</code>): during an attack&#39;s active frames, a weapon that meets a
+solid prop (<code>CheckWeaponStagePropHit</code>, <code>src/stage_prop_hit.c</code>) or whose tip or base point goes into a wall
+higher than the fighter&#39;s floor (<code>CheckWeaponWallStrike</code>) bounces: the fighter takes the clash recoil reaction
+and the swing loses <code>hitActive</code>, so it can hit nothing more. Cuttable props are cut instead
+(<code>TriggerCuttablePropFall</code>). The wall test alone is skipped in Slash mode, on stage 11 and during homing-jump
+attacks; on Executioner&#39;s Cove a wall counts only when its normal is steep enough (<code>FLOOR_WALKABLE_NORMAL_Y</code>).</p>
+<p><strong>Blade against blade</strong>: each weapon&#39;s sweep this frame is a quad of its current and previous edge points, cut
+into two triangles; after a box test the triangles of the two sweeps are intersected
+(<code>TestTriangleIntersectsAlignedTriangle</code>, <code>src/geometry.c</code>), coordinates halved to keep the products in range.
+A clash records a contact point, three parts this frame&#39;s points to one part last frame&#39;s. The gun never
+clashes.</p>
+<p><strong>Blade against body</strong> (<code>ResolveWeaponVsBodyHits</code>): the attacker&#39;s sweep is two triangles, or four when the squared
+tip displacement (<code>dx * dx + dy * dy + dz * dz</code>) exceeds <code>WEAPON_SWEEP_SUBDIVIDE_DIST_SQ</code> (<code>2500 * 2500 - 1</code>, or
+6,249,999) — that is, when the tip moved at least 2,500 units. On the integer-squared boundary, <code>(2499, 0, 0)</code>
+gives <code>6,245,001 &lt;= 6,249,999</code> and stays at 2 triangles, whereas <code>(2500, 0, 0)</code> gives <code>6,250,000 &gt; 6,249,999</code> and
+subdivides into 4 triangles (<code>src/collision.c</code>). Each triangle is tested against the defender&#39;s spheres
+(<code>TestTriangleVsBodySpheres</code>): a box test, then sphere against triangle, and for a vital sphere the same test with
+the vital radius. The part hit is the touched sphere nearest the attacker&#39;s previous tip. If the blades also clashed
+this frame and the clash point is nearer than every touched sphere, the swing counts as a clash, not a hit.</p>
+<p>A touched sphere is only pushed, not hurt, unless the attacker is attacking with <code>hitActive</code> set and inside the
+clip&#39;s active frames (<code>attackActive</code>). A live swing hurts once: <code>hitActive</code> is cleared on its first hit or
+clash. The impact angle is the difference of the two headings folded into 0 to 2048; above 1024 the attacker
+struck from in front of the defender.</p>
+<h2 id="what-a-hit-does">What a hit does</h2>
+<p><code>ApplyFighterHitImpact(mode, fighter, sphere, angle, isVitalHit, guardDeflects)</code> takes a blade (the gunshot
+too), a sub-weapon or a burst of debris. In order:</p>
+<ol>
+<li>A fighter already dying only bleeds again.</li>
+<li><strong>Guard.</strong> A guarding fighter hit from the front by a blade or a sub-weapon is not hurt. Against a blade it parries (the reaction for the attacker&#39;s stance, actions 0 to 2) when its <code>clashPower</code> is at least the attacker&#39;s, else its guard breaks (3 to 5, by its own stance). Sub-weapons 1 and 3 are parried, the others break the guard. Katze&#39;s gunshot is never guarded.</li>
+<li><strong>Debris</strong> hitting a fighter from the front, unless it is down, shows the wound face and rumbles, and staggers it when the sphere is vital; any debris hit adds the debris&#39;s velocity to the fighter&#39;s. It does no harm.</li>
+<li>A <strong>defeated</strong> fighter (action 21) dies from any hit.</li>
+<li>A <strong>downed</strong> fighter: any vital sphere kills (whatever the vital test said); a limb staggers it and takes the limb&#39;s injury below.</li>
+<li>A <strong>standing</strong> fighter:</li>
+</ol>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Spheres</th><th>Effect</th><th>Reaction</th></tr>
+</thead>
+<tbody>
+<tr><td>0 to 5, vital contact</td><td>killed</td><td>fatal, front or back by the impact angle (11, 12)</td></tr>
+<tr><td>0 to 5, no vital contact</td><td><code>torsoWoundCount</code> + 1</td><td>stagger, front or back (6, 7)</td></tr>
+<tr><td>6 to 9</td><td><code>leftArmIntact</code> = 0</td><td>left-arm cripple (10)</td></tr>
+<tr><td>10 to 13</td><td><code>rightArmWoundCount</code> + 1</td><td>right-arm wound (9)</td></tr>
+<tr><td>14, 15, 18, 19</td><td><code>thighWoundCount</code> + 1</td><td>thigh wound (23)</td></tr>
+<tr><td>16, 17, 20, 21</td><td><code>legsIntact</code> = 0</td><td>leg cripple (8)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Sub-weapons pass no vital contact, so they wound and cripple but kill only a downed fighter. Any blade, gun or
+sub-weapon hit on player one that gets past the guard clears <code>gStoryNoDamageFlag</code> (<a href="systems--game-flow.html">game-flow.md</a>).</p>
+<p>Each outcome also sets the face expression, a rumble preset, and a combat event (<code>EmitCombatEvent</code>,
+<code>src/combat_event.c</code>, 20 kinds in <code>include/combat_event.h</code>, listed in <a href="systems--combat-events.html">combat-events.md</a>)
+carrying a position, which the engine turns into the visible and audible consequence: blood sprayed against the
+direction of the attacker&#39;s blade tip for a kill, wound and spark effects otherwise
+(<a href="systems--rendering.html">rendering.md</a>, <a href="systems--audio.html">audio.md</a>); the same event is recorded for the replay.
+<code>MarkFighterInjuredRegion</code> adds the region to <code>gFighterInjuredRegions</code>, which selects wound textures on the
+model (<a href="systems--models.html">models.md</a>); in Story mode player one&#39;s regions carry over from bout to bout, while the wound
+counters reset at every bout&#39;s start.</p>
+<h2 id="lasting-injury">Lasting injury</h2>
+<ul>
+<li><strong>Left arm</strong>: posed hanging every frame (<code>ApplyDisabledLeftArmPose</code>, <code>src/fighter.c</code>); no sub-weapon can be thrown; a two-handed weapon&#39;s attacks run slower. From then on the blade, gunshot and sub-weapon tests skip spheres 8 to 11, which are not the left arm&#39;s alone (<a href="findings.html">findings.md</a>).</li>
+<li><strong>Legs</strong>: the fighter can no longer climb, enters a blade lock never, and wins with the legs-lost victory motion; which motions remain is decided by the motion archive.</li>
+<li><strong>Wounds</strong> slow animation outside an attack&#39;s active frames (<code>UpdateFighterAnimSpeed</code>, <code>src/fighter_anim_speed.c</code>, <code>gWoundSpeedScales</code>), counts capped at 4; active frames always run at full speed:</li>
+</ul>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Count</th><th class="align-right">1</th><th class="align-right">2</th><th class="align-right">3</th><th class="align-right">4</th><th>Applies</th></tr>
+</thead>
+<tbody>
+<tr><td>torso</td><td class="align-right">0.95</td><td class="align-right">0.90</td><td class="align-right">0.85</td><td class="align-right">0.80</td><td>all but fixed-speed actions</td></tr>
+<tr><td>right arm</td><td class="align-right">0.90</td><td class="align-right">0.80</td><td class="align-right">0.70</td><td class="align-right">0.60</td><td>attacks</td></tr>
+<tr><td>thigh</td><td class="align-right">0.95</td><td class="align-right">0.90</td><td class="align-right">0.80</td><td class="align-right">0.70</td><td>other actions, legs intact</td></tr>
+<tr><td>left arm, two-handed weapon</td><td class="align-right">0.85</td><td class="align-right"></td><td class="align-right"></td><td class="align-right"></td><td>attacks</td></tr>
+</tbody>
+</table>
+</div>
+<p>A backward fall also wounds the torso (<a href="systems--fighter.html">fighter.md</a>).</p>
+<h2 id="worked-limb-contact-trace">Worked limb-contact trace</h2>
+<p>Following one non-lethal attack from input to displayed frame crosses six units without any health bar or hidden
+damage table:</p>
+<ol>
+<li><strong>Motion and active window.</strong> <code>UpdateFighterFrame</code> (<code>src/fighter.c</code>) fires a <code>MotionTrigger</code> and calls <code>SetFighterMotionPlacement</code>, which resolves the 1-based <code>AnimInfo</code> record, sets <code>action = FIGHTER_ACTION_ATTACK</code>, and arms <code>hitActive = 1</code> (<a href="systems--fighter.html">fighter.md</a>). Once <code>animFrame</code> enters <code>activeStartFrame..activeEndFrame</code>, the swing is live.</li>
+<li><strong>Blade edge points and collision pass.</strong> <code>UpdateFighterHitGeometry</code> (<code>src/fighter_hit.c</code>) transforms the attacker&#39;s weapon joint through <code>gWeaponEdgeOffsets</code> into <code>CollisionScratch.weaponPoints</code> and the defender&#39;s 22 body spheres into <code>CollisionScratch.bodyPartPos</code>. <code>UpdateCombatCollisions</code> (<code>src/collision.c</code>) runs <code>ResolveWeaponVsBodyHits</code>, sweeping current and previous blade edge points into triangles and intersecting them against the defender&#39;s spheres (<code>TestTriangleVsBodySpheres</code>).</li>
+<li><strong>Limb flag and forced reaction.</strong> A non-vital limb hit dispatches to <code>ApplyFighterHitImpact</code> (<code>src/combat_hit.c</code>): spheres 6–9 clear <code>leftArmIntact</code> (<code>FORCED_ACTION_LEFT_ARM_CRIPPLE</code>), 10–13 increment <code>rightArmWoundCount</code>, 14–15/18–19 increment <code>thighWoundCount</code>, and 16–17/20–21 clear <code>legsIntact</code> (<code>FORCED_ACTION_LEG_CRIPPLE</code> or <code>FORCED_ACTION_PRONE_LEG_CRIPPLE</code>), while clearing <code>hitActive</code> so one swing connects once.</li>
+<li><strong>Downstream effects.</strong> On subsequent frames, <code>UpdateFighterAnimSpeed</code> (<code>src/fighter_anim_speed.c</code>) applies the wound speed penalty (including the two-handed left-arm penalty) <em>outside</em> active attack frames; <code>EmitCombatEvent</code> (<code>src/combat_event.c</code>) passes the 3-word <code>WorldVector</code> hit position from <code>CollisionScratch.bodyPartPos</code> to spatial sound (<a href="systems--audio.html">audio.md</a>), wound billboard/light flash (<a href="systems--effects.html">effects.md</a>), and the replay mark ring (<code>src/replay.c</code>); <code>MarkFighterInjuredRegion</code> selects wound textures on the defender&#39;s model; and <code>DrawAllWeaponTrails</code> (<code>src/weapon_trail.c</code>) renders the purely visual <code>POLY_GT4</code> blade trail independently of camera tracking (<code>src/combat_state.c</code>) and Slash-mode bout progression (<code>gPlayMode == PLAY_MODE_SLASH</code>, <a href="systems--match-rules.html">match-rules.md</a>).</li>
+</ol>
+<h2 id="clashes">Clashes</h2>
+<p><code>ResolveBladeClashReaction</code> decides what a clash does to the fighter whose blade was met:</p>
+<ul>
+<li>attacking: no reaction if the attack is flagged downed; otherwise, if both or neither have crippled legs, the equal-footing attack-clash test compares <code>AnimInfo.flags &amp; ANIM_FLAG_STANCE_MASK</code> cyclically (<code>(stance + 1) % 3 == opponentStance</code> holds; equal or reversed stance recoils). This rule governs equal-footing attack clashes only, not body hits:</li>
+</ul>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Attacker stance</th><th>Holds against</th><th>Recoils against</th></tr>
+</thead>
+<tbody>
+<tr><td><code>STANCE_HIGH</code> (0)</td><td><code>STANCE_MID</code> (1)</td><td><code>STANCE_HIGH</code> (0), <code>STANCE_LOW</code> (2)</td></tr>
+<tr><td><code>STANCE_MID</code> (1)</td><td><code>STANCE_LOW</code> (2)</td><td><code>STANCE_MID</code> (1), <code>STANCE_HIGH</code> (0)</td></tr>
+<tr><td><code>STANCE_LOW</code> (2)</td><td><code>STANCE_HIGH</code> (0)</td><td><code>STANCE_LOW</code> (2), <code>STANCE_MID</code> (1)</td></tr>
+</tbody>
+</table>
+</div>
+<p>If only one fighter has crippled legs, that fighter recoils;</p>
+<ul>
+<li>guarding and met from the front: a parry if its <code>clashPower</code> is strictly greater, else a guard break;</li>
+<li>standing, crouching, climbing or falling: clash recoil (14); dead, downed or in a special action: rumble only.</li>
+</ul>
+<p><code>clashPower</code> is <code>baseClashPower</code> each frame, plus 0x51E (about 0.32) for an attack begun from the high stance&#39;s
+neutral clip.</p>
+<h2 id="blade-lock">Blade lock</h2>
+<p>When both swings are active, neither is a downed, homing or running attack, neither fighter is jumping or has a
+reaction pending, both have their legs, both are in the <strong>same stance</strong> and their floors differ by less than
+1000, a clash becomes a lock (<code>gBladeLockState</code>, <code>InitFighterBladeLock</code>). Each fighter&#39;s <code>bladeLockMeter</code> grows
+by <code>clashPower * 2 / (frames since that button + 1)</code> for each press of triangle, circle or cross, and decays by
+an eighth on a frame without a press (<code>UpdateBladeLockInput</code>); above 2048 the fighter pushes. A fighter whose
+meter is below 512 while the opponent&#39;s is below 2048 can back out with left; up and down sidestep. The two are
+held about 1100 apart, the fuller meter driving the other back (<code>UpdateBladeLockSeparation</code>). When one meter
+leads by more than 8192 and its owner is not holding right, that fighter gains the advantage
+(<code>UpdateBladeLockState</code>): when its motion ends the loser staggers, unless the loser presses left, up or down
+first and slips away. A fall breaks the lock.</p>
+<h2 id="bodies">Bodies</h2>
+<p><code>ResolveFighterBodyCollision</code> gives each fighter two spheres, radius 350 at the chest and 420 between the
+thighs, and pushes overlapping bodies apart (at most 128 per contact), the one with the lower <code>clashPower</code> further.
+Two fighters running faster than 3000 into each other head-on both stumble; a runner hitting a standing fighter
+from behind staggers it.</p>
+<h2 id="death">Death</h2>
+<p>The first fighter to enter a dead, fatal or defeated action, or a placement flagged fatal, decides the winner
+(<code>gMatchWinnerSide</code>, set in <code>UpdateFighterFrame</code>); what follows is in <a href="systems--match-rules.html">match-rules.md</a>.
+<code>IsFighterSupine</code> (<code>src/geometry.c</code>) reads face up or face down from the torso spheres, which chooses the
+front or back reaction for a downed fighter.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--cloth.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;7</span> Cloth</span></a>
+<a class="pager-link pager-next" href="systems--effects.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;9</span> Effects &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({ startOnLoad: true, theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'neutral' });
+</script>
+</body>
+</html>

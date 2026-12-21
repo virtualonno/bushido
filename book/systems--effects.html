@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effects — Bushido Blade</title>
+<meta name="description" content="Effects — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Effects — Bushido Blade">
+<meta property="og:description" content="Effects — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Effects — Bushido Blade">
+<meta name="twitter:description" content="Effects — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html" class="active" aria-current="page"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;9 Effects</span></nav>
+<article class="prose">
+<h1 id="effects">Effects</h1>
+<p>Sparks, blood, dust, splashes, footprints and trails are drawn outside the scene-node renderer: each kind keeps its
+own pool, builds its own GPU packets at <code>gPacketCursor</code> and links them into the ordering table by depth itself
+(<a href="systems--rendering.html">rendering.md</a>). Nearly all are started by the combat and frame events of
+<a href="systems--combat-events.html">combat-events.md</a> or by a stage&#39;s own routines (<a href="systems--stages.html">stages.md</a>).</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Pool</th><th>Holds</th><th>Unit</th><th>Size</th></tr>
+</thead>
+<tbody>
+<tr><td><code>gEffectPool</code></td><td>3D effects: sprite sheets, splashes, debris, blood, spray</td><td><code>src/effect.c</code></td><td>24 <code>EffectSlot</code>s</td></tr>
+<tr><td><code>gBillboardEffects</code></td><td>Wound and clash billboards; a delayed sound</td><td><code>src/billboard.c</code>, <code>src/billboard_driver.c</code></td><td>16</td></tr>
+<tr><td><code>gGroundDecals</code></td><td>Footprints</td><td><code>src/decal.c</code>, <code>src/decal_driver.c</code></td><td>16, a ring</td></tr>
+<tr><td><code>gWeaponTrails</code></td><td>Blade slash trails</td><td><code>src/weapon_trail.c</code></td><td>3 per fighter</td></tr>
+<tr><td><code>gRibbonTrails</code></td><td>The opening&#39;s ribbon trails</td><td><code>src/ribbon_trail.c</code>, <code>src/ribbon_driver.c</code></td><td>10</td></tr>
+</tbody>
+</table>
+</div>
+<p>A full pool drops the new effect: <code>AllocEffectSlot</code> and <code>SpawnBillboardEffect</code> return nothing when every slot is
+taken. <code>EndSceneFrame</code> (<code>src/scene.c</code>) runs the billboards and then the 3D effects after the stage is culled; the
+decals run from the stage&#39;s post-cull routine, as does the weather (<a href="systems--weather.html">weather.md</a>). The 3D effects,
+billboards, decals and ribbons halve the Y row of the view matrix, because the 640 by 240 screen&#39;s pixels are twice
+as tall as wide (<code>UpdateAspectCorrectedCameraMatrix</code>, <code>src/stage_callbacks.c</code>). Distances are world units and Y
+grows downward.</p>
+<h2 id="3d-effects">3D effects</h2>
+<p>An <code>EffectSlot</code> (<code>include/effect_slot.h</code>, 44 bytes) holds a state (free, active, or updated but not drawn), a
+position, a mesh, an update routine, two counters and a union of per-kind parameters: a sprite&#39;s frame count and
+rate, a particle&#39;s velocity in sixteenths of a unit, or a blood emitter&#39;s angles. Each frame <code>UpdateAndDrawEffects</code>
+calls every slot&#39;s update and, if the slot is active, <code>DrawEffectMesh</code>.</p>
+<p><strong>The mesh stream.</strong> An effect mesh (<code>EFFECT_MESH</code>) is a header (mode flags and a position), a vertex list, and a
+quad list of which <code>quadCount</code> quads from <code>quadStart</code> are drawn, each quad a ready <code>POLY_FT4</code> tint, its UVs,
+texture page, palette and four vertex indices. Meshes may be chained, bit 31 of the flags ending the chain.
+<code>SetupEffectTransform</code> puts the mesh&#39;s position in camera space, scaled down by 2 or 4 when it is farther than
+0x5A00 or 0xB500 on any axis so the offsets fit the GTE&#39;s 16 bits; a billboard mesh (mode 0) gets an identity
+rotation with Y halved, so its quad always faces the camera, and a world mesh (mode 1) the camera&#39;s rotation.
+Billboard quads are sorted 500 depth units nearer than their anchor. Most updates animate by moving <code>quadStart</code>
+through the frames of a sprite sheet; meshes are shared by every slot of their kind, so each update writes its
+slot&#39;s position into the mesh just before it is drawn.</p>
+<p><strong>Sprite effects.</strong> <code>SpawnEffect(type, x, y, z)</code> starts one of the fourteen types of <code>gEffectTypeTable</code>; most play
+a sheet once and free the slot (<code>UpdateSpriteEffect</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th class="align-right">Type</th><th>Mesh</th><th>Frames x ticks</th><th>Quad</th><th>Started by</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-right">0</td><td><code>gParrySparkMesh</code></td><td>6 x 1</td><td>900 square</td><td>guard parry and guard break</td></tr>
+<tr><td class="align-right">1</td><td><code>gWallHitSparkMesh</code></td><td>5 x 1</td><td>900 square</td><td>a weapon or thrown item striking scenery</td></tr>
+<tr><td class="align-right">2</td><td><code>gDustPuffMesh</code></td><td>10 x 1</td><td>300 square</td><td>foot dust events, a bullet striking scenery</td></tr>
+<tr><td class="align-right">3</td><td><code>gBladeLockFlashMesh</code></td><td>own update</td><td>600 square</td><td>the blade lock</td></tr>
+<tr><td class="align-right">4</td><td><code>gEffect4Mesh</code></td><td>8 x 1</td><td>400 square</td><td>nothing</td></tr>
+<tr><td class="align-right">5, 6</td><td><code>gGunMuzzleFlashP1Mesh</code>, <code>gGunMuzzleFlashP2Mesh</code></td><td>6 x 1</td><td>200 by 300</td><td>Katze&#39;s shot, by side</td></tr>
+<tr><td class="align-right">7</td><td><code>gEffect7Mesh</code></td><td>6 x 1</td><td>400 by 400</td><td>nothing</td></tr>
+<tr><td class="align-right">8</td><td>ring and splash</td><td>own update</td><td></td><td>a fighter entering Dozaemon Moat&#39;s water</td></tr>
+<tr><td class="align-right">9</td><td><code>gWaterSurfaceSplashMesh</code></td><td>5 x 3</td><td>600 by 600</td><td>a blade or item breaking that water</td></tr>
+<tr><td class="align-right">10</td><td><code>gWaterRippleEffectMesh</code></td><td>own update</td><td>800 square</td><td>a fighter wading in the moat, every eighth frame (<code>src/stage_moat.c</code>)</td></tr>
+<tr><td class="align-right">11</td><td><code>gWaterFootstepSplashMesh</code></td><td>5 x 2</td><td>400 by 500</td><td>footsteps on splashing ground</td></tr>
+<tr><td class="align-right">12</td><td><code>gSprayParticleMesh</code></td><td>7 x 1</td><td>600 square</td><td>nothing through <code>SpawnEffect</code></td></tr>
+<tr><td class="align-right">13</td><td><code>gSnowFootstepPuffMesh</code></td><td>5 x 2</td><td>400 by 500</td><td>footsteps on stage 4&#39;s splashing ground</td></tr>
+</tbody>
+</table>
+</div>
+<p>The muzzle flash is also a model: <code>SpawnGunMuzzleFlash</code> (<code>src/muzzle_flash.c</code>) attaches a node to Katze&#39;s right
+hand that shows meshes 16 to 19 of his model, one a frame, and places sprite type 5 or 6 at an offset of (-38, 138,</p>
+<ol start="91">
+<li>from the hand.</li>
+</ol>
+<p><strong>Water.</strong> Type 8 (<code>SpawnWaterSplashEffect</code>) takes two slots or none: a world-space ring of nine vertices at the
+water surface (<code>MOAT_WATER_SURFACE_Y</code>, 1200) whose radius closes an eighth of the way to 3,000 each frame while its
+shade falls from 128 to 0 over 30 frames, and a 2,400 by 1,600 billboard 500 above it showing eight frames, one
+every second frame. Type 10 (<code>SpawnWaterRippleEffect</code>) is a flat 800-unit square of four quads stepping through
+four frames, two frames each.</p>
+<p><strong>The blade lock flash.</strong> <code>SpawnBladeLockFlashEffect</code> draws two chained billboards (one sheet each) for three
+frames, shown only on even ticks, so it flickers.</p>
+<p><strong>Debris.</strong> A thrown burst of surface debris (<code>SpawnParticleBurst</code>, from a thrown sub-weapon of id 8 to 11,
+<a href="systems--weapons.html">weapons.md</a>) starts eight ballistic particles in four rings of two: pitch 320 and 512 for the first
+ring, 64 more per ring (in 4096ths of a turn), speed 800 rising by 720, all turned to the throw&#39;s heading. They
+start 800 below the item and each falls under gravity 180 (in sixteenths) a frame, steps its five-frame sheet
+every four frames and holds the last, and is freed when it falls back past its starting height. The four kinds
+(0 to 3, the sub-weapon id less 8) share one sheet under four palettes (<code>gSurfaceDebrisParticleMeshes</code>); kind 0
+is what stage 4&#39;s snow gives.</p>
+<p><strong>Blood.</strong> A fatal hit calls <code>SpawnBloodSpray(position, direction)</code>, the direction being the reverse of the
+attacker&#39;s blade tip velocity (<code>gBloodSprayDir</code>, <a href="systems--combat.html">combat.md</a>). It takes one slot as an emitter that is
+updated but never drawn: every third frame it rotates the three velocities of <code>gBloodSprayLocalVelocities</code> (three
+directions about 11 degrees off the axis, speed about 2,560) into the spray&#39;s direction and starts three blood
+drops, twice, then frees itself. A drop (<code>UpdateBloodDropParticle</code>) falls under gravity 140 and plays a five-frame
+sheet, four frames each. Its tint is chosen when the spray starts: <code>gDefaultBloodColor</code> (the record carries the
+text &quot;BLOOD COLOR&quot;), which is 0xE0, 0, 0 opaque in the North American and European builds and 0xA0, 0x80, 0
+semi-transparent in the Japanese, or a semi-transparent grey 0x74 when the monochrome option is on.</p>
+<p><strong>Spray.</strong> <code>SpawnDirectionalSpray(kind, position, direction, scale)</code> turns the velocities of one of the
+<code>gSprayVelocityTables</code> into a direction and starts a particle for each. The kinds (<code>SprayParticleKind</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Kind</th><th>Started by</th><th class="align-right">Particles</th><th class="align-right">Gravity</th><th>Ends</th></tr>
+</thead>
+<tbody>
+<tr><td>1 stream</td><td>Stage 25, each foot lower than 1800, every fourth frame</td><td class="align-right">1</td><td class="align-right">200</td><td>after 6 frames of 2 ticks</td></tr>
+<tr><td>2 waterfall</td><td>Stage 1&#39;s two columns every fourth frame, and <code>src/water_anim.c</code></td><td class="align-right">1</td><td class="align-right">140</td><td>after 7 frames of 2 ticks</td></tr>
+<tr><td>3 water surface</td><td>nothing</td><td class="align-right">3</td><td class="align-right">200</td><td>below the water surface</td></tr>
+<tr><td>4 shoreline</td><td>Executioner&#39;s Cove, each foot on the low-X side of the wave edge (<code>SampleOceanWaveEdgeX</code>), every fourth frame, scaled by the wave&#39;s speed</td><td class="align-right">1</td><td class="align-right">200</td><td>below height 400</td></tr>
+</tbody>
+</table>
+</div>
+<p>Stream and shoreline spray is drawn opaque, the others semi-transparent.</p>
+<p><strong>Stage 4&#39;s light glows.</strong> <code>SpawnStage4LightGlows</code> places two 1,600-unit glows at fixed points. Their brightness is
+the camera&#39;s distance beyond 6,000 (halved, at most 4096) times a flickering 64 to 79, over 4096; nearer than 6,000
+they are not drawn.</p>
+<p><code>ClearEffectPool</code> empties the pool when a stage is set up, at the replay, and when the story states reset the
+scene.</p>
+<h2 id="billboards">Billboards</h2>
+<p><code>SpawnBillboardEffect(kind, position)</code> takes the first free of 16 slots; <code>UpdateAndBuildBillboardEffects</code> calls the
+kind&#39;s handler in <code>gBillboardEffectHandlers</code>, which builds one camera-facing <code>POLY_FT4</code> from the kind&#39;s
+<code>SpriteDesc</code> (width, height, ticks, colour word, UV frames, texture, a Y offset), then
+<code>UpdateAndDrawBillboardEffects</code> (<code>src/billboard_driver.c</code>) links them 200 depth units nearer. A billboard is turned
+only about the vertical axis, to face the eye along the ground.</p>
+<p><code>InitBillboardEffects</code> loads the common effect texture file (<code>LoadCommonEffectTextures</code>, <code>src/model_arena.c</code>)
+and builds each kind&#39;s texture page and palette from <code>gEffectTextureSources</code>, then each frame&#39;s UVs from the
+frame size and sheet layout (<code>BuildEffectTextureUVs</code>). Only six kinds are given a texture, and five of them are
+spawned; kind 15 is spawned too but draws nothing:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th class="align-right">Kind</th><th>Used for</th><th>Size</th><th class="align-right">Ticks</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-right">2</td><td>a limb wound (six frames, the later ones held)</td><td>400</td><td class="align-right">12</td></tr>
+<tr><td class="align-right">4, 6</td><td>a fatal hit, two together</td><td>800</td><td class="align-right">6, 8</td></tr>
+<tr><td class="align-right">5</td><td>a weapon clash</td><td>800</td><td class="align-right">3</td></tr>
+<tr><td class="align-right">7</td><td>a torso wound</td><td>800</td><td class="align-right">8</td></tr>
+<tr><td class="align-right">15</td><td>a delayed sound, for a cut prop</td><td>none</td><td class="align-right">2</td></tr>
+<tr><td class="align-right">3</td><td>nothing: its texture is the parry spark&#39;s sheet under palette row 511, which colours it orange (the parry spark&#39;s row 510 colours it green)</td><td>800</td><td class="align-right">6</td></tr>
+<tr><td class="align-right">1, 8 to 14</td><td>nothing (no texture)</td><td></td><td class="align-right"></td></tr>
+</tbody>
+</table>
+</div>
+<p>Kind 15 draws nothing: two frames after it starts, <code>UpdateDelayedAmbientTrigger</code> plays the stage&#39;s first ambient
+sound from its position and frees the slot (<a href="findings.html">findings</a>).</p>
+<h2 id="footprints">Footprints</h2>
+<p>A footstep frame event lays a footprint (<code>SpawnFighterFootprint</code>, <code>src/decal_driver.c</code>): a 200-unit square at the
+foot, turned to the foot&#39;s heading, in a ring of 16 (<code>SpawnGroundDecal</code>, <code>src/decal.c</code>), so the seventeenth
+replaces the first. The texture is a 2 by 2 atlas of 8-texel tiles (<code>InitGroundDecalAtlas</code>): fighter id 0 uses
+tiles 0 and 1 (left, right), every other fighter tiles 2 and 3. A footprint lasts 300 frames, drawn subtractively
+so it darkens the ground, at full strength until its last 128 frames and then fading; on Executioner&#39;s Cove one on
+the low-X side of the wave edge fades nine times as fast. A print is drawn only when its projected winding has
+one sign (<code>gte_nclip</code>), so it is one-sided, and buckets nearer than the floor tiles&#39; clip are dropped. The stages
+with snow and Executioner&#39;s Cove set the atlas up (<code>InitStageGroundDecals</code>); on the others nothing draws the ring.
+<code>UpdateFootDecalContact</code>, which would lay a print when a foot rises above height -200, is never called.</p>
+<h2 id="slash-trails">Slash trails</h2>
+<p>Each fighter has one trail per blade edge pair of its weapon (<code>gWeaponTrailCount</code>, <code>gWeaponTrailEndpoints</code>,
+<code>src/fighter.c</code>): two for the Nodachi and weapon 9, none for the gun (<a href="systems--weapons.html">weapons.md</a>).
+<code>DrawAllWeaponTrails</code> (<code>src/weapon_trail.c</code>) runs after the collisions and in the replay; a trail is a ring of
+eight edges (a hilt and tip point each). Every frame <code>DrawWeaponTrail</code> writes the new edge two places ahead and
+fills the place between with a point smoothed from the edges before and after (<code>SmoothTrailPoint</code>: the turn between
+the two segments weights them), so the ring advances by two. It draws the newest six segments as semi-transparent
+<code>POLY_GT4</code>s, additive, shading from 128 at the newest edge to 0 at the oldest; when the clip is flagged
+<code>ANIM_FLAG_RED_TRAIL</code> the colour is red (up to 255 with green and blue at half), grey in monochrome. Across the
+blade each segment is cut into 8, 4, 2 or 1 slices as the blade&#39;s middle lies within 500, 1,000, 2,000 or 4,000 of
+the camera (<code>TrailSubdivisionLevel</code>). The texture is a 64-texel strip at row 200 of the fighter&#39;s texture page, at
+X 0x300 for player one and 0x3C0 for player two, split along the blade between the fighter&#39;s trails; the
+first-person opponent&#39;s trail uses the palette at (0x40, 0x1FF) instead.</p>
+<p>No trail is drawn during a first-person bout (its replay draws them), and a dead or defeated fighter&#39;s trails are
+reset.</p>
+<p>The opening&#39;s ribbon trails (<code>src/ribbon_trail.c</code>) are the same method on ten slots fed a hilt and tip each frame,
+from a bone (<code>UpdateRibbonTrailFromBone</code>) or directly, always white (<a href="systems--opening.html">opening.md</a>). A thrown item&#39;s
+trail is simpler: one gouraud quad from its last position to its current one, the item&#39;s <code>trailRgb</code> fading to
+black, and a flat quad at the head (<code>DrawSubWeaponTrail</code>, <code>src/subweapon.c</code>).</p>
+<h2 id="limits">Limits</h2>
+<p>Effects that find their pool full are lost without trace; the 24 3D slots are shared by blood, dust, splashes,
+debris and spray, and a fatal hit alone takes up to seven. Each effect is drawn only where its depth falls inside
+the ordering table. What nothing spawns: sprite types 4, 7 and 12, spray kind 3, billboard kinds 1, 3 and 8 to 14,
+and <code>SpawnUvAnimEffect</code> and <code>SpawnBodyJointUvEffects</code>, which would place a small UV-scrolled sheet at twelve of a
+fighter&#39;s joints.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--combat.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;8</span> Combat</span></a>
+<a class="pager-link pager-next" href="systems--files-and-memory.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;10</span> Files and memory &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

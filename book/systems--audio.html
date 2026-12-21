@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio — Bushido Blade</title>
+<meta name="description" content="Audio — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Audio — Bushido Blade">
+<meta property="og:description" content="Audio — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audio — Bushido Blade">
+<meta name="twitter:description" content="Audio — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html" class="active" aria-current="page"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;5 Audio</span></nav>
+<article class="prose">
+<h1 id="audio">Audio</h1>
+<p>Two separate machines make the game&#39;s sound. Effects and voices are samples in VAB banks, held in the sound
+processor&#39;s memory and played through Sony&#39;s LIBSND on 24 voices that the game allocates itself
+(<code>src/sound.c</code>). Music is XA audio streamed from the disc by the game&#39;s CD driver (<code>src/cd.c</code>). Positional
+sound and the stage&#39;s ambience sit on top of the first (<code>src/combat_event.c</code>, <code>src/combat_state.c</code>). Movies
+carry their own sound (<a href="systems--files-and-memory.html">files-and-memory.md</a>).</p>
+<h2 id="banks">Banks</h2>
+<p><code>gSoundVabIds</code> holds the VAB of each of eleven bank numbers, loaded per need from the sound archives
+(<code>SE0/</code> to <code>SE5/</code>, category 2 of the disc&#39;s file table):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th class="align-right">Bank</th><th>Holds</th><th>Archive (sound file index)</th><th>Load mode</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-right">0, 3, 4</td><td>The bout&#39;s pair of weapons</td><td>the entry of <code>gWeaponPairSoundTable</code> whose mask has both weapons&#39; bits (files 0 to 44); Practice uses the entry for weapon 9 alone</td><td><code>SOUND_LOAD_WEAPON_PAIR</code></td></tr>
+<tr><td class="align-right">1, 2</td><td>Player one&#39;s fighter: voice and effects</td><td>45 + fighter id (fighters 18 and up use 45)</td><td><code>SOUND_LOAD_FIRST_FIGHTER</code></td></tr>
+<tr><td class="align-right">5, 6</td><td>Player two&#39;s fighter</td><td>45 + fighter id</td><td><code>SOUND_LOAD_SECOND_FIGHTER</code></td></tr>
+<tr><td class="align-right">7</td><td>A story scene&#39;s dialogue, chosen by the pair of characters; closes banks 0 to 6</td><td>from 68</td><td><code>SOUND_LOAD_DIALOGUE</code></td></tr>
+<tr><td class="align-right">8</td><td>Menus</td><td>122</td><td><code>SOUND_LOAD_MENU</code></td></tr>
+<tr><td class="align-right">9</td><td>The stage&#39;s ambience</td><td>123 + <code>gStageAmbientSoundFile[stage]</code>; some stages have none</td><td><code>SOUND_LOAD_STAGE_AMBIENT</code></td></tr>
+<tr><td class="align-right">10</td><td>The link lobby</td><td>63</td><td><code>SOUND_LOAD_LINK_LOBBY</code></td></tr>
+<tr><td class="align-right">5 to 10</td><td>Slash mode&#39;s enemies, replacing the second fighter&#39;s banks</td><td>146</td><td><code>SOUND_LOAD_SLASH_MODE</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>A load is two calls with one <code>SoundLoadRequest</code> (<code>include/sound.h</code>): <code>RequestSoundBankLoad</code> starts
+the read of the archive into a staging buffer, and once the drive is idle <code>CommitSoundBankLoad</code> copies the
+archive&#39;s VAB headers into a resident header buffer (<code>gSoundVabHeaderWork</code>, 0x8000 bytes; Slash mode&#39;s at
+0x801EF000) and hands each header and body to <code>TransferSoundVabSet</code>, which opens the header (<code>SsVabOpenHead</code>) and
+sends the body to the sound processor (<code>SsVabTransBody</code>), waiting for each transfer. The staging buffer for a
+bout is the dynamic load area at 0x8014C000, used before the bout&#39;s motion archive is read over it
+(<code>LoadCombatSoundBanks</code>, <code>src/combat_state.c</code>). The archive&#39;s own layout is in <a href="formats.html">formats.md</a>.</p>
+<p><code>InitSoundSystem</code> starts LIBSND afresh for a stage (<code>SsInit</code>, 60 ticks a second, a sequence table of one
+entry, though the game&#39;s code opens no sequence), picks the sound map, and turns reverb on for two stages: hall
+reverb on Underground Grotto (25), room reverb on Meikyokan (15), at depths 0x40 and 0x20 (<code>StartSoundSystem</code>).</p>
+<h2 id="the-voice-queue">The voice queue</h2>
+<p>The game does not let LIBSND choose voices. <code>gSoundVoiceQueue</code> has one 6-byte entry per voice (<code>SoundVoiceState</code>,
+<code>include/voice_state.h</code>: a sound id and two volumes), and <code>gSoundVoiceCooldowns</code> a timer per voice:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Voices</th><th>Use</th><th>Queued by</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td>Player one&#39;s voice, story dialogue, the pause and interface cues</td><td><code>QueuePriorityVoice0</code></td></tr>
+<tr><td>1</td><td>Player two&#39;s voice</td><td><code>QueuePriorityVoice1</code></td></tr>
+<tr><td>2 to 16</td><td>Effects</td><td><code>QueueSoundEffect</code></td></tr>
+<tr><td>17 to 23</td><td>The stage&#39;s ambience</td><td><code>QueueSoundOnVoice</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>QueueSoundEffect</code> takes the first effect voice whose cooldown has run out and sets the cooldown to 30 frames;
+when all fifteen are cooling down the sound is dropped. The voices 0 and 1 have no cooldown: a new line simply
+replaces the old. Volumes are scaled by 114/128 as they are queued. The main loop counts the cooldowns down each
+frame (<code>TickSoundVoiceCooldowns</code>, <a href="systems--frame.html">frame.md</a>).</p>
+<p>Nothing sounds until <code>FlushQueuedSounds</code> runs, which each state calls once near the end of its frame. For every
+voice with a queued sound it keys the voice off, looks the sound up in the active map (<code>gNormalSoundMap</code>, 134
+entries, or <code>gSlashSoundMap</code>; each a <code>SoundMapEntry</code>, <code>src/sound.c</code>: a bank in six bits with two bits choosing
+the program, and a tone) and keys it on (<code>SsUtKeyOnV</code>) with that bank&#39;s VAB, program and tone at note 60 and the
+queued volumes. So a sound&#39;s identity is its index in the map, and which sample plays depends on which archive
+is in the bank at the time. Slash mode rewrites the bank numbers of its map for the current enemy
+(<code>PatchSlashWeaponBankIds</code>, <code>PatchSlashEnemyBankIds</code>).</p>
+<h2 id="positional-sound">Positional sound</h2>
+<p><code>PlaySpatialSound(sound, position)</code> (<code>src/combat_event.c</code>) plays a sound from a point in the world. The listener
+is the battle camera&#39;s eye, worked out from <code>gCameraState</code>&#39;s target, yaw and distance; height is ignored. The
+distance comes from half the X and Z differences through <code>gSqrtLutQ3</code>, and a source more than 50,000 units away
+on either axis is not played. The volume is 127 within 5,000 units, falling linearly to 0 at 50,000; the ear
+turned away gets the volume squared over 128. Which ear is which comes from the bearing of the source relative
+to the camera&#39;s yaw.</p>
+<p>The sound argument also says where the sound goes: below 0x100 an effect voice; 0x100 to 0xFFFF voice 0 when the
+high byte is 1 and voice 1 otherwise; from 0x10000 a named voice (bits 8 to 15) is stopped and restarted, with
+the volume also panned by the bearing; from 0x20000 only that voice&#39;s volume is changed. Footsteps, wounds,
+clashes and the animation events that call it are <a href="systems--combat-events.html">combat-events.md</a>&#39;s.</p>
+<h2 id="ambience">Ambience</h2>
+<p>Each stage has a list of <code>StageAmbientSound</code> entries (<code>gStageAmbientSoundLists</code>, <code>src/combat_state.c</code>;
+<code>include/stage_ambient_sound.h</code>), entry <code>i</code> playing sound 0x79 + <code>i</code> on voice 17 + <code>i</code> from bank 9. An entry&#39;s
+flags choose a loop started with the stage, a random trigger, or a random trigger that also fires the next
+entry, and whether it sounds by day, by night or both. A random entry waits at least its delay in seconds, then
+each frame fires with a chance of 1 in 30 times its divisor (<code>UpdateAmbientSounds</code>), at its volume with the left
+channel up to a quarter quieter at random. During a story cutscene the ambience plays at half volume. Stage 0&#39;s
+first two entries are placed in the world through <code>PlaySpatialSound</code>; Yahiro Road (stage 24) runs its pair by a
+small state machine of its own by day.</p>
+<h2 id="music">Music</h2>
+<p>The four files of <code>XA/</code> each interleave four channels, so the game has 16 tracks; track <code>t</code> is channel <code>t &amp; 3</code>
+of file <code>t &gt;&gt; 2</code> (<code>XaTrack</code>, <code>include/cd.h</code>). The named ones: the prologues from 0, the prologue introduction at
+6, the opening at 8, the select screen at 9, the credits at 10, the dishonourable ending at 11, two VS themes at
+12 and 14, Practice at 13 and Slash mode at 15.</p>
+<p><code>StartXaTrack</code> (<code>src/cd.c</code>) sets the CD filter to the channel and puts the driver into its audio states: set the
+drive&#39;s mode for real-time XA through the channel filter, seek, then read. <code>UpdateCdSubsystem</code>, called at the
+top of every frame, steps the state machine one state at a time, so music never blocks the game. Once playing,
+it sets the mix to the track&#39;s volume from <code>gXaTrackVolumes</code> (0x70 to 0x7F; not while the game is paused) and
+from then on reads the drive&#39;s position every other frame. Each track has an end sector: the file&#39;s length less
+150 sectors, or for tracks 12 to 15 a length in <code>gBgmTrackSectorCounts</code> (16,762, 18,938, 18,825 and 24,487
+sectors). Within 75 sectors of the end a countdown takes over; at the end the mix is muted and the track either
+stops or, when repeat is on (<code>SetCdAudioRepeat</code>), starts again from its first sector. The drive does one thing
+at a time: a file read cannot start while music streams, so loading code stops the music first
+(<code>StopAndWaitCdIdle</code>).</p>
+<p>A bout&#39;s music is chosen by <code>StartCombatBgm</code> (<code>src/combat_state.c</code>) when the music option is on: the Slash
+theme, one of the two VS themes by alternate rounds (none in the first-person view), or the Practice theme, all
+repeating; Story and Link bouts have none. Other states start their own tracks (<code>src/menu_state.c</code>,
+<code>src/opening_state.c</code>, <code>src/story_state.c</code>), <code>CueXaTrackPaused</code> readying one to start later. CD-DA playback (a
+negative channel) and volume fades (<code>StartCdAudioMixFade</code>: the four mix values move linearly over a number of
+frames) are also supported by the driver.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="history.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;4</span> The three builds</span></a>
+<a class="pager-link pager-next" href="systems--character-select.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;6</span> Character select &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

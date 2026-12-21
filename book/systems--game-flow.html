@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game flow — Bushido Blade</title>
+<meta name="description" content="Game flow — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Game flow — Bushido Blade">
+<meta property="og:description" content="Game flow — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Game flow — Bushido Blade">
+<meta name="twitter:description" content="Game flow — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html" class="active" aria-current="page"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;12 Game flow</span></nav>
+<article class="prose">
+<h1 id="game-flow">Game flow</h1>
+<p>The whole game is one state machine. <code>gGameState</code> indexes the 51 handlers of <code>gGameStateHandlers</code>
+(<code>src/main.c</code>, indices named in <code>include/game_state.h</code>), and the main loop calls the current one once a frame.
+Almost every screen is a pair: an <code>Init</code> handler that loads and sets up, then moves <code>gGameState</code> to its
+<code>Update</code> handler, which runs each frame until it chooses the next state. The play mode (<code>gPlayMode</code>: Story, VS,
+Practice, Slash, Link) is separate and tells the shared states which rules apply.</p>
+<h2 id="the-states-in-groups">The states in groups</h2>
+<pre><code>boot      0 version banner -&gt; 33/34 load the save -&gt; 3/4 opening
+attract   3/4 opening (three variants in turn) -&gt; 5/6 demo battle -&gt; 3/4 ...   start: main menu
+menus     7/8 main menu -&gt; 9/10 character select | 21/22 link lobby | 23/24 options
+                         | 49/50 movie theatre | 45/46 analog controller menu (Japan)
+bout      1/2 combat -&gt; 17/18 replay -&gt; 19/20 victory | 27/28 Continue | story states
+story     37/38 prologue, 25/26 cutscene, 47/48 approach cutscene,
+          29 ending movie -&gt; 39/40 credits, 35/36 dishonourable ending
+slash     13/14 Slash clear (Katze&#39;s entrance)
+saving    31/32 auto-save, then the state it was asked to return to
+other     41 link abort; 30, 42 and 44 wait for a button and 43 leads to 44, but nothing enters them;
+          11, 12, 15, 16 do nothing
+</code></pre>
+<p>The bout states are described in <a href="systems--match-rules.html">match-rules.md</a>, the story states in <a href="systems--story.html">story.md</a>.</p>
+<h2 id="boot-and-the-attract-loop">Boot and the attract loop</h2>
+<p><code>main</code> (<a href="systems--frame.html">frame.md</a>) starts at state 0, which prints the build&#39;s version and moves to the boot load
+(33, 34): the memory card is read once and, if a save is found, the options and unlocks are restored. The
+opening follows (<code>InitOpeningState</code>, <code>src/opening_state.c</code>): one of three opening demos in turn, with its music
+(<a href="systems--opening.html">opening.md</a>). When it ends, a demo battle starts (<code>InitDemoBattle</code>, <code>src/menu_state.c</code>): two
+computer fighters from <code>gDemoFighterPairs</code> (six pairs in turn) on the next of eleven stages in
+<code>gDemoStageOrder</code>, each with a random weapon from 0 to 7. It ends when the post-kill count reaches 106
+(<a href="systems--match-rules.html">match-rules.md</a>) or after 900 frames, and the opening plays again. Start in the opening or the
+demo goes to the main menu; the main menu returns to the opening after 900 frames (30 seconds; 36 in Europe)
+without a button held.</p>
+<h2 id="the-main-menu-and-the-modes">The main menu and the modes</h2>
+<p><code>gMainMenuEntries</code> (<code>src/menu_state.c</code>) lists twelve entries, each a play mode, a first-person flag, the next
+state, a player count and whether it is always available:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th class="align-right">Entry</th><th>Mode</th><th>Players</th><th>Goes to</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-right">0</td><td>Story</td><td>1</td><td>character select</td></tr>
+<tr><td class="align-right">1</td><td>VS</td><td>2</td><td>character select (outside Japan only with both pads connected)</td></tr>
+<tr><td class="align-right">2</td><td>Slash</td><td>1</td><td>character select</td></tr>
+<tr><td class="align-right">3</td><td>Practice</td><td>1</td><td>character select</td></tr>
+<tr><td class="align-right">4</td><td>VS, first person</td><td>1</td><td>character select</td></tr>
+<tr><td class="align-right">5</td><td>Link</td><td>2</td><td>link lobby</td></tr>
+<tr><td class="align-right">6</td><td></td><td></td><td>movie theatre</td></tr>
+<tr><td class="align-right">7</td><td></td><td></td><td>options</td></tr>
+<tr><td class="align-right">8</td><td></td><td></td><td>analog controller menu (Japan)</td></tr>
+<tr><td class="align-right">9</td><td>VS, first person</td><td>2</td><td>character select</td></tr>
+<tr><td class="align-right">10</td><td>Practice</td><td>2</td><td>character select</td></tr>
+<tr><td class="align-right">11</td><td>Story, move-cycle computer</td><td>1</td><td>character select</td></tr>
+</tbody>
+</table>
+</div>
+<p>The menu&#39;s cursor (<code>UpdateAndDrawMainMenu</code>, <code>src/main_menu_ui.c</code>) covers entries 0 to 7, and 8 in Japan when an
+analog pad is plugged in; entries 9 to 11 cannot be chosen. Entry 5 (Link) and the last three are also marked as not
+always available, which <code>gAllMenuModesEnabled</code> would unlock: <code>InitMainMenuState</code> tests L1, R1 and R2 held on entry when
+that variable is negative, but <code>InitSystem</code> sets it to 1 and nothing makes it negative.</p>
+<ul>
+<li><strong>Story</strong>: one player against the computer through the story (<a href="systems--story.html">story.md</a>).</li>
+<li><strong>VS</strong>: two players on a stage from <code>gVsStageSelectTable</code> (eight stages). The win counts appear once a rematch has been played; with VS&#39;s first-person entry, one player fights the computer on <code>gPovStageSelectTable</code>, and the computer grows faster with the player&#39;s wins (<a href="systems--ai.html">ai.md</a>). After a bout, the victory scene, then Continue or the main menu.</li>
+<li><strong>Practice</strong>: player one against the computer on a stage from <code>gPracticeStageSelectTable</code>, with their own sound bank and, on every weapon, texture group 8 of its archive in place of the weapon&#39;s own (<code>LoadWeaponArchive</code>, <code>src/model_arena.c</code>): one brown texture streaked like wood grain, the same in every archive. A bout has no end: a win is counted 105 frames after a fall, and from frame 106 a face button starts both fighters again, player one where it stands and the opponent at a clear spot 5000 away if one is found (<code>FindPracticeRespawnPos</code>, <code>src/fighter.c</code>).</li>
+<li><strong>Slash</strong>: one player against a hundred opponents in ten levels of ten, on stage 20, always with the katana. The opponents are fighter ids 19 to 22 with the katana, coloured by level (<code>SelectSlashOpponent</code>, <code>gSlashEnemyTints</code>), and faster with each level (<a href="systems--ai.html">ai.md</a>). The next opponent replaces the last 61 frames after it falls (106 after a level&#39;s tenth); player one is not reset between them, so wounds carry over. A Continue restarts the current level from its first opponent. Clearing level 10 leads to the victory scene and, if <code>TryUnlockKatze</code> allows, Katze&#39;s entrance (13, 14) and a save.</li>
+<li><strong>Link</strong>: two consoles, one fighter each, always in the first-person view, on <code>gLinkStageSelectTable</code> (<a href="systems--input.html">input.md</a>).</li>
+</ul>
+<h2 id="character-select">Character select</h2>
+<p><code>InitCharacterSelect</code> opens the select screen in one of eight variants (<code>SelectGameMode</code>): story, story
+challenger, VS, VS with Katze, first-person VS, practice, link and slash. Story and Slash give player one the
+fighter ids 6 to 11, the other modes 0 to 5 (<code>gModeCharSelectLayout</code>). When it finishes,
+<code>UpdateCharacterSelect</code> stores the choices in <code>gSelectedFighter</code> and <code>gSelectedWeapon</code>, picks the stage from the
+mode&#39;s table and starts the mode. The screen itself is <a href="systems--character-select.html">character-select.md</a>&#39;s.</p>
+<h2 id="options">Options</h2>
+<p><code>UpdateOptionsMenu</code> (<code>src/menu_state.c</code>) edits eight rows, each a pointer in <code>gOptionValuePtrs</code>; defaults are set
+by <code>ResetGameOptions</code> (<code>src/main.c</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th class="align-right">Row</th><th>Option</th><th>Default</th><th>Effect in the game</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-right">0</td><td><code>gOptionDifficulty</code></td><td>1 (hard)</td><td>the computer&#39;s skill (<a href="systems--ai.html">ai.md</a>); needed for Katze</td></tr>
+<tr><td class="align-right">1</td><td><code>gOptionWallBump</code></td><td>0</td><td>running into walls stumbles (<a href="systems--fighter.html">fighter.md</a>); must be off for Katze</td></tr>
+<tr><td class="align-right">2</td><td><code>gOptionBgmEnabled</code></td><td>1</td><td>bout music</td></tr>
+<tr><td class="align-right">3</td><td><code>gOptionMonochrome</code></td><td>0</td><td>grey colours</td></tr>
+<tr><td class="align-right">4</td><td><code>gOptionContinueEnabled</code></td><td>1</td><td>the Continue screen after a loss</td></tr>
+<tr><td class="align-right">5</td><td><code>gOptionDaytime</code></td><td>1 (0 in Japan)</td><td>day or night rendering (<code>SetRendererDaytime</code>) and ambient sounds</td></tr>
+<tr><td class="align-right">6</td><td>memory card</td><td></td><td>save or load now</td></tr>
+<tr><td class="align-right">7</td><td><code>gOptionAutoSave</code></td><td>0</td><td>save after the credits and on leaving the options</td></tr>
+</tbody>
+</table>
+</div>
+<p>The rumble option is not a row; see <a href="systems--input.html">input.md</a>. Leaving the options saves when auto-save is on.</p>
+<h2 id="unlocks-and-the-movie-theatre">Unlocks and the movie theatre</h2>
+<p>Two things are unlocked and saved: Katze for VS (<code>gKatzeUnlocked</code>, which switches VS&#39;s select screen to the
+variant with Katze and changes the save&#39;s title), and the endings seen (<code>gUnlockedMoviesMask</code>). <code>TryUnlockKatze</code>
+(<code>src/story_state.c</code>) unlocks Katze when Slash mode is cleared with no continue taken, the difficulty option on,
+and the wall-bump option off. The movie theatre (49, 50) offers the opening and, for each character whose ending
+has been seen, the normal ending on confirm and the true ending on a second button if that has been seen too.</p>
+<h2 id="saving">Saving</h2>
+<p>A save holds one 32-bit word: the eight options, the Katze flag and the endings seen
+(<a href="systems--files-and-memory.html">files-and-memory.md</a> gives its format). Nothing else is saved: no story progress, scores
+or records.</p>
+<p>The game saves itself after Katze&#39;s entrance always, and after the credits and on leaving the options when
+auto-save is on (31, 32); an error is shown until cross is pressed. It loads at boot and from the options. The
+card&#39;s own state machine is <a href="systems--memory-card.html">memory-card.md</a>; the menus&#39; screens are <a href="systems--menus.html">menus.md</a>.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--combat-events.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;11</span> Frame events and combat events</span></a>
+<a class="pager-link pager-next" href="systems--input.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;13</span> Input &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

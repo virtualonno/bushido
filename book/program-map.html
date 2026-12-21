@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program map — Bushido Blade</title>
+<meta name="description" content="Program map — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Program map — Bushido Blade">
+<meta property="og:description" content="Program map — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Program map — Bushido Blade">
+<meta name="twitter:description" content="Program map — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html" class="active" aria-current="page"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Reference</span><span aria-hidden="true">/</span><span>&sect;1 Program map</span></nav>
+<article class="prose">
+<h1 id="program-map">Program map</h1>
+<p>Bushido Blade is one PlayStation executable that stays resident for the whole game: no code is loaded from the
+disc later, and every other file is data (<a href="formats.html">formats.md</a>). Routine and global names are the source&#39;s;
+a unit is a file of <code>src/</code>.</p>
+<h2 id="systems">Systems</h2>
+<p>Each system has a document of its own under <code>systems/</code>, saying how it works and which routines and records to
+read.</p>
+<p>The game engine:</p>
+<ul>
+<li><a href="systems--frame.html">The frame</a>: boot, the main loop, timing, the display buffers and ordering tables.</li>
+<li><a href="systems--rendering.html">Rendering</a>: from a scene node to GPU packets; the drawers, subdivision, skinning, the special cases and the 2D layer.</li>
+<li><a href="systems--models.html">Models and animation</a>: the model tables and the compacting arena, the mesh records, the skeleton and skinned body, the pose stream.</li>
+<li><a href="systems--cloth.html">Cloth</a>: the mass-spring solver, fighters&#39; cloth parts and their colliders, the wind.</li>
+<li><a href="systems--lighting.html">Lighting and fog</a>: the light slots, stage lighting, the point light, fog by palette swap.</li>
+<li><a href="systems--camera.html">The camera</a>: the battle camera, camera walls and see-through scenery, the first-person and scripted cameras.</li>
+<li><a href="systems--stages.html">Stages</a>: loading, the layout and the cell grid, culling, detail and see-through cells, the floor, cuttable props, each stage&#39;s own code, moving between stages.</li>
+<li><a href="systems--audio.html">Audio</a>: the sound banks and their archives, the 24-voice queue, positional sound, stage ambience, XA music.</li>
+<li><a href="systems--files-and-memory.html">Files and memory</a>: the disc&#39;s file table and the read state machine, inside the archives, the memory map of each build, the memory card&#39;s save format.</li>
+<li><a href="systems--memory-card.html">The memory card</a>: the card events and file calls, the probe, the save, load and format commands, and the states that drive them.</li>
+<li><a href="systems--fixed-point.html">Numbers and units</a>: angles, Q12, positions, the lookup tables and square roots, depth to ordering-table entry.</li>
+<li><a href="systems--effects.html">Effects</a>: the 3D effect pool and its meshes, sparks, dust, splashes, debris, blood and spray, billboards, footprints, slash and ribbon trails.</li>
+<li><a href="systems--weather.html">Weather</a>: snow and rain, particles kept around the camera and blown by the stage wind.</li>
+<li><a href="systems--vram.html">Video memory</a>: the display area, the palette rows and the fog steps, and where fighters, effects, stage extras and screens put their textures, as far as the code fixes it.</li>
+</ul>
+<p>The game:</p>
+<ul>
+<li><a href="systems--fighter.html">The fighter</a>: the <code>Fighter</code> record, the motion archive and its placements, how one frame of a fighter runs, movement over the stage.</li>
+<li><a href="systems--input.html">Input</a>: the controller frame, from pad to motion trigger, queueing and buffering, rumble, and what stands in for a controller: the computer, the link cable, scripted cutscenes.</li>
+<li><a href="systems--combat.html">Combat</a>: the 22 body spheres and the blade&#39;s sweep, what a hit does by body part, guard, lasting injury, clashes, the blade lock, bodies colliding, death.</li>
+<li><a href="systems--combat-events.html">Frame events and combat events</a>: the animations&#39; event byte code, floor surfaces and their sounds, the twenty combat events and what each plays and shows, their replay.</li>
+<li><a href="systems--weapons.html">Weapons and sub-weapons</a>: what differs per weapon, the per-character speed and clash power tables, Katze&#39;s gun, thrown items and their flight.</li>
+<li><a href="systems--ai.html">The computer opponent</a>: what it reads, difficulty and per-character tendencies, its decisions, attack scoring, input scripts, Katze.</li>
+<li><a href="systems--game-flow.html">Game flow</a>: the 51 states in groups, boot and the attract loop, the main menu and the modes, character select, options, unlocks and the movie theatre, saving.</li>
+<li><a href="systems--story.html">Story mode and the code of honour</a>: the ten bouts and their opponents and stages, the honour rules and the readiness window, the three endings, ring-outs, a challenger.</li>
+<li><a href="systems--menus.html">The menus</a>: sprite lists and the menu backdrop, the main menu&#39;s rolling strip, the options screen in both layouts, Japan&#39;s analog controller menu.</li>
+<li><a href="systems--character-select.html">Character select</a>: the eight select modes, the 3D scene of two fighters and a host run by pose scripts, the cursors, weapon cards and stamp, the stage lists and their tables.</li>
+<li><a href="systems--opening.html">The opening</a>: the splash screen, the attract opening&#39;s file and script, its fighter and camera scenes, its banners and card overlays, an unused title menu.</li>
+<li><a href="systems--story-presentation.html">Story presentation</a>: the cutscenes&#39; files, cameras, poses and faces, the approach cutscene, the prologue slideshow, the dishonourable ending, subtitles, the credits.</li>
+<li><a href="systems--movies.html">Movies</a>: the stream player and its two builds, the movie theatre, the ending movies.</li>
+<li><a href="systems--match-rules.html">The rules of a match</a>: a bout&#39;s start, its end and the post-kill count, the replay, victory and Continue, moving between the stages joined by portals.</li>
+</ul>
+<p>Both:</p>
+<ul>
+<li><a href="findings.html">What the program holds that play does not reach</a>: code nothing reaches, unreferenced disc files and tables, rare and conditional behaviour, build differences across the three releases, and how the game was built.</li>
+</ul>
+<h2 id="where-to-find-things">Where to find things</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>To find</th><th>Look at</th></tr>
+</thead>
+<tbody>
+<tr><td>A fighter&#39;s stance</td><td>Not a field: the low two bits of the current animation&#39;s flags byte (<code>fighter-&gt;animInfo-&gt;flags &amp; ANIM_FLAG_STANCE_MASK</code>, <code>include/fighter.h</code>), 0 high, 1 middle, 2 low (<code>STANCE_HIGH</code>, <code>STANCE_MID</code>, <code>STANCE_LOW</code>, <code>include/fighter_ai.h</code>). It changes when <code>SetFighterMotionPlacement</code> (<code>src/fighter.c</code>) moves the fighter to a placement whose animation has another stance; <code>UpdateFighterFrame</code> chooses that placement from the controller input (below, &quot;The motion graph&quot;).</td></tr>
+<tr><td>What a button does in a fight</td><td>The current <code>MotionPlacement</code>&#39;s triggers, in the motion archive on the disc; walked by <code>UpdateFighterFrame</code> (<code>src/fighter.c</code>)</td></tr>
+<tr><td>Controller input</td><td><code>PollControllers</code> and <code>gPadState</code> (<code>src/pad.c</code>); <code>BuildFighterInput</code> (<code>src/combat_state.c</code>) turns pads or the AI into a fighter&#39;s input</td></tr>
+<tr><td>Hits, wounds, crippled limbs and kills</td><td><code>ApplyFighterHitImpact</code> and the rest of <code>src/combat_hit.c</code>; the 22 hit spheres in <code>src/fighter_hit.c</code>; the swept tests in <code>src/collision.c</code> and <code>src/geometry.c</code>; worked limb-contact trace in <a href="systems--combat.html#worked-limb-contact-trace">combat.md</a></td></tr>
+<tr><td>How wounds slow a fighter</td><td><code>UpdateFighterAnimSpeed</code> (<code>src/fighter_anim_speed.c</code>)</td></tr>
+<tr><td>The locked-blades struggle</td><td><code>gBladeLockState</code>; <code>UpdateBladeLockState</code> (<code>src/combat_hit.c</code>), entered from <code>UpdateCombatCollisions</code> (<code>src/collision.c</code>)</td></tr>
+<tr><td>The computer opponent</td><td><code>UpdateFighterAiInput</code> and the 30 states of <code>gAiStateHandlers</code> (<code>src/fighter_ai.c</code>)</td></tr>
+<tr><td>Cameras</td><td><code>UpdateBattleCamera</code>, <code>UpdatePovCamera</code> and the scene cameras (<code>src/camera.c</code>)</td></tr>
+<tr><td>The game&#39;s flow from screen to screen</td><td><code>gGameState</code> and <code>gGameStateHandlers</code> (<code>src/main.c</code>, indices in <code>include/game_state.h</code>)</td></tr>
+<tr><td>Story, VS, Practice, Slash and Link modes</td><td><code>gPlayMode</code> (<code>PLAY_MODE_*</code>, <code>include/game_state.h</code>); Slash mode&#39;s waves and the Katze unlock (<code>TryUnlockKatze</code>) in <code>src/story_state.c</code></td></tr>
+<tr><td>Stage loading, spawns and transitions</td><td><code>LoadCombatStage</code> and <code>CheckStageTransition</code> (<code>src/combat_state.c</code>), <code>src/stage_tables.c</code>, <code>InitFighterForScene</code> (<code>src/fighter.c</code>)</td></tr>
+<tr><td>Drawing</td><td><code>BeginSceneFrame</code> and <code>EndSceneFrame</code> (<code>src/scene.c</code>), <code>SubmitSceneDisplayList</code> (<code>src/display_list.c</code>), the renderer in <code>src/render.s</code></td></tr>
+<tr><td>Reading a file from the disc</td><td><code>ResolveCdFileHandle</code> and <code>StartCdFileRead</code> (<code>src/cd.c</code>); the loaders in <code>src/asset_load.c</code> and <code>src/model_arena.c</code></td></tr>
+<tr><td>Sound effects and voices</td><td><code>QueueSoundEffect</code> and the voice queue (<code>src/sound.c</code>); positional sound and combat events in <code>src/combat_event.c</code></td></tr>
+<tr><td>Saving</td><td><code>src/memcard.c</code> (the save data and its states), <code>src/memcard_io.c</code> (the card itself)</td></tr>
+<tr><td>Options and unlocks</td><td><code>ResetGameOptions</code> (<code>src/main.c</code>); <code>PackSaveFlags</code> and <code>UnpackSaveFlags</code> (<code>src/memcard.c</code>)</td></tr>
+<tr><td>Source kept in an unusual form because the bytes need it</td><td><a href="kept-constructs.html">kept-constructs.md</a>, by file</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="layout-in-memory">Layout in memory</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th></th><th>North America</th><th>Japan</th><th>Europe</th></tr>
+</thead>
+<tbody>
+<tr><td>Loaded at</td><td>0x80010000</td><td>0x80010000</td><td>0x80010000</td></tr>
+<tr><td>Code (<code>.text</code>)</td><td>0x80012654 to 0x800789C4</td><td>0x800120D4 to 0x8007A3FC</td><td>0x80012654 to 0x80078DD4</td></tr>
+<tr><td>Sony&#39;s library code begins</td><td>0x80064BE0</td><td>0x800663E8</td><td>0x80064FF0</td></tr>
+<tr><td>Entry point (LIBSN&#39;s startup)</td><td>0x8006F004</td><td>0x80070A1C</td><td>0x8006F414</td></tr>
+<tr><td>Global pointer (<code>$gp</code>)</td><td>0x800A0A48</td><td>0x800A2A84</td><td>0x800A0E34</td></tr>
+<tr><td>Small data ends</td><td>0x800A0BCC</td><td>0x800A2BD4</td><td>0x800A0FB8</td></tr>
+<tr><td>Uninitialized data ends</td><td>0x801466D0</td><td>0x80147A28</td><td>0x80146AC8</td></tr>
+</tbody>
+</table>
+</div>
+<p>Read-only data sits below the code, initialized data above it up to small data. The startup clears the
+uninitialized data and calls <code>main</code>. Above it the game keeps two fixed work areas: a 16 KB shared buffer at
+0x80148000 (<code>gSharedWorkBuffer</code>: the replay, memory card transfers, the select screen, subtitles) and the
+dynamic load buffer at 0x8014C000 (<code>DYNAMIC_LOAD_BUFFER</code>, <code>include/load_area.h</code>), into which each scene reads
+its files: a bout&#39;s motion archive and sound banks, the opening, the select scene, a cutscene, a slideshow, a
+splash image; the movie player keeps its workspace there. Collision and rendering use the 1 KB scratchpad at
+0x1F800000 (<code>include/collision_scratch.h</code>, <code>include/render_scratch.h</code>).</p>
+<p>The units are linked in the order <code>config/bushidoblade/SCUS.LNK</code> lists them, which is the original&#39;s: the effects
+and 3D engine first, then the presentation, sound, the main loop, the game states, fighters and combat, and last
+the link cable, memory card and movie player.</p>
+<h3 id="ram-layout-scratchpad-reuse-and-per-frame-pipeline">RAM layout, Scratchpad reuse, and per-frame pipeline</h3>
+<div class="mermaid">flowchart LR
+    subgraph RAM[&quot;PS1 2 MiB Main RAM (0x80000000..0x80200000, NA bounds)&quot;]
+        BIOS[&quot;0x80000000..0x8000FFFF: BIOS kernel (64 KiB)&quot;]
+        EXE[&quot;0x80010000..0x800A0BCC: Resident EXE (.rdata, .text game + Sony libs, .data, .sdata via $gp)&quot;]
+        BSS[&quot;..0x801466D0: .sbss/.bss/commons (gModelArena 167,936 B, gAuxRegion, db[2] OTs, gFighters[2])&quot;]
+        SHARED[&quot;0x80148000..0x8014BFFF: gSharedWorkBuffer (16 KiB: replay, memcard, select UI, subtitles)&quot;]
+        DYN[&quot;0x8014C000..0x801FFFF0: DYNAMIC_LOAD_BUFFER (motion archive, sound banks, movies; stack top 0x801FFFF0)&quot;]
+    end
+
+    subgraph FRAME[&quot;Main loop (30 Hz NTSC / 25 Hz PAL, FRAME_PACING_HBLANKS = 0x180)&quot;]
+        POLL[&quot;1. PollControllers → gPadState; clear db[gFrameCounter &amp; 1] OT → gCurrentOt&quot;]
+        IO[&quot;2. UpdateCdSubsystem (gCdFileTable) + TickSoundVoiceCooldowns&quot;]
+        STATE[&quot;3. gGameStateHandlers[gGameState]: e.g. UpdateCombatState&quot;]
+        SIM[&quot;4. Camera → BeginSceneFrame → BuildFighterInput / UpdateFighterAiInput → UpdateFighterFrame&quot;]
+        COL[&quot;5. UpdateCombatCollisions → src/collision.c, src/geometry.c, src/combat_hit.c&quot;]
+        REND[&quot;6. EndSceneFrame → CullStageAndQueueFog → cloth/effects → SubmitSceneDisplayList → src/render.s&quot;]
+        SWAP[&quot;7. HBlank spin + DrawSync / VSync → PutDispEnv, PutDrawEnv, DrawOTag(&amp;ot[4100])&quot;]
+        POLL --&gt; IO --&gt; STATE --&gt; SIM --&gt; COL --&gt; REND --&gt; SWAP
+    end
+
+    subgraph SPAD[&quot;1 KiB Scratchpad (0x1F800000..0x1F8003FF) — reused each frame&quot;]
+        CS[&quot;Phase 1: CollisionScratch — bodyPartPos[2][22], weaponPoints[2][4], CollisionWork (+0x2A0)&quot;]
+        RS[&quot;Phase 2: RenderScratch / MeshScratch — gCurrentOt, screenXy/screenZ, effect work (+0x20)&quot;]
+        CS -.-&gt;|&quot;overwritten post-collision&quot;| RS
+    end
+
+    DYN --&gt;|&quot;MotionFileHeader + Pose stream&quot;| SIM
+    BSS --&gt;|&quot;gFighterHitSpheres, gRenderQueue&quot;| COL
+    COL &lt;--&gt; CS
+    REND &lt;--&gt; RS
+    REND --&gt;|&quot;GPU packets + OT links&quot;| BSS
+    SWAP --&gt;|&quot;DMA2 display list → VRAM 640x480&quot;| BSS</div>
+<h2 id="the-source-by-subsystem">The source by subsystem</h2>
+<h3 id="boot-main-loop-and-game-states">Boot, main loop and game states</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Unit</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>main.c</code></td><td><code>main</code>, <code>InitSystem</code>, default options, the rumble VSync hook, and <code>gGameStateHandlers</code></td></tr>
+<tr><td><code>globals.c</code></td><td>Definitions of uninitialized globals that no other unit defines; no code</td></tr>
+<tr><td><code>timer.c</code></td><td>Root counter 1, counting horizontal blanks for frame pacing</td></tr>
+<tr><td><code>menu_state.c</code></td><td>The front end&#39;s states: main menu, character select, options, the attract-mode demo battle</td></tr>
+<tr><td><code>opening_state.c</code></td><td>The attract opening: the three opening variants with their music</td></tr>
+<tr><td><code>combat_state.c</code></td><td><code>InitCombatState</code> and <code>UpdateCombatState</code>, mode sound banks, ambient sound and music, scoring, fighter input</td></tr>
+<tr><td><code>story_state.c</code></td><td>Victory, story cutscenes and the approach cutscene, Continue, endings, prologues, credits, the Slash clear, the movie theatre</td></tr>
+<tr><td><code>replay.c</code></td><td>The instant replay: a 256-frame ring of fighter snapshots and its playback</td></tr>
+<tr><td><code>match_setup.c</code></td><td>Character and weapon pair slots, loading the motion archive and the stage, fighter distance, the honour window, stage events</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="fighters">Fighters</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Unit</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>fighter.c</code></td><td>The fighter&#39;s frame: spawning, the motion graph, movement, floors, walls, ledges, jumps and falls, look angles, rumble</td></tr>
+<tr><td><code>fighter_turn.c</code>, <code>fighter_anim_speed.c</code></td><td>Turning toward a heading; animation speed slowed by wounds</td></tr>
+<tr><td><code>pose_stream.c</code></td><td>Decoding the compressed skeletal animation</td></tr>
+<tr><td><code>fighter_pose.c</code>, <code>fighter_skeleton.c</code></td><td>The 18-joint skeleton: posing it, its meshes, shadows and weapons, height scaling</td></tr>
+<tr><td><code>fighter_hit.c</code></td><td>The 22 hit spheres and weapon edge points carried to world space each frame</td></tr>
+<tr><td><code>fighter_ai.c</code></td><td>The computer opponent: per-character tendencies, input scripts, the 30-state behaviour machine</td></tr>
+<tr><td><code>fighter_face.c</code>, <code>fighter_texture.c</code></td><td>Facial expressions; textures, alternates and injury overlays</td></tr>
+<tr><td><code>fighter_cloth.c</code>, <code>fighter_cloth_setup.c</code></td><td>Garment cloth and the limb capsules it collides with</td></tr>
+<tr><td><code>muzzle_flash.c</code>, <code>attached_part.c</code></td><td>Katze&#39;s muzzle flash; the pool of parts attached to fighters</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="combat">Combat</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Unit</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>collision.c</code></td><td>Each frame&#39;s collisions: weapon against walls and floor, blade against blade, blade against body</td></tr>
+<tr><td><code>geometry.c</code></td><td>The intersection tests and orientation queries they use, on the scratchpad</td></tr>
+<tr><td><code>combat_hit.c</code></td><td>What a hit does: wounds, crippled limbs, kills, parries and clashes, Katze&#39;s shot, the blade lock, body separation</td></tr>
+<tr><td><code>combat_event.c</code></td><td>Positional sound, the animation frame events (footsteps, dust, voices) and the 20 combat events</td></tr>
+<tr><td><code>subweapon.c</code>, <code>subweapon_node.c</code></td><td>Thrown items (sub-weapons and kicked-up surface debris): flight, pickup, hits and their models</td></tr>
+<tr><td><code>weapon_trail.c</code></td><td>The blades&#39; slash trails</td></tr>
+<tr><td><code>stage_prop_hit.c</code>, <code>cuttable_prop.c</code></td><td>Cutting stage props (on stage 3 and Bamboo Thicket) and their falling tops</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="cameras">Cameras</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Unit</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>camera.c</code></td><td>The battle camera, the first-person camera, and the victory, Continue and Slash-clear cameras</td></tr>
+<tr><td><code>camera_track.c</code></td><td>Decoding cutscene camera tracks</td></tr>
+<tr><td><code>sightline.c</code></td><td>Walking the stage grid from the camera to a fighter to hide what stands between</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="the-3d-engine">The 3D engine</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Unit</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>scene.c</code></td><td><code>Init3dEngine</code>, <code>BeginSceneFrame</code> and <code>EndSceneFrame</code>, and the render queue <code>gRenderQueue</code></td></tr>
+<tr><td><code>display_list.c</code></td><td>Composing the view matrices and handing the frame to the renderer</td></tr>
+<tr><td><code>render.s</code></td><td>The hand-written renderer: the scene-node walk, transforms on the scratchpad, every primitive drawer</td></tr>
+<tr><td><code>otz.c</code></td><td>The primitive dispatch tables and depth-to-ordering-table compression</td></tr>
+<tr><td><code>scene_math.c</code>, <code>rot_matrix.c</code>, <code>shadow_proj.c</code>, <code>gte_ir.c</code></td><td>Lookup tables, world matrices, rotation builders, planar shadows</td></tr>
+<tr><td><code>model_table.c</code>, <code>model_arena.c</code>, <code>resource_cache.c</code></td><td>The 20 model slots, the compacting arena that holds the loaded archives, the resource cache</td></tr>
+<tr><td><code>tpage_reloc.c</code>, <code>tim.c</code></td><td>Moving a mesh to another texture page; uploading textures</td></tr>
+<tr><td><code>light_init.c</code>, <code>stage_light.c</code>, <code>point_light.c</code></td><td>Cameras and light slots at start, the stages&#39; day and night lighting, flashes of light</td></tr>
+<tr><td><code>fog.c</code>, <code>screen_fade.c</code>, <code>sprite2d.c</code>, <code>gradient_bg.c</code>, <code>tile_clip.c</code></td><td>Depth fog by palette swap, full-screen fades, 2D sprite lists, the menu backdrop, near clipping of floor tiles</td></tr>
+<tr><td><code>call_thunk.s</code></td><td>A call that keeps a value across it</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="stages-and-effects">Stages and effects</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Unit</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>stage_env.c</code>, <code>stage_cull.c</code></td><td>Setting a stage up; its grid, culling and per-stage callbacks</td></tr>
+<tr><td><code>stage_tables.c</code></td><td>The 27 portals joining stages and the 26 stages&#39; spawn points</td></tr>
+<tr><td><code>stage_callbacks.c</code></td><td>Each stage&#39;s own routines (snow, rain, lights, the shoreline, foliage, water)</td></tr>
+<tr><td><code>floor_collision.c</code></td><td>The floor height and surface under a point</td></tr>
+<tr><td><code>weather.c</code>, <code>water_anim.c</code>, <code>ocean.c</code>, <code>foliage.c</code>, <code>stage_moat.c</code></td><td>Snow and rain, animated water, the sea of Executioner&#39;s Cove (stage 12), the foliage and moat of Dozaemon Moat (stage 19)</td></tr>
+<tr><td><code>cloth.c</code>, <code>cloth_strip.c</code></td><td>The mass-spring cloth solver; stage 9&#39;s cloth strips</td></tr>
+<tr><td><code>decal.c</code>, <code>decal_driver.c</code></td><td>Footprints on the ground</td></tr>
+<tr><td><code>billboard.c</code>, <code>billboard_driver.c</code>, <code>effect.c</code></td><td>Camera-facing sprite effects; the 24-slot pool of 3D effects</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="presentation">Presentation</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Unit</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>opening_demo.c</code>, <code>opening_overlay.c</code>, <code>ribbon_trail.c</code>, <code>ribbon_driver.c</code></td><td>The attract-mode opening, its banners and slash-cut overlays, its ribbon trails</td></tr>
+<tr><td><code>select_scene.c</code>, <code>select_ui.c</code></td><td>Character, weapon and stage select: the 3D showcase and the 2D interface</td></tr>
+<tr><td><code>main_menu_ui.c</code>, <code>options_ui.c</code>, <code>analog_menu.c</code></td><td>The main menu, the options menu, Japan&#39;s analog controller menu</td></tr>
+<tr><td><code>font_hud.c</code></td><td>The bitmap font, the in-game overlays (Continue, wins, Slash mode, pause, loading), the link lobby screen</td></tr>
+<tr><td><code>story_cutscene.c</code>, <code>story_slideshow.c</code>, <code>subtitle.c</code></td><td>Story mode&#39;s 3D cutscenes, its picture slideshows, subtitles</td></tr>
+<tr><td><code>theater_ui.c</code>, <code>credits.c</code>, <code>splash.c</code></td><td>The movie theatre screen, the staff credits, the boot splash</td></tr>
+<tr><td><code>pov_overlay.c</code>, <code>pov_tex.s</code>, <code>pov_flat.s</code>, <code>cuttable_fade.s</code></td><td>The first-person view&#39;s mannequin and its drawers; the fading drawers of cut props</td></tr>
+<tr><td><code>vram_backup.c</code></td><td>Saving and restoring a strip of video memory</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="hardware-and-inputoutput">Hardware and input/output</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Unit</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>pad.c</code></td><td>Reading both controllers, edge detection, rumble</td></tr>
+<tr><td><code>cd.c</code></td><td>The CD driver: file reads, XA and CD audio streaming, the disc&#39;s file table</td></tr>
+<tr><td><code>asset_load.c</code></td><td>Loading a file by id</td></tr>
+<tr><td><code>sound.c</code></td><td>The sound banks, the 24-voice queue, reverb</td></tr>
+<tr><td><code>memcard_io.c</code>, <code>memcard.c</code></td><td>The memory card and the save data</td></tr>
+<tr><td><code>movie.c</code></td><td>The movie player</td></tr>
+<tr><td><code>link.c</code></td><td>Two consoles over the link cable: the lobby and the packet each frame exchanges</td></tr>
+</tbody>
+</table>
+</div>
+<p>Sony&#39;s Runtime Library is under <code>src/lib/</code>, one directory per library (<a href="building.html">building.md</a>).</p>
+<h2 id="how-a-frame-runs">How a frame runs</h2>
+<h3 id="boot">Boot</h3>
+<p><code>main</code> (<code>src/main.c</code>) sets the PAL video mode in Europe, then <code>InitSystem</code> starts the controllers, the graphics
+and geometry processors, the display buffers, the CD, the memory card, the 3D engine (<code>Init3dEngine</code>), the
+frame timer and the default options. Outside Japan the publisher&#39;s splash screen plays (<code>PlayBootSplashScreen</code>).
+<code>main</code> installs <code>RumbleVSyncCallback</code>, turns the display on and enters its loop at state 0.</p>
+<h3 id="the-main-loop">The main loop</h3>
+<p>Each pass of the loop is one frame, paced to 30 frames a second on NTSC and 25 on PAL:</p>
+<ol>
+<li><code>PollControllers</code> reads both pads (through the link cable when two consoles are linked) into <code>gPadState</code>.</li>
+<li>The frame&#39;s display buffer is chosen (<code>db[gFrameCounter &amp; 1]</code>) and its ordering table cleared into <code>gCurrentOt</code>.</li>
+<li><code>UpdateCdSubsystem</code> advances a pending file read or the music stream; <code>TickSoundVoiceCooldowns</code> ages the voices.</li>
+<li>A link cable failure forces the link abort state; then <code>gGameStateHandlers[gGameState]()</code> runs the current state.</li>
+<li>The loop calls <code>rand</code> until the frame timer reaches its mark, waits for the vertical blank and the GPU, and, unless a state has turned presentation off (<code>gDisplayPresentEnabled</code>), swaps the display and draw environments and draws the ordering table.</li>
+</ol>
+<h3 id="one-frame-of-a-fight">One frame of a fight</h3>
+<p><code>UpdateCombatState</code> (<code>src/combat_state.c</code>) runs a bout:</p>
+<ol>
+<li>Pause and soft reset are checked first; while paused, only the pause overlay is drawn.</li>
+<li>The camera moves: <code>UpdateBattleCamera</code>, or <code>UpdatePovCamera</code> in the first-person view.</li>
+<li><code>BeginSceneFrame</code> (<code>src/scene.c</code>) places the camera, updates the lights and opens the frame&#39;s GPU packet buffer; <code>UpdateCombatDistanceAndKoTimer</code> measures the fighters&#39; distance.</li>
+<li>For each fighter, <code>BuildFighterInput</code> takes the pad or asks <code>UpdateFighterAiInput</code>, and <code>UpdateFighterFrame</code> (<code>src/fighter.c</code>) advances the motion graph, decodes the pose (<code>DecodePoseFramePair</code>), moves the fighter over the floor, poses and queues the skeleton (<code>UpdateAndEnqueueFighterPose</code>), places the hit spheres (<code>UpdateFighterHitGeometry</code>), records the replay frame and fires the animation&#39;s frame events.</li>
+<li><code>UpdateCombatCollisions</code> (<code>src/collision.c</code>) runs the blade lock if one is under way; otherwise body separation, weapon against walls, props and the other blade (<code>CheckWeaponClashAndEnvHit</code>), and weapon against body (<code>ResolveWeaponVsBodyHits</code>), each landing through <code>src/combat_hit.c</code>. Thrown items are checked and the slash trails drawn.</li>
+<li>Thrown items fly (<code>UpdateAndDrawSubWeapons</code>), the story&#39;s honour window and the stage&#39;s events are updated.</li>
+<li><code>EndSceneFrame</code> culls the stage and queues its fog (<code>CullStageAndQueueFog</code>), steps the cloth, the sprite and 3D effects and the lights, and hands the frame to the renderer (<code>SubmitSceneDisplayList</code>).</li>
+<li>Ambient sound, subtitles and the mode&#39;s overlays follow, then the checks that end the bout: a kill, a fall, a move to another stage (<code>CheckStageTransition</code>).</li>
+</ol>
+<h2 id="the-game-states">The game states</h2>
+<p><code>gGameState</code> indexes <code>gGameStateHandlers</code> (<code>src/main.c</code>); most states are an initialising handler followed by
+the handler that runs each frame. The indices are named in <code>include/game_state.h</code>.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>States</th><th>Handlers</th><th>What</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td><code>RunBootVersionState</code></td><td>Prints the version banner, then the boot auto-load</td></tr>
+<tr><td>1, 2</td><td><code>InitCombatState</code>, <code>UpdateCombatState</code></td><td>A bout</td></tr>
+<tr><td>3, 4</td><td><code>InitOpeningState</code>, <code>UpdateOpeningState</code></td><td>The attract-mode opening</td></tr>
+<tr><td>5, 6</td><td><code>InitDemoBattle</code>, <code>UpdateDemoBattle</code></td><td>The attract-mode demo battle</td></tr>
+<tr><td>7, 8</td><td><code>InitMainMenuState</code>, <code>UpdateMainMenuState</code></td><td>The main menu</td></tr>
+<tr><td>9, 10</td><td><code>InitCharacterSelect</code>, <code>UpdateCharacterSelect</code></td><td>Character, weapon and stage select</td></tr>
+<tr><td>11, 12, 15, 16</td><td><code>GameState11NoOp</code> and the like</td><td>Empty</td></tr>
+<tr><td>13, 14</td><td><code>InitSlashClearCutsceneState</code>, <code>UpdateSlashClearCutsceneState</code></td><td>The end of Slash mode</td></tr>
+<tr><td>17, 18</td><td><code>InitBattleReplay</code>, <code>UpdateBattleReplay</code></td><td>The instant replay</td></tr>
+<tr><td>19, 20</td><td><code>InitVictorySceneState</code>, <code>UpdateVictorySceneState</code></td><td>The victory scene</td></tr>
+<tr><td>21, 22</td><td><code>InitLinkLobbyState</code>, <code>UpdateLinkLobbyState</code></td><td>The link cable lobby</td></tr>
+<tr><td>23, 24</td><td><code>InitOptionsMenu</code>, <code>UpdateOptionsMenu</code></td><td>Options and the memory card</td></tr>
+<tr><td>25, 26</td><td><code>InitStoryCutsceneState</code>, <code>UpdateStoryCutsceneState</code></td><td>Story mode&#39;s cutscenes between bouts</td></tr>
+<tr><td>27, 28</td><td><code>InitContinueScreenState</code>, <code>UpdateContinueScreenState</code></td><td>Continue</td></tr>
+<tr><td>29, 30</td><td><code>PlayStoryEndingMovieState</code>, <code>WaitCancelToCreditsState</code></td><td>An ending movie</td></tr>
+<tr><td>31, 32</td><td><code>InitAutoSaveState</code>, <code>UpdateAutoSaveState</code></td><td>Automatic saving</td></tr>
+<tr><td>33, 34</td><td><code>InitBootAutoLoadState</code>, <code>UpdateBootAutoLoadState</code></td><td>Loading the save at boot</td></tr>
+<tr><td>35, 36</td><td><code>InitBadEndingSlideState</code>, <code>UpdateBadEndingSlideState</code></td><td>The dishonourable ending</td></tr>
+<tr><td>37, 38</td><td><code>InitStoryPrologueState</code>, <code>UpdateStoryPrologueState</code></td><td>A character&#39;s prologue</td></tr>
+<tr><td>39, 40</td><td><code>InitCreditsState</code>, <code>UpdateCreditsState</code></td><td>The staff credits</td></tr>
+<tr><td>41</td><td><code>HandleLinkAbortState</code></td><td>Leaving after a link cable failure</td></tr>
+<tr><td>42 to 44</td><td><code>WaitCrossToMenuState</code>, <code>InitWaitCancelToMenuState</code>, <code>UpdateWaitCancelToMenuState</code></td><td>Never entered: 42 and 44 wait for a button, then the main menu (<a href="findings.html">findings</a>)</td></tr>
+<tr><td>45, 46</td><td><code>InitAnalogControllerMenuState</code>, <code>UpdateAnalogControllerMenuState</code></td><td>Japan&#39;s analog controller menu (empty elsewhere)</td></tr>
+<tr><td>47, 48</td><td><code>InitApproachCutsceneState</code>, <code>UpdateApproachCutsceneState</code></td><td>Story mode&#39;s approach cutscene</td></tr>
+<tr><td>49, 50</td><td><code>InitMovieTheaterState</code>, <code>UpdateMovieTheaterState</code></td><td>The movie theatre</td></tr>
+</tbody>
+</table>
+</div>
+<p>The play mode (<code>gPlayMode</code>) is separate: Story, VS, Practice, Slash (a hundred opponents in ten levels) and Link.</p>
+<h2 id="main-records">Main records</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Record</th><th>Declared in</th><th>What it is</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Fighter</code></td><td><code>include/fighter.h</code></td><td>A combatant at run time, <code>gFighters[2]</code>: 808 bytes (792 in Japan)</td></tr>
+<tr><td><code>MotionPlacement</code>, <code>MotionTrigger</code></td><td><code>include/fighter.h</code></td><td>A node of the motion graph and its input triggers</td></tr>
+<tr><td><code>AnimInfo</code></td><td><code>include/fighter.h</code></td><td>An animation clip&#39;s action type, active frames, flags (with the stance) and frame events</td></tr>
+<tr><td><code>MotionFileHeader</code></td><td><code>include/motion_file.h</code></td><td>The motion archive at 0x8014C000</td></tr>
+<tr><td><code>FighterHitSphere</code></td><td><code>include/fighter_hit_sphere.h</code></td><td>One of the 22 body spheres: its bone, offset, outer and vital radii</td></tr>
+<tr><td><code>PadInputFrame</code></td><td><code>include/pad.h</code></td><td>A fighter&#39;s input for one frame (<code>currentInput</code>), from a pad or the AI</td></tr>
+<tr><td><code>SceneNode</code></td><td><code>include/scene_node.h</code></td><td>The 132-byte node of the 3D scene: joints, shadows, props, cloth, effects and cameras alike</td></tr>
+<tr><td><code>CameraState</code></td><td><code>include/camera.h</code></td><td>The camera&#39;s target, angles and distance (<code>gCameraState</code>)</td></tr>
+<tr><td><code>DisplayBuffer</code></td><td><code>include/display_buffer.h</code></td><td>One of the two display buffers <code>db</code>: draw and display environments and the ordering table</td></tr>
+<tr><td><code>LightSlot</code></td><td><code>include/light.h</code></td><td>One of the eight GTE light setups (<code>gLightSlots</code>)</td></tr>
+<tr><td><code>SubWeaponSlot</code></td><td><code>include/subweapon.h</code></td><td>One of the 16 thrown items, 11 in Japan (<code>gSubWeaponSlots</code>)</td></tr>
+<tr><td><code>EffectSlot</code></td><td><code>include/effect_slot.h</code></td><td>One of the 24 3D effects</td></tr>
+<tr><td><code>ClothModel</code></td><td><code>include/cloth.h</code></td><td>A cloth mesh of the solver</td></tr>
+<tr><td><code>CdStream</code></td><td><code>include/cd.h</code></td><td>The CD driver&#39;s state, in <code>gCdDrive</code>, whose storage the movie player shares (<code>MovieCdSlot</code>)</td></tr>
+<tr><td><code>LinkPacket</code></td><td><code>include/link.h</code></td><td>The 8-byte packet two linked consoles exchange each frame</td></tr>
+<tr><td><code>MemoryCardSaveHeader</code></td><td><code>include/memcard.h</code></td><td>The header a save file starts with: title, icon palette and frames</td></tr>
+<tr><td><code>MovieDecodeEnv</code>, <code>MovieState</code></td><td><code>include/movie.h</code></td><td>The movie decoder&#39;s state: Japan&#39;s, and the other builds&#39; with tiles and ordering tables</td></tr>
+<tr><td><code>StageTransition</code></td><td><code>include/stage_tables.h</code></td><td>A portal between two stages</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="the-fighter">The fighter</h3>
+<p>The fields of <code>Fighter</code>, in their order in the record:</p>
+<ul>
+<li><strong>The computer&#39;s state</strong> (<code>aiState</code> and its timers, scripts and attack tables), when the fighter is not a player.</li>
+<li><strong>Identity:</strong> <code>opponent</code>, <code>isCpu</code>, <code>characterClass</code> (the archetype, below), <code>fighterId</code> (model, skin and voice), <code>weaponId</code>, <code>weaponPairSlot</code> (which half of the loaded motion archive is this fighter&#39;s), stature and weapon weight.</li>
+<li><strong>Motion:</strong> <code>currentInput</code>, <code>placement</code> and <code>queuedPlacement</code>, <code>animInfo</code>, <code>action</code> (the clip&#39;s action type), frame and <code>animSpeed</code>, <code>hitActive</code>, <code>pendingAction</code> (a forced reaction).</li>
+<li><strong>Place:</strong> <code>position</code>, <code>angles</code>, velocities, floor and wall contact, falling, climbing and jumping.</li>
+<li><strong>Injury:</strong> <code>leftArmIntact</code>, <code>legsIntact</code>, <code>torsoWoundCount</code>, <code>thighWoundCount</code>, <code>rightArmWoundCount</code>.</li>
+<li><strong>The rest:</strong> <code>bladeLockMeter</code>, <code>subWeaponCount</code> and the carried items, the saved pose for blending, rumble, Katze&#39;s <code>gunAmmo</code>, <code>faceExpression</code>.</li>
+</ul>
+<h3 id="the-motion-graph">The motion graph</h3>
+<p>A fighter is always in one <code>MotionPlacement</code>: a span of frames of one animation, the placement that follows when
+the span ends, and a list of <code>MotionTrigger</code>s. Each trigger is a controller button mask, the edge it fires on
+(pressed, released, held or not held) and optionally the character classes it applies to, and the placement it
+leads to. Each frame <code>UpdateFighterFrame</code> tests the triggers against the fighter&#39;s input and calls
+<code>SetFighterMotionPlacement</code> with the first that fires (or queues it while the placement allows queueing). Attacks,
+guards, steps and stance changes are all such transitions, read from the motion archive of the weapon pair in the
+bout. The animation&#39;s <code>AnimInfo</code> gives the action type that the rest of the game tests (<code>action</code>), the frames in
+which an attack can hit, and the flags that hold the stance.</p>
+<h2 id="game-terms">Game terms</h2>
+<ul>
+<li><strong>Characters</strong> (<code>characterClass</code>, <code>include/fighter.h</code>): 0 Kannuki, 1 Mikado, 2 Black Lotus, 3 Tatsumi, 4 Red Shadow, 5 Utsusemi, the six playable; then the story&#39;s bosses and Katze (8), the gunman Slash mode unlocks.</li>
+<li><strong>Stage:</strong> one of the 26 places (<code>DATA2/S00.DAT</code> to <code>S25.DAT</code>; stage 23 only the opening demo loads), many joined by portals a fighter can cross mid-bout (<code>src/stage_tables.c</code>). <code>include/stage_id.h</code> names the nine the stage select shows by a plate, Slash mode&#39;s stage 20 and stage 23.</li>
+<li><strong>Wounds:</strong> a hit that does not kill can cripple the left arm or the legs or count a wound that slows its animations. A hit on a vital sphere kills.</li>
+<li><strong>Blade lock:</strong> two blades caught together; the players mash buttons to win the struggle.</li>
+<li><strong>Honour:</strong> in Story mode, making the computer opponent react before it has readied itself (in its intro clip, or from behind while its short readiness window is held open) or while it climbs loses honour (<code>gBushidoHonorIntact</code>), and the story then ends in the dishonourable ending (<a href="systems--story.html">systems/story.md</a>).</li>
+<li><strong>First-person view (POV):</strong> play from the fighter&#39;s own eyes (<code>gPovModeEnabled</code>), with a mannequin overlay showing the fighter&#39;s body.</li>
+<li><strong>Sub-weapons:</strong> items a fighter carries and throws, and the surface debris it kicks up.</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li><strong>Empty and unreferenced routines.</strong> States 11, 12, 15 and 16 do nothing. Seventy-one own routines in North America and Europe (ninety-six in Japan) have no caller (<a href="findings.html">findings</a>), and the empty routine called first by <code>EndSceneFrame</code> (<code>EndSceneFrameNoOp</code>) compiles to an immediate return.</li>
+<li><strong>Unread fields.</strong> Some record fields are written and never read, or read only by the hand-written renderer; their meaning is stated where the source knows it.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="../index.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; Overview</span></a>
+<a class="pager-link pager-next" href="formats.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;2</span> The disc and its formats &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({ startOnLoad: true, theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'neutral' });
+</script>
+</body>
+</html>

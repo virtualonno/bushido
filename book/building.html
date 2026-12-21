@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building — Bushido Blade</title>
+<meta name="description" content="Building — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building — Bushido Blade">
+<meta property="og:description" content="Building — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building — Bushido Blade">
+<meta name="twitter:description" content="Building — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html" class="active" aria-current="page"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Appendices</span><span aria-hidden="true">/</span><span>&sect;A Building</span></nav>
+<article class="prose">
+<h1 id="building">Building</h1>
+<p>Bushido Blade was built with SN Systems&#39; PsyQ development kit and Sony&#39;s Runtime Library 3.6. The tree is built
+with the same tools, each named below with the evidence that it is the one the game was built with; Sony&#39;s
+libraries are built from the decompiled modules in <code>src/lib</code>; one link input is not source. The build is
+stated as facts (the last section lists them), and <code>build.sh</code> runs them directly with the original tools.</p>
+<h2 id="the-pipeline">The pipeline</h2>
+<p>Each game unit in <code>src/</code> becomes one object, and the objects are linked in the order
+<code>config/bushidoblade/SCUS.LNK</code> lists them, followed by the libraries:</p>
+<ol>
+<li><strong>Preprocess</strong> a C unit with CPPPSX, under the build&#39;s define (<code>VERSION_JP</code> for Japan, <code>VERSION_EU</code> for Europe, none for North America).</li>
+<li><strong>Compile</strong> with CC1PSX at <code>-O2 -G8</code>.</li>
+<li><strong>Assemble</strong> the compiler&#39;s output with ASPSX 2.21.</li>
+<li><strong>Post-process</strong> the one unit that uses the GTE macros of <code>inline_c.h</code> (<code>src/gte_ir.c</code>) with DMPSX, which rewrites the macros&#39; placeholder words into coprocessor instructions. Every other GTE unit spells its instructions through <code>inline_o.h</code>, one <code>asm</code> statement each, and needs no post-processing.</li>
+<li><strong>Assemble</strong> the five hand-written units (<code>src/*.s</code>) with ASMPSX.</li>
+<li><strong>Build each library</strong> from <code>src/lib/&lt;library&gt;/</code> by its own recipe (below) into an archive whose members are those its <code>.LST</code> file lists.</li>
+<li><strong>Link</strong> with PSYLINK 2.27: the 103 game objects in order, the libraries in the order the original&#39;s linker read them, and the declared order of uninitialized globals. The entry point is LIBSN&#39;s startup.</li>
+<li><strong>Convert</strong> the linked image into a PlayStation executable, whose SHA-256 is the retail executable&#39;s (<code>config/bushidoblade/builds.tsv</code>).</li>
+</ol>
+<p>One array is not in the tree: the loading-screen picture (<code>gNowLoadingTim</code> in <code>src/font_hud.c</code>, a TIM that
+differs in the Japanese build), which the unit includes from a file holding the bytes at its address in the
+retail executable. <code>config/bushidoblade/assets.tsv</code> gives each build&#39;s include file, address, size and SHA-256.</p>
+<h2 id="what-buildsh-does">What <code>build.sh</code> does</h2>
+<p>Run <code>sh build.sh</code> from the repository root with [your own PsyQ kits, runners and retail
+executables](../README.md#verifying-with-buildsh). The script builds all three regions locally,
+stopping at the first input or output whose SHA-256 does not match the tables:</p>
+<ol>
+<li><strong>Check the tools and headers.</strong> Every tool in <code>config/bushidoblade/tools.tsv</code> is checked by file name and SHA-256, and every Runtime Library 3.6 header by <code>config/bushidoblade/headers.sha256</code>.</li>
+<li><strong>Extract the loading-screen picture.</strong> The TIM array (1,472 bytes in <code>SCUS_941.80</code> and <code>SCES_008.99</code>, 2,240 bytes in <code>SLPM_860.20</code>) is read from each retail executable at the address and size <code>config/bushidoblade/assets.tsv</code> gives, checked by SHA-256, and written as the include file <code>src/font_hud.c</code> reads.</li>
+<li><strong>Compile and archive all 12 libraries.</strong> Each library under <code>src/lib/</code> is built from its source modules by the recipe in <code>config/bushidoblade/flags.tsv</code> and packed in its <code>.LST</code> order.</li>
+<li><strong>Compile and link all three builds.</strong> Each of the 103 game units in <code>src/</code> is compiled or assembled under its build&#39;s define (<code>VERSION_JP</code>, <code>VERSION_EU</code>, or none), linked with PSYLINK 2.27 using <code>config/bushidoblade/SCUS.LNK</code> and the declared commons order (<code>config/bushidoblade/commons.tsv</code>), converted to a PlayStation executable, and checked against its retail SHA-256 in <code>config/bushidoblade/builds.tsv</code>.</li>
+</ol>
+<p>Pass <code>--build-dir DIR</code> to choose the working directory and <code>--report DIR</code> to copy the verified per-executable
+match reports from <code>config/bushidoblade/reports/</code> once all SHA-256 checks pass (<code>sh build.sh --help</code> lists
+every option and variable). A clean run ends with <code>Verified 3 executable(s) cleanly.</code></p>
+<h3 id="what-it-proves-and-what-it-does-not">What it proves, and what it does not</h3>
+<p>A pass proves that every game unit and every linked Runtime Library module in this tree, built with the period
+tools and linked with the declared commons order, reproduces <code>SCUS_941.80</code> (595,968 B), <code>SLPM_860.20</code>
+(604,160 B) and <code>SCES_008.99</code> (595,968 B) byte for byte. Of each executable, only the single loading-screen
+TIM array (1,472 B in USA and Europe; 2,240 B in Japan) is extracted from the retail binary rather than
+compiled from source.</p>
+<p>It does not prove that the uninitialized globals&#39; order comes from source: <code>config/bushidoblade/commons.tsv</code>
+declares that order because PSYLINK 2.27 places commons by a hash of the authors&#39; original names, most of which
+are lost. Nor does it prove that the source text is the authors&#39; own spelling wherever two C forms compile to
+the same bytes.</p>
+<h2 id="bounded-runtime-and-shiftability-verification">Bounded runtime and shiftability verification</h2>
+<p>Alongside byte-for-byte executable verification and rebuilt-track SHA-256 verification against retail disc
+images (the gameplay runs below verify executable behaviour on retail discs, not disc
+track reconstruction itself), all three rebuilt executables were exercised on a deterministic headless
+PlayStation machine (two independent cold-boot runs of each retail scenario verified identical across display,
+GPU, SPU, CD, and memory card planes before comparing retail against rebuilt):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Scenario</th><th>Build &amp; timing</th><th class="align-right">Frames</th><th>Verified path and witnesses</th></tr>
+</thead>
+<tbody>
+<tr><td><code>usa_vs_combat</code></td><td><code>SCUS_941.80</code>, NTSC 60 Hz</td><td class="align-right">3,100</td><td>Boot banner (<code>VER.1.1c</code>) and splash (<code>BIN1/SCEAP.TIM</code>) → real-time 3D opening → Main Menu (Circle rejected, Cross confirms VS <code>gPlayMode = 1</code>) → two-pad Character/Weapon/Stage Select → 3D arena combat (<code>BIN0/KT_KT.</code>, <code>DATA2/S17.DAT</code>); P1 advances and lands a non-lethal torso wound (<code>torsoWoundCount</code> 0→1) and stagger on P2 (1,006,235 GP0 polygons, 767 distinct frames).</td></tr>
+<tr><td><code>japan_vs_blade_lock</code></td><td><code>SLPM_860.20</code>, NTSC 60 Hz</td><td class="align-right">2,700</td><td>Boot banner (<code>VER.1.1</code>, no splash) → real-time 3D opening → Main Menu (Cross rejected, Circle confirms VS <code>gPlayMode = 1</code>) → two-pad select (Circle) → 3D arena combat with simultaneous two-pad attacks entering a live blade lock (<code>gBladeLockState</code> 0→1, both fighters entering <code>FIGHTER_ACTION_BLADE_LOCK</code>, 924,258 GP0 polygons, 695 distinct frames).</td></tr>
+<tr><td><code>europe_vs_combat_pal</code></td><td><code>SCES_008.99</code>, PAL 50 Hz</td><td class="align-right">3,350</td><td>Boot banner (<code>VER.1.1d</code>, <code>EUROPE VERSION</code>) and two PAL splashes (<code>BIN1/SCEEP.TIM</code>, <code>BIN1/WARNING.TIM</code>) → 640×256 PAL real-time opening → Main Menu (Circle rejected, Cross confirms VS) → two-pad select → 3D PAL arena combat with P1 attack landing a non-lethal torso wound and stagger on P2 (966,867 GP0 polygons, 778 distinct frames).</td></tr>
+<tr><td><code>usa_slash_mode</code></td><td><code>SCUS_941.80</code>, NTSC 60 Hz</td><td class="align-right">2,700</td><td>Boot → Main Menu (entry 2, <code>gPlayMode = 3</code> Slash mode) → 1P Character/Weapon select → 3D Slash arena combat against a live AI opponent (<code>UpdateFighterAiInput</code>, 566,400 GP0 polygons, 565 distinct frames).</td></tr>
+</tbody>
+</table>
+</div>
+<p>Across these four scenarios, every rebuilt executable matched its retail counterpart across all observable
+hardware planes, reaching 2,100 of 4,398 catalogued regional routine entries (1,384 of 2,971 game entries
+and 716 of 1,427 library entries, counted per regional Program), 57 observed states, and 46 of 369 disc files.</p>
+<p><strong>Routine-count crosswalk (4,398 vs 4,404).</strong> Three counting granularities appear across the repository&#39;s tables
+and reports; every library count is identical (481 Japan / 473 North America / 473 Europe = 1,427), and the sole
+difference is two <code>src/render.s</code> assembly routines per region (<code>DrawPolyFt3DoubleLit</code> and <code>IntegerSqrt</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Counting basis</th><th class="align-right">Japan (<code>SLPM_860.20</code>)</th><th class="align-right">North America (<code>SCUS_941.80</code>)</th><th class="align-right">Europe (<code>SCES_008.99</code>)</th><th class="align-right">Combined</th><th>Difference in <code>src/render.s</code></th></tr>
+</thead>
+<tbody>
+<tr><td>Runtime coverage catalogue &amp; <a href="../index.html#builds">README</a> (<code>game + lib</code>)</td><td class="align-right">1,486 (1,005 + 481)</td><td class="align-right">1,456 (983 + 473)</td><td class="align-right">1,456 (983 + 473)</td><td class="align-right">4,398 (2,971 + 1,427)</td><td>Baseline taken while <code>DrawPolyFt3DoubleLit</code> and <code>IntegerSqrt</code> were grouped inside adjacent extents.</td></tr>
+<tr><td>Symbol tables (<code>config/bushidoblade/symbols/*.tsv</code>) &amp; <a href="findings.html">findings.md</a></td><td class="align-right">1,006 game (+ 481 lib = 1,487)</td><td class="align-right">984 game (+ 473 lib = 1,457)</td><td class="align-right">984 game (+ 473 lib = 1,457)</td><td class="align-right">2,974 game (+ 1,427 lib = 4,401)</td><td>Adds <code>DrawPolyFt3DoubleLit</code> (456 B: <code>0x8002AE98</code> JP, <code>0x800296C4</code> NA/EU); <code>IntegerSqrt</code> stays exported in <code>src/render.s</code> without a TSV row.</td></tr>
+<tr><td><code>objdiff</code> match reports (<code>config/bushidoblade/reports/*.json</code>)</td><td class="align-right">1,488 (1,007 + 481)</td><td class="align-right">1,458 (985 + 473)</td><td class="align-right">1,458 (985 + 473)</td><td class="align-right">4,404 (2,977 + 1,427)</td><td>Counts both <code>DrawPolyFt3DoubleLit</code> and <code>IntegerSqrt</code> (120 B: <code>0x80031188</code> JP, <code>0x8002F9B4</code> NA/EU): +2 per region (+6 total) over 4,398.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Untested boundaries.</strong> These four recordings do not exercise Story cutscenes or honour endings, <code>STR/</code> or
+<code>STR16/</code> FMV playback, memory card save/load/format round-trips, link-cable play, Japan&#39;s analog-controller
+menu, or unreachable code (<a href="findings.html">findings.md</a>). Runtime replay provides behavioural evidence alongside,
+not in place of, byte-exact executable verification.</p>
+<p><strong>Shifted-layout shiftability probe.</strong> To test whether the decompiled source carries hidden hardcoded addresses
+across code and mutable storage, a disposable +4,096-byte (<code>+0x1000</code>) pad was inserted at the start of <code>.text</code>
+in <code>SCUS_941.80</code>. That shifted <code>.text</code> (<code>0x80012654..0x800799C3</code>, e.g. <code>InitStageClothStrip</code>
+<code>0x80012654</code>→<code>0x80013654</code> and <code>__SN_ENTRY_POINT</code> <code>0x8006F004</code>→<code>0x80070004</code>), <code>.data</code>, <code>.sdata</code> (<code>$gp</code>
+<code>0x800A0A48</code>→<code>0x800A1A48</code>), <code>.sbss</code>, and <code>.bss</code> (<code>bss_end</code> <code>0x801466D0</code>→<code>0x801476D0</code>, including all 329 SCUS
+commons) upward by <code>+0x1000</code>, while <code>.rdata</code> (<code>0x80010000..0x80012653</code>) remained stationary at the load base.
+The ordinary <code>usa_vs_combat</code> scenario watches unadjusted retail RAM virtual addresses and therefore reports
+<code>differs</code> on fixed-VA RAM selectors (such as <code>0x800A101C</code> at frame 0) as well as relocated CD caller/destination
+addresses, Sony SDK boot diagnostic pointers (<code>ResetGraph</code>, <code>CD_init</code>), and raw GPU command-stream word digests
+(first differing at frame 2). Under a separate shift-invariant hardware comparison across all 3,100 frames of
+<code>usa_vs_combat</code> (watching the vacated <code>0x80012654..0x80013654</code> range without fixed-VA RAM
+selectors), the shifted build produced <strong>3,100/3,100 identical display hashes</strong>, **3,100/3,100 identical
+per-frame GP0 primitive counts (1,006,235 polygons)<strong>, **equal SPU register-write and Sound RAM digests</strong>,
+<strong>equal CD and memory card digests across the same 29 distinct logical disc filenames</strong>, and **0 stale-pointer
+accesses** in the watched <code>0x80012654..0x80013654</code> range. Upward growth without moving the fixed arenas
+<code>gSharedWorkBuffer</code> (<code>0x80148000</code>) and <code>DYNAMIC_LOAD_BUFFER</code> (<code>0x8014C000</code>) is bounded by the headroom below
+<code>0x80148000</code> (6,448 B in North America, 1,496 B in Japan, and 5,432 B in Europe;
+<a href="program-map.html#layout-in-memory">program-map.md</a>), so +4,096 B of upward growth fits in North America and
+Europe whereas Japan&#39;s 1,496 B headroom bounds growth there below +4,096 B.</p>
+<h2 id="the-tools">The tools</h2>
+<p>All hashes are SHA-256; <code>config/bushidoblade/tools.tsv</code> lists each by hash.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Role</th><th>Tool</th><th>Version</th><th>SHA-256</th><th>Where it ships</th></tr>
+</thead>
+<tbody>
+<tr><td>Preprocessor</td><td>CPPPSX</td><td>GNU C 2.7.2.SN32.3.7 Build 0001</td><td><code>130748835d42c59880ee0d33dd0313d4c9b1a48ad5c2d67e2a3c34419590d4ec</code></td><td>Japanese PsyQ 4.0 disc (DTL-S2320), Win32</td></tr>
+<tr><td>Compiler (game)</td><td>CC1PSX</td><td>GNU C 2.7.2.SN32.3.7 Build 0001, linked 1997-02-10</td><td><code>5594a2241d1ddaa26a61a68597d529faf9a843f89b7c288671bb325b8bc72f90</code></td><td>Japanese PsyQ 4.0 disc (DTL-S2320), Win32</td></tr>
+<tr><td>Assembler (game, LIBSN)</td><td>ASPSX</td><td>2.21, 1995-06-22, 60,665 B</td><td><code>b52bf3d40a516333e679f18e9297883158e3015e8d97ac501e108b049617ce41</code></td><td>PsyQ 3.3 kit, DOS behind the X-32 extender</td></tr>
+<tr><td>GTE post-processor</td><td>DMPSX</td><td>3.04</td><td><code>d4b19e89d485fb5536303200f7dd53e328178d9b5e80fe079a7d4ce36955eb92</code></td><td>Japanese PsyQ 4.3 disc (DTL-S2340), Win32</td></tr>
+<tr><td>Assembler (hand-written units)</td><td>ASMPSX</td><td>2.34</td><td><code>a004d4befb77bcbadfd6b042bd5f384bd33ee16061f694812ccb9a8a4c661fe5</code></td><td>Japanese PsyQ 4.0 disc, Win32</td></tr>
+<tr><td>Linker</td><td>PSYLINK</td><td>2.27, 1995-08-30, 55,881 B</td><td><code>39c9e16ba84ddfb366004dc36f9c0b5a30f9908e56f8fca4b06ddb6eb748243b</code></td><td>PsyQ 3.3 kit, DOS behind the X-32 extender</td></tr>
+<tr><td>Compiler (Runtime Library 3.6)</td><td>CC1PSX</td><td>GNU C 2.6.0 [AL 1.1, MM 40] Sony Playstation, 1994-10-07</td><td><code>6587ed37f9f8795f8e47601d3a71167e93c832959f2f314e08d11c53be04661e</code></td><td>PsyQ 3.3 and 3.5 kits (Japanese Runtime Library 3.5 disc, DTL-S2300), DOS (DJGPP)</td></tr>
+<tr><td>Assembler (Runtime Library 3.6)</td><td>ASPSX</td><td>2.34</td><td><code>313b950580ab63eeed5c69f1adc96628c65b20ab5f6e5438cb414eae22c8c68b</code></td><td>PsyQ 3.5 and 3.6 kits, DOS</td></tr>
+<tr><td>Assembler (LIBGPU 3.7)</td><td>ASPSX</td><td>2.56</td><td><code>7f928fa89e143facd75737822b08bb63fb41a06415ba943393db727aa398efc8</code></td><td>Japanese PsyQ 4.0 disc, Win32</td></tr>
+</tbody>
+</table>
+</div>
+<p>The headers are those of Sony&#39;s Runtime Library 3.6 (Japanese disc, DTL-S2310, 1996-10).</p>
+<h3 id="the-compiler-and-its-flags">The compiler and its flags</h3>
+<p>The game was compiled by GNU C 2.7.2 as SN Systems shipped it with Runtime Library 3.6. The kit itself carries
+the DOS build of that compiler (2.7.2.SN.1); the build uses the earliest Win32 build, 2.7.2.SN32.3.7, which
+reproduces every routine of the three builds. Whether the authors ran this build or the DOS one is not
+established: where the two were compared, they emitted the same code.</p>
+<ul>
+<li><strong><code>-G8</code>:</strong> the North American build&#39;s code reaches 1,392 times through <code>$gp</code> (loads and stores relative to the global pointer, hand-written units included), so it was not compiled at <code>-G0</code>. <code>-G8</code> is the kit&#39;s default and puts every global of eight bytes or less in small data.</li>
+<li><strong><code>-O2</code>:</strong> reproduces every routine. At this level GCC 2.7.2 inlines nothing, so which file a routine is in never changes its code.</li>
+<li><strong>Divide checks:</strong> every variable divide is followed by the assembler&#39;s checks: 103 <code>div</code>/<code>divu</code> in the North American game code, 103 <code>break 7</code> (divide by zero) and 99 <code>break 6</code> (overflow, signed divides only). The game was not assembled with the option that drops them.</li>
+</ul>
+<h3 id="the-assembler-and-its-two-telltale-expansions">The assembler and its two telltale expansions</h3>
+<p>CC1PSX leaves two expansions to the assembler: loading a constant (<code>li</code>) and addressing a global array by a
+register (<code>lw $2,table($4)</code>). How an assembler writes them identifies it:</p>
+<ul>
+<li><strong><code>li</code> of a constant 0..65535 is <code>ori $r,$zero,N</code>.</strong> The North American build&#39;s compiled code holds 3,604 such <code>ori</code> and not one <code>addiu $r,$zero,N</code> with a positive N. Every Win32 ASPSX examined (2.56, 2.67, 2.77, 2.79, 2.81, 2.86) writes <code>addiu</code>.</li>
+<li><strong>An indexed global is four instructions:</strong> <code>lui $at,%hi(table)</code>, <code>addiu $at,$at,%lo(table)</code>, <code>addu $at,$at,$r</code>, then the access at <code>0($at)</code> (672 such sequences in the North American build&#39;s compiled code). The Win32 builds write three, folding the low half into the access.</li>
+</ul>
+<p>ASPSX 2.34 of the 3.5 and 3.6 kits writes <code>ori</code> but the three-instruction access; so do Sony&#39;s 3.6 libraries,
+which it assembled. Of every assembler build examined, only <strong>ASPSX 2.21 of the PsyQ 3.3 kit</strong> writes both of the
+game&#39;s forms, and with it every routine of the three builds reproduces. It is a DOS program; the build runs the
+original executable.</p>
+<h3 id="the-linker-and-how-its-order-was-established">The linker, and how its order was established</h3>
+<p>Eight PSYLINK builds were run against controlled objects and then on the game&#39;s own objects: 1.15 and 1.22 of
+the 3.0 kit, 2.27 of 3.3, 2.37 of 3.5, 2.42 of 3.6, and 2.52, 2.60D and 2.73D of the 4.0 to 4.3 kits. Three
+behaviours single out <strong>PSYLINK 2.27</strong>, the linker of the kit whose assembler built the game:</p>
+<ul>
+<li><strong>It takes a library&#39;s modules by its symbol table,</strong> not in archive order: in 20 random test links whose two rules disagree it follows the symbol-table walk every time, and the later builds follow archive order. On the game&#39;s objects, 2.27 lays out Sony&#39;s modules in the original&#39;s order wherever the library source and archives say what Sony&#39;s said.</li>
+<li><strong>It places uninitialized globals (&quot;commons&quot;) by the same walk,</strong> after every object&#39;s own storage: the 63 library commons whose original addresses the image binds lie in exactly its walk&#39;s order.</li>
+<li><strong>It aligns every common to 4 bytes and rounds its size to 4.</strong> Ten library commons of 16 to 384 bytes lie at addresses 4 modulo 8 in the original (<code>SsFCALL</code> at <code>0x801273F4</code>, <code>_svm_vab_pg</code> at <code>0x80129D54</code>, among them), which 2.42 and later, aligning large commons to 8, cannot produce.</li>
+</ul>
+<p>PSYLINK 2.27 holds 256 modules unless told otherwise, and the game links more (its 103 objects and 196
+library modules): the original link was run with <code>/n</code> to raise the limit.</p>
+<h3 id="the-runtime-library-versions-and-recipes">The Runtime Library: versions and recipes</h3>
+<p>The library modules in the image were identified by searching every module of every Runtime Library release
+available (3.0, 3.5 Japanese and North American, 3.6 Japanese and North American, 3.7 (the 3.7.3 beta of
+1997-02-25), 4.0 to 4.3) for its bytes with its relocated words masked. They come from these sources:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Library</th><th>Release the image holds</th><th>Evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>LIBC, LIBCARD, LIBCD, LIBETC, LIBGTE, LIBPRESS, LIBSN, LIBSPU</td><td>Runtime Library 3.6, Japanese disc (DTL-S2310)</td><td>Their modules occur exactly, for example LIBC&#39;s <code>SPRINTF.OBJ</code> and LIBPRESS&#39;s <code>VLC.OBJ</code>, the last module of the code. The startup at the entry point is LIBSN&#39;s <code>SNMAIN.OBJ</code>.</td></tr>
+<tr><td>LIBSND</td><td>Runtime Library 3.6, North American release (DTL-S2002 Release 1.0, 1996-11-06)</td><td>Its <code>MIDIREAD.OBJ</code> occurs; the Japanese 3.6 release spells that module otherwise. Its other modules equal the Japanese ones.</td></tr>
+<tr><td>LIBGPU</td><td>Runtime Library 3.7</td><td>Its modules <code>SYS.OBJ</code>, <code>PRIM.OBJ</code> and <code>EXT.OBJ</code> occur exactly; no 3.6 LIBGPU module does.</td></tr>
+<tr><td>LIBCOMB (the link cable driver)</td><td>3.7a, a release between 3.7 and 4.0 that no kit examined ships</td><td>Its read-only data and data equal those of 3.7&#39;s <code>COMB.OBJ</code> byte for byte; its code does not: <code>_comb_control</code>, <code>HandleSio</code> and the synchronous serial read and write differ in substance, its routines lie in another order, and it has one routine more. 4.0.1&#39;s <code>COMB.OBJ</code> is further from it. Like 3.7&#39;s and unlike 3.6&#39;s and 4.0.1&#39;s, it carries no identification stamp. A Sony bulletin on the 4.1 disc dates 3.7a to 1997-03-06.</td></tr>
+<tr><td>LIBAPI</td><td>Runtime Library 3.6, with three modules from 3.7 and two from a build no kit examined ships</td><td><code>COUNTER.OBJ</code> occurs as 3.6&#39;s and differs from 3.7&#39;s; <code>SEND.OBJ</code>, <code>PATCH.OBJ</code> and <code>SENDPAD.OBJ</code> occur exactly as 3.7&#39;s. <code>PAD.OBJ</code> is 3.7&#39;s with every small constant loaded by <code>ori</code> and one more instruction in <code>RemovePatchPad</code>; its data equals 3.7&#39;s. <code>C114.OBJ</code> equals 3.7&#39;s except its first eight bytes, the library&#39;s identification stamp, whose last two bytes read <code>36 00</code> where 3.6&#39;s read <code>36 10</code> and 3.7&#39;s <code>37 00</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Apart from <code>C114.OBJ</code>&#39;s stamp, every module&#39;s data, compared byte for byte, equals that of the release its row
+names (for <code>PAD.OBJ</code> and <code>COMB.OBJ</code>, 3.7&#39;s).</p>
+<p>Every module is decompiled in <code>src/lib</code>, and each library is built by the recipe that reproduces Sony&#39;s
+objects (<code>config/bushidoblade/flags.tsv</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Recipe</th><th>Libraries</th><th>Compiler and flags</th><th>Assembler</th><th>Divide checks</th></tr>
+</thead>
+<tbody>
+<tr><td>Runtime Library 3.6</td><td>LIBAPI, LIBC, LIBCARD, LIBCD, LIBCOMB, LIBETC, LIBGTE, LIBPRESS, LIBSND, LIBSPU</td><td>CC1PSX 2.6.0, <code>-O2 -G0</code></td><td>ASPSX 2.34</td><td>yes</td></tr>
+<tr><td>LIBSN</td><td>LIBSN</td><td>CC1PSX 2.6.0, <code>-O2 -G0</code></td><td>ASPSX 2.21</td><td>yes</td></tr>
+<tr><td>Runtime Library 3.7</td><td>LIBGPU</td><td>CC1PSX 2.7.2.SN32.3.7, <code>-O2 -G0 -fno-builtin</code></td><td>ASPSX 2.56</td><td>no</td></tr>
+</tbody>
+</table>
+</div>
+<p>So Sony built its 3.6 libraries with an older compiler (2.6.0) than the one it shipped to developers, and at
+<code>-G0</code>: no library global lives in small data.</p>
+<h2 id="the-one-input-that-is-not-source-the-order-of-uninitialized-globals">The one input that is not source: the order of uninitialized globals</h2>
+<p>A global defined without an initializer (<code>int gFrameCounter;</code> at file scope) is a <em>common</em>: the compiler emits
+only its name and size and leaves its placement to the linker. PSYLINK 2.27 keeps every symbol in a hash table of
+512 buckets, where a name&#39;s bucket is</p>
+<p>bucket(name) = (length of name + sum of its bytes) mod 512</p>
+<p>After laying out every object&#39;s own storage it walks the buckets from 0 to 511 and places the commons it finds,
+small ones (eight bytes or less) and large ones separately; within one bucket the name entered last comes
+first, and the libraries&#39; names enter before the game&#39;s. **So where each common lies in the original is decided
+by the authors&#39; names.**</p>
+<p>Those names are lost: the executables keep no symbols, and no symbol file of the game is known. With the
+names this tree uses, the linker would place the commons in another order and every address after the first
+would move. The original&#39;s order is therefore declared instead:
+<code>config/bushidoblade/commons.tsv</code> lists every common, in the order the original holds them, with each build&#39;s
+address and extent. It was derived from the image itself: each row is a global whose address the original&#39;s
+code binds, read from that code, so the table records what the image shows and nothing the image does not. It
+has 335 rows: 192 small and 143 large, of which 63 are the libraries&#39; (they interleave with the game&#39;s, so they
+must be listed too) and 272 the game&#39;s. At link time the table becomes one object, linked last, that defines
+the commons in that order; PSYLINK 2.27 then allocates them where the original has them. Renaming a global
+never moves it.</p>
+<p>Of the game&#39;s 272 rows, 21 spellings meet the project&#39;s linker-constraint evidence standard and three (<code>ot0</code>,
+<code>ot1</code>, <code>db</code>) are probable candidates (tested against SDK sample idioms; a 512-bucket hash ordering cannot
+uniquely invert arbitrary names). <a href="names.html">names.md</a> lists them with their evidence and says how the others
+were sought; they cannot be recovered from the evidence available, so the order stays declared.</p>
+<h2 id="what-the-compiler-does-with-source">What the compiler does with source</h2>
+<p>These habits of CC1PSX 2.7.2 at <code>-O2 -G8</code> with ASPSX 2.21 decide bytes throughout the game; a reader comparing
+the source with the original&#39;s code will meet each of them.</p>
+<ul>
+<li><strong><code>$gp</code> means &quot;defined in this file&quot;.</strong> A global of eight bytes or less is reached through <code>$gp</code> only from the unit that defines it; a unit that declares it <code>extern</code> reaches it through <code>lui</code>, whatever its size.</li>
+<li><strong>A small initialized object in <code>.data</code> was an unsized array.</strong> <code>int x = 1;</code> or <code>unsigned char x[8] = {...};</code> goes to small data, but <code>unsigned char x[] = {...};</code> goes to <code>.data</code> at any size, because its type is incomplete when the compiler chooses the section.</li>
+<li><strong>An array never starts at an odd or halfword address:</strong> the compiler aligns every array to 4, so a global read at such an address is an element of an array that starts before it.</li>
+<li><strong>An address built with <code>lui</code> and <code>ori</code> is a constant,</strong> not a symbol: the motion archive&#39;s fixed load address <code>0x8014C000</code> is one.</li>
+<li><strong>A unit&#39;s string literals reach <code>.rdata</code> in the order the compiler expands them,</strong> function by function as the file is read; a <code>static inline</code> function&#39;s literals come where it is defined.</li>
+<li><strong>Then-arms are laid out first,</strong> so the order of blocks shows the order of the tests in the source.</li>
+<li><strong>Registers are allocated in order of first use,</strong> weighed by loop depth: two loops that share a counter variable compile differently from two loops with their own.</li>
+<li><strong>Array indexing and pointer walking compile differently.</strong> Where the original advances a counter and a pointer together, the source indexed the array.</li>
+<li><strong>GTE code is C.</strong> The routines that use the geometry coprocessor inside a normal frame are written with the kit&#39;s <code>inline_o.h</code> macros (<code>gte_SetRotMatrix</code>, <code>gte_ldv0</code>, <code>gte_rtpt</code>, <code>gte_stlvnl</code>, ...), each one <code>asm</code> statement, so the compiler schedules its own work between them. A unit that uses the macros must include <code>inline_o.h</code>; without it they compile as calls. Routines whose arithmetic traps on overflow (<code>add</code>, <code>addi</code>, <code>sub</code>, which CC1PSX never emits) are hand-written assembly.</li>
+</ul>
+<h2 id="the-build-as-facts">The build as facts</h2>
+<p>The tree holds everything the build consumes except the tools, the kit&#39;s headers and the loading-screen
+picture, and states those by hash:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>File</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>config/bushidoblade/tools.tsv</code></td><td>Each tool by file name, version and SHA-256, and what it is used for.</td></tr>
+<tr><td><code>config/bushidoblade/flags.tsv</code></td><td>For the game&#39;s code and each library: the compiler and its options, the assembler, and whether divides are checked.</td></tr>
+<tr><td><code>config/bushidoblade/builds.tsv</code></td><td>Each executable: its command file, define and SHA-256.</td></tr>
+<tr><td><code>config/bushidoblade/SCUS.LNK</code></td><td>The link order: the 103 objects, then the libraries.</td></tr>
+<tr><td><code>config/bushidoblade/libraries.tsv</code></td><td>Each library&#39;s member list, and the SHA-256 of the library Sony shipped.</td></tr>
+<tr><td><code>config/bushidoblade/commons.tsv</code></td><td>The declared order of the uninitialized globals.</td></tr>
+<tr><td><code>config/bushidoblade/assets.tsv</code></td><td>The loading-screen picture each executable embeds: address, size and SHA-256.</td></tr>
+<tr><td><code>config/bushidoblade/headers.sha256</code></td><td>The Runtime Library 3.6 headers by SHA-256.</td></tr>
+<tr><td><code>config/bushidoblade/reports/*.json</code></td><td>The per-executable <code>objdiff</code> match reports (<code>SCUS_941.80.json</code>, <code>SLPM_860.20.json</code>, <code>SCES_008.99.json</code>).</td></tr>
+</tbody>
+</table>
+</div>
+<p>With exactly these tools and inputs, the source was built into the three executables, and each has its retail
+executable&#39;s SHA-256 (listed in the <a href="../index.html">README</a>). Four of the tools are DOS programs (ASPSX 2.21,
+PSYLINK 2.27, CC1PSX 2.6.0 and ASPSX 2.34), the others Win32 programs; how to run them is the reader&#39;s choice.</p>
+<h2 id="report-publication">Report publication</h2>
+<p><code>.github/workflows/verify.yml</code> publishes the three committed JSON reports in <code>config/bushidoblade/reports/</code>
+on pushes to <code>master</code> without compiling in CI and skips cleanly on forks. Local byte-for-byte verification runs
+through <code>sh build.sh</code> as described above.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--weather.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;32</span> Weather</span></a>
+<a class="pager-link pager-next" href="names.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;B</span> Names &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

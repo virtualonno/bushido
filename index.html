@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bushido Blade</title>
+<meta name="description" content="A matching decompilation of Bushido Blade (ブシドーブレード, Lightweight / Square / Sony Computer Entertainment, 1997, PlayStation / PS1) in C and MIPS assembly. One tree builds the Japanese, North...">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bushido Blade">
+<meta property="og:description" content="A matching decompilation of Bushido Blade (ブシドーブレード, Lightweight / Square / Sony Computer Entertainment, 1997, PlayStation / PS1) in C and MIPS assembly. One tree builds the Japanese, North...">
+<meta property="og:image" content="assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bushido Blade">
+<meta name="twitter:description" content="A matching decompilation of Bushido Blade (ブシドーブレード, Lightweight / Square / Sony Computer Entertainment, 1997, PlayStation / PS1) in C and MIPS assembly. One tree builds the Japanese, North...">
+<meta name="twitter:image" content="assets/social-preview.png">
+<link rel="stylesheet" href="book/style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="index.html" class="active" aria-current="page"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="book/program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="book/formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="book/findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="book/history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="book/systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="book/systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="book/systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="book/systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="book/systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="book/systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="book/systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="book/systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="book/systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="book/systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="book/systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="book/systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="book/systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="book/systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="book/systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="book/systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="book/systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="book/systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="book/systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="book/systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="book/systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="book/systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="book/systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="book/systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="book/systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="book/systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="book/systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="book/systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="book/building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="book/names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="book/assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="book/kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="assets/progress.png">progress.png</a></li>
+<li><a href="assets/naming.png">naming.png</a></li>
+<li><a href="assets/social-preview.png">social-preview.png</a></li>
+<li><a href="assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<header class="maketitle">
+<p class="monograph-kicker">Technical Monograph</p>
+<h1>Bushido Blade</h1>
+<p class="monograph-meta">4 Reference Chapters · 28 Systems · 4 Appendices</p>
+</header>
+<section class="showcase" aria-label="Progress and naming plates">
+<figure class="plate">
+<a class="plate-frame" href="assets/progress.png"><img src="assets/progress.png" alt="Matching progress treemap" loading="eager"></a>
+<figcaption class="plate-caption"><span class="figure-label">Figure 1.</span> Matching progress &mdash; <a class="plate-raw" href="assets/progress.png">[raw image]</a></figcaption>
+</figure>
+<figure class="plate">
+<a class="plate-frame" href="assets/naming.png"><img src="assets/naming.png" alt="Symbol naming treemap" loading="lazy"></a>
+<figcaption class="plate-caption"><span class="figure-label">Figure 2.</span> Symbol naming &mdash; <a class="plate-raw" href="assets/naming.png">[raw image]</a></figcaption>
+</figure>
+<div class="plate-index">
+<span class="plate-index-label">Additional plates</span>
+<span class="plate-index-links"><a class="plate-index-link" href="assets/social-preview.png">assets/social-preview.png</a> <span class="plate-sep" aria-hidden="true">&middot;</span> <a class="plate-index-link" href="assets/builds/usa/progress.png">usa · progress</a> <span class="plate-sep" aria-hidden="true">&middot;</span> <a class="plate-index-link" href="assets/builds/japan/progress.png">japan · progress</a> <span class="plate-sep" aria-hidden="true">&middot;</span> <a class="plate-index-link" href="assets/builds/europe/progress.png">europe · progress</a> <span class="plate-sep" aria-hidden="true">&middot;</span> <a class="plate-index-link" href="assets/builds/usa/naming.png">usa · naming</a> <span class="plate-sep" aria-hidden="true">&middot;</span> <a class="plate-index-link" href="assets/builds/japan/naming.png">japan · naming</a> <span class="plate-sep" aria-hidden="true">&middot;</span> <a class="plate-index-link" href="assets/builds/europe/naming.png">europe · naming</a></span>
+</div>
+</section>
+<article class="prose">
+<h1 id="bushido">Bushido</h1>
+<p>A matching decompilation of <strong>Bushido Blade</strong> (<em>ブシドーブレード</em>, Lightweight / Square / Sony Computer Entertainment, 1997,
+PlayStation / PS1) in C and MIPS assembly. One tree builds the Japanese, North American, and European executables,
+each identical byte for byte to the one on its retail disc under the original compiler, assembler, and linker.
+Sony&#39;s Runtime Library, which the game links, is decompiled here too.</p>
+<h2 id="builds">Builds</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Build</th><th>Region</th><th>Serial</th><th>Version</th><th>Executable</th><th class="align-right">Size</th><th class="align-right">Routines</th><th>Executable SHA-256</th></tr>
+</thead>
+<tbody>
+<tr><td><code>japan</code></td><td>NTSC-J</td><td>SLPM-86020</td><td>1.1, built 1997-02-13</td><td><code>SLPM_860.20</code></td><td class="align-right">604,160 B</td><td class="align-right">1,486</td><td><code>0164189a870ba87495a3c0010adb85535ae5a798bbd0dd276b88bf24ecc3ceda</code></td></tr>
+<tr><td><code>usa</code></td><td>NTSC-U/C</td><td>SCUS-94180</td><td>1.1c, built 1997-05-29</td><td><code>SCUS_941.80</code></td><td class="align-right">595,968 B</td><td class="align-right">1,456</td><td><code>3db8eb15607e5f67a5efbf52143e57515bbfbfc3976e1ca6ef9150e67094e264</code></td></tr>
+<tr><td><code>europe</code></td><td>PAL</td><td>SCES-00899</td><td>1.1d, built 1997-06-19</td><td><code>SCES_008.99</code></td><td class="align-right">595,968 B</td><td class="align-right">1,456</td><td><code>7f9c11d57d08358f8513a0886233ebbcfbcfbda178f7eceb725af70deb2db3ce</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The version is the banner the executable prints at boot and the date its build stamp records. Each disc is
+one MODE2/2352 data track:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Build</th><th>Disc image</th><th class="align-right">Size</th><th><code>.bin</code> SHA-256</th><th><code>.cue</code> SHA-256</th></tr>
+</thead>
+<tbody>
+<tr><td><code>japan</code></td><td><code>Bushido Blade (Japan).bin</code></td><td class="align-right">510,021,792 B</td><td><code>7d89b9254c5001ad7fc4f0c2fc3cda9600417d075292c34d3b60aa3b600dba96</code></td><td><code>f68bde9f810797f7c1343f0f88653e3d2821e63685be4535f722987625db765d</code></td></tr>
+<tr><td><code>usa</code></td><td><code>Bushido Blade (USA).bin</code></td><td class="align-right">582,258,768 B</td><td><code>c5cba1e3e8bc68f15e32492907ac37add7f8e8d3e10ddb36742a729ce1a970bf</code></td><td><code>20f9af8aa85f6e2c6b2fa9eaa8a5b204634dd573b1aab4a2ef24de15f875546d</code></td></tr>
+<tr><td><code>europe</code></td><td><code>Bushido Blade (Europe).bin</code></td><td class="align-right">582,475,152 B</td><td><code>c8851f243fa8d7e6350488039024640beb5aa80b9a53473de86993201733ac4f</code></td><td><code>100a49823ccbf1adc754f778ab09dafc8ba8e4cc77b2aa8267523ae2529472b8</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="state">State</h2>
+<ul>
+<li><strong>Every byte of the three executables comes from this tree,</strong> except the loading-screen picture (below). Built with the original tools, each relinks identical to its retail executable: the game&#39;s own code (984 symbol-table rows in the North American and European builds and 1,006 in the Japanese, corresponding to 983 / 1,005 / 983 game routines in the runtime coverage catalogue), all its initialized data, and the Runtime Library modules the game links. All three builds are also verified in bounded multi-region headless PlayStation gameplay runs (NTSC-U, NTSC-J, PAL 50 Hz), alongside a +4,096-byte shifted-layout probe of <code>SCUS_941.80</code> moving <code>.text</code>, <code>.data</code>, <code>.sdata</code>, <code>.sbss</code>, and <code>.bss</code> while <code>.rdata</code> stays at the load base (<a href="book/building.html#bounded-runtime-and-shiftability-verification">docs/building.md</a>).</li>
+<li><strong>Source composition:</strong> 98 C units (97 game units plus <code>src/globals.c</code>) and 5 hand-written MIPS assembly units (<code>src/call_thunk.s</code>, <code>src/render.s</code>, <code>src/pov_tex.s</code>, <code>src/cuttable_fade.s</code>, <code>src/pov_flat.s</code>, documented in <a href="book/assembly.html">docs/assembly.md</a>), with no compiled-C assembly units remaining. Linked Sony Runtime Library modules are decompiled to C and assembly in <code>src/lib/</code>.</li>
+<li><strong>Non-source inputs:</strong> the order in which the linker placed the game&#39;s uninitialized globals (<code>config/bushidoblade/commons.tsv</code>, derived from the original link order; <a href="book/building.html">docs/building.md</a>) and the loading-screen picture extracted from the reader&#39;s own executable (<code>config/bushidoblade/assets.tsv</code>).</li>
+<li><strong>What matching means here.</strong> A routine, datum or executable matches when the original tools turn this source into the same bytes the retail disc holds. That is a claim about the output, not about the text: where the compiler&#39;s output does not decide a construct, the source&#39;s form is a reconstruction, and the names are mostly descriptive names chosen here (<a href="book/names.html">docs/names.md</a> says which names are the authors&#39; and how each was proven).</li>
+<li><strong>Only the executables are rebuilt.</strong> Everything else on the disc (models, motion, stages, textures, sound, movies) is data the game loads and is not part of this tree; <a href="book/formats.html">docs/formats.md</a> describes it.</li>
+</ul>
+<h2 id="architecture">Architecture</h2>
+<ul>
+<li>Combat has no hit points: <code>gBaseHitSpheres</code> (scaled per fighter into RAM and transformed onto the 1 KB scratchpad each frame) are intersected against swept blade trajectories (<code>src/collision.c</code>, <code>src/combat_hit.c</code>), while <code>MotionPlacement</code> trigger graphs in the loaded motion archive drive every attack, guard, wound reaction, and blade lock (<a href="book/systems--combat.html">docs/systems/combat.md</a>, <a href="book/systems--fighter.html">docs/systems/fighter.md</a>).</li>
+<li>Four hand-written MIPS/GTE assembly units (alongside a fifth callback thunk, <code>src/call_thunk.s</code>; <a href="book/assembly.html">docs/assembly.md</a>) transform and sort scene-graph meshes through the PlayStation&#39;s 1 KB scratchpad (<code>0x1F800000</code>) with perspective subdivision, first-person mannequin drawers, cuttable-prop fades, and VRAM palette-swap distance fog (<a href="book/systems--rendering.html">docs/systems/rendering.md</a>, <a href="book/systems--lighting.html">docs/systems/lighting.md</a>).</li>
+<li>A real-time mass-spring cloth solver animates fighter garments and stage banners against limb colliders (<a href="book/systems--cloth.html">docs/systems/cloth.md</a>), while stages connect through arena portals and support cuttable props (<a href="book/systems--stages.html">docs/systems/stages.md</a>).</li>
+<li>Japan (<code>SLPM-86020</code>), North America (<code>SCUS-94180</code>), and Europe (<code>SCES-00899</code>) build from one source tree (<code>#ifdef VERSION_JP</code> / <code>VERSION_EU</code>), preserving Japan&#39;s 24-bit direct-display <code>STR/</code> movie path and analog-controller menu alongside the Western 16-bit textured-strip <code>STR16/</code> subtitled movie player and PAL video timing (<a href="book/history.html">docs/history.md</a>, <a href="book/systems--movies.html">docs/systems/movies.md</a>).</li>
+</ul>
+<h2 id="the-build">The build</h2>
+<p>This repository holds no file of the game or of Sony&#39;s development kit. It states the
+build as facts: each tool by name, version and SHA-256, the options each part is compiled and assembled with,
+the link order, the kit&#39;s headers by SHA-256, and each executable&#39;s SHA-256
+(<a href="book/building.html">docs/building.md</a> and the tables in <code>config/bushidoblade/</code>). With exactly those tools, this
+source was built into all three executables, and each is identical byte for byte to its retail one.</p>
+<p>To do the same, a reader needs their own disc image matching a SHA-256 above and the period tools: SN Systems&#39;
+PsyQ preprocessor, compilers, assemblers, GTE post-processor and linker, and Sony&#39;s Runtime Library 3.6
+headers. One array the source includes is not in the tree: the loading-screen picture, which
+<code>src/font_hud.c</code> includes from the reader&#39;s own executable (<code>config/bushidoblade/assets.tsv</code> gives its address,
+size and SHA-256 in each build). Several of the tools are DOS programs of 1994 and 1995; how to run them is
+the reader&#39;s choice.</p>
+<h3 id="verifying-with-buildsh">Verifying with <code>build.sh</code></h3>
+<p><code>build.sh</code> is a standalone POSIX shell script generated from the tables in <code>config/bushidoblade/</code>. Point it at
+your copies of the four PsyQ kit releases (<code>PSYQ_3_6</code>, <code>PSYQ_3_3_DOS</code>, <code>PSYQ_3_5_DOS</code>, <code>PSYQ_3_6_DOS</code>, or
+<code>PSYQ_ROOTS</code>), your retail executables (<code>SCUS_EXE</code>, <code>SLPM_EXE</code>, <code>SCES_EXE</code>, or <code>ORIG_DIR</code>), and a <code>DOS_RUNNER</code>
+(plus <code>WIN32_RUNNER</code> off Windows), then run <code>sh build.sh</code>. It verifies every tool and SDK header by SHA-256,
+compiles all 12 libraries and 103 game units from source, links all three executables, and checks each SHA-256.</p>
+<pre><code>export PSYQ_3_6=/path/to/psyq-3.6 PSYQ_3_3_DOS=/path/to/psyq-3.3-dos
+export PSYQ_3_5_DOS=/path/to/psyq-3.5-dos PSYQ_3_6_DOS=/path/to/psyq-3.6-dos
+export ORIG_DIR=/path/to/your/executables DOS_RUNNER=/path/to/a/dos/runner
+sh build.sh
+</code></pre>
+<p>It needs only a POSIX shell with its standard utilities and <code>sha256sum</code> or <code>shasum</code>; <code>sh build.sh --help</code> lists
+every variable and option. A run that reproduces all three executables ends with
+<code>Verified 3 executable(s) cleanly.</code>; any input or result whose SHA-256 differs stops it with an error.</p>
+<p><code>.github/workflows/verify.yml</code> publishes the committed objdiff match reports under <code>config/bushidoblade/reports/</code>
+on pushes to <code>master</code> without compiling in CI and skips cleanly on forks. Local byte-for-byte verification runs
+through <code>sh build.sh</code>; the period toolchains and retail executables are not in this repository.</p>
+<h2 id="layout">Layout</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Path</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>src/*.c</code>, <code>src/*.s</code></td><td>The game&#39;s own code: 97 C units, 5 hand-written assembly units (one per object of the original link, each named for what it holds), and <code>src/globals.c</code>, which defines the uninitialized globals no other unit defines.</td></tr>
+<tr><td><code>src/lib/&lt;library&gt;/</code></td><td>Sony&#39;s Runtime Library, decompiled, one file per module, under the directories Sony&#39;s objects record (<code>api</code>, <code>c2</code>, <code>card</code>, <code>cd</code>, <code>etc</code>, <code>gpu</code>, <code>gte</code>, <code>press</code>, <code>snd</code>, <code>spu</code>; LIBCOMB&#39;s and LIBSN&#39;s record none, and sit in <code>comb</code> and <code>libsn</code>), with a header beside the modules when only they include it. Each <code>&lt;LIB&gt;.LST</code> lists its library&#39;s members in archive order.</td></tr>
+<tr><td><code>include/</code></td><td>The game&#39;s headers: its records, constants and declarations; and the library&#39;s headers that modules of several directories, or the game, include.</td></tr>
+<tr><td><code>config/bushidoblade/</code></td><td>The build as tables (<code>tools.tsv</code>, <code>flags.tsv</code>, <code>builds.tsv</code>, <code>libraries.tsv</code>, <code>assets.tsv</code>, <code>headers.sha256</code>), the linker command file <code>SCUS.LNK</code>, the declared commons order <code>commons.tsv</code>, and the per-executable match reports under <code>reports/</code>.</td></tr>
+<tr><td><code>build.sh</code></td><td>Standalone POSIX shell script generated from <code>config/bushidoblade/</code> that verifies inputs, compiles every library and game unit, links all three executables, and checks each SHA-256.</td></tr>
+<tr><td><code>docs/</code></td><td>The documents below.</td></tr>
+<tr><td><code>assets/</code></td><td>Redrawn PC-98 style pixel-art covers; the progress images live on the <code>pages</code> branch.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Where the builds differ, the source says so with <code>#ifdef VERSION_JP</code> (Japan) or <code>VERSION_EU</code> (Europe); the
+North American build is the unconditioned text.</p>
+<h2 id="documents">Documents</h2>
+<ul>
+<li><a href="book/building.html">docs/building.md</a>: toolchain identification, library recipes, declared commons order, and verification bounds.</li>
+<li><a href="book/program-map.html">docs/program-map.md</a>: memory map, main loop, key records, and subsystem index.</li>
+<li><a href="book/formats.html">docs/formats.md</a>: disc archives and binary file formats with the routines that parse them.</li>
+<li><a href="book/names.html">docs/names.md</a>: linker-proven original names, literal string provenance, and descriptive naming conventions.</li>
+<li><a href="book/history.html">docs/history.md</a>: code, data, and timing differences across the Japanese, North American, and European builds.</li>
+<li><a href="book/kept-constructs.html">docs/kept-constructs.md</a>: constructs retained in unusual C form because the original bytes require them.</li>
+<li><a href="book/assembly.html">docs/assembly.md</a>: provenance of the five hand-written MIPS assembly units and Sony&#39;s Runtime Library assembly modules.</li>
+<li><a href="book/findings.html">docs/findings.md</a>: unreachable code, unused tables, rare behaviours, and build quirks with source or disc proof.</li>
+<li><a href="docs/systems/">docs/systems/</a>: twenty-eight subsystem guides indexed in <a href="book/program-map.html#systems">docs/program-map.md</a>.</li>
+</ul>
+<h2 id="licence">Licence</h2>
+<p>Original game: <strong>Bushido Blade</strong> © 1997 Square / Lightweight, published by Sony Computer Entertainment. No
+original game files are in this repository; the cover images in <code>assets/</code> are redrawn PC-98 style pixel art,
+not scans or downsampled photographs of retail box art.</p>
+<p>The material authored here (reconstructed source text, names, comments, documentation, and build
+configuration) is licensed under both the Viral Public License (<a href="LICENSE-VPL">LICENSE-VPL</a>) and the Source
+Seppuku License (<a href="LICENSE-SSL">LICENSE-SSL</a>). That grant covers only what is authored here; the original game
+and Sony&#39;s PlayStation SDK remain their respective owners&#39;.</p>
+</article>
+<section class="chapter-index" aria-label="Table of contents">
+<h2>Contents</h2>
+<h3 class="chapter-group-label">Reference</h3>
+<ol class="chapter-list">
+<li><a href="book/program-map.html"><span class="chapter-num">1</span><span class="chapter-name">Program map</span></a></li>
+<li><a href="book/formats.html"><span class="chapter-num">2</span><span class="chapter-name">The disc and its formats</span></a></li>
+<li><a href="book/findings.html"><span class="chapter-num">3</span><span class="chapter-name">What the program holds that play does not reach</span></a></li>
+<li><a href="book/history.html"><span class="chapter-num">4</span><span class="chapter-name">The three builds</span></a></li>
+</ol>
+<h3 class="chapter-group-label">Systems</h3>
+<ol class="chapter-list">
+<li><a href="book/systems--audio.html"><span class="chapter-num">5</span><span class="chapter-name">Audio</span></a></li>
+<li><a href="book/systems--character-select.html"><span class="chapter-num">6</span><span class="chapter-name">Character select</span></a></li>
+<li><a href="book/systems--cloth.html"><span class="chapter-num">7</span><span class="chapter-name">Cloth</span></a></li>
+<li><a href="book/systems--combat.html"><span class="chapter-num">8</span><span class="chapter-name">Combat</span></a></li>
+<li><a href="book/systems--effects.html"><span class="chapter-num">9</span><span class="chapter-name">Effects</span></a></li>
+<li><a href="book/systems--files-and-memory.html"><span class="chapter-num">10</span><span class="chapter-name">Files and memory</span></a></li>
+<li><a href="book/systems--combat-events.html"><span class="chapter-num">11</span><span class="chapter-name">Frame events and combat events</span></a></li>
+<li><a href="book/systems--game-flow.html"><span class="chapter-num">12</span><span class="chapter-name">Game flow</span></a></li>
+<li><a href="book/systems--input.html"><span class="chapter-num">13</span><span class="chapter-name">Input</span></a></li>
+<li><a href="book/systems--lighting.html"><span class="chapter-num">14</span><span class="chapter-name">Lighting and fog</span></a></li>
+<li><a href="book/systems--models.html"><span class="chapter-num">15</span><span class="chapter-name">Models and animation</span></a></li>
+<li><a href="book/systems--movies.html"><span class="chapter-num">16</span><span class="chapter-name">Movies</span></a></li>
+<li><a href="book/systems--fixed-point.html"><span class="chapter-num">17</span><span class="chapter-name">Numbers and units</span></a></li>
+<li><a href="book/systems--rendering.html"><span class="chapter-num">18</span><span class="chapter-name">Rendering</span></a></li>
+<li><a href="book/systems--stages.html"><span class="chapter-num">19</span><span class="chapter-name">Stages</span></a></li>
+<li><a href="book/systems--story.html"><span class="chapter-num">20</span><span class="chapter-name">Story mode and the code of honour</span></a></li>
+<li><a href="book/systems--story-presentation.html"><span class="chapter-num">21</span><span class="chapter-name">Story presentation</span></a></li>
+<li><a href="book/systems--camera.html"><span class="chapter-num">22</span><span class="chapter-name">The camera</span></a></li>
+<li><a href="book/systems--ai.html"><span class="chapter-num">23</span><span class="chapter-name">The computer opponent</span></a></li>
+<li><a href="book/systems--fighter.html"><span class="chapter-num">24</span><span class="chapter-name">The fighter</span></a></li>
+<li><a href="book/systems--frame.html"><span class="chapter-num">25</span><span class="chapter-name">The frame</span></a></li>
+<li><a href="book/systems--memory-card.html"><span class="chapter-num">26</span><span class="chapter-name">The memory card</span></a></li>
+<li><a href="book/systems--menus.html"><span class="chapter-num">27</span><span class="chapter-name">The menus</span></a></li>
+<li><a href="book/systems--opening.html"><span class="chapter-num">28</span><span class="chapter-name">The opening</span></a></li>
+<li><a href="book/systems--match-rules.html"><span class="chapter-num">29</span><span class="chapter-name">The rules of a match</span></a></li>
+<li><a href="book/systems--vram.html"><span class="chapter-num">30</span><span class="chapter-name">Video memory</span></a></li>
+<li><a href="book/systems--weapons.html"><span class="chapter-num">31</span><span class="chapter-name">Weapons and sub-weapons</span></a></li>
+<li><a href="book/systems--weather.html"><span class="chapter-num">32</span><span class="chapter-name">Weather</span></a></li>
+</ol>
+<h3 class="chapter-group-label">Appendices</h3>
+<ol class="chapter-list">
+<li><a href="book/building.html"><span class="chapter-num">A</span><span class="chapter-name">Building</span></a></li>
+<li><a href="book/names.html"><span class="chapter-num">B</span><span class="chapter-name">Names</span></a></li>
+<li><a href="book/assembly.html"><span class="chapter-num">C</span><span class="chapter-name">Assembly units</span></a></li>
+<li><a href="book/kept-constructs.html"><span class="chapter-num">D</span><span class="chapter-name">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+</section>
+<nav class="pager" aria-label="Chapter navigation">
+<span class="pager-spacer"></span>
+<a class="pager-link pager-next" href="book/program-map.html"><span class="pager-label">Start Reading</span><span class="pager-title"><span class="pager-sec">&sect;1</span> Program map &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models and animation — Bushido Blade</title>
+<meta name="description" content="Models and animation — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Models and animation — Bushido Blade">
+<meta property="og:description" content="Models and animation — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Models and animation — Bushido Blade">
+<meta name="twitter:description" content="Models and animation — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html" class="active" aria-current="page"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;15 Models and animation</span></nav>
+<article class="prose">
+<h1 id="models-and-animation">Models and animation</h1>
+<p>Garments are not animated but simulated as cloth (<a href="systems--cloth.html">cloth.md</a>). The motion graph that chooses which
+animation plays is the fighter&#39;s (<a href="systems--fighter.html">fighter.md</a>); the archives&#39; outer layout is in
+<a href="formats.html">formats.md</a>.</p>
+<h2 id="model-tables">Model tables</h2>
+<p>A model is reached as <code>gModelTables[slot][mesh]</code> (<code>src/model_table.c</code>): 20 slots, each pointing at an
+archive&#39;s table of mesh offsets. <code>RegisterModelTable</code> turns the offsets into addresses in place and sets bit 15
+of the table&#39;s count (<code>MODEL_TABLE_RELOCATED</code>) so a table registered twice is not moved twice;
+<code>RelocateModelTable</code> shifts every pointer when the arena moves the archive.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th class="align-right">Slot</th><th>Holds</th><th>Registered by</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-right">4, 5</td><td>Player one&#39;s and two&#39;s character meshes</td><td><code>LoadCharacterArchive</code></td></tr>
+<tr><td class="align-right">6, 7</td><td>Their shadow meshes</td><td><code>LoadCharacterArchive</code></td></tr>
+<tr><td class="align-right">8, 9</td><td>Their weapons</td><td><code>LoadWeaponArchive</code></td></tr>
+<tr><td class="align-right">10, 11</td><td>The stage&#39;s models and its extra models</td><td><code>LoadStageArchive</code>, <code>InitCuttableProps</code></td></tr>
+<tr><td class="align-right">15</td><td>The first-person mannequin</td><td><code>LoadPovOverlayModel</code></td></tr>
+<tr><td class="align-right">16, 17</td><td>The select scene&#39;s weapons and hands</td><td><code>src/select_scene.c</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="the-model-arena">The model arena</h2>
+<p>Characters, weapons and the stage live in <code>gModelArena</code> (<code>src/model_arena.c</code>), 167,936 bytes, as five groups:
+each fighter&#39;s character, each fighter&#39;s weapon, and the stage (<code>ArenaGroup</code>, <code>include/model_arena.h</code>). Groups
+are packed one after another in load order. <code>LoadArenaGroup</code> returns at once when the group already holds the
+requested resource. Reloading the last group, or the only one, reuses its place; reloading one in the middle
+slides every later group down over it (<code>CopyWordsFast</code>), fixes their pointers (<code>RelocateArenaGroup</code>: model
+tables, override tables, cloth buffers, the floor, camera walls and prop markers) and loads the new resource at
+the end. After each load the eight characters &quot;MdlTable&quot; are written at the end of the used space, and the
+canary at the end of the effect texture buffer is checked. Where the arena lies in memory is in
+<a href="systems--files-and-memory.html">files-and-memory.md</a>.</p>
+<p>A character archive (<code>CharacterArchiveHeader</code>) holds the meshes, a pose-part override table, the shadow meshes
+and a texture group. Its textures are uploaded to VRAM at once (player two&#39;s three texture pages to the right of
+player one&#39;s, the meshes moved to match by <code>OffsetModelSlotTPageClut</code>, <code>src/tpage_reloc.c</code>), and the space they
+occupied becomes the fighter&#39;s cloth work buffer, sized by <code>CalcFighterClothWorkSize</code> (<code>src/fighter_cloth.c</code>). A
+weapon archive holds every weapon of a character; <code>CompactArchiveSubset</code> keeps only the meshes the bout needs
+(three for an ordinary weapon), in place, before the textures are uploaded. Which archive a fighter or weapon
+uses is decided in <code>LoadWeaponArchive</code> and <code>src/match_setup.c</code>.</p>
+<h2 id="meshes-as-the-drawers-read-them">Meshes as the drawers read them</h2>
+<p>A mesh is a stream of batches (<a href="systems--rendering.html">rendering.md</a>): a word with a count and a kind, the vertices,
+then groups of faces, each group a halfword count, a halfword type and that many records, ended by a count of
+0, then a halfword saying whether another batch follows. The face records are declared for the assembly in
+<code>include/mesh_prims.inc</code>, and their sizes in halfwords for C in <code>gPrimRecordHalfwords</code> (<code>src/tpage_reloc.c</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Record</th><th>Types</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>MF3</code>, <code>MF4</code></td><td>0, 8</td><td>Two <code>POLY_F3</code> or <code>POLY_F4</code> packets, the vertex word, a normal and a colour</td></tr>
+<tr><td><code>MFT3</code>, <code>MFT4</code></td><td>4, 12 (5, 13 unlit; 6, 14 two-sided)</td><td>Two textured packets, the vertex word, a normal</td></tr>
+<tr><td><code>MG3</code>, <code>MG4</code></td><td>16, 24</td><td>Two packets, the vertex word, a normal and a colour per corner</td></tr>
+<tr><td><code>MGT3</code>, <code>MGT4</code></td><td>20, 28 (22, 30 two-sided)</td><td>Two packets, the vertex word, a normal per corner</td></tr>
+<tr><td><code>MF4DM</code></td><td>37</td><td>A flat quad&#39;s two packets, the vertex word, a depth offset and two <code>DR_MODE</code>s</td></tr>
+<tr><td><code>DTRI</code>, <code>DQUAD</code></td><td>dynamic 4, 6, 12, 14</td><td>Texture page, flags, packet code, palette, texture coordinates, vertices, a normal</td></tr>
+<tr><td><code>DGT3</code>, <code>DGT4</code></td><td>dynamic 20, 28</td><td>The same with a normal per corner</td></tr>
+</tbody>
+</table>
+</div>
+<p>A static record carries its GPU packet twice, one per frame parity; the drawer writes the screen positions
+and colour into one copy and links it. The vertex word holds 8-bit vertex indices (three, or four for a quad).
+Normals are Q12 <code>SVECTOR</code>s. A dynamic record carries no packet; its drawer builds one from these fields.
+Moving a mesh to other texture pages (player two, the fogged fighter) rewrites the texture page and palette
+fields of every record in place (<code>OffsetMeshStreamTPageClut</code> and its kin).</p>
+<h2 id="the-skeleton">The skeleton</h2>
+<p>A fighter is <code>gFighterSkeletons[side]</code> (<code>src/fighter_pose.c</code>): node 0 places the fighter (position and
+facing), and nodes 1 to 18 are the 18 joints, each a scene node parented as <code>gSkeletonParentIndices</code>
+(<code>src/fighter_skeleton.c</code>) says:</p>
+<pre><code>0 root -- 1 torso -- 2 head
+       |          |- 3 right shoulder - 4 upper arm - 5 forearm - 6 hand
+       |          `- 7 left shoulder  - 8 upper arm - 9 forearm - 10 hand
+       `- 11 pelvis -- 12 right thigh - 13 shin - 14 foot
+                    `- 15 left thigh  - 16 shin - 17 foot
+</code></pre>
+<p>The rest pose is a translation per joint from its parent (<code>gSkeletonRestOffsets</code>), scaled by the character&#39;s
+height (<code>gCharHeightScales</code>). A character&#39;s override table pairs mesh indices with joints; where two meshes
+hang on one joint the second is a clone node that copies its source&#39;s world matrix each frame
+(<code>GetSkeletonCloneParts</code>). The weapon meshes hang on the hands; the shadow parts are a second set of nodes of
+render type 3 drawn from the shadow meshes (<code>InitFighterShadowParts</code>).</p>
+<p><code>UpdateAndEnqueueFighterPose</code> poses and queues it all once a frame. In the normal mode it copies joint angles
+from the decoded pose: <code>gAnimToSkeletonJointMap</code> says which pose entry drives each of joints 1 to 17 (joint 0
+takes no rotation), with the Y and Z angles negated. It then rebuilds the world matrices, fills the 18-entry
+skin matrix list in the order the skinned body expects (joints 5, 4, 3, 9, 8, 7, 2, 1, 16, 15, 13, 12, 11, the
+13 that bend the body, then 0, 6, 10, 17, 14), and queues the skinned body, the joints that carry meshes, the
+clones and the shadows (not where Dozaemon Moat&#39;s floor dips, <code>GetMoatFloorHeight</code>). Other modes take the angles
+from the opening demo, the select screen or a story cutscene. <code>BlendPoseJointRotations</code> instead blends two poses
+joint by joint through <code>InterpolateOrthonormalMatrix</code> and leaves the result as precomputed local matrices.</p>
+<h2 id="the-skinned-body">The skinned body</h2>
+<p>The skinned mesh, as <code>RenderSkinnedSkeletalMesh</code> (<code>src/render.s</code>) reads it, starts with groups of normals,
+each a bone index, a count and the normals, ended by -1; they are lit into <code>gSkinnedPrelitColors</code> before
+anything is drawn. Then, for each of the 13 bones in turn, five vertex lists, each a count and records:</p>
+<ol>
+<li>vertices turned by the bone and kept unprojected, with an offset (12 bytes);</li>
+<li>vertices placed at a kept vertex plus an offset in the bone&#39;s frame, then projected (14 bytes);</li>
+<li>vertices turned by the view and the bone and kept (6 bytes);</li>
+<li>vertices placed at a kept vertex plus the bone&#39;s translation and an offset, then projected (8 bytes);</li>
+<li>ordinary vertices, projected through the bone&#39;s matrix three at a time (6 bytes).</li>
+</ol>
+<p>Then the bone&#39;s face groups: types 16 and 24 lit from their normals, 38 to 41 coloured from the prelit table by
+10-bit index, 0 and 8 skipped. Then seam records (source, destination, count; ended by 0xFFFF) that copy
+projected vertices from one place in the buffer to another, and the index where the next bone&#39;s vertices
+begin. Kept and placed vertices are how a vertex on one bone is positioned from another&#39;s: the purpose of each
+list beyond what the code does with it is not stated anywhere in the source.</p>
+<h2 id="the-pose-stream">The pose stream</h2>
+<p>A clip is a run of frames in the motion archive&#39;s pose stream (<a href="formats.html">formats.md</a>); <code>DecodePoseFrame</code>
+(<code>src/pose_stream.c</code>) decodes one frame into 54 halfwords: three root values, then 51 joint angles (17 joints
+by three). <code>InitPoseStream</code> reads the header: 51 default angles of 12 bits and 51 delta modes of 2 bits, padded
+to 92 bytes, followed by a table of 24-bit big-endian bit offsets, one per group of eight frames.</p>
+<p>The first frame of a group is a key frame: each root value is a flag bit and, if set, 16 bits (else 0); each
+angle a flag bit and, if set, 12 bits (else its default). The seven frames after it are second-order deltas.
+Root values are coded again, absolute, in every frame. Each angle channel whose mode is not 0 reads a change
+<code>c</code>; on the first delta frame the channel&#39;s velocity becomes <code>c</code> and the angle gains it, and after that the
+angle gains velocity plus <code>c</code> and the velocity gains <code>c</code>. The change is coded by the channel&#39;s mode:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th class="align-right">Mode</th><th>Coding</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-right">0</td><td>None: the channel keeps its key value</td></tr>
+<tr><td class="align-right">1</td><td>Exp-Golomb: a run of zeros (at most 12) gives the length of the value that follows; odd values are negative</td></tr>
+<tr><td class="align-right">2</td><td>A flag bit; if set, 4 bits: 15, 14, 13 and 0 mean +1, -1, +2 and -2, any other value is the width of a signed value that follows</td></tr>
+<tr><td class="align-right">3</td><td>A flag bit; if set, 4 bits (a sign and the low three bits) and an Exp-Golomb high part (at most 8); the change is <code>((high &lt;&lt; 3) + low) + 1</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Decoding frame <code>n</code> from its key frame would cost up to seven frames&#39; work, so <code>gPoseDecodeCache</code> keeps the last
+four decoded frames with their velocities and the bit reader&#39;s position, and a frame whose predecessor is
+cached is decoded in one step. <code>DecodePoseFramePair</code> decodes two frames with the modes read once; the fighter
+uses it for the current frame and the next (<a href="systems--fighter.html">fighter.md</a>).</p>
+<h2 id="attached-parts">Attached parts</h2>
+<p><code>gAttachedPartPool</code> (<code>src/attached_part.c</code>) lends out 30 scene nodes for parts hung on a fighter for a while,
+updated each frame by <code>UpdateAttachedPartPool</code>. The one kind is Katze&#39;s muzzle flash (<code>src/muzzle_flash.c</code>): a
+node on the right hand stepping through meshes 16 to 19, one a frame, with a billboard flash at the barrel.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--lighting.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;14</span> Lighting and fog</span></a>
+<a class="pager-link pager-next" href="systems--movies.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;16</span> Movies &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

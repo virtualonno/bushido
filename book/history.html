@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The three builds — Bushido Blade</title>
+<meta name="description" content="The three builds — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The three builds — Bushido Blade">
+<meta property="og:description" content="The three builds — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The three builds — Bushido Blade">
+<meta name="twitter:description" content="The three builds — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html" class="active" aria-current="page"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Reference</span><span aria-hidden="true">/</span><span>&sect;4 The three builds</span></nav>
+<article class="prose">
+<h1 id="the-three-builds">The three builds</h1>
+<p>Each executable prints its version at boot and carries the time it was built (<code>src/main.c</code>, <code>src/movie.c</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Build</th><th>Banner</th><th>Built</th></tr>
+</thead>
+<tbody>
+<tr><td>Japan, SLPM-86020</td><td><code>BUSHIDO BLADE VER.1.1</code></td><td>Thu Feb 13 17:40:18 1997</td></tr>
+<tr><td>North America, SCUS-94180</td><td><code>BUSHIDO BLADE VER.1.1c</code></td><td>Thu May 29 16:48:29 1997</td></tr>
+<tr><td>Europe, SCES-00899</td><td><code>BUSHIDO BLADE VER.1.1d</code>, <code>EUROPE VERSION</code></td><td>Thu Jun 19 02:22:48 1997</td></tr>
+</tbody>
+</table>
+</div>
+<p>The Japanese release came first. The North American build is the game localised for English, and the European
+build is the North American one made for PAL televisions. One source tree builds all three: the North American
+build is the plain text, and <code>#ifdef VERSION_JP</code> or <code>VERSION_EU</code> marks where another build differs.</p>
+<h2 id="how-much-differs">How much differs</h2>
+<p>Compared routine by routine, each routine paired with the one the other build compiles from the same source, and
+with addresses set aside (two routines are the same when their bytes agree once relocation is undone):</p>
+<ul>
+<li><strong>Japan against North America:</strong> of the North American build&#39;s 984 routines, 784 are the same in Japan, 183 differ and 17 have no counterpart; Japan has 39 routines the North American build lacks.</li>
+<li><strong>Europe against North America:</strong> 976 are the same and 8 differ; neither build has a routine the other lacks.</li>
+</ul>
+<p>Many of the 183 differ only in a record&#39;s layout. The fighter record is 808 bytes outside Japan and 792 in it (a
+fighter carries up to 16 thrown sub-weapons outside Japan and 11 in it, <code>include/fighter.h</code>), and every routine
+that reaches a field past the change differs in its offsets.</p>
+<h2 id="what-only-the-japanese-build-has">What only the Japanese build has</h2>
+<ul>
+<li><strong>Analog controller support.</strong> The Analog Controller menu (<code>src/analog_menu.c</code>: rumble on or off and a stick test for both pads) and the stick handling of <code>src/pad.c</code> (<code>IsPadAnalog</code>, <code>CalibratePadSticks</code>, <code>CapturePadStickCentres</code>, <code>StickToDpadButtons</code>, <code>StickToFaceButtons</code>) exist only here.</li>
+<li><strong>Routines the later builds do not have,</strong> among them four more rotation-matrix builders, a ground projection and two double-sided polygon drawers in <code>src/rot_matrix.c</code>, mesh scaling, flat-primitive and billboard drawers and screen-depth helpers in <code>src/model_table.c</code>, and packed sine and cosine lookups in <code>src/render.s</code>.</li>
+<li><strong>Movies decoded at 24 bits,</strong> straight to the screen (<code>STR/</code> on its disc).</li>
+</ul>
+<h2 id="what-only-the-north-american-and-european-builds-have">What only the North American and European builds have</h2>
+<ul>
+<li><strong>Subtitles.</strong> All of <code>src/subtitle.c</code>: English captions for the story cutscenes, prologues, endings and movies, and the fighters&#39; taunts. The discs carry the subtitle banks the Japanese disc lacks.</li>
+<li><strong>A new movie player.</strong> The movies were re-encoded at 16 bits (<code>STR16/</code>); each frame is decoded into memory and drawn as 80 textured strips across a 640 by 240 screen (<code>StartMoviePlayback</code>, <code>BuildMovieTileQuads</code>, <code>UploadMovieFrameSlices</code> in <code>src/movie.c</code>), so the subtitles can be drawn over it (<a href="systems--movies.html">movies.md</a>).</li>
+<li><strong>The publisher&#39;s splash screen</strong> at boot (<code>PlayBootSplashScreen</code>, <code>src/splash.c</code>): one screen in North America, two PAL screens in Europe.</li>
+<li><strong>Routines of their own for the pause, demo and replay overlays</strong> (<code>ShowPauseOverlay</code>, <code>DrawDemoOverlayText</code>, <code>DrawReplayOverlayText</code> in <code>src/font_hud.c</code>), which have no counterpart in the Japanese build.</li>
+<li><strong>The confirm button.</strong> Menus confirm with Circle and cancel with Cross in Japan, the reverse elsewhere (<code>include/pad.h</code>).</li>
+</ul>
+<h2 id="what-the-european-build-changes">What the European build changes</h2>
+<ul>
+<li><strong>PAL video.</strong> <code>main</code> sets the PAL mode before anything else, and the 240 lines of the picture are shown 28 lines down the taller PAL screen (<code>include/display_buffer.h</code>; screen offset Y = 28, not VRAM Y = 28).</li>
+<li><strong>Changed routine bodies (8).</strong> Exactly eight routines compile different instructions from the North American build: <code>main</code>, <code>InitSystem</code>, <code>PlayBootSplashScreen</code>, <code>UpdateOpeningBannerPackets</code>, <code>SetupMovieWorkspace</code>, <code>StartMoviePlayback</code>, <code>RunMoviePlaybackLoop</code> and <code>FetchNextMovieFrame</code> (covering PAL setup, the two PAL boot splash screens, opening banner timing and PAL movie pacing).</li>
+<li><strong>Changed initialized data.</strong> Those eight routine bodies are not the total behavioural difference: several routines whose instructions are identical read region-specific initialized data tables and constants retimed for 25 frames (50 fields) a second—credits strip scroll positions and strip count (<code>gCreditsEntries</code> in <code>src/credits.c</code>, where North America carries three extra strips), opening script card and end delays (<code>OPENING_DEMO_CARD_DELAY</code> and <code>OPENING_DEMO_END_DELAY</code> in <code>src/opening_demo.c</code>), prologue durations (<code>src/story_slideshow.c</code>), opening overlay hold and title fade (<code>src/opening_overlay.c</code>), plus the boot banner (<code>BUSHIDO BLADE VER.1.1d</code>, <code>EUROPE VERSION</code>) and the memory card file name. The subtitles embedded in the executable (<code>src/subtitle.c</code>) keep the same frame counts in both builds.</li>
+</ul>
+<h2 id="saves">Saves</h2>
+<p>Each build names its memory card file by its own serial: <code>BISLPM-86020BUSHIDO1</code>, <code>BASCUS-94180BUSHIDO1</code>,
+<code>BESCES-00899BUSHIDO1</code> (<code>src/memcard.c</code>). The Japanese save&#39;s icon cycles through its three frames (format
+0x13), the others show the first alone (0x11), and Japan&#39;s save titles are in Japanese
+(<a href="systems--files-and-memory.html">files-and-memory.md</a> gives the save&#39;s format).</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="findings.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;3</span> What the program holds that play does not reach</span></a>
+<a class="pager-link pager-next" href="systems--audio.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;5</span> Audio &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

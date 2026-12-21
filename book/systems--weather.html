@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather — Bushido Blade</title>
+<meta name="description" content="Weather — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Weather — Bushido Blade">
+<meta property="og:description" content="Weather — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Weather — Bushido Blade">
+<meta name="twitter:description" content="Weather — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html" class="active" aria-current="page"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;32 Weather</span></nav>
+<article class="prose">
+<h1 id="weather">Weather</h1>
+<p>Snow falls on eleven stages (0 to 8, 10 and 22) and rain on Dozaemon Moat. Both are particles kept in a box
+around the camera rather than placed in the stage, moved and drawn by <code>src/weather.c</code> from the stage&#39;s post-cull
+routine (<code>src/stage_callbacks.c</code>, <a href="systems--stages.html">stages.md</a>), with their state in a 0x15F0-byte work area that
+<code>gParticleWork</code> points to (<code>gSnowWorkStorage</code> or <code>gRainWorkStorage</code>). They drift with the stage wind:
+<code>gWindState</code> points at cloth wind channel 2, which <code>gStageWindTable</code> sets each frame (<a href="systems--cloth.html">cloth.md</a>).
+Distances are world units and Y grows downward. The drops and flakes are linked straight into the ordering table
+by depth, like the other effects (<a href="systems--effects.html">effects.md</a>).</p>
+<h2 id="snow">Snow</h2>
+<p>The stages with snow (0 to 8, 10, 22) call <code>InitSnowSystem</code> with the texture at (0x280, 0x100). 192 flakes are kept
+in a box 0x8000 units wide around the camera; each frame <code>UpdateAndDrawSnow</code> moves the first <code>density x 4</code> of them
+(Stages 0, 2, 4 to 8 and 22 pass 0x40, so all 192; Stage 1 0x20, Stage 10 0x10, Stage 3 4): down 16 to 23 units, a
+random step of -8 to 7 across, the stage wind (<a href="systems--stages.html">stages.md</a>), less the camera&#39;s own motion. A flake that
+was off screen last frame falls 1,000 a frame instead, and one below the stage&#39;s snow floor (<code>gStageSnowGroundY</code>)
+starts again 6,000 above the camera at a random place. A flake off screen is also tried at its positions wrapped
+half the box along X, Z or both. At most 48 are drawn, as semi-transparent rectangles 2 by 2 to 16 by 8 pixels by
+depth (<code>gSnowQuadExtents</code>), from two packet sets used on alternate frames.</p>
+<p><code>InitStageSnowIfEnabled</code> restarts the snow when a bout starts and when the replay, the victory scene or the story
+states reset the scene, but only on Stages 0, 1, 3, 4, 5 and 10; on 2, 6, 7, 8 and 22 the flakes carry on
+(<a href="findings.html">findings</a>).</p>
+<h2 id="rain">Rain</h2>
+<p>Dozaemon Moat has rain (<code>InitRainParticles</code>): 128 drops as gouraud lines 720 units long from <code>gRainColorTop</code>
+(0x40, 0x60, 0x90) to <code>gRainColorBottom</code> (0xA0, 0xA0, 0xC0), or their luminance in monochrome. A drop falls 720
+a frame with the wind (2,880 before it is first drawn), and where it meets the floor (<code>GetMoatFloorHeight</code>) it
+becomes a 200-unit splash showing three 16-texel frames, one a frame, then waits. A waiting drop is restarted
+with a chance of 1 in 8 a frame while a counter of tries (<code>restartTries</code>) is below 128; each waiting drop tried
+adds one, and a frame that draws fewer than 64 drops sets it to the number drawn. A drop starts 4,096 to 5,119
+above the camera, within an eighth of a turn either side of the camera&#39;s heading and up to 16,383 away, set
+upwind by four times the wind.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--weapons.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;31</span> Weapons and sub-weapons</span></a>
+<a class="pager-link pager-next" href="building.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;A</span> Building &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

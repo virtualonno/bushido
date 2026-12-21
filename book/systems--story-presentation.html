@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story presentation — Bushido Blade</title>
+<meta name="description" content="Story presentation — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Story presentation — Bushido Blade">
+<meta property="og:description" content="Story presentation — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Story presentation — Bushido Blade">
+<meta name="twitter:description" content="Story presentation — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html" class="active" aria-current="page"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;21 Story presentation</span></nav>
+<article class="prose">
+<h1 id="story-presentation">Story presentation</h1>
+<p>Story mode tells its story in five ways besides the bouts: a picture slideshow before the first bout, a 3D cutscene
+after each won bout, a scripted walk (the approach cutscene), an ending movie or the dishonourable ending&#39;s
+pictures, and the staff credits. Outside Japan most of these carry English subtitles. When each plays is in
+<a href="systems--story.html">story.md</a>; the movies are in <a href="systems--movies.html">movies.md</a>. The states are in <code>src/story_state.c</code>.</p>
+<h2 id="cutscenes-between-bouts">Cutscenes between bouts</h2>
+<p>After a won bout <code>InitStoryCutsceneState</code> loads the dialogue sound bank and calls
+<code>InitStoryCutscene(gStoryBoutIndex - 1, class, DYNAMIC_LOAD_BUFFER)</code> (<code>src/story_cutscene.c</code>): scene <code>n</code> is the
+file <code>DATA7/V0n.DAT</code>, played after bout <code>n</code> (0 to 8), and the variant is player one&#39;s character class. A file
+starts with a <code>CutsceneArchiveHeader</code>: a variant table (<code>SceneVariant</code>: flags, of which bit 0 says a second fighter
+takes part, and a frame count; flags 0 means the variant is empty and nothing is set up), for each of the six
+variants the offsets of a camera track and of pose data, a face script per variant, and outside Japan the scene&#39;s
+subtitle bank.</p>
+<p>The scene is played where the bout ended. <code>SelectCutsceneAnchorPoint</code> takes the midpoint of the two fighters and
+picks, among the four spawn pairs of the stage (<code>GetStageSpawnTable</code>, <a href="systems--stages.html">stages.md</a>), the pair whose
+midpoint is nearest. On three stages with two levels the pick is limited to the fighters&#39; level when both stand on
+it: stage 4 split at height 4,000, stage 10 at 0 and stage 25 at 500. The floor height under the anchor
+becomes the scene&#39;s floor. <code>gCutsceneWeaponPairs</code> may replace either fighter&#39;s weapon for the scene: a nibble per
+fighter (player one high), 0 to 3 loading two of the four meshes the cutscene weapon file holds for the character
+(<code>ReloadFighterWeaponModel</code> with <code>WEAPON_CUTSCENE_OVERRIDE_BASE</code>, <code>src/model_arena.c</code>), 5 keeping the bout&#39;s
+weapon. The cloth is rebuilt and the effects cleared.</p>
+<p>Each frame <code>UpdateStoryCutscene</code> plays one frame of three streams:</p>
+<ul>
+<li><strong>The camera</strong> (<code>DecodeCameraTrackFrame</code>, <code>src/camera_track.c</code>): a bit stream read most significant bit first, each frame six values (an offset X, Y, Z from the anchor and three angles), each a 4-bit width (0 meaning 16) then a signed delta of that width added to the value. The camera&#39;s yaw is turned by half a turn (<code>CUTSCENE_CAMERA_YAW_OFFSET</code>). The same decoder runs the opening demo&#39;s cameras, on channel 0 for the fighter scene and 1 for the camera scene (<a href="systems--opening.html">opening.md</a>).</li>
+<li><strong>The poses</strong> (<code>ApplyCutsceneFighterPose</code>): one <code>FighterPose</code> of 18 entries per fighter per frame, player two&#39;s frames following player one&#39;s. Entry 0 places the root in polar form about the anchor (height, yaw, radius); entries 1 to 17 are joint angles, taken in the order of <code>gCutsceneBoneOrder</code> and built into the skeleton&#39;s local matrices directly, bypassing the motion graph. The scene&#39;s floor is passed for the shadows.</li>
+<li><strong>The faces</strong> (the face script): a count of streams (1 or 2), their lengths in words, then a 4-bit code per fighter per frame, eight to a word. The low three bits are the facial expression (<code>SetFighterFacialExpression</code>); the fourth bit of player one&#39;s code is a voice cue.</li>
+</ul>
+<p>On a voice cue <code>UpdateStoryCutsceneState</code> plays the scene&#39;s next dialogue line on voice 0, sound 0x6C plus the
+cue&#39;s index, from the dialogue bank (<a href="systems--audio.html">audio.md</a>); the one exception is Utsusemi&#39;s second line in the
+cutscene after bout 5, which is counted but not played. The stage&#39;s ambience runs at half volume, the cloth,
+billboards and effects run, and the stage is culled from the camera&#39;s distance to the anchor. The scene ends on its
+last frame or when cancel is pressed; the story then starts the next bout, the approach cutscene, the dishonourable
+ending or the ending movie (<a href="systems--story.html">story.md</a>).</p>
+<h2 id="the-approach-cutscene">The approach cutscene</h2>
+<p>After the cutscene that follows bout 3, <code>UpdateApproachCutsceneState</code> plays up to two parts of 151 frames, on stage
+3 and then stage 9, or only the second (<code>gApproachCutsceneStartPart</code>, by the stage bout 3 ended on). It is not a
+recording: the fighters are set up at fixed places (<code>gApproachCutsceneSpawns</code>) on the stage and the normal fighter
+frame runs with a scripted controller for player one and none for player two. In the first part player one holds
+right and L1 for eight frames, then L1 alone; in the second it holds up and L1, turns right at frame 60, adds R2 at
+frame 84 and R1 at frame 88. The camera aims at player one from a fixed point (<code>gApproachCutsceneCameras</code>), with a
+weight falling from 1 to 0 over the part (<code>AimSceneCameraAtFighter</code>). Cancel on either pad starts bout 4 at once.</p>
+<h2 id="prologues">Prologues</h2>
+<p>Before the first bout <code>InitStoryPrologueState</code> runs a picture slideshow (<code>InitStorySlideshow</code> in prologue mode,
+<code>src/story_slideshow.c</code>). It reads the common prologue file (<code>CD_FILE_PROLOGUE_COMMON</code>: two TIM groups and, outside
+Japan, the prologue subtitle bank) and the character&#39;s own file after it, and builds its packets in the model
+arena. Full-screen pictures are 8-bit images kept in VRAM from X 640, drawn as grids of tiles up to 32 texels
+wide and 64 high (<code>BuildTiledPolyFt4Grid</code>, two copies of each packet for the two frame buffers) at the back of
+the ordering table.</p>
+<p>The slideshow is a timed state machine: each state lasts the frames in <code>gPrologueStateDurations</code> and, as it ends,
+does its work. In the North American and Japanese builds (the European durations are about five sixths of these):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>State</th><th class="align-right">Frames</th><th>Shows; at its end</th></tr>
+</thead>
+<tbody>
+<tr><td>cue audio</td><td class="align-right">0</td><td>nothing; cue the prologue introduction&#39;s music (XA track 6)</td></tr>
+<tr><td>wait</td><td class="align-right">60</td><td>nothing; upload the common pictures, fade in from black, start the music</td></tr>
+<tr><td>intro</td><td class="align-right">111</td><td>the first picture fading in</td></tr>
+<tr><td>card 0, 1, 2</td><td class="align-right">102, 99, 144</td><td>three picture cards fading in over it one after another, 4 levels a frame; at the end of the third, fade to black</td></tr>
+<tr><td>cards out</td><td class="align-right">45</td><td>the fade; upload the second picture group, fade in</td></tr>
+<tr><td>scroll</td><td class="align-right">585</td><td>the second group scrolling up the screen one line a frame for 240 lines, then still; stop the music</td></tr>
+<tr><td>hold</td><td class="align-right">30</td><td>the same; flash to white</td></tr>
+<tr><td>flash</td><td class="align-right">30</td><td>the flash; upload the character&#39;s picture (a band 89 lines high, 85 from the top), fade in from white, start the character&#39;s music (XA track 0 to 5)</td></tr>
+<tr><td>subtitle in</td><td class="align-right">240, 219, 534, 264, 270, 300 by class</td><td>the character&#39;s picture and, outside Japan, its subtitle; fade to black</td></tr>
+<tr><td>subtitle out</td><td class="align-right">195, 180, 180, 150, 171, 180 by class</td><td>the same, fading out</td></tr>
+</tbody>
+</table>
+</div>
+<p>The prologue then ends and the bout starts. Cancel before the introduction&#39;s music has stopped skips to the
+character&#39;s part (through a flash of 45 frames); after it, cancel starts the bout. While the cards fade in, each
+fade also writes the colour of the entry after the card&#39;s sprite list (<a href="findings.html">findings</a>).</p>
+<h2 id="the-dishonourable-ending">The dishonourable ending</h2>
+<p><code>InitBadEndingSlideState</code> shows one of five pictures at random (<code>gBadEndingSlideSprites</code>, in Japan
+<code>gBadEndingSlideRects</code>, from <code>CD_FILE_BAD_ENDING_TIMS</code>) with a footer, over XA track 11, until cancel returns to
+the main menu.</p>
+<h2 id="subtitles">Subtitles</h2>
+<p>Only the North American and European builds have them (<code>src/subtitle.c</code>). A script is an array of caption strings,
+each opened by five digits: a four-digit start frame and a line count, then the lines each ended by a zero byte; a
+last entry with a count of 0 gives the frame at which the script ends. <code>UpdateAndDrawSubtitle</code> draws the current
+caption from its start frame, each line centred at X 320 (the routine&#39;s other choice, 160, is never asked for) with
+the font&#39;s glyph widths, the lines 16 apart and centred on Y 200, through <code>DrawFormattedText</code> in chunks of twenty
+characters, and advances when the frame counter reaches the next caption&#39;s start. A subtitle id chooses the source
+(<code>StartSubtitleById</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Ids</th><th>Source</th><th>Used for</th></tr>
+</thead>
+<tbody>
+<tr><td>0 to 5</td><td>prologue bank (<code>DATA3</code>, the common prologue file)</td><td>the prologue&#39;s character part, by class</td></tr>
+<tr><td>6 to 59</td><td>cutscene bank (in the cutscene file)</td><td>each cutscene starts its variant directly</td></tr>
+<tr><td>60 to 71</td><td>movie bank (<code>DATA3/O20.DAT</code>, or the theatre&#39;s file)</td><td>the endings (<a href="systems--movies.html">movies.md</a>)</td></tr>
+<tr><td>72 to 83</td><td>resident scripts, intro lines</td><td>a Story bout&#39;s opening line by the opponent (<code>gStoryIntroTauntScripts</code>), when <code>gPrevStageId</code> equals <code>gCurrentStageId</code></td></tr>
+<tr><td>84 to 92</td><td>resident scripts, select-button lines</td><td>a fighter&#39;s line when its select-button move starts (<code>gCharTauntSubtitleOffset</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<p>A bank is relocated in place (<code>RelocateSubtitleBank</code>): a script count and word offsets, then a caption count and
+byte offsets, all made into pointers. The select-button lines are reached through <code>gCharTauntSubtitleOffset</code> (0, 2,
+3, 4, 5, 6 by class), so three of the nine scripts, a second Kannuki line and two more Utsusemi lines, are never
+shown. Losing honour clears <code>gSubtitleActive</code> and so stops the opponent&#39;s line.</p>
+<h2 id="the-credits">The credits</h2>
+<p><code>InitCreditsState</code> uploads the credits pictures (<code>DATA3/O18.DAT</code>) and starts XA track 10.
+<code>UpdateAndDrawCreditsRoll</code> (<code>src/credits.c</code>) scrolls a list of strips up the screen one line a frame: each
+<code>CreditsScrollEntry</code> is a 4-bit picture in VRAM (from X 640), its palette, size and the scroll line at which it
+enters, a strip 256 or more wide drawn as two rectangles. Japan and Europe have 31 strips, Europe&#39;s spaced more
+closely; the North American list has 34, three more inserted before the last three. Top and bottom bands 96 lines
+high darken the scroll toward the edges (subtractive gradients). When no strip is left on screen an end picture of
+120 by 56 fades in over 128 frames, holds until frame 192 and fades out by frame 320; the roll then ends, as it
+does on cancel, and the game saves if auto-save is on and returns to the opening.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--story.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;20</span> Story mode and the code of honour</span></a>
+<a class="pager-link pager-next" href="systems--camera.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;22</span> The camera &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

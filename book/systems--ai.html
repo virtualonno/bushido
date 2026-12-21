@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The computer opponent — Bushido Blade</title>
+<meta name="description" content="The computer opponent — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The computer opponent — Bushido Blade">
+<meta property="og:description" content="The computer opponent — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The computer opponent — Bushido Blade">
+<meta name="twitter:description" content="The computer opponent — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html" class="active" aria-current="page"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;23 The computer opponent</span></nav>
+<article class="prose">
+<h1 id="the-computer-opponent">The computer opponent</h1>
+<p>The computer plays through a controller. <code>BuildFighterInput</code> (<code>src/combat_state.c</code>) asks
+<code>UpdateFighterAiInput</code> (<code>src/fighter_ai.c</code>) for a computer fighter&#39;s frame, and the frame it returns goes through
+the same triggers, queueing and buffering as a human&#39;s (<a href="systems--input.html">input.md</a>). What the computer can do is
+therefore what the motion archive allows; the code decides only which buttons to press and when. Constants and
+records are in <code>include/fighter_ai.h</code>; the state lives in the first fields of the <code>Fighter</code> record.</p>
+<h2 id="each-frame">Each frame</h2>
+<p><code>UpdateFighterAiInput</code> runs:</p>
+<ol>
+<li>On first use, <code>LoadAiAttackTables</code> takes the fighter&#39;s three attack lists, one per stance, from the motion archive.</li>
+<li><code>UpdateAiOscillator</code> advances an internal angle and sets <code>aiRangeScale</code>, a factor near 1.0 by which every distance threshold below is multiplied: it wanders by up to 16 (1/256) either way, pulled toward 1.0 by the skill rating (at full skill it is exactly 1.0). It also notes whether the fighter stands more than 1000 below its opponent (<code>aiBelowOpponent</code>).</li>
+<li><code>UpdateAiPriorityOverrides</code> can interrupt whatever state is running (below).</li>
+<li>If an input script is running, <code>StepAiInputScript</code> continues it; otherwise <code>DispatchAiState</code> runs the handler of <code>aiState</code> from <code>gAiStateHandlers</code> (30 states, <code>AiState</code>), after waiting out <code>aiDelayFrames</code>.</li>
+<li>Pressed and released are derived from the previous frame&#39;s held buttons.</li>
+</ol>
+<p>A delay or a script&#39;s hold does not count down on a frame where the fighter&#39;s animation did not advance a whole
+frame, so a slowed fighter also thinks slower.</p>
+<h2 id="what-it-reads">What it reads</h2>
+<p>The computer reads the horizontal distance between the fighters (<code>gFighterDistanceXZ</code>) and its change since last
+frame, the opponent&#39;s action, whether the opponent&#39;s attack has reached the end of its active frames, both
+stances, whether the opponent is downed or has lost its legs, the two headings, the blade-lock meters and the
+opponent&#39;s presses in a lock, and the floor 500, 1000 or 3000 units ahead, behind or to the side
+(<code>ProbeAiTerrain</code>: level, a slope down, a drop of more than one 2000 band, or blocked).</p>
+<h2 id="difficulty-and-character">Difficulty and character</h2>
+<p><code>InitFighterAi</code> sets <code>aiSkillRating</code> to 4096 when the difficulty option is on (hard) and 1024 when it is off.
+Skill sets the delays before defending and attacking (<code>0x2000 / skill + 2</code>: 4 frames at hard, 10 at easy), scales
+the attack, defence and recovery chances, narrows the random part of attack choice, and steadies <code>aiRangeScale</code>.</p>
+<p>Each class has its own tendencies, Q12 chances in <code>gAiCharParamTable</code>; a roll succeeds when
+<code>chance * percent / 100</code> exceeds a random number below 4096:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Class</th><th class="align-right">Approach</th><th class="align-right">Leap</th><th class="align-right">Attack</th><th class="align-right">Defence</th><th class="align-right">Evade</th><th class="align-right">Recovery</th></tr>
+</thead>
+<tbody>
+<tr><td>0 Kannuki</td><td class="align-right">1024</td><td class="align-right">1024</td><td class="align-right">2304</td><td class="align-right">2048</td><td class="align-right">0</td><td class="align-right">256</td></tr>
+<tr><td>1 Mikado</td><td class="align-right">3072</td><td class="align-right">2304</td><td class="align-right">1792</td><td class="align-right">2048</td><td class="align-right">4096</td><td class="align-right">1536</td></tr>
+<tr><td>2 Black Lotus</td><td class="align-right">1792</td><td class="align-right">1024</td><td class="align-right">1536</td><td class="align-right">2304</td><td class="align-right">4096</td><td class="align-right">1280</td></tr>
+<tr><td>3 Tatsumi</td><td class="align-right">3072</td><td class="align-right">2048</td><td class="align-right">4096</td><td class="align-right">1536</td><td class="align-right">512</td><td class="align-right">2048</td></tr>
+<tr><td>4 Red Shadow</td><td class="align-right">4096</td><td class="align-right">4096</td><td class="align-right">1280</td><td class="align-right">1792</td><td class="align-right">1024</td><td class="align-right">3072</td></tr>
+<tr><td>5 Utsusemi</td><td class="align-right">1536</td><td class="align-right">256</td><td class="align-right">1024</td><td class="align-right">2304</td><td class="align-right">4096</td><td class="align-right">256</td></tr>
+<tr><td>6</td><td class="align-right">2048</td><td class="align-right">1024</td><td class="align-right">256</td><td class="align-right">4096</td><td class="align-right">0</td><td class="align-right">4096</td></tr>
+<tr><td>7</td><td class="align-right">1024</td><td class="align-right">1536</td><td class="align-right">3072</td><td class="align-right">4096</td><td class="align-right">512</td><td class="align-right">4096</td></tr>
+<tr><td>8 Katze</td><td class="align-right">2048</td><td class="align-right">0</td><td class="align-right">4096</td><td class="align-right">1792</td><td class="align-right">0</td><td class="align-right">0</td></tr>
+<tr><td>9</td><td class="align-right">1536</td><td class="align-right">1024</td><td class="align-right">80</td><td class="align-right">4096</td><td class="align-right">4096</td><td class="align-right">2048</td></tr>
+<tr><td>10</td><td class="align-right">2048</td><td class="align-right">2048</td><td class="align-right">1024</td><td class="align-right">2048</td><td class="align-right">0</td><td class="align-right">1536</td></tr>
+<tr><td>11</td><td class="align-right">4096</td><td class="align-right">4096</td><td class="align-right">1280</td><td class="align-right">4096</td><td class="align-right">0</td><td class="align-right">4096</td></tr>
+</tbody>
+</table>
+</div>
+<p>The record&#39;s fifth field, <code>unreachedChance</code> (between Defence and Evade), is left out: only <code>RollAiUnusedChance</code>,
+which nothing calls, reads it.</p>
+<p>Two modes replace these. In Slash mode the defence and recovery chances are <code>1024 + 102 * level</code> times skill,
+the computer defends only on the tenth bout of a level (and then at a tenth of its chance), and
+<code>InitFighterForScene</code> sets the opponent&#39;s animation speed to <code>0xA00 + 128 * level</code>, plus 0x100 on a level&#39;s tenth
+bout, capped at 1.0. In the first-person VS mode they are <code>1024 + 3072 * wins / 10</code> (player one&#39;s wins, at most
+10), the defence roll is made at <code>10 + 9 * wins</code> percent, and the opponent&#39;s speed is scaled by
+<code>0xC00 + 1024 * wins / 10</code>, capped at 1.0. Both modes also write a scaled <code>clashPower</code>, but <code>UpdateFighterFrame</code>
+resets <code>clashPower</code> from <code>baseClashPower</code> every frame, so that scaling does not last.</p>
+<h2 id="interruptions">Interruptions</h2>
+<p><code>UpdateAiPriorityOverrides</code> checks, every frame:</p>
+<ul>
+<li>the opponent dead: wait (a state that presses nothing);</li>
+<li>the fighter staggered, heavily recoiling or dying: back to idle;</li>
+<li>the opponent attacking, its active frames not over, within 3000, and the defence roll passed: defend, after the defence delay;</li>
+<li>the fighter downed: the grounded state; a blade lock: the lock state, after 0 to 15 frames;</li>
+<li>on stages 4, 9 and 10, a drop of more than a band ahead with the opponent below: leap forward.</li>
+</ul>
+<h2 id="deciding">Deciding</h2>
+<p><code>RunAiIdleDecision</code> is the hub. It does nothing while the fighter&#39;s neutral clip has its first active frame at 1
+(as the story opponent&#39;s intro clip does), and the first decision of a bout is always to defend (<code>aiForceDefend</code>).
+Otherwise, standing:</p>
+<ul>
+<li>with a drop behind and none ahead, leap forward;</li>
+<li>against a downed opponent, run in from far away, else attack (or a back-and-forth attack), or dash;</li>
+<li>against an opponent without legs, run in and attack;</li>
+<li>once in 512 frames, try to retreat or leap (evade, 25 percent), to leap (33), or to flank (approach, 50);</li>
+<li>in Slash bouts before the tenth, return to the middle stance whenever out of it; otherwise, once in 256 frames, change stance: R2 from high, R1 from low, either from middle;</li>
+<li>10000 or more away, run in if the approach roll passes; 5000 or more, at a tenth of it; standing below the opponent, flank at 5 percent;</li>
+<li>facing within a quarter turn of the opponent&#39;s own heading, if the evade roll passes, leap or sidestep;</li>
+<li>else, if the attack roll passes, attack after the attack delay.</li>
+</ul>
+<p>Crouching hands over to the crouched states; staggering, a passed recovery roll presses R2.</p>
+<p><strong>Choosing an attack</strong> (<code>SelectAiAttackScript</code>): for playable characters whose evade roll fails, one time in
+eight a carried sub-weapon is thrown, or one in sixteen a handful of the ground. Otherwise every entry of the
+current stance&#39;s list (<code>AiAttackChoice</code>) is scored: the gap between its preferred distance (in units of 20) and
+the actual distance, plus its penalty times 32, plus a random amount up to 8190 scaled by <code>1 - skill / 2</code>; an
+entry flagged for a downed or a crippled opponent scores half when that is so. The lowest score is played; an
+empty list sends the fighter running in. An entry may be limited to some classes by a mask at its script&#39;s
+start. In Slash bouts before the tenth, levels 0 to 8 each use one fixed script instead (<code>gAiSlashAttackScripts</code>;
+level 9 scores the list, so the table&#39;s tenth script is never used).</p>
+<p><strong>Defending</strong> (<code>RunAiDefendOrEvade</code>): steps through <code>AiEvadeStep</code> (<code>AI_EVADE_STEP_CHOOSE</code>,
+<code>AI_EVADE_STEP_START_SCRIPT</code>, <code>AI_EVADE_STEP_RETURN_IDLE</code>), picking an <code>AiEvadeChoice</code> (<code>AI_EVADE_GUARD</code> presses
+square, <code>PADRleft</code>, until the opponent&#39;s active frames pass or it is no longer guarding; <code>AI_EVADE_RETRY</code> retries on
+the next frame when neither neutral, downed nor crouching). The routine would choose a standing or downed evasion
+(<code>AI_EVADE_STAND_NONE</code>, <code>AI_EVADE_STAND_SIDESTEP_DOWN</code>, <code>AI_EVADE_STAND_SIDESTEP_UP</code>, <code>AI_EVADE_DOWNED_NONE</code>,
+<code>AI_EVADE_DOWNED_SIDESTEP_DOWN</code>, indexing <code>gAiEvadeScripts</code> by <code>evadeChoice - 1</code>, so choices 1 and 5 pass null
+scripts, choice 4 is never assigned and leaves <code>gAiEvadeScripts[3]</code>, <code>gAiScriptBackstep</code>, unreached, and
+<code>gAiEvadeScripts[6]</code>, <code>gAiScriptSidestepUp</code>, lies past the maximum choice 6) when the opponent&#39;s swing is vertical,
+but <code>IsWeaponSwingPlaneVertical</code> never returns true (<a href="findings.html">findings.md</a>); so the computer always guards,
+and those evasions are reached only from the other states.</p>
+<p><strong>Moving</strong>: the eleven single-script states step <code>aiSubStep</code> through <code>AiScriptStep</code> (<code>AI_SCRIPT_STEP_START</code>,
+<code>AI_SCRIPT_STEP_FINISH</code>), while sprint states use <code>aiSubStep</code> as a frame counter; running in holds right and L1 (and
+R1 once running), flanks when blocked or stuck, presses triangle within 1200 and attacks a standing opponent when
+the distance is changing fast; flanking (<code>RunAiFlankUp</code>, <code>RunAiFlankDown</code>, stepping <code>AiFlankStep</code>:
+<code>AI_FLANK_STEP_BACK_OUT</code>, <code>AI_FLANK_STEP_CIRCLE_IN</code>, <code>AI_FLANK_STEP_HOLD_OR_SWITCH</code>) holds L1 with left and a side
+for about ten frames, then right and the same side for up to 90; on the ground the computer rolls to one side or the
+other by where its opponent is, strikes, or rises.</p>
+<p><strong>Blade lock</strong> (<code>RunAiBladeLock</code>): pressing circle at half the attack chance each frame; after the opponent
+slips while the computer leads, it waits 8 frames; once the opponent has the advantage, it tries to slip away
+with left at 3 percent of its defence chance a frame.</p>
+<h2 id="scripts">Scripts</h2>
+<p>Input scripts are byte streams read by <code>StepAiInputScript</code>: a button number 0 to 15 presses it, the same with
+0x10 added releases it, 0x80 plus a count holds the buttons for that many frames, 0x80 alone ends the script,
+and 0x40 followed by a 16-bit class mask is skipped. The source has 35 fixed scripts (sidesteps as double taps
+of up or down, a backstep and a dash as double taps of left and of right, a backflip as a triple tap of left, a
+leap as right, R2, R1, throws as right, R2 and circle, Katze&#39;s shots, the Slash levels&#39; attacks); the attack
+lists in the motion archive supply the rest. Nothing reads two of them, <code>gAiScriptLeapForwardQuick</code> and
+<code>gAiScriptSingleTriangle</code>.</p>
+<h2 id="katze">Katze</h2>
+<p>Katze ignores the attack lists. Its decisions (<code>RunAiIdleDecision</code>): out of rounds, within 3000 it retreats half
+the time (running, or one time in 16 by a backflip), and otherwise presses select half the time. With rounds
+left, when their number is at most a random 1 to 4, one time in 16 it backflips if within 3000 and else presses
+select. Otherwise it attacks if the attack roll passes at 60 percent; else, each on a coin toss after the last, it
+backflips, sidesteps up, sidesteps up (the same state again; <a href="findings.html">findings.md</a>) or runs back, or does
+nothing. Its attacks (<code>SelectAiAttackScript</code>) are R1 with circle
+against a downed opponent, R1 with triangle or a double circle within 3000, and further off one of the eight
+entries of <code>gAiKatzeAttackScripts</code>: seven scripts, the double circle listed twice.</p>
+<h2 id="unreached-modes">Unreached modes</h2>
+<p><code>gAiMoveCycleMode</code> makes the computer mirror its opponent&#39;s stance and play the stance&#39;s attack list in order. It
+is set only when main-menu entry 11 is chosen, and the menu&#39;s cursor covers entries 0 to 7 (8 in Japan with an
+analog pad), so no retail game turns it on (<a href="systems--game-flow.html">game-flow.md</a>). <code>UpdateFighterAiInputNoOp</code> is empty.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--camera.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;22</span> The camera</span></a>
+<a class="pager-link pager-next" href="systems--fighter.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;24</span> The fighter &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

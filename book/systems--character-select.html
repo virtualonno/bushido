@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character select — Bushido Blade</title>
+<meta name="description" content="Character select — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Character select — Bushido Blade">
+<meta property="og:description" content="Character select — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Character select — Bushido Blade">
+<meta name="twitter:description" content="Character select — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html" class="active" aria-current="page"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;6 Character select</span></nav>
+<article class="prose">
+<h1 id="character-select">Character select</h1>
+<p>Character, weapon and stage are chosen on one screen that is half 3D scene and half 2D layer. Three figures stand
+on a stage: player one&#39;s fighter on one side, player two&#39;s on the other, and between them a third figure, the host,
+who hands each fighter the weapon chosen; a scripted camera moves between them. Over the scene lie the portraits,
+cursors, weapon cards and stage list. The states are <code>InitCharacterSelect</code> and <code>UpdateCharacterSelect</code>
+(<code>src/menu_state.c</code>, states 9 and 10), the scene <code>src/select_scene.c</code> and the 2D layer <code>src/select_ui.c</code>. What each
+mode does with the choice is in <a href="systems--game-flow.html">game-flow.md</a>.</p>
+<h2 id="modes">Modes</h2>
+<p><code>InitCharacterSelect</code> turns the play mode into one of eight <code>SelectGameMode</code>s and a costume layout
+(<code>gModeCharSelectLayout</code>): Story and Slash use the story set of fighters (ids 6 to 11), the others the versus set
+(0 to 5).</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Mode</th><th>Players</th><th>Choices</th><th>Stage list</th></tr>
+</thead>
+<tbody>
+<tr><td>0 Story</td><td>1</td><td>fighter, weapon</td><td>none: the story decides</td></tr>
+<tr><td>1 VS</td><td>2</td><td>each player its fighter and weapon</td><td>eight stages (<code>gVsStageSelectTable</code>)</td></tr>
+<tr><td>2 Story challenger</td><td>2</td><td>player one keeps its choice, player two chooses</td><td>none</td></tr>
+<tr><td>3 First-person VS</td><td>1</td><td>player one chooses, then chooses the computer&#39;s fighter and weapon with the same pad</td><td>eight (<code>gPovStageSelectTable</code>)</td></tr>
+<tr><td>4 Practice</td><td>1</td><td>as mode 3</td><td>three (<code>gPracticeStageSelectTable</code>)</td></tr>
+<tr><td>5 Link</td><td>2</td><td>each console its own</td><td>seven (<code>gLinkStageSelectTable</code>)</td></tr>
+<tr><td>6 Slash</td><td>1</td><td>fighter; the weapon is set to the katana without asking</td><td>none: stage 20</td></tr>
+<tr><td>7 VS with Katze</td><td>2</td><td>as VS, with Katze as a seventh fighter</td><td>eight (<code>gVsStageSelectTable</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<p>It then loads the screen (<code>InitCharacterSelectScene</code>) into the dynamic load area and the auxiliary resource buffer,
+starts XA track 9 repeating, and waits for the link cable&#39;s partner if there is one. <code>UpdateCharacterSelect</code> reads
+left, right and confirm from each pad (and up and down outside Japan, for the stage list) and calls
+<code>UpdateCharacterSelectFrame</code>. When that reports the end, it reads the choices (<code>FinalizeCharacterWeaponSelect</code>),
+stores them in <code>gSelectedFighter</code> and <code>gSelectedWeapon</code> with the costume set&#39;s offset, sets the stage from the
+mode&#39;s table and starts the mode: Story through the prologue, the rest straight into a bout. Player two pressing
+start during Story&#39;s select starts a challenger: a banner for 90 frames, then the screen resets in mode 2
+(<a href="systems--story.html">story.md</a>).</p>
+<h2 id="loading">Loading</h2>
+<p><code>InitCharacterSelectScene</code> reads <code>DATA3/O02.DAT</code> (file 0x53: three groups of interface pictures, uploaded at once,
+and Katze&#39;s group, uploaded only when the gun is chosen), then loads the host, character archive 18, into the model
+arena (<code>LoadSelectAuxModel</code>). Five of the six fighters of the costume set are cached in the main buffer and the
+sixth in the auxiliary one (<code>LoadResourceGroup</code>, groups 3 to 6 of <code>gResourceGroupIds</code>,
+<a href="systems--files-and-memory.html">files-and-memory.md</a>), so moving the cursor copies a fighter from memory instead of reading
+the disc (<code>ReloadSelectFighterModels</code>, which also gives the fighter&#39;s hands the select screen&#39;s hand meshes, two
+per character). <code>DATA3/O03.DAT</code> (file 0x54) goes to the auxiliary buffer: the screen&#39;s pose stream, a camera track
+of one <code>SelectCameraKey</code> (position and three angles) per frame, the weapon models and the hand models, registered
+as model slots 0x10 and 0x11. The lights use the preset after the 26 stages&#39; (<code>ApplyStageLighting</code> with 0x1A). The
+scene draws from the auxiliary packet buffers and tracks their peak use in <code>gSelectPeakPacketBytes</code>.</p>
+<h2 id="the-figures-and-their-scripts">The figures and their scripts</h2>
+<p>Each figure is a <code>MenuAnimState</code> (<code>include/menu_animation.h</code>) running a script of halfwords: an entry without bit
+15 plays that clip of <code>gMenuAnimClips</code> (42 clips, a first frame in the pose stream and a length), one with bit 15
+is an opcode (<code>MenuAnimOpcode</code>): wait for a flag, holding the current frame or looping the clip; halt; play the
+character&#39;s own clip (the argument plus four times the class: clips 12 to 35 are four per character); branch by one
+or two players or by a condition (<code>MenuAnimBranchCond</code>: <code>MENU_ANIM_COND_P1_WEAPON_UNCONFIRMED</code>,
+<code>MENU_ANIM_COND_P2_IS_KATZE</code>); jump; do nothing. <code>UpdateMenuAnimScript</code> advances a figure when its clip ends.
+<code>ApplyMenuShowcasePose</code> decodes frame <code>startFrame + timer</code> from the pose stream and places the root in polar form
+(height, yaw, radius) about the figure&#39;s spot: player one at (900, 0, 900), player two at (-900, 0, 900), the host
+at the origin.</p>
+<ul>
+<li><strong>Player one</strong> (<code>gSelectP1Script</code>): its character&#39;s idle clip, looped until confirmed; its confirm clip and a shared clip; it holds until the weapon is confirmed; two clips of taking the weapon; it holds until the host is done; a last clip.</li>
+<li><strong>Player two</strong> (<code>gSelectP2Script</code>): the same with its own clips, waiting after its weapon for a cue the host gives at step 18 (<code>SELECT_HOST_STEP_WAIT_P2_WEAPON</code>) of its script.</li>
+<li><strong>The host</strong> (<code>gSelectHostScript</code>): clips 0 to 11, branching on one or two players, on whether player one&#39;s weapon is confirmed and on whether player two chose Katze.</li>
+</ul>
+<p>The flags tie them together through <code>SelectPlayerStep</code> and <code>SelectHostStep</code> (<code>src/select_scene.c</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Enumerator</th><th class="align-right">Step</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>SELECT_PLAYER_STEP_WAIT_CHAR</code></td><td class="align-right">1</td><td>Player one or two waiting for character confirm</td></tr>
+<tr><td><code>SELECT_P1_STEP_CHAR_CONFIRMED</code></td><td class="align-right">3</td><td>Player one clip 36 before weapon wait (challenger resume)</td></tr>
+<tr><td><code>SELECT_PLAYER_STEP_WAIT_WEAPON</code></td><td class="align-right">4</td><td>Player one or two waiting for weapon confirm</td></tr>
+<tr><td><code>SELECT_P1_STEP_AFTER_WEAPON</code></td><td class="align-right">6</td><td>Player one clip 39 after weapon handoff</td></tr>
+<tr><td><code>SELECT_P2_STEP_WAIT_HOST</code></td><td class="align-right">7</td><td>Player two waiting for the host to halt</td></tr>
+<tr><td><code>SELECT_P1_STEP_WAIT_HOST</code></td><td class="align-right">10</td><td>Player one waiting for the host to halt</td></tr>
+<tr><td><code>SELECT_HOST_STEP_WAIT_P1_WEAPON</code></td><td class="align-right">9</td><td>Host waiting for player one&#39;s weapon</td></tr>
+<tr><td><code>SELECT_HOST_STEP_HALT_1P</code></td><td class="align-right">14</td><td>Host halt on the 1P and player-two-Katze path</td></tr>
+<tr><td><code>SELECT_HOST_STEP_WAIT_P2_WEAPON</code></td><td class="align-right">18</td><td>Host waiting for player two&#39;s weapon</td></tr>
+<tr><td><code>SELECT_HOST_STEP_HALT_2P</code></td><td class="align-right">21</td><td>Host halt on the 2P path</td></tr>
+</tbody>
+</table>
+</div>
+<p>When the active players reach step 4 (<code>SELECT_PLAYER_STEP_WAIT_WEAPON</code>) the weapon phase begins; the host&#39;s clips
+<code>SELECT_CLIP_HOST_HOLD_P1_WEAPON</code> (3) and <code>SELECT_CLIP_HOST_HOLD_P2_WEAPON</code> (8) put player one&#39;s and player two&#39;s
+weapon in its hand, and the players&#39; clips <code>SELECT_CLIP_P1_TAKE_WEAPON</code> (38, frame 19) and <code>SELECT_CLIP_P2_TAKE_WEAPON</code>
+(37, frame 17) move it to theirs, at a fixed offset from the right hand. Weapon nodes draw from model slot 0x10,
+mesh = weapon id, shadow = weapon id + 8.</p>
+<p>The camera steps through <code>SelectCamPhase</code> (<code>src/select_scene.c</code>) while playing segments of the track
+(<code>gSelectCamScript1P</code>: four, <code>gSelectCamScript2P</code>: six), each a first key and a length, with yaw turned half a turn;
+the eight tested clip cues are named in <code>SelectAnimClip</code> (<code>src/select_scene.c</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Phase</th><th class="align-right">Value</th><th>Advances on</th></tr>
+</thead>
+<tbody>
+<tr><td><code>SELECT_CAM_CHAR_SELECT</code></td><td class="align-right">0</td><td><code>SELECT_CLIP_HOST_PRESENT_P1</code> (2, t &gt;= 25) to player one&#39;s weapon, or <code>SELECT_CLIP_HOST_PRESENT_P2</code> (7, t &gt;= 5) jumping three segments to <code>SELECT_CAM_P2_WEAPON</code> when player one is already confirmed</td></tr>
+<tr><td><code>SELECT_CAM_P1_WEAPON</code></td><td class="align-right">1</td><td><code>SELECT_CLIP_P1_TAKE_WEAPON</code> (38) to <code>SELECT_CAM_1P_OUTRO_WAIT</code> in 1P or when player two is Katze, else <code>SELECT_CAM_TO_P2_WEAPON</code></td></tr>
+<tr><td><code>SELECT_CAM_TO_P2_WEAPON</code></td><td class="align-right">2</td><td><code>SELECT_CLIP_HOST_PRESENT_P2</code> (7, t &gt;= 5, presenting player two&#39;s weapon)</td></tr>
+<tr><td><code>SELECT_CAM_P2_WEAPON</code></td><td class="align-right">3</td><td><code>SELECT_CLIP_P2_TAKE_WEAPON</code> (37)</td></tr>
+<tr><td><code>SELECT_CAM_2P_OUTRO_WAIT</code></td><td class="align-right">4</td><td><code>SELECT_CLIP_HOST_2P_OUTRO</code> (10), starting <code>SCREEN_FADE_OUT_TO_WHITE_SLOW</code></td></tr>
+<tr><td><code>SELECT_CAM_2P_FADE_OUT</code></td><td class="align-right">5</td><td>Screen fade until the final 2P segment ends, then finishes or enters stage select</td></tr>
+<tr><td><code>SELECT_CAM_1P_OUTRO_WAIT</code></td><td class="align-right">6</td><td><code>SELECT_CLIP_HOST_1P_OUTRO</code> (5), starting <code>SCREEN_FADE_OUT_TO_WHITE_SLOW</code></td></tr>
+<tr><td><code>SELECT_CAM_1P_FADE_OUT</code></td><td class="align-right">7</td><td>Screen fade (completes segment at once when player two is Katze), then finishes or enters stage select</td></tr>
+</tbody>
+</table>
+</div>
+<p>When the last segment ends, Story, the challenger and Slash are done; the other modes fade in from white (fast) onto
+the stage list.</p>
+<h2 id="the-2d-layer">The 2D layer</h2>
+<p><code>UpdateAndDrawSelectScreenUi</code> draws the phase&#39;s sprites, the frame pieces in the last ordering-table entry and the
+rest at the front.</p>
+<p><strong>Characters.</strong> Six portraits in a row at Y 152, X 32 to 512 every 96, in the order of <code>gSelectSlotToCharacter</code>:
+Red Shadow, Tatsumi, Mikado, Black Lotus, Utsusemi, Kannuki, then Katze (slot 6, fighter id 14) in mode 7. Player
+one starts on slot 0 and player two on slot 5; left and right move, wrapping, and two players cannot rest on the
+same fighter (the mover skips past). A cursor&#39;s brightness follows the absolute sine of a phase that grows by 0x60
+a frame; once confirmed it blinks for 30 frames and then stays at 128. Player two&#39;s cursor has a tag beside it; in
+modes 3 and 4 the second cursor is the computer&#39;s (another sprite), hidden until player one has chosen. Outside
+Japan the name under each cursor is printed with the font (<code>gCharacterNameLabels</code>, at Y 120).</p>
+<p><strong>Weapons.</strong> Each player&#39;s card at (36, 136) or (340, 136) shows the weapon&#39;s picture (<code>gWeaponCardArtSprites</code>, by
+weapon id) in a frame. The screen&#39;s file (<code>DATA3/O02.DAT</code>) holds nine cards, for weapons 0 to 8; weapon 9 has
+none. The cursor runs through eight slots in the order of <code>gSelectSlotToWeapon</code>: Katana, Rapier, Naginata,
+Sledgehammer, Nodachi, Long Sword, Saber, Broadsword; slot 8, the Gun, is set when Katze is chosen, which also
+confirms the weapon and skips the phase. A weapon can be moved to only while the host is at the right step of its
+script. Confirming stamps the card: a seal (<code>gWeaponConfirmStampQuad</code>) turned to a random angle, drawn 120 right
+and 40 down of the card, while the card shakes by -1 to 2 pixels, the shake halving each frame
+(<code>UpdateAndDrawWeaponConfirmStamp</code>).</p>
+<p><strong>Stages.</strong> The list is a set of name plates laid out by mode (<code>gStageSelectLayouts</code>, each a row count and, per
+row, a name sprite and a place). Outside Japan VS and Link have two columns of four at X 64 and 328 (Link&#39;s last
+place empty), Practice one column of three; up and down move within a column and left and right between them
+(<code>StepStageSelectCursor</code>). The Japanese build lays the plates in one row across the screen and moves with left and
+right only. In the two-player modes either pad may move and confirm. Confirm blinks the chosen plate for 30 frames
+and ends the screen. <code>DATA3/O02.DAT</code> holds these nine plates and no other, so the stages without a name in
+<code>include/stage_id.h</code> have none. The name sprite each row shows is fixed by the layout, the stage by the mode&#39;s
+table:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th class="align-right">Row</th><th>VS and VS with Katze</th><th>First-person VS</th><th>Link</th><th>Practice</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-right">0</td><td>17 Yagura Point</td><td>17</td><td>21 Warrior&#39;s Dwelling</td><td>15 Meikyokan</td></tr>
+<tr><td class="align-right">1</td><td>24 Yahiro Road</td><td>24</td><td>24</td><td>16 Cherry Blossom Grove</td></tr>
+<tr><td class="align-right">2</td><td>25 Underground Grotto</td><td>25</td><td>14</td><td>12 Executioner&#39;s Cove</td></tr>
+<tr><td class="align-right">3</td><td>14 Bamboo Thicket</td><td>14</td><td>16</td><td></td></tr>
+<tr><td class="align-right">4</td><td>16 Cherry Blossom Grove</td><td>16</td><td>7, under Dozaemon Moat&#39;s name</td><td></td></tr>
+<tr><td class="align-right">5</td><td>19 Dozaemon Moat</td><td>7, under Dozaemon Moat&#39;s name</td><td>12</td><td></td></tr>
+<tr><td class="align-right">6</td><td>12 Executioner&#39;s Cove</td><td>12</td><td>15</td><td></td></tr>
+<tr><td class="align-right">7</td><td>15 Meikyokan</td><td>15</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="leaving">Leaving</h2>
+<p><code>FinalizeCharacterWeaponSelect</code> turns the slots into fighter and weapon ids, reloads the models when either fighter
+uses the fog palettes (<code>IsCharFogSlotActive</code>; <code>UpdateCharacterSelect</code> turns them on for the first-person modes with
+<code>EnableCharFogSlot</code>, <a href="systems--lighting.html">lighting.md</a>), clears the resource cache, marks the cloth for rebuilding and
+sets day or night. <code>UpdateCharacterSelect</code> stops the CD before the next state.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--audio.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;5</span> Audio</span></a>
+<a class="pager-link pager-next" href="systems--cloth.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;7</span> Cloth &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>

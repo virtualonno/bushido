@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input — Bushido Blade</title>
+<meta name="description" content="Input — Bushido Blade">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Input — Bushido Blade">
+<meta property="og:description" content="Input — Bushido Blade">
+<meta property="og:image" content="../assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Input — Bushido Blade">
+<meta name="twitter:description" content="Input — Bushido Blade">
+<meta name="twitter:image" content="../assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Table of contents">
+<div class="sidebar-head">
+<a class="brand" href="../index.html">Bushido Blade</a>
+</div>
+<details class="nav-drawer" open>
+<summary class="nav-toggle">Contents</summary>
+<nav class="nav-list">
+<ul class="toc-front">
+<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
+</ul>
+<p class="toc-group-label">Reference</p>
+<ol class="toc-group">
+<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
+<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
+<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
+<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
+</ol>
+<p class="toc-group-label">Systems</p>
+<ol class="toc-group">
+<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
+<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
+<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
+<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
+<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
+<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
+<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
+<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
+<li><a href="systems--input.html" class="active" aria-current="page"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
+<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
+<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
+<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
+<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
+<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
+<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
+<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
+<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
+<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
+<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
+<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
+<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
+<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
+<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
+<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
+<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
+<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
+<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
+<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
+</ol>
+<p class="toc-group-label">Appendices</p>
+<ol class="toc-group">
+<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
+<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
+<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
+<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
+</ol>
+<div class="nav-assets">
+<p class="toc-group-label">Plates</p>
+<ul class="toc-plates">
+<li><a href="../assets/progress.png">progress.png</a></li>
+<li><a href="../assets/naming.png">naming.png</a></li>
+<li><a href="../assets/social-preview.png">social-preview.png</a></li>
+<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
+<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
+<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
+<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
+<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
+<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
+</ul>
+</div>
+</nav>
+</details>
+</aside>
+<main class="main">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;13 Input</span></nav>
+<article class="prose">
+<h1 id="input">Input</h1>
+<p>Buttons never name moves in the code. A controller frame reaches a fighter as four bit masks, and the motion
+archive&#39;s triggers decide what each button does in each placement (<a href="systems--fighter.html">fighter.md</a>). Three things
+stand in for a controller: the computer opponent, the link cable and scripted cutscenes.</p>
+<h2 id="the-controller-frame">The controller frame</h2>
+<p><code>PollControllers</code> (<code>src/pad.c</code>) runs first in every pass of the main loop. It reads the two ports&#39; receive
+buffers (<code>gPadReceiveBuffers</code>, handed to <code>InitPAD</code> in <code>src/main.c</code>) and builds a <code>PadInputFrame</code>
+(<code>include/pad.h</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Field</th><th>Holds</th></tr>
+</thead>
+<tbody>
+<tr><td><code>type[2]</code></td><td>the controller kind from the pad&#39;s id byte (<code>PadType</code>); a missing pad reads as digital</td></tr>
+<tr><td><code>connected[2]</code></td><td>outside Japan only: whether each port answered</td></tr>
+<tr><td><code>held</code></td><td>buttons down now: port 1 in bits 0 to 15, port 2 in bits 16 to 31, <code>libetc.h</code>&#39;s <code>PAD*</code> bits</td></tr>
+<tr><td><code>pressed</code></td><td>down now and not last frame</td></tr>
+<tr><td><code>released</code></td><td>down last frame and not now</td></tr>
+<tr><td><code>notHeld</code></td><td>not down now</td></tr>
+<tr><td><code>analog[2][4]</code></td><td>each port&#39;s right stick X and Y, then left stick X and Y, 0x80 centred</td></tr>
+</tbody>
+</table>
+</div>
+<p>A mouse, a Namco gun or a multitap gives no buttons. The result is kept in <code>gPadState</code>; menus read it directly.</p>
+<p>The builds differ. In Japan, analog pads keep their type, their sticks are scaled to calibrated centres and
+ranges (<code>CalibratePadSticks</code>; the analog controller menu captures the centres with <code>CapturePadStickCentres</code>), and
+during a bout the left stick also presses the d-pad and the right stick the four face buttons, past 96 from
+centre (<code>StickToDpadButtons</code>, <code>StickToFaceButtons</code>). Elsewhere both analog types are reported as digital, so the
+analog steering in <code>UpdateFighterRunSteering</code> (<code>src/fighter.c</code>) is reached only in the Japanese build.</p>
+<h2 id="from-pad-to-fighter">From pad to fighter</h2>
+<p>Each bout frame, <code>BuildFighterInput(player, out)</code> (<code>src/combat_state.c</code>) makes one fighter&#39;s frame:</p>
+<ol>
+<li>In Story mode, while the challenger banner is up, the input is empty.</li>
+<li>A computer fighter&#39;s frame comes from <code>UpdateFighterAiInput</code> (<a href="systems--ai.html">ai.md</a>).</li>
+<li>Otherwise the player&#39;s 16 bits are taken from <code>gPadState</code>. For player two, outside Link play, the d-pad is mirrored (left with right, up with down) and the left stick inverted (<code>REVERSE_DPAD</code>).</li>
+<li>The held buttons are pushed into <code>gFighterInputHistory</code>, an eight-frame history per player that nothing in the source reads.</li>
+</ol>
+<p><code>UpdateFighterFrame</code> then copies the frame into <code>Fighter.currentInput</code>, a <code>PadInputFrame</code> like the pad state. On
+a fighter&#39;s first frame of a bout the buttons are cleared. In the first-person view the d-pad of a human fighter
+is turned a quarter (<code>ROTATE_DPAD_POV</code>): up acts as right, the direction toward the opponent in the third-person
+view, and so on round.</p>
+<h2 id="buttons-into-moves">Buttons into moves</h2>
+<p>Every placement lists triggers; each names a button mask, an edge (pressed, released, held or not held) and the
+placement it leads to. While the current frame is below the placement&#39;s <code>triggerLimit</code>, <code>UpdateFighterFrame</code>
+tests them in order and takes the first that matches. Where the code itself reads the d-pad, as in steering a
+run (<code>gDpadAngleTable</code>), right is toward the opponent, left away, up and down to either side. Outside Japan, a
+trigger fired by select alone also shows the character&#39;s taunt subtitle.</p>
+<p>Three things carry input across frames:</p>
+<ul>
+<li><strong>Queueing.</strong> A placement with <code>canQueue</code> set stores the first trigger that fires instead of obeying it; the stored placement starts when the frame reaches <code>triggerLimit</code>, or at the end of the span. Further presses are not read while one is queued.</li>
+<li><strong>Buffering.</strong> During the last 11 frames of a recoil, stagger, heavy recoil, special or type-8 action, every press is collected in <code>Fighter.bufferedButtons</code>; on the frame the next placement starts, the collection is added to that frame&#39;s presses, so a button pressed while recovering acts as soon as recovery ends (<code>BUFFERED_INPUT_ACTIONS</code>, <code>include/fighter.h</code>).</li>
+<li><strong>Held state.</strong> Triggers on held and not-held buttons fire on every frame the condition holds.</li>
+</ul>
+<p>Some input is read by code rather than by triggers: R1 with a direction against a wall climbs; triangle, circle
+and cross fill the blade-lock meter and left, up and down act in a blade lock (<a href="systems--combat.html">combat.md</a>). In the
+first-person view, left and right on the pad add 32 a frame to a standing fighter&#39;s <code>turnRemaining</code>, and, when
+the opponent stands still 8000 or more away, set a walking fighter&#39;s to 256 (one walking while crouched, to 128), turning
+it in place. Each frame the heading takes <code>turnRemaining</code> times the animation speed over 0x6000, a sixth of it
+at normal speed.</p>
+<h2 id="outside-a-bouts-moves">Outside a bout&#39;s moves</h2>
+<ul>
+<li><strong>Pause</strong>: start (either pad&#39;s when two play), from the fifth frame of a bout. While paused, holding start and select (outside Japan also L1, L2, R1 and R2) on one pad quits to the main menu (<code>UpdateCombatState</code>).</li>
+<li><strong>Challenger</strong>: player two&#39;s start during a Story bout halts it and opens character select for two players (<a href="systems--game-flow.html">game-flow.md</a>).</li>
+<li><strong>Skipping</strong>: the region&#39;s cancel button (<code>MENU_CANCEL</code>, <code>include/pad.h</code>) ends the replay, the victory scene and the story cutscenes early.</li>
+</ul>
+<h2 id="rumble">Rumble</h2>
+<p><code>TriggerFighterRumble</code> (<code>src/fighter.c</code>) sets a duration in frames and a duty from <code>gPrimaryRumbleTable</code> (12
+presets: fatal hit, wound, clash, parry, guard break, landing, body bump, debris hit, gunshot, prop cut, wall
+hit); the first five also shake the opponent&#39;s pad from <code>gOpponentRumbleTable</code>, unless the opponent holds the gun.
+Each frame <code>UpdateFighterFrame</code> copies a human fighter&#39;s rumble into <code>gRumblePulses</code>, and
+<code>UpdateControllerRumble</code> (<code>src/pad.c</code>), called every vertical blank, turns the duty into on and off pulses of the
+motor, stopping a pulse train after 60 blanks. The option <code>gOptionRumbleEnabled</code> gates the motor. It defaults on in
+Japan and off elsewhere (<code>ResetGameOptions</code>, <code>src/main.c</code>), and only the Japanese analog controller menu changes
+it, so outside Japan the motor never runs unless a save says otherwise.</p>
+<h2 id="the-computer-as-a-controller">The computer as a controller</h2>
+<p><code>UpdateFighterAiInput</code> (<code>src/fighter_ai.c</code>) returns the same frame a pad would: it computes held buttons from a
+script or the behaviour states and derives pressed and released from its previous frame. Its fighter therefore
+moves through exactly the same triggers, queueing and buffering as a human.</p>
+<h2 id="the-link-cable">The link cable</h2>
+<p>Two consoles joined by a link cable each run the whole game; they stay identical by exchanging their controllers
+every frame inside <code>PollControllers</code> (<code>ExchangeLinkInputPacket</code>, <code>src/link.c</code>). The lobby (<code>UpdateLinkLobbyState</code>)
+opens libcomb&#39;s serial device at 2,073,600 baud and settles the roles by the handshake lines: the console that
+sees clear-to-send already raised is the client. A session forces Link mode, two players and the first-person
+view.</p>
+<p>Each frame each console sends an 8-byte <code>LinkPacket</code> (<code>include/link.h</code>): its role, a disconnect request, its sync
+phase, its daytime option, its pad type, its 16 buttons, its left stick, and a 16-bit XOR checksum of the upper
+halves. The host waits for the client&#39;s packet, then sends its own; the client sends after reading. The host
+builds <code>held</code> as the client&#39;s buttons in the high half and its own current buttons in the low half; the client
+puts its own previous packet in the high half and the host&#39;s in the low half. Both consoles therefore act on the
+same pair every frame: the host&#39;s buttons of this frame and the client&#39;s of the frame before. Only the left
+stick and pad type of each side cross the cable; pressed and released are derived afterwards as for a local pad.
+The client takes the host&#39;s daytime option.</p>
+<p>Around every load, <code>BeginLinkSyncPause</code> and <code>WaitLinkSyncBarrier</code> exchange idle packets until both sides reach
+the barrier. A bad checksum, a write that times out, or a read that fails five times sets <code>gLinkErrorFlag</code>, and
+the main loop sends the game to the link abort state. Two counters of the button bits sent and received
+(<code>gLinkTxButtonBitCount</code>, <code>gLinkRxButtonBitCount</code>) are kept and never read.</p>
+<h2 id="scripted-input">Scripted input</h2>
+<p>Cutscenes drive fighters by building frames in code: the approach cutscene walks player one forward with
+d-pad, L1, R2 and R1 on fixed frames (<code>UpdateApproachCutsceneState</code>, <code>src/story_state.c</code>), the Slash clear has
+Katze press left twice and then triangle (<code>UpdateSlashClearCutsceneState</code>), and the victory and Continue screens
+run both fighters on empty frames.</p>
+<h2 id="the-replay">The replay</h2>
+<p>The instant replay does not replay input. <code>RecordFighterReplayFrame</code> (<code>src/replay.c</code>) stores each fighter&#39;s
+placement, frame, position, heading, look angles and face for each of the last 256 frames, and playback
+decodes poses from those snapshots (<a href="systems--match-rules.html">match-rules.md</a>).</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation">
+<a class="pager-link pager-prev" href="systems--game-flow.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;12</span> Game flow</span></a>
+<a class="pager-link pager-next" href="systems--lighting.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;14</span> Lighting and fog &rarr;</span></a>
+</nav>
+</div>
+</main>
+</div>
+</body>
+</html>
