@@ -3,7 +3,6 @@
  * base and byte size remembered by resource id for later lookups.
  */
 #include "asset_load.h"
-#include "resource_cache.h"
 
 #define RESOURCE_GROUP_END       0xFF
 #define RESOURCE_GROUP_COUNT     7

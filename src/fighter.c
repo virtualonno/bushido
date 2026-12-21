@@ -10,7 +10,6 @@
 
 #include "pad.h"
 #include "fighter.h"
-#include "fighter_anim_speed.h"
 #include "geometry.h"
 #include "fighter_hit_sphere.h"
 #include "game_state.h"
@@ -28,20 +27,16 @@
 #include "cloth.h"
 #include "subtitle.h"
 #include "fighter_cloth.h"
-#include "fighter_cloth_setup.h"
-#include "fighter_face.h"
 #include "billboard.h"
 #include "combat_state.h"
 #include "decal.h"
 #include "effect.h"
 #include "fighter_ai.h"
-#include "fighter_hit.h"
 #include "fighter_skeleton.h"
-#include "fighter_turn.h"
 #include "main.h"
-#include "point_light.h"
+#include "light.h"
 #include "replay.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "story_state.h"
 #include "subweapon.h"
 #include "weapon_trail.h"
@@ -112,7 +107,7 @@ static int FindPracticeRespawnPos(Fighter *fighter, WorldVector *outPos)
         }
         sinLut = gSinLutQ12;
         for (step = 0, angleOffset = 0; step < 16; ++step, angleOffset += 1792) {
-            probeAngle = fighter->angles.heading + angleOffset;
+            probeAngle = fighter->angles.vy + angleOffset;
             anchorY = fighter->anchor.vy;
             sinVal = sinLut[probeAngle & ANGLE_MASK];
             cosVal = sinLut[(probeAngle + ANGLE_QUARTER) & ANGLE_MASK];
@@ -447,13 +442,13 @@ void InitFighterForScene(int stageId, int prevStageId, int side, int isCpu,
         anchorY = fighter->anchor.vy;
         fighter->position.vy = anchorY + offsetY;
         fighter->position.vz = anchorZ + offsetZ;
-        fighter->angles.pitch = 0;
+        fighter->angles.vx = 0;
         /* Original: side is always 0 or 1 at runtime, so lookAt is set on every reachable path */
         heading = ratan2(lookAt.x - fighter->position.vx,
                          lookAt.z - fighter->position.vz);
         fighter->angleToOpponent = heading;
-        fighter->angles.heading = heading;
-        fighter->angles.roll = 0;
+        fighter->angles.vy = heading;
+        fighter->angles.vz = 0;
         fighter->savedAngles = fighter->angles;
         fighter->weaponTipVel.vx = 0;
         fighter->weaponTipVel.vy = 0;
@@ -606,10 +601,10 @@ void SetFighterMotionPlacement(Fighter *fighter, MotionPlacement *placement)
     unsigned char type;
 
     if (fighter->facingState >= MOTION_FACING_INVERTED) {
-        facing = fighter->savedAngles.heading;
-        heading = fighter->angles.heading;
-        fighter->savedAngles.heading = facing + ANGLE_HALF;
-        fighter->angles.heading = heading + ANGLE_HALF;
+        facing = fighter->savedAngles.vy;
+        heading = fighter->angles.vy;
+        fighter->savedAngles.vy = facing + ANGLE_HALF;
+        fighter->angles.vy = heading + ANGLE_HALF;
     }
     prevPlacement = fighter->placement;
     fighter->placement = placement;
@@ -654,7 +649,7 @@ void StartWinnerVictoryMotion(void)
     if (fighter->legsIntact == 0)
         placements = MOTION_FILE->legsLostVictoryPlacements;
     SetFighterMotionPlacement(fighter, placements[gFighters[gMatchWinnerSide].weaponPairSlot]);
-    facing = fighter->savedAngles.heading;
+    facing = fighter->savedAngles.vy;
     fighter->isHomingJump = 0;
     fighter->lockedMoveHeading = facing;
 }
@@ -668,7 +663,7 @@ void StartFighterFallFromLedge(Fighter *fighter)
     isBackHit = 0;
     fighter->fallGravityTicks = 0;
     if (fighter->climbState != FIGHTER_CLIMB_NONE) {
-        angle = fighter->savedAngles.heading + ANGLE_HALF;
+        angle = fighter->savedAngles.vy + ANGLE_HALF;
         fighter->knockbackDir.vx = -gSinLutQ12[angle & ANGLE_MASK];
         fighter->knockbackDir.vz = -gSinLutQ12[(angle + ANGLE_QUARTER) & ANGLE_MASK];
     } else {
@@ -677,7 +672,7 @@ void StartFighterFallFromLedge(Fighter *fighter)
         fighter->knockbackDir = *MOTION_SCRATCH->normal;
     }
 
-    diff = (angle - fighter->savedAngles.heading) & ANGLE_MASK;
+    diff = (angle - fighter->savedAngles.vy) & ANGLE_MASK;
     if (diff >= ANGLE_HALF) {
         diff -= ANGLE_FULL;
     }
@@ -712,7 +707,7 @@ void StartFighterFallFromLedge(Fighter *fighter)
         fighter->pendingFallAction = isBackHit + FORCED_ACTION_FALL_FRONT;
     }
 
-    fighter->savedAngles.heading = angle;
+    fighter->savedAngles.vy = angle;
     AdjustFighterTurnTarget(fighter, angle);
 }
 
@@ -764,7 +759,7 @@ static void UpdateFighterRunSteering(Fighter *fighter)
                     if (delta >= ANGLE_HALF) {
                         delta -= ANGLE_FULL;
                     }
-                    SetFighterTurnTarget(fighter, fighter->angles.heading + delta / 4);
+                    SetFighterTurnTarget(fighter, fighter->angles.vy + delta / 4);
                 } else {
                     SetFighterTurnTarget(fighter, fighter->angleToOpponent + delta);
                 }
@@ -783,7 +778,7 @@ static void UpdateFighterRunSteering(Fighter *fighter)
                     if (delta == ANGLE_HALF) {
                         delta = 0;
                     }
-                    SetFighterTurnTarget(fighter, fighter->angles.heading + delta / 4);
+                    SetFighterTurnTarget(fighter, fighter->angles.vy + delta / 4);
                 } else {
                     SetFighterTurnTarget(fighter, fighter->angleToOpponent + delta);
                 }
@@ -808,8 +803,8 @@ static void UpdateFighterRunSteering(Fighter *fighter)
             fighter->runSpeed = 0;
         }
         delta = fighter->runSpeed * fighter->animSpeed >> 12;
-        fighter->anchor.vx += gSinLutQ12[fighter->angles.heading & ANGLE_MASK] * delta >> 16;
-        fighter->anchor.vz += gSinLutQ12[(fighter->angles.heading + ANGLE_QUARTER) & ANGLE_MASK] * delta >> 16;
+        fighter->anchor.vx += gSinLutQ12[fighter->angles.vy & ANGLE_MASK] * delta >> 16;
+        fighter->anchor.vz += gSinLutQ12[(fighter->angles.vy + ANGLE_QUARTER) & ANGLE_MASK] * delta >> 16;
     } else if (fighter->runSpeed > 0) {
         if (fighter->climbState == FIGHTER_CLIMB_NONE) {
             fighter->turnRemaining = 0;
@@ -968,6 +963,8 @@ int SlideFighterAlongObstacle(Fighter *fighter, FighterMotionScratch *contact, i
     /* Original: branches past WALL_SLIDE_UNDO_Z and returns without setting a return value */
 }
 
+/* Resolves one frame of horizontal displacement against floor bands and steep walls:
+ * slides along obstacles, launches ledge falls, and triggers wall-bump stumbles. */
 static void ResolveFighterFloorMovement(Fighter *fighter, FighterMotionScratch *contact,
                                         int height, int lower, int upper)
 {
@@ -1473,8 +1470,8 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
             if (fighter->climbState != FIGHTER_CLIMB_NONE) {
                 FlipPoseForClimbTransition(fighter->savedPose.joint);
                 fighter->climbState = FIGHTER_CLIMB_NONE;
-                fighter->angles.heading += ANGLE_HALF;
-                fighter->savedAngles.heading = fighter->angles.heading;
+                fighter->angles.vy += ANGLE_HALF;
+                fighter->savedAngles.vy = fighter->angles.vy;
             }
         }
     }
@@ -1492,9 +1489,9 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
                             fighter->climbState = FIGHTER_CLIMB_START;
                             climbHeading = ratan2(fighter->wallContactNormal.vx,
                                                   fighter->wallContactNormal.vz) + ANGLE_HALF;
-                            fighter->savedAngles.heading = climbHeading;
+                            fighter->savedAngles.vy = climbHeading;
                             SetFighterTurnTarget(fighter, climbHeading);
-                            fighter->angles.heading += ANGLE_HALF;
+                            fighter->angles.vy += ANGLE_HALF;
                             SetFighterMotionPlacement(
                                 fighter,
                                 fighter->placement->actionTable[gCharClimbActionOffset[fighter->characterClass] +
@@ -1562,8 +1559,8 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
             if (fighter->action != FIGHTER_ACTION_NEUTRAL || (fighter->animInfo->flags & ANIM_FLAG_RUN) == 0) {
                 StartFighterPoseBlend(fighter, 0x400);
                 work = fighter->runSpeed * fighter->animSpeed >> 12;
-                driftX = gSinLutQ12[(unsigned short)fighter->angles.heading & ANGLE_MASK] * work >> 16;
-                driftZ = gSinLutQ12[fighter->angles.heading + ANGLE_QUARTER & ANGLE_MASK] * work >> 16;
+                driftX = gSinLutQ12[(unsigned short)fighter->angles.vy & ANGLE_MASK] * work >> 16;
+                driftZ = gSinLutQ12[fighter->angles.vy + ANGLE_QUARTER & ANGLE_MASK] * work >> 16;
                 driftX = driftX * fighter->poseBlendWeight >> 12;
                 driftZ = driftZ * fighter->poseBlendWeight >> 12;
                 work = ONE - fighter->velocityRetention;
@@ -1600,7 +1597,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
     }
     if (fighter->flipHeadingNextTick != 0) {
         fighter->flipHeadingNextTick = 0;
-        fighter->angles.heading += ANGLE_HALF;
+        fighter->angles.vy += ANGLE_HALF;
     }
     if (fighter->isCpu != 0 ||
         fighter->isPovMode == 0 ||
@@ -1622,7 +1619,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
         }
         if (fighter->motionJustChanged != 0) {
             if (fighter->action == FIGHTER_ACTION_SPECIAL || fighter->action == FIGHTER_ACTION_ATTACK) {
-                fighter->lockedMoveHeading = fighter->savedAngles.heading;
+                fighter->lockedMoveHeading = fighter->savedAngles.vy;
             }
             if (fighter->action == FIGHTER_ACTION_NEUTRAL &&
                 (fighter->animInfo->flags & (ANIM_FLAG_WALK | ANIM_FLAG_DOWNED)) != 0) {
@@ -1636,15 +1633,15 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
             }
         }
     } else {
-        fighter->lockedMoveHeading = fighter->savedAngles.heading;
+        fighter->lockedMoveHeading = fighter->savedAngles.vy;
     }
     work = fighter->turnRemaining * fighter->animSpeed / 0x6000;
-    fighter->angles.heading += work;
+    fighter->angles.vy += work;
     fighter->lastTurnStep = work;
     fighter->turnRemaining -= work;
     if (fighter->climbState == FIGHTER_CLIMB_NONE) {
         if (fighter->fallState == FIGHTER_FALL_NONE) {
-            fighter->savedAngles.heading = fighter->angles.heading;
+            fighter->savedAngles.vy = fighter->angles.vy;
         }
     }
     /* Original: lastFrame is unset on the pose-blend path, where the later check still reads it */
@@ -1731,7 +1728,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
         fighter->action == FIGHTER_ACTION_ATTACK) {
         work = fighter->lockedMoveHeading;
     } else {
-        work = fighter->savedAngles.heading;
+        work = fighter->savedAngles.vy;
     }
     scratch->currentRoot.x = (unsigned short)pose[0].joint[POSE_JOINT_ROOT].z *
         gSinLutQ12[(unsigned short)pose[0].joint[POSE_JOINT_ROOT].y - work & ANGLE_MASK] >> 12;
@@ -1758,7 +1755,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
             fighter->action == FIGHTER_ACTION_ATTACK) {
             work = fighter->lockedMoveHeading;
         } else {
-            work = fighter->savedAngles.heading;
+            work = fighter->savedAngles.vy;
         }
         scratch->nextRoot.x = (unsigned short)pose[1].joint[POSE_JOINT_ROOT].z *
             gSinLutQ12[(unsigned short)pose[1].joint[POSE_JOINT_ROOT].y - work & ANGLE_MASK] >> 12;
@@ -1878,7 +1875,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
                 ++work;
             }
             if (work != 0) {
-                SetFighterTurnTarget(fighter, fighter->angles.heading + (work << 8));
+                SetFighterTurnTarget(fighter, fighter->angles.vy + (work << 8));
                 scratch->dest.x = fighter->position.vx;
                 scratch->dest.z = fighter->position.vz;
                 fighter->anchor.vx = scratch->dest.x - fighter->rootOffset.x;
@@ -1894,7 +1891,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
                 ++work;
             }
             if (work != 0) {
-                SetFighterTurnTarget(fighter, fighter->angles.heading + (work << 7));
+                SetFighterTurnTarget(fighter, fighter->angles.vy + (work << 7));
                 scratch->dest.x = fighter->position.vx;
                 scratch->dest.z = fighter->position.vz;
                 fighter->anchor.vx = scratch->dest.x - fighter->rootOffset.x;
@@ -1940,9 +1937,9 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
             fighter->jumpVel.z = fighter->jumpVel.z - fighter->position.vz + fighter->position.vz;
             fighter->anchor.vy += fighter->jumpVel.y;
         } else {
-            fighter->jumpVel.x = gSinLutQ12[(unsigned short)fighter->savedAngles.heading & ANGLE_MASK] *
+            fighter->jumpVel.x = gSinLutQ12[(unsigned short)fighter->savedAngles.vy & ANGLE_MASK] *
                 fighter->jumpLaunchParams[1] >> 16;
-            fighter->jumpVel.z = gSinLutQ12[fighter->savedAngles.heading + ANGLE_QUARTER & ANGLE_MASK] *
+            fighter->jumpVel.z = gSinLutQ12[fighter->savedAngles.vy + ANGLE_QUARTER & ANGLE_MASK] *
                 fighter->jumpLaunchParams[1] >> 16;
             fighter->jumpVel.y = fighter->jumpLaunchParams[0];
         }
@@ -2134,7 +2131,7 @@ void UpdateFighterFrame(int player, PadInputFrame *input)
                 }
             }
             fighter->shadowGroundY = ceiling;
-            fighter->savedAngles.heading = fighter->angles.heading;
+            fighter->savedAngles.vy = fighter->angles.vy;
         } else {
             fallState = fighter->fallState;
             if (fallState != FIGHTER_FALL_NONE) {
@@ -2505,7 +2502,7 @@ void UpdateFighterLookAngles(Fighter *fighter)
     opponent = fighter->opponent;
     if (fighter->weaponId != WEAPON_ID_GUN &&
         (fighter->action == FIGHTER_ACTION_NEUTRAL || fighter->action == FIGHTER_ACTION_CROUCH)) {
-        angle = (fighter->angles.heading - fighter->angleToOpponent) & ANGLE_MASK;
+        angle = (fighter->angles.vy - fighter->angleToOpponent) & ANGLE_MASK;
         if (angle >= ANGLE_HALF) {
             angle -= ANGLE_FULL;
         }
@@ -2540,7 +2537,7 @@ void UpdateFighterLookAngles(Fighter *fighter)
         if (angle >= ANGLE_HALF) {
             angle -= ANGLE_FULL;
         }
-        dx = (fighter->angles.heading - fighter->angleToOpponent) & ANGLE_MASK;
+        dx = (fighter->angles.vy - fighter->angleToOpponent) & ANGLE_MASK;
         if (dx >= ANGLE_HALF) {
             dx = ANGLE_FULL - dx;
         }

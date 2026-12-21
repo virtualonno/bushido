@@ -18,12 +18,11 @@
 #include "fighter_pose.h"
 #include "main.h"
 #include "rot_matrix.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "stage_callbacks.h"
 #include "stage_moat.h"
 #include "globals.h"
 #include "render.h"
-#include "scene.h"
 #include "tim.h"
 
 static EffectSlot gEffectPool[EFFECT_POOL_SIZE];

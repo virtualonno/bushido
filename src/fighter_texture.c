@@ -9,7 +9,6 @@
 #include "model_arena.h"
 #include "packet_build.h"
 #include "asset_load.h"
-#include "fighter_texture.h"
 #include "globals.h"
 #include "render.h"
 #include "tim.h"

@@ -17,7 +17,7 @@
 #include "angle.h"
 #include "cloth.h"
 #include "combat_hit.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "globals.h"
 #include "combat_state.h"
 #include "match_setup.h"
@@ -324,7 +324,7 @@ static int StepAiInputScript(Fighter *fighter)
 
 static void UpdateAiOscillator(Fighter *fighter)
 {
-    fighter->aiOscAngle += gSinLutQ12[fighter->angles.heading & ANGLE_MASK] >> 8;
+    fighter->aiOscAngle += gSinLutQ12[fighter->angles.vy & ANGLE_MASK] >> 8;
     fighter->aiOscSine = gSinLutQ12[fighter->aiOscAngle & ANGLE_MASK];
     fighter->aiOscCosine = gSinLutQ12[(fighter->aiOscAngle + ANGLE_QUARTER) & ANGLE_MASK];
     fighter->aiRangeScale = (fighter->aiOscSine >> 8) + ONE;
@@ -519,7 +519,7 @@ int ProbeAiTerrain(Fighter *fighter, int distance, int angleOffset)
     int probeY;
     int terrainKind;
 
-    probeAngle = fighter->angles.heading + angleOffset;
+    probeAngle = fighter->angles.vy + angleOffset;
     probeY = QueryFloorHeight(
         fighter->position.vx + AI_SCALE_Q12(distance, gSinLutQ12[probeAngle & ANGLE_MASK]),
         fighter->position.vy,
@@ -592,6 +592,8 @@ int ShouldAiDefendAttack(Fighter *fighter)
 static int gAiLastCycleIndex = -1;
 int gAiMoveCycleMode;
 
+/* Picks and starts an AI attack input script for the current stance, handling debug
+ * move-cycling, Katze's gun patterns, Slash preset tables, and range/posture scoring. */
 static void SelectAiAttackScript(Fighter *fighter)
 {
     int stance = fighter->animInfo->flags & ANIM_FLAG_STANCE_MASK;
@@ -736,7 +738,7 @@ static void SelectAiCrouchedAttackScript(Fighter *fighter)
 
 static int IsOpponentOnLeftSide(Fighter *fighter)
 {
-    int target = fighter->angles.heading - ANGLE_QUARTER;
+    int target = fighter->angles.vy - ANGLE_QUARTER;
     int distance = (fighter->angleToOpponent - target) & ANGLE_MASK;
 
     if (distance >= ANGLE_HALF) {
@@ -1016,7 +1018,7 @@ static int RunAiIdleDecision(Fighter *fighter)
                 EnterAiFlankDirection(fighter);
             return 0;
         }
-        angularDifference = fighter->angles.heading - fighter->opponent->angles.heading;
+        angularDifference = fighter->angles.vy - fighter->opponent->angles.vy;
         if (fighter->climbState != FIGHTER_CLIMB_NONE)
             angularDifference += ANGLE_HALF;
         angularDifference &= ANGLE_MASK;

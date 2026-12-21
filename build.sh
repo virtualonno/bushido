@@ -27,6 +27,7 @@ Environment variables (one per PsyQ kit release):
   PSYQ_3_5_DOS     Root directory of the matching PsyQ kit
   PSYQ_3_6_DOS     Root directory of the matching PsyQ kit
   PSYQ_ROOTS       Optional space-separated extra kit directories to search
+  PSYQ_ROOTS_LINES Optional extra kit paths, one per line; overrides PSYQ_ROOTS
 
 Retail executables (for data arrays / stated sections):
   SCUS_EXE         Path to retail SCUS_941.80 (SCUS)
@@ -39,6 +40,7 @@ Runners (on non-Windows hosts or for DOS tools):
                    Interface: $WIN32_RUNNER <exe> [args...] executed in the current directory.
   DOS_RUNNER       Command prefix to run a DOS/X-32 executable (required for this target).
                    Interface: $DOS_RUNNER <exe> [args...] executed in the current directory.
+  DOS_RUNNER_BIN   Executable path for a DOS runner (quoted; optional DOS_RUNNER_ARGS prefix).
 
 Options:
   --build-dir DIR  Working/output directory (default: ./build-verify)
@@ -97,12 +99,16 @@ run_win32() {
 }
 
 run_dos() {
-    if [ -n "${DOS_RUNNER:-}" ]; then
-        _dos_prog="$(host_path "$1")"; shift
+    _dos_prog="$(host_path "$1")" || return
+    shift
+    if [ -n "${DOS_RUNNER_BIN:-}" ]; then
+        # shellcheck disable=SC2086
+        "$DOS_RUNNER_BIN" ${DOS_RUNNER_ARGS:-} "$_dos_prog" "$@"
+    elif [ -n "${DOS_RUNNER:-}" ]; then
         # shellcheck disable=SC2086
         $DOS_RUNNER "$_dos_prog" "$@"
     else
-        echo "error: DOS tool requires DOS_RUNNER (interface: \$DOS_RUNNER <exe> [args...] in cwd)" >&2
+        echo "error: DOS tool requires DOS_RUNNER or DOS_RUNNER_BIN" >&2
         exit 1
     fi
 }
@@ -159,17 +165,36 @@ mkdir -p "$BUILD_DIR/tmp" "$BUILD_DIR/gen" "$BUILD_DIR/work" "$BUILD_DIR/out" "$
 BUILD_DIR="$(resolve_physical_dir "$BUILD_DIR")"
 export TMPDIR="$(host_path "$BUILD_DIR/tmp")"
 
-if [ "$NEEDS_DOS" = "1" ] && [ -z "${DOS_RUNNER:-}" ]; then
-    echo "error: this target uses DOS period tools and requires DOS_RUNNER (interface: \$DOS_RUNNER <exe> [args...] in cwd)" >&2
+if [ "$NEEDS_DOS" = "1" ] && [ -z "${DOS_RUNNER_BIN:-}" ] && [ -z "${DOS_RUNNER:-}" ]; then
+    echo "error: this target uses DOS period tools and requires DOS_RUNNER or DOS_RUNNER_BIN" >&2
     exit 1
 fi
+
+# Preserve quoted primary paths and the proof's exact alternate roots. The
+# public PSYQ_ROOTS compatibility variable remains a space-separated list.
+kit_root_lines() {
+    _last="$1"; shift
+    if [ "$#" -gt 0 ]; then
+        printf '%s\n' "$@"
+    fi
+    if [ -n "${PSYQ_ROOTS_LINES:-}" ]; then
+        printf '%s\n' "$PSYQ_ROOTS_LINES"
+    else
+        for _extra in ${PSYQ_ROOTS:-}; do
+            printf '%s\n' "$_extra"
+        done
+    fi
+    if [ -n "$_last" ]; then
+        printf '%s\n' "$_last"
+    fi
+}
 
 # Locate a tool by filename and SHA-256 across the given kit directories.
 find_tool() {
     _fname="$1" _want="$2" _kvar="$3"; shift 3
     _listf="$BUILD_DIR/tmp/find_tool.list"
     _wrong=""
-    for _dir in "$@"; do
+    while IFS= read -r _dir; do
         [ -n "$_dir" ] && [ -d "$_dir" ] || continue
         _dir=$(resolve_physical_dir "$_dir" 2>/dev/null) || continue
         find "$_dir" -type f -iname "$_fname" 2>/dev/null > "$_listf" || true
@@ -182,34 +207,36 @@ find_tool() {
             fi
             _wrong="$_wrong $_cand($_got)"
         done < "$_listf"
-    done
+    done <<KIT_ROOT_LINES
+$(kit_root_lines "" "$@")
+KIT_ROOT_LINES
     if [ -n "$_wrong" ]; then
         echo "error: $_fname expected sha256 $_want (set $_kvar), found mismatched:$_wrong" >&2
     else
-        echo "error: $_fname (sha256 $_want) not found (set $_kvar or PSYQ_ROOTS)" >&2
+        echo "error: $_fname (sha256 $_want) not found (set $_kvar, PSYQ_ROOTS_LINES or PSYQ_ROOTS)" >&2
     fi
     return 1
 }
 
 # Verify every required period tool by SHA-256
 TOOL_ERR=0
-TOOL_CPP_0=$(find_tool 'CPPPSX.EXE' '130748835d42c59880ee0d33dd0313d4c9b1a48ad5c2d67e2a3c34419590d4ec' PSYQ_3_6 "${PSYQ_3_6:-}" ${PSYQ_ROOTS:-}) || TOOL_ERR=1
+TOOL_CPP_0=$(find_tool 'CPPPSX.EXE' '130748835d42c59880ee0d33dd0313d4c9b1a48ad5c2d67e2a3c34419590d4ec' PSYQ_3_6 "${PSYQ_3_6:-}") || TOOL_ERR=1
 TOOLOS_CPP_0=win32
-TOOL_ASMPSX_1=$(find_tool 'ASMPSX.EXE' 'a004d4befb77bcbadfd6b042bd5f384bd33ee16061f694812ccb9a8a4c661fe5' PSYQ_3_6 "${PSYQ_3_6:-}" ${PSYQ_ROOTS:-}) || TOOL_ERR=1
+TOOL_ASMPSX_1=$(find_tool 'ASMPSX.EXE' 'a004d4befb77bcbadfd6b042bd5f384bd33ee16061f694812ccb9a8a4c661fe5' PSYQ_3_6 "${PSYQ_3_6:-}") || TOOL_ERR=1
 TOOLOS_ASMPSX_1=win32
-TOOL_DMPSX_2=$(find_tool 'DMPSX.EXE' 'd4b19e89d485fb5536303200f7dd53e328178d9b5e80fe079a7d4ce36955eb92' PSYQ_3_6 "${PSYQ_3_6:-}" ${PSYQ_ROOTS:-}) || TOOL_ERR=1
+TOOL_DMPSX_2=$(find_tool 'DMPSX.EXE' 'd4b19e89d485fb5536303200f7dd53e328178d9b5e80fe079a7d4ce36955eb92' PSYQ_3_6 "${PSYQ_3_6:-}") || TOOL_ERR=1
 TOOLOS_DMPSX_2=win32
-TOOL_LINK_3=$(find_tool 'PSYLINK.EXE' '39c9e16ba84ddfb366004dc36f9c0b5a30f9908e56f8fca4b06ddb6eb748243b' PSYQ_3_3_DOS "${PSYQ_3_3_DOS:-}" ${PSYQ_ROOTS:-}) || TOOL_ERR=1
+TOOL_LINK_3=$(find_tool 'PSYLINK.EXE' '39c9e16ba84ddfb366004dc36f9c0b5a30f9908e56f8fca4b06ddb6eb748243b' PSYQ_3_3_DOS "${PSYQ_3_3_DOS:-}") || TOOL_ERR=1
 TOOLOS_LINK_3=dos
-TOOL_CC1_4=$(find_tool 'CC1PSX.EXE' '5594a2241d1ddaa26a61a68597d529faf9a843f89b7c288671bb325b8bc72f90' PSYQ_3_6 "${PSYQ_3_6:-}" ${PSYQ_ROOTS:-}) || TOOL_ERR=1
+TOOL_CC1_4=$(find_tool 'CC1PSX.EXE' '5594a2241d1ddaa26a61a68597d529faf9a843f89b7c288671bb325b8bc72f90' PSYQ_3_6 "${PSYQ_3_6:-}") || TOOL_ERR=1
 TOOLOS_CC1_4=win32
-TOOL_AS_5=$(find_tool 'ASPSX.EXE' 'b52bf3d40a516333e679f18e9297883158e3015e8d97ac501e108b049617ce41' PSYQ_3_3_DOS "${PSYQ_3_3_DOS:-}" ${PSYQ_ROOTS:-}) || TOOL_ERR=1
+TOOL_AS_5=$(find_tool 'ASPSX.EXE' 'b52bf3d40a516333e679f18e9297883158e3015e8d97ac501e108b049617ce41' PSYQ_3_3_DOS "${PSYQ_3_3_DOS:-}") || TOOL_ERR=1
 TOOLOS_AS_5=dos
-TOOL_CC1_6=$(find_tool 'CC1PSX.EXE' '6587ed37f9f8795f8e47601d3a71167e93c832959f2f314e08d11c53be04661e' PSYQ_3_5_DOS "${PSYQ_3_5_DOS:-}" ${PSYQ_ROOTS:-}) || TOOL_ERR=1
+TOOL_CC1_6=$(find_tool 'CC1PSX.EXE' '6587ed37f9f8795f8e47601d3a71167e93c832959f2f314e08d11c53be04661e' PSYQ_3_5_DOS "${PSYQ_3_5_DOS:-}") || TOOL_ERR=1
 TOOLOS_CC1_6=dos
-TOOL_AS_7=$(find_tool 'ASPSX.EXE' '313b950580ab63eeed5c69f1adc96628c65b20ab5f6e5438cb414eae22c8c68b' PSYQ_3_6_DOS "${PSYQ_3_6_DOS:-}" ${PSYQ_ROOTS:-}) || TOOL_ERR=1
+TOOL_AS_7=$(find_tool 'ASPSX.EXE' '313b950580ab63eeed5c69f1adc96628c65b20ab5f6e5438cb414eae22c8c68b' PSYQ_3_6_DOS "${PSYQ_3_6_DOS:-}") || TOOL_ERR=1
 TOOLOS_AS_7=dos
-TOOL_AS_8=$(find_tool 'ASPSX.EXE' '7f928fa89e143facd75737822b08bb63fb41a06415ba943393db727aa398efc8' PSYQ_3_6 "${PSYQ_3_6:-}" ${PSYQ_ROOTS:-}) || TOOL_ERR=1
+TOOL_AS_8=$(find_tool 'ASPSX.EXE' '7f928fa89e143facd75737822b08bb63fb41a06415ba943393db727aa398efc8' PSYQ_3_6 "${PSYQ_3_6:-}") || TOOL_ERR=1
 TOOLOS_AS_8=win32
 [ "$TOOL_ERR" = "0" ] || { echo "error: one or more required period tools are missing or mismatched" >&2; exit 1; }
 
@@ -220,8 +247,9 @@ T_LINK="$TOOL_LINK_3"
 T_LINK_OS="$TOOLOS_LINK_3"
 
 eval "PRIMARY_KIT=\${PSYQ_3_6:-}"
+INCLUDE_KIT=''
 SDK_INC=""
-for _root in "$PRIMARY_KIT" ${PSYQ_ROOTS:-}; do
+while IFS= read -r _root; do
     [ -n "$_root" ] && [ -d "$_root" ] || continue
     _root=$(resolve_physical_dir "$_root" 2>/dev/null) || continue
     for _sub in "PSX/INCLUDE" "psx/include" "INCLUDE" "include"; do
@@ -232,8 +260,10 @@ for _root in "$PRIMARY_KIT" ${PSYQ_ROOTS:-}; do
             fi
         fi
     done
-done
-[ -n "$SDK_INC" ] || { echo "error: PSX/INCLUDE not found under $PRIMARY_KIT_VAR" >&2; exit 1; }
+done <<KIT_ROOT_LINES
+$(kit_root_lines "" "$INCLUDE_KIT" "$PRIMARY_KIT")
+KIT_ROOT_LINES
+[ -n "$SDK_INC" ] || { echo "error: PSX/INCLUDE not found in configured SDK roots ($PRIMARY_KIT_VAR)" >&2; exit 1; }
 
 HDR_ERR=0
 while read -r _hsha _hrel; do
@@ -695,6 +725,7 @@ select_program_recipe() {
     case "$1" in
         *)
             R_CC1="$TOOL_CC1_4"; R_CC1OS="$TOOLOS_CC1_4"; R_CFLAGS='-O2 -G8'; R_AS="$TOOL_AS_5"; R_ASOS="$TOOLOS_AS_5"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
     esac
 }
@@ -704,39 +735,51 @@ select_library_recipe() {
     case "$_lib" in
         'LIBAPI')
             R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         'LIBC')
             R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         'LIBCARD')
             R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         'LIBCD')
             R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         'LIBCOMB')
             R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         'LIBETC')
             R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         'LIBGPU')
             R_CC1="$TOOL_CC1_4"; R_CC1OS="$TOOLOS_CC1_4"; R_CFLAGS='-O2 -G0 -fno-builtin'; R_AS="$TOOL_AS_8"; R_ASOS="$TOOLOS_AS_8"; R_DIV=no; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         'LIBGTE')
             R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         'LIBPRESS')
             R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         'LIBSN')
             R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_5"; R_ASOS="$TOOLOS_AS_5"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         'LIBSND')
             R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         'LIBSPU')
             R_CC1="$TOOL_CC1_6"; R_CC1OS="$TOOLOS_CC1_6"; R_CFLAGS='-O2 -G0'; R_AS="$TOOL_AS_7"; R_ASOS="$TOOLOS_AS_7"; R_DIV=yes; R_PFLAG=no; R_ASFLAGS=''
+            R_CXX=''; R_CXXOS=''; R_CXX_FLAGS=''; R_CXX_PP=''
             ;;
         *)
             echo "error: no compiled library recipe for $_lib" >&2

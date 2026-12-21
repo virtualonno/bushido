@@ -117,6 +117,43 @@ The units are linked in the order `config/bushidoblade/SCUS.LNK` lists them, whi
 and 3D engine first, then the presentation, sound, the main loop, the game states, fighters and combat, and last
 the link cable, memory card and movie player.
 
+### RAM layout, Scratchpad reuse, and per-frame pipeline
+
+```mermaid
+flowchart LR
+    subgraph RAM["PS1 2 MiB Main RAM (0x80000000..0x80200000, NA bounds)"]
+        BIOS["0x80000000..0x8000FFFF: BIOS kernel (64 KiB)"]
+        EXE["0x80010000..0x800A0BCC: Resident EXE (.rdata, .text game + Sony libs, .data, .sdata via $gp)"]
+        BSS["..0x801466D0: .sbss/.bss/commons (gModelArena 167,936 B, gAuxRegion, db[2] OTs, gFighters[2])"]
+        SHARED["0x80148000..0x8014BFFF: gSharedWorkBuffer (16 KiB: replay, memcard, select UI, subtitles)"]
+        DYN["0x8014C000..0x801FFFF0: DYNAMIC_LOAD_BUFFER (motion archive, sound banks, movies; stack top 0x801FFFF0)"]
+    end
+
+    subgraph FRAME["Main loop (30 Hz NTSC / 25 Hz PAL, FRAME_PACING_HBLANKS = 0x180)"]
+        POLL["1. PollControllers → gPadState; clear db[gFrameCounter & 1] OT → gCurrentOt"]
+        IO["2. UpdateCdSubsystem (gCdFileTable) + TickSoundVoiceCooldowns"]
+        STATE["3. gGameStateHandlers[gGameState]: e.g. UpdateCombatState"]
+        SIM["4. Camera → BeginSceneFrame → BuildFighterInput / UpdateFighterAiInput → UpdateFighterFrame"]
+        COL["5. UpdateCombatCollisions → src/collision.c, src/geometry.c, src/combat_hit.c"]
+        REND["6. EndSceneFrame → CullStageAndQueueFog → cloth/effects → SubmitSceneDisplayList → src/render.s"]
+        SWAP["7. HBlank spin + DrawSync / VSync → PutDispEnv, PutDrawEnv, DrawOTag(&ot[4100])"]
+        POLL --> IO --> STATE --> SIM --> COL --> REND --> SWAP
+    end
+
+    subgraph SPAD["1 KiB Scratchpad (0x1F800000..0x1F8003FF) — reused each frame"]
+        CS["Phase 1: CollisionScratch — bodyPartPos[2][22], weaponPoints[2][4], CollisionWork (+0x2A0)"]
+        RS["Phase 2: RenderScratch / MeshScratch — gCurrentOt, screenXy/screenZ, effect work (+0x20)"]
+        CS -.->|"overwritten post-collision"| RS
+    end
+
+    DYN -->|"MotionFileHeader + Pose stream"| SIM
+    BSS -->|"gFighterHitSpheres, gRenderQueue"| COL
+    COL <--> CS
+    REND <--> RS
+    REND -->|"GPU packets + OT links"| BSS
+    SWAP -->|"DMA2 display list → VRAM 640x480"| BSS
+```
+
 ## The source by subsystem
 
 ### Boot, main loop and game states

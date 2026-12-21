@@ -101,7 +101,7 @@ through `sh build.sh`; the period toolchains and retail executables are not in t
 
 | Path | Holds |
 | --- | --- |
-| `src/*.c`, `src/*.s`, `src/*.inc` | The game's own code: 97 C units, 5 hand-written assembly units (one per object of the original link, each named for what it holds), per-region CD file tables (`src/cd_files_*.inc`), and `src/globals.c`, which defines the uninitialized globals no other unit defines. |
+| `src/*.c`, `src/*.s` | The game's own code: 97 C units, 5 hand-written assembly units (one per object of the original link, each named for what it holds), and `src/globals.c`, which defines the uninitialized globals no other unit defines. |
 | `src/lib/<library>/` | Sony's Runtime Library, decompiled, one file per module, under the directories Sony's objects record (`api`, `c2`, `card`, `cd`, `etc`, `gpu`, `gte`, `press`, `snd`, `spu`; LIBCOMB's and LIBSN's record none, and sit in `comb` and `libsn`), with a header beside the modules when only they include it. Each `<LIB>.LST` lists its library's members in archive order. |
 | `include/` | The game's headers: its records, constants and declarations; and the library's headers that modules of several directories, or the game, include. |
 | `config/bushidoblade/` | The build as tables (`tools.tsv`, `flags.tsv`, `builds.tsv`, `libraries.tsv`, `assets.tsv`, `headers.sha256`), the linker command file `SCUS.LNK`, the declared commons order `commons.tsv`, and the per-executable match reports under `reports/`. |

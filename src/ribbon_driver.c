@@ -9,8 +9,7 @@
 #include "scene_node.h"
 #include "ribbon_trail.h"
 #include "stage_callbacks.h"
-#include "ribbon_driver.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "globals.h"
 
 static RibbonTrail gRibbonTrails[10];

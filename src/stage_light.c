@@ -7,12 +7,10 @@
 #include "fog.h"
 #include "globals.h"
 #include "light.h"
-#include "light_init.h"
 #include "main.h"
 #include "model_arena.h"
 #include "scene_node.h"
 #include "scene_light.h"
-#include "stage_light.h"
 #include "tim.h"
 
 static SceneLightPreset gStageLightPresetsNight[STAGE_LIGHT_PRESET_COUNT][STAGE_LIGHT_TARGET_COUNT] = {

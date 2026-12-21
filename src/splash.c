@@ -11,7 +11,7 @@
 #include "cd.h"
 #include "display_buffer.h"
 #include "load_area.h"
-#include "splash.h"
+#include "menu_ui.h"
 
 /* Word offsets past the TIM header and CLUT block into the loaded TIM image. */
 #define TIM_CLUT_DATA_WORDS       5

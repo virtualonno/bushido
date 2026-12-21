@@ -2,7 +2,7 @@
 #include <sys/types.h>
 #include <libgte.h>
 #include <libgpu.h>
-#include "vram_backup.h"
+#include "render.h"
 
 static RECT gVramStripRect = { 320, 480, 256, 5 };
 

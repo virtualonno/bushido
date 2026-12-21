@@ -6,11 +6,9 @@
 #include <sys/types.h>
 #include <libgte.h>
 
-#include "display_list.h"
+#include "scene.h"
 #include "light.h"
-#include "light_init.h"
 #include "scene_node.h"
-#include "scene_math.h"
 
 struct SceneNode gSecondaryCameraNode;
 

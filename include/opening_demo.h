@@ -26,5 +26,7 @@ void InitWhiteFullscreenBackdrop(void);
 void SubmitWhiteFullscreenBackdrop(void);
 void BuildOpeningTintedCluts(void);
 void OpeningDemoScriptNoOp(int operand);
+void InitOpeningState(void);
+void UpdateOpeningState(void);
 
 #endif

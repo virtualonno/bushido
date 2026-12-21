@@ -14,7 +14,7 @@
 #include "floor_collision.h"
 #include "stage_id.h"
 #include "weapon_id.h"
-#include "collision.h"
+#include "combat_state.h"
 #include "geometry.h"
 #include "stage_prop_hit.h"
 #include "subweapon.h"
@@ -118,6 +118,8 @@ static int CheckWeaponWallStrike(int side)
     return -1;
 }
 
+/* Builds swept weapon quads from current and previous control points, checks active
+ * attacks against cuttable props and stage walls, then tests blade-vs-blade clashes. */
 static int CheckWeaponClashAndEnvHit(void)
 {
     CollisionWork *work;
@@ -528,7 +530,7 @@ static void ResolveWeaponVsBodyHits(void)
             /* Original: gunHits is initialized whenever attacker->weaponId == WEAPON_ID_GUN */
             if (attacker->attackActive != 0 && attacker->hitActive != 0 &&
                 (attacker->weaponId != WEAPON_ID_GUN || gunHits != 0)) {
-                angle = defender->angles.heading - attacker->angles.heading;
+                angle = defender->angles.vy - attacker->angles.vy;
                 if (defender->climbState != FIGHTER_CLIMB_NONE) {
                     angle += ANGLE_HALF;
                 }

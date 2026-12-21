@@ -19,19 +19,17 @@
 #include "fighter_pose.h"
 #include "stage_cull.h"
 #include "fighter_cloth.h"
-#include "billboard_driver.h"
-#include "collision.h"
+#include "billboard.h"
 #include "combat_state.h"
 #include "fighter_ai.h"
 #include "font_hud.h"
 #include "main.h"
-#include "main_menu_ui.h"
+#include "menu_ui.h"
 #include "match_setup.h"
 #include "memcard.h"
 #include "model_arena.h"
-#include "options_ui.h"
 #include "scene.h"
-#include "sightline.h"
+#include "stage_env.h"
 #include "sound.h"
 #include "subweapon.h"
 #include "select_scene.h"
@@ -302,6 +300,8 @@ static unsigned char gPracticeStageSelectTable[4] = {
     STAGE_ID_MEIKYOKAN, STAGE_ID_CHERRY_BLOSSOM_GROVE, STAGE_ID_EXECUTIONERS_COVE, 0
 };
 
+/* Reads P1/P2 pad inputs for the character/weapon/stage select screen, advances
+ * UpdateCharacterSelectFrame, and launches the chosen mode, stage, and fighters. */
 void UpdateCharacterSelect(void)
 {
     int i;
@@ -727,7 +727,7 @@ void InitDemoBattle(void)
     gCameraState.target.vx = (gFighters[0].position.vx + gFighters[1].position.vx) / 2;
     gCameraState.target.vy = (gFighters[0].position.vy + gFighters[1].position.vy) / 2;
     gCameraState.target.vz = (gFighters[0].position.vz + gFighters[1].position.vz) / 2;
-    gCameraState.angles.vy = gFighters[0].angles.heading + DEMO_CAMERA_INIT_YAW_OFFSET;
+    gCameraState.angles.vy = gFighters[0].angles.vy + DEMO_CAMERA_INIT_YAW_OFFSET;
     InitBillboardEffects();
     LoadMatchFighters(gFighters[0].fighterId, gFighters[1].fighterId,
                       gFighters[0].weaponId, gFighters[1].weaponId);

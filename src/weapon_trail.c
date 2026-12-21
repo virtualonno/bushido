@@ -237,6 +237,8 @@ static void SmoothTrailPoint(WeaponTrailWork *work,
     out->z = middle->z + (work->blend.z * secondLength / 2) / blendLength;
 }
 
+/* Advances the ring buffer of blade edge pairs with midpoint smoothing, chooses a
+ * depth-based subdivision LOD, and emits subdivided Gouraud POLY_GT4 trail strips. */
 static void DrawWeaponTrail(WeaponTrailWork *work)
 {
     WeaponTrailState *trail = work->trail;

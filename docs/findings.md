@@ -30,7 +30,7 @@ Proof: `src/vram_backup.c` (`BackupVramStrip`, `RestoreVramStrip`, `gVramStripRe
 
 ### The program's only `srand` call exists in Japan alone and has no caller
 
-`SeedRandomFromLoadArea` (112 bytes, `src/main.c`, compiled only under `VERSION_JP`) sums and XORs `0xB400` four-word blocks of `DYNAMIC_LOAD_BUFFER` and passes the result to `srand`. Nothing calls it in Japan, and no routine calls `srand` at all in North America or Europe. As read from the code, LIBC's random generator always starts from its default seed `1` at boot, diverging across runs only through the `rand()` calls spun inside the main loop's frame-pacing wait (`GetRCnt(RCntCNT1) < FRAME_PACING_HBLANKS`) and on menu frames.
+`SeedRandomFromLoadArea` (112 bytes, `src/main.c`, compiled only under `VERSION_JP`) sums and XORs `0xB400` four-word blocks of `DYNAMIC_LOAD_BUFFER` and passes the result to `srand`. Nothing calls it in Japan, and no routine calls `srand` at all in North America or Europe. As read from the code, LIBC's random generator always starts from its default seed `1` at boot, diverging across runs only through the `rand` calls spun inside the main loop's frame-pacing wait (`GetRCnt(RCntCNT1) < FRAME_PACING_HBLANKS`) and on menu frames.
 
 Proof: `src/main.c` (`SeedRandomFromLoadArea`, `main` frame-pacing loop), `src/menu_state.c` (`UpdateMainMenuState`, `UpdateCharacterSelect`).
 
@@ -52,15 +52,15 @@ Proof: `include/game_state.h` (`enum GameState`), `src/main.c` (`gGameStateHandl
 
 Proof: `src/main.c` (`InitSystem`, `gAllMenuModesEnabled = 1`), `src/menu_state.c` (`InitMainMenuState`, `gAllMenuModesEnabled < 0` check; `gMainMenuEntries`).
 
-### `IsWeaponSwingPlaneVertical` can never return true, so the computer always guards
+### `IsWeaponSwingPlaneVertical` can never return true, so `RunAiDefendOrEvade` always guards
 
-`IsWeaponSwingPlaneVertical` computes the swing plane's normal Y component into an `unsigned int` and tests whether it lies between `-2896` and `2896`. In unsigned 32-bit arithmetic `-2896` converts to `0xFFFFF4B0`, and no unsigned value is simultaneously `>= 0xFFFFF4B0` and `<= 2896`, so the routine always returns `0` in all three builds. As read from the code, `fighter->opponent->isVerticalSwing` stays `0`, so `RunAiDefendOrEvade` always selects `AI_EVADE_GUARD` (0) rather than entering its standing or downed evasion choices.
+`IsWeaponSwingPlaneVertical` computes the swing plane's normal Y component (`normalYQ12`) into an `unsigned int` and returns `normalYQ12 < VERTICAL_SWING_NORMAL_Y_MAX && normalYQ12 > -VERTICAL_SWING_NORMAL_Y_MAX` (`VERTICAL_SWING_NORMAL_Y_MAX = 2896`). In unsigned 32-bit arithmetic `-2896` converts to `0xFFFFF4B0`, and no unsigned value is simultaneously `< 2896` and `> 0xFFFFF4B0`, so the routine always returns `0` in all three builds. As read from the code, `fighter->opponent->isVerticalSwing` stays `0` (`UpdateFighterFrame` in `src/fighter.c`), so inside `RunAiDefendOrEvade`'s vertical-swing decision path the computer always selects `AI_EVADE_GUARD` (0) rather than entering its standing or downed evasion choices (`AI_EVADE_STAND_*` / `AI_EVADE_DOWNED_*`). That guard-only outcome applies strictly to `RunAiDefendOrEvade`: the computer enters `AI_STATE_DEFEND_OR_EVADE` only when `aiForceDefend` is set or when `UpdateAiPriorityOverrides` passes `ShouldAiDefendAttack`, and it still triggers sidesteps, retreats, backflips, and leaps from other states such as `RunAiIdleDecision`.
 
-Proof: `src/geometry.c` (`IsWeaponSwingPlaneVertical`), `src/fighter_ai.c` (`RunAiDefendOrEvade`, `opponent->isVerticalSwing == 0` branch).
+Proof: `src/geometry.c` (`IsWeaponSwingPlaneVertical`, `VERTICAL_SWING_NORMAL_Y_MAX`), `src/fighter.c` (`UpdateFighterFrame`, `isVerticalSwing`), `src/fighter_ai.c` (`UpdateAiPriorityOverrides`, `ShouldAiDefendAttack`, `RunAiDefendOrEvade`, `RunAiIdleDecision`).
 
 ### `RunAiDefendOrEvade` has an empty unassigned arm (`case 4`), leaving `gAiScriptBackstep` and `gAiEvadeScripts[6]` unreachable
 
-In `RunAiDefendOrEvade`, the standing branch assigns `evadeChoice` from `rand() & 3` (`0..3`) and the downed branch assigns `(rand() & 1) + 5` (`5..6`), never assigning `4`. The `switch (fighter->aiScratch.evadeChoice)` includes an empty `case 4: break;`, while the active evasion cases index `gAiEvadeScripts[7]` by `evadeChoice - 1`: choices `AI_EVADE_STAND_NONE` (1) and `AI_EVADE_DOWNED_NONE` (5) index null entries `[0]` and `[4]`, `gAiEvadeScripts[3]` (`gAiScriptBackstep`, referenced nowhere else) requires the unassigned value `4`, and `gAiEvadeScripts[6]` (`gAiScriptSidestepUp`) requires `7`, above the maximum assigned value `6`.
+In `RunAiDefendOrEvade`, the standing branch assigns `evadeChoice` from `rand` masked with `3` (`0..3`) and the downed branch assigns `(rand & 1) + 5` (`5..6`), never assigning `4`. The `switch (fighter->aiScratch.evadeChoice)` includes an empty `case 4: break;`, while the active evasion cases index `gAiEvadeScripts[7]` by `evadeChoice - 1`: choices `AI_EVADE_STAND_NONE` (1) and `AI_EVADE_DOWNED_NONE` (5) index null entries `[0]` and `[4]`, `gAiEvadeScripts[3]` (`gAiScriptBackstep`, referenced nowhere else) requires the unassigned value `4`, and `gAiEvadeScripts[6]` (`gAiScriptSidestepUp`) requires `7`, above the maximum assigned value `6`.
 
 Proof: `src/fighter_ai.c` (`gAiScriptBackstep`, `gAiEvadeScripts`, `enum AiEvadeChoice`, `RunAiDefendOrEvade`, `switch (fighter->aiScratch.evadeChoice)`).
 
@@ -199,19 +199,19 @@ Proof: `src/fighter.c` (`gWeaponEdgePointCounts`, `gNaginataEdgeOffsets`, `gRapi
 
 ### A save file stores only one 32-bit word, replicated 32 times with a 17-of-32 majority vote
 
-Everything Bushido Blade saves—8 option bits, `gKatzeUnlocked` (bit 8), and the 12-bit `gUnlockedMoviesMask` (bits 16 to 27)—fits into a single 32-bit word built by `PackSaveFlags`. `EncodeSavePayload` writes 32 random key bytes (`rand()`) followed by 32 copies of that word, rotating copy `i` right by `(key[i] + i) & 31` bits and inverting its bits whenever `(key[i] & i) != 0`. On load, `DecodeSavePayload` reverses each copy and accepts the first value matched by at least 17 of the 32 copies (`count >= 16` after the first occurrence), tolerating up to 15 corrupted copies before reporting `MEMORY_CARD_STATUS_CORRUPT_DATA`.
+Everything Bushido Blade saves—8 option bits, `gKatzeUnlocked` (bit 8), and the 12-bit `gUnlockedMoviesMask` (bits 16 to 27)—fits into a single 32-bit word built by `PackSaveFlags`. `EncodeSavePayload` writes 32 random key bytes from `rand` followed by 32 copies of that word, rotating copy `i` right by `(key[i] + i) & 31` bits and inverting its bits whenever `(key[i] & i) != 0`. On load, `DecodeSavePayload` reverses each copy and accepts the first value matched by at least 17 of the 32 copies (`count >= 16` after the first occurrence), tolerating up to 15 corrupted copies before reporting `MEMORY_CARD_STATUS_CORRUPT_DATA`.
 
 Proof: `src/memcard.c` (`PackSaveFlags`, `UnpackSaveFlags`, `EncodeSavePayload`, `DecodeSavePayload`).
 
 ### Katze's Slash unlock and the true ending enforce exact hidden conditions
 
-`TryUnlockKatze` unlocks Katze (`gKatzeUnlocked = 1`) after clearing Slash mode only when all three hold: `gContinueCount == 0`, `gOptionDifficulty != 0` (hard), and `gOptionWallBump == 0` (wall bump off). In Story mode, `IsTrueEndingEligible` grants bout 9 and the true ending after bout 8 only when `gBushidoHonorIntact` is intact, `gStoryNoDamageFlag != 0` (player one never struck by a blade, gunshot, or sub-weapon), `gContinueCount == 0`, and `gReachedStage9Flag != 0` (stage 9 entered during bouts 0 to 3). The Dishonourable ending (`InitBadEndingSlideState`) picks one of five slides uniformly via `rand() % BAD_ENDING_SLIDE_COUNT` (`rand() % 5`).
+`TryUnlockKatze` unlocks Katze (`gKatzeUnlocked = 1`) after clearing Slash mode only when all three hold: `gContinueCount == 0`, `gOptionDifficulty != 0` (hard), and `gOptionWallBump == 0` (wall bump off). In Story mode, `IsTrueEndingEligible` grants bout 9 and the true ending after bout 8 only when `gBushidoHonorIntact` is intact, `gStoryNoDamageFlag != 0` (player one never struck by a blade, gunshot, or sub-weapon), `gContinueCount == 0`, and `gReachedStage9Flag != 0` (stage 9 entered during bouts 0 to 3). The Dishonourable ending (`InitBadEndingSlideState`) picks one of five slides uniformly via `rand` modulo `BAD_ENDING_SLIDE_COUNT` (`5`).
 
 Proof: `src/story_state.c` (`TryUnlockKatze`, `IsTrueEndingEligible`, `InitBadEndingSlideState`), `src/combat_hit.c` (`ApplyFighterHitImpact`, `gStoryNoDamageFlag = 0`), `src/subweapon.c` (`CheckSubWeaponFighterHits`, `gStoryNoDamageFlag = 0`), `src/combat_state.c` (`InitCombatState`, `gReachedStage9Flag`).
 
 ### Stage ambient sounds use integer-truncated per-frame odds, and Yahiro Road runs its own daytime state machine
 
-For every `STAGE_AMBIENT_RANDOM` and `STAGE_AMBIENT_RANDOM_PAIR` entry after `minDelaySec * 30` frames, `UpdateAmbientSounds` computes `triggerThreshold = 0x1000 / (chanceDivisor * 30)` (or `0x1000 / 0xffff == 0` when `chanceDivisor == 0`) and fires when `(rand() & 0xfff) < triggerThreshold`, reducing the right channel by `rand() & 0x3f` out of `0x100`. On Yahiro Road (`STAGE_ID_YAHIRO_ROAD`, stage 24) in daytime, a separate state machine triggers sound slot 2 when `(rand() & 0xff) == 0` (1 in 256 per frame), then after `YAHIRO_ROAD_AMBIENT_MIN_FIRST_FRAMES` switches to sound slot 3 when `(rand() & 0xfff) < 27` (27 in 4,096 per frame, ~0.66%) or when `YAHIRO_ROAD_AMBIENT_MAX_FIRST_FRAMES` elapses.
+For every `STAGE_AMBIENT_RANDOM` and `STAGE_AMBIENT_RANDOM_PAIR` entry after `minDelaySec * 30` frames, `UpdateAmbientSounds` computes `triggerThreshold = 0x1000 / (chanceDivisor * 30)` (or `0x1000 / 0xffff == 0` when `chanceDivisor == 0`) and fires when the low 12 bits of `rand` (`& 0xfff`) fall below `triggerThreshold`, reducing the right channel by the low 6 bits of `rand` (`& 0x3f`) out of `0x100`. On Yahiro Road (`STAGE_ID_YAHIRO_ROAD`, stage 24) in daytime, a separate state machine triggers sound slot 2 when the low byte of `rand` (`& 0xff`) is `0` (1 in 256 per frame), then after `YAHIRO_ROAD_AMBIENT_MIN_FIRST_FRAMES` switches to sound slot 3 when the low 12 bits of `rand` (`& 0xfff`) are below `27` (27 in 4,096 per frame, ~0.66%) or when `YAHIRO_ROAD_AMBIENT_MAX_FIRST_FRAMES` elapses.
 
 Proof: `src/combat_state.c` (`UpdateAmbientSounds`, `gStageAmbientSoundLists`).
 
@@ -247,13 +247,13 @@ Proof: `src/geometry.c` (`BuildTriangleFrame`).
 
 ### The computer's flanking check probes the same side twice
 
-Before choosing `AI_STATE_FLANK_UP` or `AI_STATE_FLANK_DOWN`, `EnterAiFlankDirection` computes two probe points to test the floor on either side of the fighter, but adds the same `(sideX, sideZ)` offset to both `left` and `right` instead of subtracting it for one. The first test picks `AI_STATE_FLANK_UP` if that probe's floor lies more than one floor band above the fighter's; the second test checks the identical point and can never decide, so otherwise `rand() & 1` chooses randomly without ever inspecting the opposite side.
+Before choosing `AI_STATE_FLANK_UP` or `AI_STATE_FLANK_DOWN`, `EnterAiFlankDirection` computes two probe points to test the floor on either side of the fighter, but adds the same `(sideX, sideZ)` offset to both `left` and `right` instead of subtracting it for one. The first test picks `AI_STATE_FLANK_UP` if that probe's floor lies more than one floor band above the fighter's; the second test checks the identical point and can never decide, so otherwise the low bit of `rand` chooses randomly without ever inspecting the opposite side.
 
 Proof: `src/fighter_ai.c` (`EnterAiFlankDirection`).
 
 ### Katze's idle coin-toss chain rolls `AI_STATE_SIDESTEP_UP` twice and never sidesteps down
 
-When Katze has ammunition and fails its 60% attack roll in `RunAiIdleDecision`, it chains four `(rand() & 1) == 0` tests in sequence: `AI_STATE_BACKFLIP_RETREAT` (1/2), `AI_STATE_SIDESTEP_UP` (1/4), `AI_STATE_SIDESTEP_UP` a second time (1/8), and `AI_STATE_SPRINT_RETREAT` (1/16), doing nothing on the remaining 1/16. As read from the code, Katze sidesteps up 3 times in 8 on a failed attack roll and never enters `AI_STATE_SIDESTEP_DOWN`.
+When Katze has ammunition and fails its 60% attack roll in `RunAiIdleDecision`, it chains four low-bit `rand` (`& 1 == 0`) tests in sequence: `AI_STATE_BACKFLIP_RETREAT` (1/2), `AI_STATE_SIDESTEP_UP` (1/4), `AI_STATE_SIDESTEP_UP` a second time (1/8), and `AI_STATE_SPRINT_RETREAT` (1/16), doing nothing on the remaining 1/16. As read from the code, Katze sidesteps up 3 times in 8 on a failed attack roll and never enters `AI_STATE_SIDESTEP_DOWN`.
 
 Proof: `src/fighter_ai.c` (`RunAiIdleDecision`, Katze `FIGHTER_CLASS_KATZE` branch).
 
@@ -289,7 +289,7 @@ Proof: `src/story_slideshow.c` (`BuildTiledPolyFt4Grid`).
 
 ### The character-select buffer checks compare word pointer differences against byte limits
 
-`InitCharacterSelectScene` checks whether loaded assets exceed `0xAF000` bytes in the main buffer or `0x32000` bytes in the auxiliary buffer, calling `TriggerDebugTrap()` if exceeded. Because both subtractions take the difference of two `int *` pointers (measuring in 4-byte words rather than bytes), a load would have to run four times past either limit (`0x2BC000` or `0xC8000` bytes) before the trap fired.
+`InitCharacterSelectScene` checks whether loaded assets exceed `0xAF000` bytes in the main buffer or `0x32000` bytes in the auxiliary buffer, calling `TriggerDebugTrap` if exceeded. Because both subtractions take the difference of two `int *` pointers (measuring in 4-byte words rather than bytes), a load would have to run four times past either limit (`0x2BC000` or `0xC8000` bytes) before the trap fired.
 
 Proof: `src/select_scene.c` (`InitCharacterSelectScene`, buffer-limit checks).
 

@@ -10,7 +10,7 @@
 #include "cloth.h"
 #include "foliage.h"
 #include "gpu_code.h"
-#include "light_init.h"
+#include "light.h"
 #include "rot_matrix.h"
 
 /* Rest-pose vertices of the two crossed sheets (4x simulation scale; .pad = 0 rigid pin,

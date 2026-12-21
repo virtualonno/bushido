@@ -45,6 +45,58 @@ otherwise            -> ResolveFighterBodyCollision        bodies push apart
 then always          -> keep this frame's edge points; CheckSubWeaponFighterHits; DrawAllWeaponTrails
 ```
 
+```mermaid
+flowchart TD
+    GEOM["UpdateFighterHitGeometry (src/fighter_hit.c): scale gBaseHitSpheres → gFighterHitSpheres, transform 22 spheres (6 vital: 0..5) and weapon edge points into CollisionScratch (0x1F800000)"]
+    VSWING["UpdateFighterFrame (src/fighter.c): isVerticalSwing = IsWeaponSwingPlaneVertical (src/geometry.c) — unsigned normalYQ12 below 2896 and above -2896 (0xFFFFF4B0) is always 0"]
+    AIBRANCH["RunAiDefendOrEvade (src/fighter_ai.c): vertical-swing evasion path never entered → always selects AI_EVADE_GUARD (0)"]
+    LOCKCHK{"gBladeLockState != BLADE_LOCK_NONE?"}
+    LOCKRUN["UpdateBladeLockState + UpdateBladeLockSeparation (skip body/blade hit tests)"]
+    BODYENV["ResolveFighterBodyCollision → CheckWeaponClashAndEnvHit (props, walls, 2-tri blade-vs-blade)"]
+    QUALCLASH{"Qualifying active same-stance clash, legs intact, groundDeltaY below 1000?"}
+    INITLOCK["InitFighterBladeLock → gBladeLockState = BLADE_LOCK_ACTIVE"]
+    SWEEP{"ResolveWeaponVsBodyHits: squared tip move above 6,249,999 (at least 2,500 units)?"}
+    TRI2["2 sweep triangles"]
+    TRI4["4 subdivided sweep triangles (midpoint split)"]
+    TEST["TestTriangleVsBodySpheres: AABB → sphere vs triangle/segment on 22 spheres (vital pass on 0..5; skips 8..11 when leftArmIntact == 0)"]
+    NEAREST{"Nearest contact to prev tip?"}
+    CLASHRES["ResolveBladeClashReaction (stance cycle or guard parry/break) + COMBAT_EVENT_WEAPON_CLASH"]
+    HITLIVE{"attackActive and hitActive?"}
+    PUSH["Blade push velocity only"]
+    IMPACT["ApplyFighterHitImpact (src/combat_hit.c): clear hitActive"]
+    GUARD{"Guarding from front (not gunshot)?"}
+    PARRY["Parry if clashPower ≥ attacker, else guard break"]
+    VITAL{"Vital hit on spheres 0..5 (or downed vital sphere)?"}
+    KILL["Fatal reaction (11/12) → gMatchWinnerSide"]
+    WOUND["Wound/cripple: 0..5 non-vital torsoWoundCount++, 6..9 leftArmIntact=0, 10..13 rightArmWoundCount++, 14..15/18..19 thighWoundCount++, 16..17/20..21 legsIntact=0"]
+    DOWNSTREAM["Forced reaction (pendingAction), UpdateFighterAnimSpeed penalties, MarkFighterInjuredRegion, EmitCombatEvent → audio/effects/replay"]
+
+    GEOM --> VSWING
+    VSWING --> AIBRANCH
+    GEOM --> LOCKCHK
+    LOCKCHK -->|"Yes"| LOCKRUN
+    LOCKCHK -->|"No"| BODYENV
+    BODYENV --> QUALCLASH
+    QUALCLASH -->|"Yes"| INITLOCK
+    QUALCLASH -->|"No"| SWEEP
+    SWEEP -->|"No (≤ 6,249,999)"| TRI2
+    SWEEP -->|"Yes (≥ 2,500 units)"| TRI4
+    TRI2 --> TEST
+    TRI4 --> TEST
+    TEST --> NEAREST
+    NEAREST -->|"Clash nearer"| CLASHRES
+    NEAREST -->|"Body sphere nearer"| HITLIVE
+    HITLIVE -->|"No"| PUSH
+    HITLIVE -->|"Yes"| IMPACT
+    IMPACT --> GUARD
+    GUARD -->|"Yes"| PARRY
+    GUARD -->|"No"| VITAL
+    VITAL -->|"Yes"| KILL
+    VITAL -->|"No"| WOUND
+    KILL --> DOWNSTREAM
+    WOUND --> DOWNSTREAM
+```
+
 **Against the stage** (`CheckWeaponClashAndEnvHit`): during an attack's active frames, a weapon that meets a
 solid prop (`CheckWeaponStagePropHit`, `src/stage_prop_hit.c`) or whose tip or base point goes into a wall
 higher than the fighter's floor (`CheckWeaponWallStrike`) bounces: the fighter takes the clash recoil reaction
@@ -58,11 +110,14 @@ into two triangles; after a box test the triangles of the two sweeps are interse
 A clash records a contact point, three parts this frame's points to one part last frame's. The gun never
 clashes.
 
-**Blade against body** (`ResolveWeaponVsBodyHits`): the attacker's sweep is two triangles, four if the tip moved
-more than 2500 units, and each is tested against the defender's spheres (`TestTriangleVsBodySpheres`): a box
-test, then sphere against triangle, and for a vital sphere the same test with the vital radius. The part hit is
-the touched sphere nearest the attacker's previous tip. If the blades also clashed this frame and the clash point
-is nearer than every touched sphere, the swing counts as a clash, not a hit.
+**Blade against body** (`ResolveWeaponVsBodyHits`): the attacker's sweep is two triangles, or four when the squared
+tip displacement (`dx * dx + dy * dy + dz * dz`) exceeds `WEAPON_SWEEP_SUBDIVIDE_DIST_SQ` (`2500 * 2500 - 1`, or
+6,249,999) — that is, when the tip moved at least 2,500 units. On the integer-squared boundary, `(2499, 0, 0)`
+gives `6,245,001 <= 6,249,999` and stays at 2 triangles, whereas `(2500, 0, 0)` gives `6,250,000 > 6,249,999` and
+subdivides into 4 triangles (`src/collision.c`). Each triangle is tested against the defender's spheres
+(`TestTriangleVsBodySpheres`): a box test, then sphere against triangle, and for a vital sphere the same test with
+the vital radius. The part hit is the touched sphere nearest the attacker's previous tip. If the blades also clashed
+this frame and the clash point is nearer than every touched sphere, the swing counts as a clash, not a hit.
 
 A touched sphere is only pushed, not hurt, unless the attacker is attacking with `hitActive` set and inside the
 clip's active frames (`attackActive`). A live swing hurts once: `hitActive` is cleared on its first hit or

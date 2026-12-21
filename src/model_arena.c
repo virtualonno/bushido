@@ -4,12 +4,11 @@
 #include <libgte.h>
 #include <libgpu.h>
 #include "asset_load.h"
-#include "cuttable_prop.h"
+#include "stage_env.h"
 #include "fighter_cloth.h"
-#include "fighter_texture.h"
+#include "fighter.h"
 #include "floor_collision.h"
 #include "fog.h"
-#include "fighter.h"
 #include "model_arena.h"
 #include "model_table.h"
 #include "packet_build.h"
@@ -19,7 +18,6 @@
 #include "globals.h"
 #include "render.h"
 #include "tim.h"
-#include "tpage_reloc.h"
 
 void CallResetModelArena(void)
 {
@@ -52,11 +50,11 @@ static char gAuxGpuPacketBuffers[65536];
  * the effect textures' load area. */
 static union AuxRegion {
     char resourceBuffer[AUX_RESOURCE_BUFFER_SIZE];
-    struct {
+    struct AuxRegionPackets {
         char head[AUX_RESOURCE_BUFFER_SIZE - 2 * GPU_PACKET_BUFFER_SIZE];
         unsigned char buffers[2 * GPU_PACKET_BUFFER_SIZE];
     } packets;
-    struct {
+    struct AuxRegionEffectTextures {
         char head[AUX_RESOURCE_BUFFER_SIZE - COMMON_EFFECT_TEXTURE_WORDS * 4];
         unsigned int words[COMMON_EFFECT_TEXTURE_WORDS]; /* last word holds MODEL_ARENA_CANARY */
     } effectTextures;

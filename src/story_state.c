@@ -21,10 +21,9 @@
 #include "movie.h"
 #include "camera.h"
 #include "subtitle.h"
-#include "analog_menu.h"
+#include "menu_ui.h"
 #include "story_slideshow.h"
 #include "billboard.h"
-#include "collision.h"
 #include "combat_state.h"
 #include "decal.h"
 #include "effect.h"
@@ -34,21 +33,18 @@
 #include "link.h"
 #include "main.h"
 #include "match_setup.h"
-#include "point_light.h"
+#include "light.h"
 #include "pose_stream.h"
 #include "scene.h"
-#include "sightline.h"
+#include "stage_env.h"
 #include "sound.h"
 #include "stage_callbacks.h"
 #include "story_cutscene.h"
 #include "stage_id.h"
 #include "story_state.h"
-#include "theater_ui.h"
 #include "voice_state.h"
-#include "tile_clip.h"
 #include "weapon_trail.h"
 #include "load_area.h"
-#include "credits.h"
 #include "globals.h"
 #include "pad.h"
 
@@ -61,7 +57,7 @@ void InitVictorySceneState(void)
     gBattleCameraLocked = 0;
     gCameraState.target = gFighters[gMatchWinnerSide].position;
     gCameraState.angles.vx = 0x200;
-    gCameraState.angles.vy = gFighters[gMatchWinnerSide].angles.heading;
+    gCameraState.angles.vy = gFighters[gMatchWinnerSide].angles.vy;
     gCameraState.angles.vz = 0;
     gCameraState.distance = 5000;
     gCameraOffset.target.vx = 0;
@@ -289,7 +285,7 @@ void InitContinueScreenState(void)
     if (gFighterDistanceXZ < 2500) {
         orbitYaw = -(unsigned short)defeated->angleToOpponent;
     } else {
-        orbitYaw = (defeated->isSupine ? 0x800 : 0) - defeated->angles.heading;
+        orbitYaw = (defeated->isSupine ? 0x800 : 0) - defeated->angles.vy;
     }
     gContinueOrbitYaw = orbitYaw;
     gBattleCameraLocked = 0;
@@ -1159,6 +1155,8 @@ void PlayFmvMovie(int movieId)
 #endif
 }
 
+/* Handles Movie Theater browsing across unlocked ending slots, draws the menu HUD,
+ * and fades out to launch the selected opening, normal ending, or true ending FMV. */
 void UpdateMovieTheaterState(void)
 {
     int options, enabled;

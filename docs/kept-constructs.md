@@ -5,7 +5,7 @@ because the original's bytes need it: written in its plain form, it compiles to 
 first list says what each is and why; the second keeps the few where the cause, or whether the
 authors wrote it so, is not established.
 
-50 constructs in 37 routines: 44 whose cause is established and 6 whose cause is not.
+52 constructs in 37 routines: 46 whose cause is established and 6 whose cause is not.
 
 ## What the original has, and why
 
@@ -57,11 +57,6 @@ Both arms of a test are the same statements: the compiler keeps one copy of them
 - `src/pad.c`, `PollControllers`: `if (analogMode) input.type[port] = PAD_TYPE_DIGITAL; else input.type[port] = PAD_TYPE_DIGITAL;`
   In the USA and Europe builds the original tests analogMode where both arms set input.type[port] to PAD_TYPE_DIGITAL, and the zero it gave analogMode is still loaded into a register that nothing reads; what told the arms apart is not known.
 
-One source serves every build: a construct that compiles to nothing in one build does work in another. (1)
-
-- `src/main_menu_ui.c`, `UpdateAndDrawMainMenu`: `if (!analog && gMainMenuIndex == MAIN_MENU_ITEM_ANALOG) {`
-  RECT window and DRAWENV env are declared and unused to hold the original's 152-byte frame, and the guard on analog and MAIN_MENU_ITEM_ANALOG compiles to nothing outside Japan where analog is always false.
-
 A loop that runs once whose body alone compiles differently; kept because the target bytes require the loop structure, without claiming whether the original source wrote the loop explicitly or expanded a macro. (2)
 
 - `src/model_table.c`, `SetMeshTexturedPrimsSemiTrans`: `do {`
@@ -69,14 +64,14 @@ A loop that runs once whose body alone compiles differently; kept because the ta
 - `src/stage_moat.c`, `ConfigureSemiTransQuadPrims`: `do {`
   A single-pass loop wraps the mesh walk because only a loop statement emits the loop-boundary marker that both sets the prologue schedule and raises the register-allocation weight of the primitive-size table address above meshIndex.
 
-A jump the original takes where every loop and conditional tried compiles differently. (13)
+A jump the original takes where every loop and conditional tried compiles differently. (14)
 
 - `src/combat_event.c`, `SolveBallisticJumpVelocity`: `goto output;`
   The non-negative discriminant branch jumps over the trailing speed clamp with goto output so that three copies of the clamp stay separate through global register allocation, lowering the allocation weight of dx and dz below gravity before post-reload cross-jumping collapses them into the single clamp in the binary.
 - `src/combat_hit.c`, `UpdateBladeLockInput`: `goto sidestep_left;`
   The goto sidestep_left is the original's own branch: it tests PADLup on the held buttons it already has and jumps straight into the sidestep, while the path that falls through loads the held buttons again and tests PADLup a second time.
-- `src/lib/c2/sprintf.c`, `sprintf`: `goto do_dec;`; `goto do_hex;`; `goto done;`; `goto next_mod;` (2 places); `goto reswitch;`
-  The six gotos (next_mod twice, reswitch, do_dec, do_hex, and done) are this formatter's jumps within and out of the conversion switch, and every structured form tried compiles differently.
+- `src/lib/c2/sprintf.c`, `sprintf`: `goto do_dec;`; `goto do_hex;`; `goto do_upper_hex;`; `goto done;`; `goto next_mod;` (2 places); `goto reswitch;`
+  The seven gotos (next_mod twice, reswitch, do_dec, do_upper_hex, do_hex, and done) are this formatter's jumps within and out of the conversion switch, and every structured form tried compiles differently.
 - `src/movie.c`, `UploadMovieFrameSlices`: `goto next_slice;`
   The slice upload loop repeats with goto next_slice because the loop optimizer hoists the image buffer index shift out of any structured for, while or do-while loop, whereas the original computes that shift on every iteration.
 - `src/point_light.c`, `UpdatePointLight`: `goto disable;`
@@ -88,12 +83,16 @@ A jump the original takes where every loop and conditional tried compiles differ
 - `src/stage_prop_hit.c`, `CheckWeaponStagePropHit`: `goto done;`
   The naginata miss path exits with blocked = 1 and goto done so that its jump targets the trailing return label rather than the epilogue, preventing post-reload cross-jumping from merging it with the sledgehammer early return.
 
-A statement or declaration that leaves no instruction of its own but decides which registers hold the routine's values or the order of its instructions. (5)
+A statement or declaration that leaves no instruction of its own but decides which registers hold the routine's values or the order of its instructions. (7)
 
 - `src/cloth.c`, `StepFighterClothModel`: `if (distStart >= radius) continue;`
   An 8-byte local is declared and unused to hold the original 120-byte frame, and if (distStart >= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants 3 and -2 between $s5 and $s6 across all three builds.
 - `src/cloth.c`, `StepStageClothModel`: `if (distStart >= radius) continue;`
   An 8-byte local is declared and unused to hold the original 112-byte frame, and if (distStart >= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants -2 and 22 between $s4 and $s5 across all three builds.
+- `src/main_menu_ui.c`, `UpdateAndDrawMainMenu`: `if (!analog && gMainMenuIndex == MAIN_MENU_ITEM_ANALOG) {`
+  RECT window and DRAWENV env are declared and unused to hold the original's 152-byte frame, and the guard on analog and MAIN_MENU_ITEM_ANALOG compiles to nothing outside Japan where analog is always false.
+- `src/pad.c`, `PollControllers`: `if (analogMode)`
+  In the USA and Europe builds the original tests analogMode where both arms set input.type[port] to PAD_TYPE_DIGITAL, and the zero it gave analogMode is still loaded into a register that nothing reads; what told the arms apart is not known.
 - `src/weather.c`, `UpdateAndDrawRain`: `gte_stszotz(&scratch->depth);` (2 places)
   gte_stszotz is the SDK GTE macro for reading screen Z depth (its expansion contains an inline nop clobber for the hardware delay), not a compiler steering barrier.
 - `src/weather.c`, `UpdateAndDrawSnow`: `gte_stszotz(&scratch->depth);`

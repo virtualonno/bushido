@@ -10,7 +10,6 @@
 #include "game_state.h"
 #include "main.h"
 #include "opening_demo.h"
-#include "opening_state.h"
 #include "load_area.h"
 #include "globals.h"
 

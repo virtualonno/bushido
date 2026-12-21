@@ -2,8 +2,7 @@
  * (only the gun's muzzle flash), updated each frame. */
 #include <sys/types.h>
 #include <libgte.h>
-#include "attached_part.h"
-#include "muzzle_flash.h"
+#include "effect.h"
 #include "scene_node.h"
 
 #define ATTACHED_PART_COUNT 30

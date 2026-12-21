@@ -1,20 +1,17 @@
-/* Root counter 1, counting horizontal blanks, free running. 0xf2000001 is kernel.h's RCntCNT1 and
- * 0x2000 its RCntMdNOINTR, written as numbers because kernel.h is not included (SetRCnt below). */
+/* Root counter 1, counting horizontal blanks, free running. */
 
-#include "timer.h"
-
-long SetRCnt(); /* not kernel.h's prototype: the original passes the target -1 as an int */
-long StartRCnt(unsigned long spec);
-long GetRCnt(unsigned long spec);
+#include <kernel.h>
+#include "main.h"
 
 void InitHBlankRootCounter(void)
 {
-    SetRCnt(0xf2000001, -1, 0x2000);
-    StartRCnt(0xf2000001);
+    /* Original compiled without kernel.h's unsigned short target prototype, passing -1 as 32-bit int. */
+    ((long (*)(unsigned long, int, long))SetRCnt)(RCntCNT1, -1, RCntMdNOINTR);
+    StartRCnt(RCntCNT1);
 }
 
 /* Nothing calls it. */
 static int GetHBlankRootCounter(void)
 {
-    return GetRCnt(0xf2000001);
+    return GetRCnt(RCntCNT1);
 }

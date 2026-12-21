@@ -3,7 +3,7 @@
 #include <sys/types.h>
 #include <libgte.h>
 #include <libgpu.h>
-#include "analog_menu.h"
+#include "menu_ui.h"
 #include "asset_load.h"
 #include "display_buffer.h"
 #include "globals.h"
@@ -44,11 +44,7 @@ TexturedRectEntry gAnalogMenuBackdropSprites[3] = {
         GET_TPAGE(0, 0, 640, 0), 64, 240, 96, 240 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 400, 0, 240, 240 },
 };
 /* Three 144x40 footer panels across the bottom bar (x = 48, 248, 448; y = 200). */
-struct {
-    GlyphTexture texture;
-    int countAndFlags;
-    RECT rects[3];
-} gAnalogMenuFooterPanelSprites = {
+TexturedRectGroup3 gAnalogMenuFooterPanelSprites = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 0, 176, GET_CLUT(672, 251), 144, 176,
         GET_TPAGE(0, 1, 640, 0), 0, 216, 144, 216 },
     (int)(TEXTURED_RECT_LAST_GROUP | 3),
@@ -59,11 +55,7 @@ struct {
     },
 };
 /* Mirrored 96x24 header wings flanking the title plate across y = 16..40. */
-struct {
-    GlyphTexture texture;
-    int countAndFlags;
-    RECT rects[2];
-} gAnalogMenuHeaderWingSprites[2] = {
+TexturedRectGroup2 gAnalogMenuHeaderWingSprites[2] = {
     {
         { 128, 128, 128, GPU_CODE_POLY_FT4, 136, 140, GET_CLUT(688, 252), 232, 140,
             GET_TPAGE(0, 1, 640, 0), 136, 164, 232, 164 },
@@ -84,7 +76,7 @@ struct {
     },
 };
 /* 48x40 footer tiles flanking and separating the footer panels at y = 200 (x = 592 repeated 3x). */
-struct {
+struct AnalogMenuFooterTileSprites {
     GlyphTexture texture;
     int countAndFlags;
     RECT rects[6];

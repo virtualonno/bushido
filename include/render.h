@@ -3,6 +3,8 @@
 
 #include <sys/types.h>
 #include <libgte.h>
+#include <libgpu.h>
+#include "scene_node.h"
 
 /* The polygon drawers of the dispatch tables (otz.c) take their inputs in registers. */
 void DrawPolyF3Lit(void);
@@ -49,10 +51,34 @@ int ComputeVectorLength3D(int x, int y, int z);
 int ComputeVectorLengthSq3D(int x, int y, int z);
 void CopyWordsFast(const void *source, void *dest, unsigned int byteCount);
 
-/* Reads no arguments; some callers pass what they report. */
-void TriggerDebugTrap();
+/* Reads no arguments; two call sites in fighter_cloth.c pass diagnostic arguments in $a0/$a1. */
+void TriggerDebugTrap(void);
 
 #define SKINNED_PRELIT_COLOR_MAX 500
 extern CVECTOR gSkinnedPrelitColors[SKINNED_PRELIT_COLOR_MAX];
+
+/* First-person POV overlay model, mesh tpage/CLUT relocation, and VRAM strip backup. */
+#define POV_OVERLAY_BUFFER_SIZE 0x4000
+extern char gPovOverlayModelBuffer[POV_OVERLAY_BUFFER_SIZE];
+struct SceneNode *LoadPovOverlayModel(int fighterSlot, char *resource);
+void UpdatePovOverlayModel(int orbitAngle);
+void DrawOverlayPolyF3(void);
+void DrawOverlayPolyF4(void);
+void DrawOverlayPolyFt3(void);
+void DrawOverlayPolyFt4(void);
+
+extern short gPrimRecordHalfwords[44];
+void OffsetNodeMeshTPageClut(struct SceneNode *node, short pageDx, short pageDy, short clutDx, short clutDy);
+void OffsetMeshStreamTPageClut(short pageDx, short pageDy, short clutDx, short clutDy);
+void OffsetFlatTexturedTriTPageClut(POLY_FT3 *poly, int pageDx, int pageDy, int clutDx, int clutDy);
+void OffsetFlatTexturedQuadTPageClut(POLY_FT4 *poly, int pageDx, int pageDy, int clutDx, int clutDy);
+void OffsetGouraudTexturedTriTPageClut(POLY_GT3 *poly, int pageDx, int pageDy, int clutDx, int clutDy);
+void OffsetGouraudTexturedQuadTPageClut(POLY_GT4 *poly, int pageDx, int pageDy, int clutDx, int clutDy);
+short OffsetPackedTPage(short tpage, int pageDx, int pageDy);
+short OffsetPackedClut(short clut, int clutDx, int clutDy);
+void OffsetModelSlotTPageClut(int modelSlot, int pageDx, int pageDy, int clutDx, int clutDy);
+
+u_long *BackupVramStrip(u_long *buffer);
+int RestoreVramStrip(void);
 
 #endif

@@ -57,7 +57,6 @@ typedef struct SpriteDesc {
     short width;
     short height;
     short frameCount;            /* ticks */
-    short pad;
     u_long colorAndCode;
     u_short (*uvs)[4];           /* per frame, four corners, each u | v << 8 */
     u_char *frames;              /* frame of each tick */
@@ -90,6 +89,8 @@ int SpawnBillboardEffect(int kind, const VECTOR *position);
 int UpdateAndDrawBillboardEffect(BillboardEffectWork *work, BillboardEffectSlot *slot, int primCount,
                                  POLY_FT4 **nextPrim, SpriteDesc *desc);
 int UpdateAndBuildBillboardEffects(BillboardEffectWork *work);
+void InitBillboardEffects(void);
+void UpdateAndDrawBillboardEffects(void);
 
 extern BillboardEffectSlot gBillboardEffects[BILLBOARD_EFFECT_POOL_SIZE];
 extern EffectTextureTable gBillboardTextures;

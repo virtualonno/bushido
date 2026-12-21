@@ -5,7 +5,7 @@
 
 #include "light.h"
 #include "render.h"
-#include "shadow_proj.h"
+#include "scene.h"
 
 static MATRIX gShadowProjectionMatrix;
 

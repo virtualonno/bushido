@@ -10,8 +10,6 @@
 #include "stage_id.h"
 #include "model_arena.h"
 #include "rot_matrix.h"
-#include "stage_light.h"
-#include "subweapon_node.h"
 #include "stage_moat.h"
 #include "globals.h"
 

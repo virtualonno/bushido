@@ -4,13 +4,12 @@
 #include <sys/types.h>
 #include <libgte.h>
 #include "fighter.h"
-#include "fighter_turn.h"
 
 void AdjustFighterTurnTarget(Fighter *fighter, int targetHeading)
 {
     int delta;
 
-    delta = (targetHeading - (fighter->angles.heading + fighter->turnRemaining)) & ANGLE_MASK;
+    delta = (targetHeading - (fighter->angles.vy + fighter->turnRemaining)) & ANGLE_MASK;
     if (delta >= ANGLE_HALF) {
         delta -= ANGLE_FULL;
     }
@@ -21,7 +20,7 @@ void SetFighterTurnTarget(Fighter *fighter, int targetHeading)
 {
     int delta;
 
-    delta = (targetHeading - fighter->angles.heading) & ANGLE_MASK;
+    delta = (targetHeading - fighter->angles.vy) & ANGLE_MASK;
     if (delta >= ANGLE_HALF) {
         delta -= ANGLE_FULL;
     }

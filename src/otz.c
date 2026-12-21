@@ -3,12 +3,11 @@
 #include <sys/types.h>
 #include <libgte.h>
 
-#include "cuttable_prop.h"
-#include "display_list.h"
+#include "stage_env.h"
+#include "scene.h"
 #include "globals.h"
 #include "light.h"
 #include "otz.h"
-#include "pov_overlay.h"
 #include "render.h"
 #include "render_scratch.h"
 #include "model_table.h"

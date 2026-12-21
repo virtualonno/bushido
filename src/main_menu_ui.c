@@ -12,8 +12,8 @@
 #include "asset_load.h"
 #include "scene_light.h"
 #include "main.h"
-#include "main_menu_ui.h"
-#include "stage_light.h"
+#include "menu_ui.h"
+#include "light.h"
 #include "globals.h"
 
 #define CD_FILE_MAIN_MENU_TIMS      0x5d /* DATA3\O12.dat */

@@ -14,7 +14,7 @@
 #include "asset_load.h"
 #include "subtitle.h"
 #include "main.h"
-#include "theater_ui.h"
+#include "menu_ui.h"
 #include "globals.h"
 
 #define CD_FILE_MOVIE_THEATER_ASSETS         0x5f /* DATA3\O14.dat */

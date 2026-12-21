@@ -12,10 +12,9 @@
 #include "model_table.h"
 #include "asset_load.h"
 #include "main.h"
-#include "pov_overlay.h"
-#include "scene_math.h"
-#include "globals.h"
 #include "render.h"
+#include "scene.h"
+#include "globals.h"
 #include "tim.h"
 
 #define POV_OVERLAY_PART_COUNT   15

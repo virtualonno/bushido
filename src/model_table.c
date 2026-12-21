@@ -14,8 +14,7 @@
 #include "scene_node.h"
 #include "render.h"
 #include "render_scratch.h"
-#include "tpage_reloc.h"
-#include "display_list.h"
+#include "scene.h"
 
 #ifdef VERSION_JP
 /* Scales both double-buffered meshes of a pair by Q12 fixed-point factors (4096 = 1.0). Nothing calls it. */
@@ -229,7 +228,7 @@ void InitGpuPrimCodeCache(void)
 #define BILLBOARD_MAX_VIEW_DEPTH 0x4000
 
 /* First primitive group after a mesh stream's vertex triples: one textured quad + 4 packed vertex indices. */
-typedef struct {
+typedef struct BillboardQuadGroup {
     unsigned short primCount;
     unsigned short primType;
     POLY_FT4 poly;
@@ -238,7 +237,7 @@ typedef struct {
 
 /* What the three flat drawers below read, which nothing calls: up to four corners in view space and a
  * colour, from byte 0x74 on, where a SceneNode's param begins. */
-typedef struct {
+typedef struct FlatPrimNode {
     unsigned char unread[0x74]; /* nothing reads them */
     SVECTOR corners[4];
     CVECTOR color;

@@ -46,7 +46,6 @@ typedef struct SubWeaponMotion {
     short spinX;                 /* zeroed on spawn; nothing reads it */
     short spinY;                 /* scaled by 7/8 each frame while it moves */
     short spinZ;                 /* zeroed on spawn; nothing reads it */
-    short pad;                   /* 2 bytes; nothing reads or writes them */
 } SubWeaponMotion;
 
 /* Thrown sub-weapon / surface debris slot in gSubWeaponSlots. */
@@ -120,5 +119,10 @@ void UpdateAndDrawSubWeapons(void);
 void CheckSubWeaponFighterHits(void);
 int ThrowFighterSubWeapon(struct Fighter *fighter, int surfaceType);
 int PickupNearbySubWeapons(struct Fighter *fighter);
+
+/* Sub-weapon scene model helpers. */
+void InitSubWeaponModels(void);
+void InitStage4SubWeaponSlot(int stageId);
+void SubmitSubWeaponNode(int modelOwner, WorldVector *position, int yaw);
 
 #endif

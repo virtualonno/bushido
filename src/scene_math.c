@@ -8,7 +8,7 @@
 #include "model_table.h"
 #include "scene_node.h"
 #include "angle.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "rot_matrix.h"
 #include "render.h"
 

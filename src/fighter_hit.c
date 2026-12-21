@@ -11,7 +11,6 @@
 #include "world_vector.h"
 #include "fighter_pose.h"
 #include "stage_tables.h"
-#include "fighter_hit.h"
 #include "main.h"
 #include "globals.h"
 

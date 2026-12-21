@@ -10,11 +10,10 @@
 #include "model_arena.h"
 #include "fighter_cloth.h"
 #include "fighter_skeleton.h"
-#include "fighter_cloth_setup.h"
-#include "tpage_reloc.h"
+#include "fighter.h"
+#include "render.h"
 #include "mesh_stream.h"
 #include "model_table.h"
-#include "render.h"
 
 #define MESH_PRIM_TYPE_QUAD 0x08
 #define CLOTH_WEIGHT_END_MESH (-1)
@@ -387,7 +386,7 @@ int CalcFighterClothWorkSize(int slot)
             count = *meshCursor++;
             meshCursor++;
             if (count & MESH_HEADER_INDEXED_FLAG) {
-                TriggerDebugTrap(character, weightStream);
+                ((void (*)(int, short *))TriggerDebugTrap)(character, weightStream);
             }
             pointCount = count * 3;
             meshCursor += pointCount * 4;
@@ -512,7 +511,7 @@ void InitClothPartFromMesh(int slot, struct SceneNode *node, short *weightStream
     *faceLinkOut++ = 0;
     UpdateArenaPeakUsage(faceLinkOut);
     if (*meshCursor != 0) {
-        TriggerDebugTrap("Multipul Model");
+        ((void (*)(const char *))TriggerDebugTrap)("Multipul Model");
     }
     ApplyClothVertexWeights(spec.sourceVertices, spec.pointCount, weightStream);
     spec.initialTransform = &node->worldMatrix;

@@ -5,7 +5,6 @@
 #include "asset_load.h"
 #include "cd.h"
 #include "render.h"
-#include "resource_cache.h"
 
 /* File ids at which the table's groups start. */
 #define CD_FILE_FIRST_WEAPON   35 /* DATA1 H00.DAT */

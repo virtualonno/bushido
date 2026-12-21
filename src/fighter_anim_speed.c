@@ -4,7 +4,6 @@
 #include <sys/types.h>
 #include <libgte.h>
 #include "fighter.h"
-#include "fighter_anim_speed.h"
 
 typedef enum WoundSpeedCategory {
     WOUND_SPEED_TORSO = 0,

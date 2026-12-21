@@ -9,9 +9,10 @@
 #include "packet_build.h"
 #include "angle.h"
 #include "sprite2d.h"
+#include "world_vector.h"
 #include "select_ui.h"
 #include "main.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "globals.h"
 #include "render.h"
 #include "rot_matrix.h"
@@ -68,10 +69,6 @@ void InitSelectScreenUiState(void)
     gWeaponStampShakeP1 = WEAPON_STAMP_SHAKE_UNSET;
 }
 
-typedef struct {
-    short x, y;
-} SelectSlotPos;
-
 static TexturedRectEntry gSelectHeaderPlateSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 8, 186, GET_CLUT(1008, 153), 136, 186,
         GET_TPAGE(0, 0, 960, 256), 8, 222, 136, 222 }, 1, 192, 12, 128, 36 },
@@ -114,7 +111,7 @@ static TexturedRectEntry gCharSelectTitleSprite[1] = {
         GET_TPAGE(0, 0, 960, 256), 0, 254, 232, 254 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 204, 22, 232, 16 },
 };
 
-static struct {
+static struct CharSelectSlotFrameSprites {
     GlyphTexture texture;
     int countAndFlags;
     RECT rects[SELECT_CHAR_SLOT_COUNT];
@@ -206,7 +203,7 @@ TexturedRectEntry gCharSelectCpuCursorSprites[2] = {
         GET_TPAGE(0, 0, 960, 256), 0, 57, 100, 57 }, (int)(TEXTURED_RECT_LAST_GROUP | 1), 0, 0, 100, 57 },
 };
 
-static SelectSlotPos gCharSelectSlotPositions[SELECT_CHAR_SLOT_COUNT] = {
+static ShortPoint2D gCharSelectSlotPositions[SELECT_CHAR_SLOT_COUNT] = {
     { 32, 152 },
     { 128, 152 },
     { 224, 152 },
@@ -352,7 +349,7 @@ static TexturedRectEntry *gWeaponCardArtSprites[SELECT_WEAPON_COUNT] = {
     &gGunCardArtSprite,
 };
 
-struct {
+struct StageSelectSideBorderSprites {
     GlyphTexture texture;
     int countAndFlags;
     RECT rects[12];
@@ -381,11 +378,7 @@ struct {
     },
 };
 
-static struct {
-    GlyphTexture texture;
-    int countAndFlags;
-    RECT rects[3];
-} gStageSelectBottomBarSprites = {
+static TexturedRectGroup3 gStageSelectBottomBarSprites = {
     { 128, 128, 128, GPU_CODE_POLY_FT4, 8, 146, GET_CLUT(1008, 167), 152, 146,
         GET_TPAGE(0, 0, 960, 256), 8, 186, 152, 186 },
     (int)(TEXTURED_RECT_LAST_GROUP | 3),
@@ -396,7 +389,7 @@ static struct {
     },
 };
 
-static struct {
+static struct StageSelectTopBorderSprites {
     GlyphTexture normalTexture;
     int normalCount;
     RECT normalRects[2];

@@ -19,17 +19,16 @@
 #include "memcard_io.h"
 #include "menu_state.h"
 #include "camera.h"
-#include "opening_state.h"
+#include "opening_demo.h"
 #include "pad.h"
 #include "replay.h"
 #include "scene.h"
 #include "sound.h"
 #include "stage_tables.h"
 #include "story_state.h"
-#include "timer.h"
 #include "load_area.h"
 #include "globals.h"
-#include "splash.h"
+#include "menu_ui.h"
 
 void SetBackgroundClear(int clearBackground, int red, int green, int blue)
 {

@@ -1,13 +1,13 @@
 /* Stage environment: the stage's lighting, resources, fog CLUTs and billboard effects set up
  * when a stage loads, and the per-frame cull that queues the stage and its fog. */
-#include "billboard_driver.h"
+#include "billboard.h"
 #include "fog.h"
 #include "globals.h"
 #include "model_arena.h"
 #include "stage_cull.h"
 #include "stage_env.h"
-#include "stage_light.h"
-#include "subweapon_node.h"
+#include "light.h"
+#include "subweapon.h"
 
 void InitStageRenderEnvironment(int stageId)
 {

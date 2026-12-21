@@ -16,7 +16,7 @@
 #include "memcard.h"
 #include "memcard_io.h"
 #include "menu_state.h"
-#include "options_ui.h"
+#include "menu_ui.h"
 
 enum {
     SAVE_FLAG_DIFFICULTY_BIT = 0,

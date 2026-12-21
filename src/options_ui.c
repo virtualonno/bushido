@@ -12,11 +12,10 @@
 #include "sprite2d.h"
 #include "asset_load.h"
 #include "scene_light.h"
-#include "gradient_bg.h"
+#include "menu_ui.h"
 #include "menu_state.h"
 #include "main.h"
-#include "options_ui.h"
-#include "stage_light.h"
+#include "light.h"
 #include "globals.h"
 
 #define CD_FILE_OPTIONS_TIMS         0x55 /* DATA3\O04.dat */
@@ -149,11 +148,7 @@ static TexturedRectEntry gOptionsSideBorderTopSprites[2] = {
     { { 128, 128, 128, GPU_CODE_POLY_FT4, 199, 40, GET_CLUT(688, 486), 151, 40,
         GET_TPAGE(0, 1, 640, 256), 199, 80, 151, 80 }, TEXTURED_RECT_LAST_GROUP | 1, 592, 24, 48, 40 },
 };
-static struct {
-    GlyphTexture texture;
-    int countAndFlags;
-    RECT rects[3];
-} gOptionsSideBorderMidSprites[2] = {
+static TexturedRectGroup3 gOptionsSideBorderMidSprites[2] = {
     {
         { 128, 128, 128, GPU_CODE_POLY_FT4, 200, 40, GET_CLUT(688, 485), 248, 40,
             GET_TPAGE(0, 0, 640, 256), 200, 80, 248, 80 },
@@ -208,11 +203,7 @@ TexturedRectEntry gOptionsFooterBarSprites[4] = {
         GET_TPAGE(0, 0, 640, 256), 239, 144, 47, 144 }, TEXTURED_RECT_LAST_GROUP | 1, 448, 200, 192, 40 },
 };
 #endif
-static struct {
-    GlyphTexture texture;
-    int countAndFlags;
-    RECT rects[2];
-} gOptionsHeaderWingSprites[2] = {
+static TexturedRectGroup2 gOptionsHeaderWingSprites[2] = {
     {
         { 128, 128, 128, GPU_CODE_POLY_FT4, 48, 80, GET_CLUT(688, 511), 144, 80,
             GET_TPAGE(0, 0, 640, 256), 48, 104, 144, 104 },

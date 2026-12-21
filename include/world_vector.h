@@ -6,4 +6,9 @@ typedef struct WorldVector {
     int x, y, z;
 } WorldVector;
 
+/* 2D signed 16-bit screen or VRAM coordinate pair. */
+typedef struct ShortPoint2D {
+    short x, y;
+} ShortPoint2D;
+
 #endif

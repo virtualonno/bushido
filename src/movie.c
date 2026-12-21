@@ -19,7 +19,7 @@
 #include "display_buffer.h"
 #include "movie.h"
 #include "subtitle.h"
-#include "theater_ui.h"
+#include "menu_ui.h"
 
 /* DecDCTin's mode for each output depth. */
 #define MOVIE_DCT_MODE_16BIT 2

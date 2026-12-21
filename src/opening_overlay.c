@@ -10,7 +10,7 @@
 #include "gpu_code.h"
 #include "menu_state.h"
 #include "opening_overlay.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "camera.h"
 #include "rot_matrix.h"
 
@@ -313,6 +313,8 @@ static void BuildSemiTransLineG2(PackedLineG2 *line, short x0, short y0, short x
     line->words.endColor = (rgb1 & GPU_RGB_MASK) | GPU_CODE_WORD(GPU_CODE_LINE_G2 | GPU_CODE_SEMITRANS);
 }
 
+/* Emits semi-transparent LINE_G2 slash glow and edge beams across the overlay card's
+ * horizontal or diagonal cut line and records each primitive in the packet builder. */
 static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, int index, char **cursor,
                   PackedColor *glow, PackedColor *edge)
 {
@@ -327,7 +329,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
     case SLASH_OVERLAY_HORIZONTAL_ALT:
     case SLASH_OVERLAY_HORIZONTAL_FAST:
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x - 64, desc->payload.y + desc->payload.height / 2,
             desc->payload.x + desc->payload.width / 2 - 1, desc->payload.y + desc->payload.height / 2,
             0, glow->word);
@@ -336,7 +338,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x + desc->payload.width / 2, desc->payload.y + desc->payload.height / 2,
             desc->payload.x + desc->payload.width + 64, desc->payload.y + desc->payload.height / 2,
             glow->word, 0);
@@ -345,7 +347,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x, desc->payload.y + desc->payload.height / 2 + 1,
             desc->payload.x + desc->payload.width / 2 - 1, desc->payload.y + desc->payload.height / 2 + 1,
             0, edge->word);
@@ -354,7 +356,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x + desc->payload.width / 2, desc->payload.y + desc->payload.height / 2 + 1,
             desc->payload.x + desc->payload.width, desc->payload.y + desc->payload.height / 2 + 1,
             edge->word, 0);
@@ -363,7 +365,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x, desc->payload.y + desc->payload.height / 2 - 1,
             desc->payload.x + desc->payload.width / 2 - 1, desc->payload.y + desc->payload.height / 2 - 1,
             0, edge->word);
@@ -372,7 +374,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x + desc->payload.width / 2, desc->payload.y + desc->payload.height / 2 - 1,
             desc->payload.x + desc->payload.width, desc->payload.y + desc->payload.height / 2 - 1,
             edge->word, 0);
@@ -392,7 +394,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         quarterH = desc->payload.height / 4;
         slant = desc->payload.width / desc->payload.height / 2;
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x - quarterW, desc->payload.y + desc->payload.height + quarterH,
             desc->payload.x + desc->payload.width / 2 - 1, desc->payload.y + desc->payload.height / 2,
             0, glow->word);
@@ -401,7 +403,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x + desc->payload.width / 2, desc->payload.y + desc->payload.height / 2,
             desc->payload.x + desc->payload.width + quarterW, desc->payload.y - quarterH,
             glow->word, 0);
@@ -410,7 +412,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x - quarterW - slant, desc->payload.y + desc->payload.height + quarterH,
             desc->payload.x + desc->payload.width / 2 - 1 - slant, desc->payload.y + desc->payload.height / 2,
             0, edge->word);
@@ -419,7 +421,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x + desc->payload.width / 2 - slant, desc->payload.y + desc->payload.height / 2,
             desc->payload.x + desc->payload.width + quarterW - slant, desc->payload.y - quarterH,
             edge->word, 0);
@@ -428,7 +430,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x - quarterW + slant, desc->payload.y + desc->payload.height + quarterH,
             desc->payload.x + desc->payload.width / 2 - 1 + slant, desc->payload.y + desc->payload.height / 2,
             0, edge->word);
@@ -437,7 +439,7 @@ static int EmitOverlaySlashBeams(PacketBuilder *build, SlashOverlaySlot *desc, i
         index++;
         p += sizeof(LINE_G2);
         BuildSemiTransLineG2(
-            (PackedLineG2 *)(void *)p,
+            (PackedLineG2 *)p,
             desc->payload.x + desc->payload.width / 2 + slant, desc->payload.y + desc->payload.height / 2,
             desc->payload.x + desc->payload.width + quarterW + slant, desc->payload.y - quarterH,
             edge->word, 0);
@@ -526,7 +528,7 @@ static int EmitHorizontalSplitQuad(PacketBuilder *build, SlashOverlaySlot *desc,
     int xShift;
     u_long rgbCode;
 
-    quad = (PackedFT4 *)(void *)*cursor;
+    quad = (PackedFT4 *)*cursor;
     halfHeight = desc->payload.height / 2;
     rows = desc->timer;
     yShift = halfHeight - rows;
@@ -600,7 +602,7 @@ static int EmitHorizontalSplitQuad(PacketBuilder *build, SlashOverlaySlot *desc,
 
 static int EmitDiagonalSplitTriangles(PacketBuilder *build, SlashOverlaySlot *desc, int index, char **cursor)
 {
-    PackedFT3 *poly = (PackedFT3 *)(void *)*cursor;
+    PackedFT3 *poly = (PackedFT3 *)*cursor;
     int yInset = desc->payload.height - 2 * desc->timer;
     int xInset;
     unsigned int color;
@@ -665,7 +667,7 @@ static int EmitWideOverlaySprites(PacketBuilder *build, SlashOverlaySlot *desc, 
     p = *cursor;
     x = desc->payload.x;
     covered = TPAGE_WIDTH - desc->payload.u;
-    sprite = (PackedSprt *)(void *)p;
+    sprite = (PackedSprt *)p;
     SetSprt(&sprite->sprt);
     page = 1;
     sprite->sprt.x0 = x;
@@ -685,7 +687,7 @@ static int EmitWideOverlaySprites(PacketBuilder *build, SlashOverlaySlot *desc, 
     build->depths[index++] = 0;
     p += sizeof(DR_MODE);
     while (desc->payload.width - covered > TPAGE_WIDTH) {
-        sprite = (PackedSprt *)(void *)p;
+        sprite = (PackedSprt *)p;
         SetSprt(&sprite->sprt);
         sprite->sprt.x0 = x;
         sprite->sprt.y0 = desc->payload.y;
@@ -706,7 +708,7 @@ static int EmitWideOverlaySprites(PacketBuilder *build, SlashOverlaySlot *desc, 
         x += TPAGE_WIDTH;
         covered += TPAGE_WIDTH;
     }
-    sprite = (PackedSprt *)(void *)p;
+    sprite = (PackedSprt *)p;
     SetSprt(&sprite->sprt);
     sprite->sprt.x0 = x;
     sprite->sprt.y0 = desc->payload.y;

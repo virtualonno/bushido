@@ -12,7 +12,7 @@
 #include "cloth_strip.h"
 #include "gpu_code.h"
 #include "display_buffer.h"
-#include "light_init.h"
+#include "light.h"
 #include "main.h"
 #include "rot_matrix.h"
 #include "otz.h"

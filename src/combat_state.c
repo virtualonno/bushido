@@ -30,19 +30,17 @@
 #include "menu_state.h"
 #include "subtitle.h"
 #include "asset_load.h"
-#include "billboard_driver.h"
-#include "collision.h"
+#include "billboard.h"
 #include "combat_event.h"
 #include "fighter_ai.h"
-#include "fighter_hit.h"
 #include "fighter_pose.h"
 #include "font_hud.h"
 #include "main.h"
 #include "match_setup.h"
 #include "pose_stream.h"
-#include "pov_overlay.h"
+#include "render.h"
 #include "scene.h"
-#include "sightline.h"
+#include "stage_env.h"
 #include "sound.h"
 #include "stage_cull.h"
 #include "subweapon.h"
@@ -1068,7 +1066,7 @@ void InitCombatState(void)
         gCameraState.target.vy = midY;
         gCameraState.target.vz = midZ;
         gCameraState.angles.vx = COMBAT_CAMERA_INIT_PITCH;
-        gCameraState.angles.vy = COMBAT_CAMERA_INIT_YAW_OFFSET - (unsigned short)gFighters[0].angles.heading;
+        gCameraState.angles.vy = COMBAT_CAMERA_INIT_YAW_OFFSET - (unsigned short)gFighters[0].angles.vy;
         gCameraState.angles.vz = 0;
         gCameraState.distance = COMBAT_CAMERA_INIT_DISTANCE;
         gCameraOffset.target.vx = 0;
@@ -1372,7 +1370,7 @@ void UpdateCombatState(void)
     gCombatFrameCounter++;
     if (povMode == 1) {
         int heading = (gPlayMode == PLAY_MODE_LINK && gLinkRole == LINK_ROLE_CLIENT)
-                    ? gFighters[1].angles.heading : gFighters[0].angles.heading;
+                    ? gFighters[1].angles.vy : gFighters[0].angles.vy;
         UpdatePovOverlayModel(heading + gCameraState.angles.vy);
     } else {
         TraceCameraSightlineTo(gFighters[0].position.vx, gFighters[0].position.vz);

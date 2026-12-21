@@ -10,7 +10,6 @@
 #include "scene_node.h"
 #include "render.h"
 #include "render_scratch.h"
-#include "tpage_reloc.h"
 
 /*
  * PSX GPU tpage/clut bitfields:
@@ -36,7 +35,7 @@
  */
 typedef struct CompactTexturedPolyHeader {
     short tpage;
-    unsigned char pad; /* unused B byte of the GTE RGBC word; NCS reads only code */
+    unsigned char flags; /* DQUAD_flags (+0x02): bit 0 drawn deeper, bits 1-2 split fewer times (unused on compact tris) */
     unsigned char code;
     short clut;
 } CompactTexturedPolyHeader;

@@ -4,16 +4,14 @@
 #include <sys/types.h>
 #include <libgte.h>
 
-#include "attached_part.h"
 #include "effect.h"
 #include "effect_slot.h"
 #include "fighter_pose.h"
 #include "fighter_skeleton.h"
 #include "model_arena.h"
-#include "muzzle_flash.h"
 #include "scene_node.h"
 #include "rot_matrix.h"
-#include "scene_math.h"
+#include "scene.h"
 
 #define MUZZLE_FLASH_FIRST_MESH 16
 #define MUZZLE_FLASH_MESH_COUNT 4

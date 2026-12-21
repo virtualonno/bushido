@@ -38,4 +38,8 @@ extern short gCombatPaused;
 extern MATRIX *gCameraMatrix;
 extern short gSlashBoutIndex;
 
+struct Fighter;
+void UpdateCombatCollisions(void);
+void TestTriangleVsBodySpheres(struct Fighter *fighter, int isNonDegenerate, int checkVital);
+
 #endif

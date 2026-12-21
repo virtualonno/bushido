@@ -13,7 +13,7 @@
 #include "render_scratch.h"
 #include "gpu_code.h"
 #include "rot_matrix.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "globals.h"
 #include "render.h"
 #include "otz.h"

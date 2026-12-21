@@ -49,7 +49,14 @@ typedef struct RibbonDraw {
     VECTOR blend;        /* GTE temp (cosine-weighted blend / squared vector) */
 } RibbonDraw;
 
+struct SceneNode;
+
 void InitRibbonTrailUvs(RibbonTrail *trail);
 int UpdateAndBuildRibbonPackets(RibbonDraw *work);
+
+/* Opening-demo ribbon trail driver: set one up, then feed it hilt and tip each frame. */
+void InitRibbonTrail(int textureSet, int trailIndex);
+void UpdateAndDrawRibbonTrail(int trailIndex, VECTOR *hilt, VECTOR *tip);
+void UpdateRibbonTrailFromBone(int trailIndex, struct SceneNode *bone, SVECTOR *hiltOffset, SVECTOR *tipOffset);
 
 #endif

@@ -11,14 +11,13 @@
 #include "fighter.h"
 #include "model_arena.h"
 #include "asset_load.h"
-#include "archive.h"
 #include "tim.h"
 #include "scene_light.h"
 #include "subtitle.h"
 #include "sprite2d.h"
 #include "story_slideshow.h"
 #include "main.h"
-#include "stage_light.h"
+#include "light.h"
 #include "globals.h"
 
 static int UpdateStoryPrologue(void);
@@ -284,9 +283,8 @@ static int UpdateStoryPrologue(void)
             break;
         case PROLOGUE_STATE_SKIP_FLASH:
             gPrologueState = PROLOGUE_STATE_FLASH_TO_CHAR;
-            goto flash_to_char;
+            /* fall through */
         case PROLOGUE_STATE_FLASH_TO_CHAR:
-        flash_to_char:
             DrawSync(0);
             status = PROLOGUE_STATUS_START_CHAR_XA;
             LoadTimGroup(gPrologueCharacterTims, 0);
@@ -306,9 +304,8 @@ static int UpdateStoryPrologue(void)
             break;
         case PROLOGUE_STATE_DONE:
             status = PROLOGUE_STATUS_STOP_INTRO_XA;
-            goto wipe_hold;
+            /* fall through */
         case PROLOGUE_STATE_WIPE_HOLD:
-        wipe_hold:
             StartScreenFade(SCREEN_FADE_FLASH_TO_WHITE);
             break;
         }

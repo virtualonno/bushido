@@ -7,7 +7,6 @@
 #include "display_buffer.h"
 #include "fighter.h"
 #include "model_arena.h"
-#include "fighter_face.h"
 #include "main.h"
 
 /* Double-buffered VRAM blit pool limits and layout for fighter facial expressions. */

@@ -3,7 +3,7 @@
 #include <sys/types.h>
 #include <libgte.h>
 #include "scene_node.h"
-#include "sightline.h"
+#include "stage_env.h"
 #include "stage_cull.h"
 
 #define SIGHTLINE_GRID_WORDS         32

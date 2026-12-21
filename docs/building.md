@@ -82,9 +82,17 @@ GPU, SPU, CD, and memory card planes before comparing retail against rebuilt):
 
 Across these four scenarios, every rebuilt executable matched its retail counterpart across all observable
 hardware planes, reaching 2,100 of 4,398 catalogued regional routine entries (1,384 of 2,971 game entries
-and 716 of 1,427 library entries, counted per regional Program, where the runtime coverage catalogue lists
-983 / 1,005 / 983 game routines across North America / Japan / Europe against 984 / 1,006 / 984 non-library rows
-in the region symbol tables), 57 observed states, and 46 of 369 disc files.
+and 716 of 1,427 library entries, counted per regional Program), 57 observed states, and 46 of 369 disc files.
+
+**Routine-count crosswalk (4,398 vs 4,404).** Three counting granularities appear across the repository's tables
+and reports; every library count is identical (481 Japan / 473 North America / 473 Europe = 1,427), and the sole
+difference is two `src/render.s` assembly routines per region (`DrawPolyFt3DoubleLit` and `IntegerSqrt`):
+
+| Counting basis | Japan (`SLPM_860.20`) | North America (`SCUS_941.80`) | Europe (`SCES_008.99`) | Combined | Difference in `src/render.s` |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Runtime coverage catalogue & [README](../README.md#builds) (`game + lib`) | 1,486 (1,005 + 481) | 1,456 (983 + 473) | 1,456 (983 + 473) | 4,398 (2,971 + 1,427) | Baseline taken while `DrawPolyFt3DoubleLit` and `IntegerSqrt` were grouped inside adjacent extents. |
+| Symbol tables (`config/bushidoblade/symbols/*.tsv`) & [findings.md](findings.md) | 1,006 game (+ 481 lib = 1,487) | 984 game (+ 473 lib = 1,457) | 984 game (+ 473 lib = 1,457) | 2,974 game (+ 1,427 lib = 4,401) | Adds `DrawPolyFt3DoubleLit` (456 B: `0x8002AE98` JP, `0x800296C4` NA/EU); `IntegerSqrt` stays exported in `src/render.s` without a TSV row. |
+| `objdiff` match reports (`config/bushidoblade/reports/*.json`) | 1,488 (1,007 + 481) | 1,458 (985 + 473) | 1,458 (985 + 473) | 4,404 (2,977 + 1,427) | Counts both `DrawPolyFt3DoubleLit` and `IntegerSqrt` (120 B: `0x80031188` JP, `0x8002F9B4` NA/EU): +2 per region (+6 total) over 4,398. |
 
 **Untested boundaries.** These four recordings do not exercise Story cutscenes or honour endings, `STR/` or
 `STR16/` FMV playback, memory card save/load/format round-trips, link-cable play, Japan's analog-controller

@@ -32,5 +32,6 @@ void SetBackgroundClear(int clearBackground, int red, int green, int blue);
 void RunBootVersionState(void);
 void RumbleVSyncCallback(void);
 void WaitGpuIdle(void);
+void InitHBlankRootCounter(void);
 
 #endif

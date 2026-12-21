@@ -232,11 +232,10 @@ void PollControllers(void)
                 else
                     input.type[port] = PAD_TYPE_DIGITAL;
 #endif
-                goto read_digital_buttons;
+                /* fall through */
             case PAD_TYPE_NEGCON:
             case PAD_TYPE_KONAMI_GUN:
             case PAD_TYPE_DIGITAL:
-            read_digital_buttons:
 #ifdef VERSION_JP
                 portButtons = ~(portPacket->data.low | (portPacket->data.high << 8)) | stickButtons;
 #else

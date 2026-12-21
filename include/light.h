@@ -3,6 +3,9 @@
 
 #include <sys/types.h>
 #include <libgte.h>
+#include "world_vector.h"
+#include "scene_node.h"
+#include "scene_light.h"
 
 #define LIGHT_DIRECTION_COUNT 3
 #define LIGHT_SLOT_COUNT      8
@@ -60,5 +63,30 @@ typedef struct LightSlotPreset {
 extern LightSlot *gActiveLightSlot;
 
 extern LightSlot gLightSlots[LIGHT_SLOT_COUNT];
+
+/* Scene camera/light initialization, point-light flashes, and stage lighting. */
+void InitSceneCameras(void);
+void InitLightSlots(void);
+void RebuildLightDirectionMatrix(LightSlot *slot);
+void ApplyActiveLightColorToGte(void);
+void InitPropIdentityMatrix3x3(MATRIX *matrix);
+
+void StopPointLightFlash(void);
+int TriggerPointLightFlash(int presetIndex, int x, int y, int z);
+int TriggerAltPointLightFlash(int presetIndex, int x, int y, int z);
+void ResetPointLightTargets(void);
+void RegisterPointLightTarget(int side, WorldVector *position);
+void ApplyPointLightToTargets(void);
+
+void ApplyStageLighting(int scene);
+void SetLightSlotFromHsvPreset(int slot, SceneLightValue *preset);
+void SetStageClearAndFogColor(int rgb);
+void ConvertHsvToRgbQ12(int *hsv, int *rgb);
+void ConvertRgbToHsvQ12(const int *rgb, int *hsv);
+void SetRendererDaytime(int daytime);
+int IsRendererDaytime(void);
+void InitSpecialLightSlot(void);
+void SetNodeUseSpecialLight(struct SceneNode *node, int useSpecialLight);
+void SetFighterUseSpecialLight(int side, int useSpecialLight);
 
 #endif

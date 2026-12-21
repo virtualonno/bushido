@@ -13,8 +13,8 @@
 #include "asset_load.h"
 #include "scene_light.h"
 #include "main.h"
-#include "stage_light.h"
-#include "credits.h"
+#include "light.h"
+#include "menu_ui.h"
 #include "globals.h"
 
 #define CD_FILE_CREDITS_TIMS        0x63 /* DATA3\O18.dat */

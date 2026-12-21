@@ -6,7 +6,7 @@
 #include "scene_node.h"
 #include "fighter_cloth.h"
 #include "fighter_skeleton.h"
-#include "fighter_cloth_setup.h"
+#include "fighter.h"
 #include "model_arena.h"
 
 static struct SceneNode *gFighterClothSkeletonBases[2] = { 0, 0 };

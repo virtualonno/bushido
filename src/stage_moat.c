@@ -14,15 +14,13 @@
 #include "angle.h"
 #include "effect.h"
 #include "rot_matrix.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "light.h"
-#include "stage_light.h"
 #include "stage_moat.h"
 #include "tim.h"
-#include "tpage_reloc.h"
+#include "render.h"
 #include "globals.h"
 #include "model_table.h"
-#include "scene.h"
 
 #define MOAT_BILLBOARD_NODE_COUNT     4
 #define MOAT_SPECIAL_LIGHT_DEPTH      1500
@@ -176,6 +174,8 @@ void ResetMoatBillboardFlags(void)
     gMoatBillboardActive[1] = 0;
 }
 
+/* Drives Dozaemon Moat water effects: toggles underwater special lighting, spawns
+ * head-height surface ripples, and separates overlapping submerged fog billboards. */
 void UpdateMoatFighterEffects(int side, SceneNode *joints)
 {
     SVECTOR offset;

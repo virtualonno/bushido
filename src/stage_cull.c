@@ -10,7 +10,7 @@
 #include "stage_callbacks.h"
 #include "gpu_code.h"
 #include "asset_load.h"
-#include "display_list.h"
+#include "scene.h"
 #include "effect.h"
 #include "model_arena.h"
 #include "rot_matrix.h"

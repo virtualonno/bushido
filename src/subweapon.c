@@ -23,9 +23,8 @@
 #include "geometry.h"
 #include "main.h"
 #include "rot_matrix.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "subweapon.h"
-#include "subweapon_node.h"
 #include "stage_moat.h"
 #include "globals.h"
 #include "combat_state.h"
@@ -503,9 +502,9 @@ static void SpawnSubWeapon(Fighter *fighter, int subWeaponId)
     slot->motion.position.z = fighter->position.vz;
 
     params = &gSubWeaponParams[subWeaponId];
-    slot->motion.velocityX = (gSinLutQ12[fighter->angles.heading & ANGLE_MASK] * params->speed) >> 12;
+    slot->motion.velocityX = (gSinLutQ12[fighter->angles.vy & ANGLE_MASK] * params->speed) >> 12;
     slot->motion.velocityY = params->verticalSpeed;
-    slot->motion.velocityZ = (gSinLutQ12[(fighter->angles.heading + ANGLE_QUARTER) & ANGLE_MASK] * params->speed) >> 12;
+    slot->motion.velocityZ = (gSinLutQ12[(fighter->angles.vy + ANGLE_QUARTER) & ANGLE_MASK] * params->speed) >> 12;
     slot->motion.position.x += slot->motion.velocityX;
     slot->motion.position.y += slot->motion.velocityY;
     slot->motion.position.z += slot->motion.velocityZ;
@@ -798,7 +797,7 @@ void CheckSubWeaponFighterHits(void)
             } while (sphere < FIGHTER_HIT_SPHERE_COUNT);
             if (hit) {
                 direction = ratan2(slot->motion.velocityX, slot->motion.velocityZ);
-                angle = (target->angles.heading - direction) & ANGLE_MASK;
+                angle = (target->angles.vy - direction) & ANGLE_MASK;
                 if (angle >= ANGLE_HALF)
                     angle -= ANGLE_FULL;
                 if (angle < 0)

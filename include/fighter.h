@@ -10,12 +10,9 @@
 #include <sys/types.h>
 #include <libgte.h>
 #include "fighter_hit_sphere.h"
+#include "scene_node.h"
+#include "stage_tables.h"
 #include "subweapon.h"
-
-/* Euler angles in ANGLE_FULL units per turn. */
-typedef struct FighterAngles {
-    short pitch, heading, roll, pad;
-} FighterAngles;
 
 /* AnimInfo.flags (+0x03) bitmask (low 2 bits encode stance 0..2). */
 typedef enum AnimInfoFlag {
@@ -295,8 +292,8 @@ typedef struct Fighter {
     WorldVector cameraTargetPos;
     WorldVector headPos;
     WorldVector torsoCenter;
-    FighterAngles angles;
-    FighterAngles savedAngles;
+    SVECTOR angles;      /* Euler angles in ANGLE_FULL units (vx=pitch, vy=heading, vz=roll) */
+    SVECTOR savedAngles;
     short angleToOpponent;
     short isVerticalSwing; /* always 0: IsWeaponSwingPlaneVertical is never true */
     short attackActive;
@@ -414,5 +411,21 @@ void ApplyDisabledLeftArmPose(PoseAngles *joints);
 void UpdateFighterFrame(int player, PadInputFrame *input);
 
 extern Fighter gFighters[2];
+
+/* Fighter animation speed, cloth setup, facial expression, hit spheres, textures, and turning. */
+void UpdateFighterAnimSpeed(Fighter *fighter);
+void RebuildFighterClothIfDirty(int slot);
+void SetFighterClothDirty(int slot, int dirty);
+void SetFighterClothSkeletonBase(int slot, struct SceneNode *skeleton);
+void SetFighterFacialExpression(int player, int fighterId, int expression);
+void ScaleFighterHitSpheres(int side, int statureScale);
+void UpdateFighterHitGeometry(Fighter *fighter, WorldVector *sphereCenters, WorldVector *weaponPoints);
+StageTransition *FindActiveStageTransition(void);
+void LoadFighterAltTextures(int player);
+void LoadFighterBaseTextures(int player, int injuryMask);
+void ApplyFighterTextureOverlays(int player, int character, int mode, int injuryMask, void *buffer);
+void AdjustFighterTurnTarget(Fighter *fighter, int targetHeading);
+void SetFighterTurnTarget(Fighter *fighter, int targetHeading);
+void StartFighterPoseBlend(Fighter *fighter, int blendStep);
 
 #endif

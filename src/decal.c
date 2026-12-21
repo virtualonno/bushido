@@ -9,7 +9,7 @@
 #include "gpu_code.h"
 #include "stage_id.h"
 #include "decal.h"
-#include "ocean.h"
+#include "stage_env.h"
 #include "rot_matrix.h"
 #include "globals.h"
 

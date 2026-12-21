@@ -22,9 +22,17 @@ typedef struct GroundDecalScratch {
 
 extern EffectTextureEntry gGroundDecalTexture;
 
+struct SceneNode;
+
 void ClearGroundDecals(void);
 void InitGroundDecalAtlas(EffectTextureEntry *texture);
 void SpawnGroundDecal(int uvIndex, int *position, int angle);
 int UpdateAndBuildGroundDecals(GroundDecalScratch *scratch);
+
+/* Ground decal driver (stage callbacks and animation events). */
+void InitStageGroundDecals(void);
+void UpdateAndDrawStageGroundDecals(void);
+void SpawnFighterFootprint(int side, int footprintIndex, int *position);
+void UpdateFootDecalContact(int fighterIndex, int footIndex, struct SceneNode *foot);
 
 #endif

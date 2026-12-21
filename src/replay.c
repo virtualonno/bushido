@@ -17,8 +17,6 @@
 #include "effect.h"
 #include "fighter.h"
 #include "fighter_cloth.h"
-#include "fighter_face.h"
-#include "fighter_hit.h"
 #include "fighter_pose.h"
 #include "floor_collision.h"
 #include "font_hud.h"
@@ -28,15 +26,14 @@
 #include "main.h"
 #include "model_arena.h"
 #include "motion_file.h"
-#include "point_light.h"
+#include "light.h"
 #include "pose_stream.h"
 #include "replay.h"
 #include "scene.h"
-#include "sightline.h"
+#include "stage_env.h"
 #include "sound.h"
 #include "stage_callbacks.h"
 #include "stage_cull.h"
-#include "stage_env.h"
 #include "stage_prop_hit.h"
 #include "story_state.h"
 #include "subweapon.h"
@@ -199,7 +196,7 @@ void RecordFighterReplayFrame(int side, int blendTargetFrame)
     frame->x = fighter->position.vx;
     frame->y = fighter->position.vy;
     frame->z = fighter->position.vz;
-    frame->packedHeading = (fighter->angles.heading & REPLAY_HEADING_MASK) |
+    frame->packedHeading = (fighter->angles.vy & REPLAY_HEADING_MASK) |
         (fighter->leftArmIntact << REPLAY_LEFT_ARM_INTACT_SHIFT) |
         ((fighter->surfaceFlags & REPLAY_SURFACE_RECORD_MASK) << REPLAY_SURFACE_SHIFT);
     frame->placement = fighter->placement;

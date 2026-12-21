@@ -10,7 +10,8 @@
 #include "globals.h"
 #include "main.h"
 #include "scene_node.h"
-#include "water_anim.h"
+#include "stage_env.h"
+#include "world_vector.h"
 #include "scene.h"
 
 #define WATER_SCROLL_DESC_COUNT 2
@@ -36,15 +37,11 @@ typedef struct VramScrollDesc {
     short step;
 } VramScrollDesc;
 
-typedef struct VramCoord {
-    short x, y;
-} VramCoord;
-
 /* 20-byte 3-frame mipmapped VRAM texture swap descriptor in gVramAnimDescs[4][3]. */
 typedef struct VramAnimDesc {
     short destX, destY;
     short width, height;
-    VramCoord source[VRAM_ANIM_FRAME_COUNT];
+    ShortPoint2D source[VRAM_ANIM_FRAME_COUNT];
 } VramAnimDesc;
 
 static int gWaterScrollOffset = 0;

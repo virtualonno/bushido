@@ -3,7 +3,7 @@
  * that disable clipping for one frame, then read and re-enabled by SubmitSceneDisplayList.
  */
 
-#include "tile_clip.h"
+#include "stage_env.h"
 
 static int gStageTileNearClipEnabled = 1;
 

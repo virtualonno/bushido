@@ -10,30 +10,24 @@
 #include "camera.h"
 #include "menu_animation.h"
 #include "pose_stream.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "angle.h"
 #include "fighter_skeleton.h"
-#include "resource_cache.h"
+#include "asset_load.h"
 #include "fighter.h"
 #include "model_arena.h"
 #include "packet_build.h"
 #include "fighter_cloth.h"
-#include "fighter_cloth_setup.h"
-#include "display_list.h"
-#include "billboard_driver.h"
+#include "billboard.h"
 #include "fighter_pose.h"
 #include "weapon_id.h"
 #include "stage_callbacks.h"
 #include "select_ui.h"
 #include "select_scene.h"
-#include "gradient_bg.h"
+#include "menu_ui.h"
 #include "menu_state.h"
-#include "asset_load.h"
-#include "light_init.h"
 #include "main.h"
 #include "model_table.h"
-#include "scene.h"
-#include "stage_light.h"
 #include "tim.h"
 #include "stage_id.h"
 #include "globals.h"
@@ -599,6 +593,7 @@ int UpdateCharacterSelectMenu(int p1Move, int p2Move, int p1Confirm, int p2Confi
     VECTOR position;
     WorldVector rotation;
 
+    /* Advance P1, optional P2, and host showcase animation scripts before phase input. */
     UpdateMenuAnimScript(MENU_ANIM_SLOT_P1, gSelectTwoPlayer);
     result = 0;
     if (gSelectTwoPlayer != 0) {
@@ -704,7 +699,8 @@ int UpdateCharacterSelectMenu(int p1Move, int p2Move, int p1Confirm, int p2Confi
                 gSelectAnimations[MENU_ANIM_SLOT_P1].duration = 0;
                 gSelectAnimations[MENU_ANIM_SLOT_P1].timer = 0;
                 gSelectAnimations[MENU_ANIM_SLOT_P1].step = 0;
-                UpdateMenuAnimScript(MENU_ANIM_SLOT_P1, gSelectTwoPlayer);
+                /* Advance P1, optional P2, and host showcase animation scripts before phase input. */
+    UpdateMenuAnimScript(MENU_ANIM_SLOT_P1, gSelectTwoPlayer);
             }
             if (p2Dir != 0) {
                 gSelectAnimations[MENU_ANIM_SLOT_P2].script = gSelectP2Script;
@@ -1160,6 +1156,8 @@ int UpdateCharacterSelectMenu(int p1Move, int p2Move, int p1Confirm, int p2Confi
     return result;
 }
 
+/* Interprets one tick of a select-screen showcase bytecode stream (flag waits,
+ * character-indexed pose clips, loops, and pose holds) for the given fighter slot. */
 void UpdateMenuAnimScript(int slot, int twoPlayer)
 {
     struct MenuAnimState *anim;

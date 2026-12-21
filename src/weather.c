@@ -17,7 +17,7 @@
 #include "stage_id.h"
 #include "globals.h"
 
-typedef struct {
+typedef struct WeatherSettings {
     unsigned short tpage;
     unsigned short clut;
     unsigned char u;
@@ -28,14 +28,14 @@ typedef struct {
 
 /* 0x15F0-byte weather particle state shared by snow (192 flakes, 48x2 POLY_FT4 pool)
  * and rain (128 streaks + 3-frame puddle splashes). */
-typedef struct {
+typedef struct WeatherWork {
     WeatherParticle particles[WEATHER_PARTICLE_COUNT];
     unsigned char splashState[WEATHER_PARTICLE_COUNT];
     POLY_FT4 polys[2][SNOW_MAX_QUADS];
     int bufferIndex;
     union {
         VECTOR pos; /* copied whole each frame; its fourth word then says it holds a position */
-        struct {
+        struct WeatherTrackedCamera {
             long vx, vy, vz;
             long valid;
         } tracked;
@@ -47,7 +47,7 @@ typedef struct {
 } WeatherWork;
 
 /* Screen-space quad extents indexed by depth bucket 0 (far) .. 31 (near). */
-typedef struct {
+typedef struct SnowQuadExtent {
     signed char minX, minY, maxX, maxY;
 } SnowQuadExtent;
 
@@ -139,6 +139,8 @@ void InitSnowSystem(SnowInit *init)
     }
 }
 
+/* Steps camera-relative snow flakes with wind drift and LFSR/LCG jitter, wraps
+ * particles past the stage ground plane, and queues depth-scaled POLY_FT4 quads. */
 int UpdateAndDrawSnow(WeatherScratch *scratch)
 {
     unsigned char unused[384]; /* not used */
@@ -320,6 +322,8 @@ void InitRainParticles(RainInit *init)
     }
 }
 
+/* Steps camera-relative rain streaks and 3-frame ground puddle splashes, spawning
+ * inactive drops inside the view cone and emitting LINE_G2 streaks and POLY_FT4 rings. */
 int UpdateAndDrawRain(WeatherScratch *scratch)
 {
     int i;

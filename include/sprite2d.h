@@ -3,6 +3,7 @@
 
 #include <sys/types.h>
 #include <libgte.h>
+#include <libgpu.h>
 
 /* 16-byte GPU POLY_FT4 color/UV/CLUT/TPage header used by DrawTexturedRectList and gFontGlyphTextures. */
 typedef struct GlyphTexture {
@@ -22,6 +23,18 @@ typedef struct TexturedRectEntry {
     int countAndFlags;
     short x, y, w, h;
 } TexturedRectEntry;
+
+typedef struct TexturedRectGroup2 {
+    GlyphTexture texture;
+    int countAndFlags;
+    RECT rects[2];
+} TexturedRectGroup2;
+
+typedef struct TexturedRectGroup3 {
+    GlyphTexture texture;
+    int countAndFlags;
+    RECT rects[3];
+} TexturedRectGroup3;
 
 /* Textured quad for DrawRotatedTexturedQuad (16-byte GPU attributes + 4 local SVECTOR corners). */
 typedef struct RotatedTexturedQuad {

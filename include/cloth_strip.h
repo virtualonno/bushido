@@ -24,17 +24,19 @@ typedef struct StageClothRenderContext {
     SVECTOR corner[4];   /* +0x38: quad's four camera-relative vertices */
     long screen[4];      /* +0x58: projected screen XY pairs (packed s16,s16) */
     union {
-        struct {
+        struct StageClothNormalCalc {
             VECTOR edgeA;
             VECTOR edgeB;
             VECTOR normal;
         } normalCalc;
-        struct {
-            struct {
+        struct StageClothDrawWork {
+            struct StageClothOffset {
                 long vx, vy, vz;
             } offset;
             long normalSide;        /* GTE nclip sign bit (StageClothNormalSide) */
-            long pad[3]; /* only the whole-context copy reads or writes them */
+            struct StageClothEdgeBOverlap {
+                long vx, vy, vz;
+            } edgeB;                /* overlaps normalCalc.edgeB.vx..vz */
             long depth;
         } draw;
     } work;              /* +0x68: scratch reused by normal calc and quad drawing */

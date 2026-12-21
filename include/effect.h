@@ -4,6 +4,7 @@
 #include <sys/types.h>
 #include <libgte.h>
 #include "effect_slot.h"
+#include "scene_node.h"
 
 void ClearEffectPool(void);
 void UpdateAndDrawEffects(void);
@@ -30,5 +31,13 @@ void SpawnBloodSpray(VECTOR *position, VECTOR *direction);
 void UpdateSprayParticle(EffectSlot *effect);
 void SpawnDirectionalSpray(int kind, VECTOR *position, VECTOR *direction, int scale);
 void SpawnDirectionalSprayUnit(int kind, VECTOR *position, VECTOR *direction);
+
+/* Attached parts pool and gun muzzle flash helpers. */
+void ClearAttachedPartPool(void);
+struct SceneNode *AllocAttachedPartSlot(int kind);
+void FreeAttachedPartSlot(struct SceneNode *node);
+void UpdateAttachedPartPool(void);
+void SpawnGunMuzzleFlash(int player);
+void UpdateGunMuzzleFlash(struct SceneNode *node);
 
 #endif

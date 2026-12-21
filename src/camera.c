@@ -13,7 +13,7 @@
 #include "stage_id.h"
 #include "angle.h"
 #include "cloth.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "globals.h"
 #include "match_setup.h"
 
@@ -439,7 +439,7 @@ void UpdatePovCamera(Fighter *fighter)
     camera->angles.vx += (adjustment - camera->angles.vx) / 8;
     camera->angles.vz = 0;
 
-    aim = -fighter->angles.heading;
+    aim = -fighter->angles.vy;
     if (fighter->climbState != FIGHTER_CLIMB_NONE || fighter->flipHeadingNextTick != 0)
         adjustment = aim + ANGLE_HALF;
     else
@@ -481,7 +481,7 @@ void SetCameraTransitionFromFighter(Fighter *fighter, int progress)
 
     yaw = progress / 8 + 1792;
     approach = progress * 4500;
-    heading = (unsigned short)fighter->angles.heading;
+    heading = (unsigned short)fighter->angles.vy;
     camera->angles.vz = 0;
     yaw -= heading;
     camera->angles.vy = yaw;

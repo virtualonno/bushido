@@ -554,6 +554,8 @@ unsigned char gSqrtLutQ3[1024] = {
     0xfd, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
 };
 
+/* Integrates stage cloth points for one frame: samples the 2D wind-gust LUT, applies
+ * spring links, projects points out of spherical/capsule colliders, and writes outputs. */
 void StepStageClothModel(ClothItem *item, ClothModel *model)
 {
     ClothPoint *point;
@@ -986,6 +988,8 @@ void SolveFighterClothLinks(ClothModel *model)
     gte_stlvl(forceOut);
 }
 
+/* Integrates fighter cloth points for one frame: scales wind gusts by vertex weight,
+ * solves spring links, pushes points clear of limb capsules, and writes world outputs. */
 void StepFighterClothModel(ClothItem *item, ClothModel *model)
 {
     ClothPoint *point;

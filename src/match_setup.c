@@ -14,7 +14,6 @@
 #include "angle.h"
 #include "stage_id.h"
 #include "weapon_id.h"
-#include "fighter_texture.h"
 #include "match_setup.h"
 #include "model_arena.h"
 #include "stage_cull.h"
@@ -151,13 +150,13 @@ void UpdateStoryHonorWindow(void)
         gStoryHonorWindowTimer = 1;
 
     /* Keep the window open while P1 faces the same way as the CPU from behind. */
-    facingDifference = (gFighters[1].angles.heading - gFighters[0].angles.heading) & ANGLE_MASK;
+    facingDifference = (gFighters[1].angles.vy - gFighters[0].angles.vy) & ANGLE_MASK;
     if (facingDifference >= ANGLE_HALF)
         facingDifference = ANGLE_FULL - facingDifference;
     if (facingDifference < ANGLE_QUARTER) {
         bearingDifference = (ratan2(gFighters[0].position.vx - gFighters[1].position.vx,
                                    gFighters[0].position.vz - gFighters[1].position.vz) -
-                             gFighters[1].angles.heading) & ANGLE_MASK;
+                             gFighters[1].angles.vy) & ANGLE_MASK;
         if (bearingDifference >= ANGLE_HALF)
             bearingDifference = ANGLE_FULL - bearingDifference;
         if (bearingDifference > ANGLE_QUARTER)

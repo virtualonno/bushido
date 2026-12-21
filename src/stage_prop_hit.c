@@ -13,7 +13,7 @@
 #include "effect_slot.h"
 #include "stage_prop_hit.h"
 #include "rumble_pulse.h"
-#include "cuttable_prop.h"
+#include "stage_env.h"
 #include "geometry.h"
 #include "stage_moat.h"
 #include "globals.h"

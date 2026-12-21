@@ -5,8 +5,6 @@
 #include <sys/types.h>
 #include <libgte.h>
 #include "light.h"
-#include "light_init.h"
-#include "point_light.h"
 #include "render.h"
 #include "tim.h"
 static WorldVector gPointLightOrigin; /* where the flash is, for the targets' light directions */

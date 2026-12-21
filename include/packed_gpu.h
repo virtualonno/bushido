@@ -54,7 +54,7 @@ typedef union PackedFT3 {
         u_long xy1;
         u_short uv1, tpage;
         u_long xy2;
-        u_short uv2, pad1;
+        u_short uv2;
     } fields;
 } PackedFT3;
 
@@ -71,7 +71,7 @@ typedef union PackedGT3 {
         u_long color1, xy1;
         u_short uv1, tpage;
         u_long color2, xy2;
-        u_short uv2, pad2;
+        u_short uv2;
     } texture;
 } PackedGT3;
 
@@ -89,9 +89,9 @@ typedef union PackedGT4 {
         u_long color1, xy1;
         u_short uv1, tpage;
         u_long color2, xy2;
-        u_short uv2, pad2;
+        u_short uv2;
         u_long color3, xy3;
-        u_short uv3, pad3;
+        u_short uv3;
     } texture;
 } PackedGT4;
 

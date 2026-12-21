@@ -6,10 +6,10 @@
 #include "light.h"
 #include "scene_node.h"
 #include "render_scratch.h"
-#include "ocean.h"
+#include "stage_env.h"
 #include "gpu_code.h"
 #include "model_arena.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "render.h"
 
 #define OCEAN_BAND_COUNT    9

@@ -24,7 +24,7 @@
 #include "cloth.h"
 #include "geometry.h"
 #include "main.h"
-#include "scene_math.h"
+#include "scene.h"
 #include "globals.h"
 
 #define ANGLE_THREE_EIGHTHS       1536
@@ -555,13 +555,13 @@ void UpdateBladeLockInput(Fighter *fighter)
     if (fighter->currentInput.held & PADLup) {
     sidestep_left:
         fighter->velocity.x =
-            (gSinLutQ12[(fighter->angles.heading - ANGLE_QUARTER) & ANGLE_MASK] * fighter->statureScale) >> 20;
-        fighter->velocity.z = (gSinLutQ12[fighter->angles.heading & ANGLE_MASK] * fighter->statureScale) >> 20;
+            (gSinLutQ12[(fighter->angles.vy - ANGLE_QUARTER) & ANGLE_MASK] * fighter->statureScale) >> 20;
+        fighter->velocity.z = (gSinLutQ12[fighter->angles.vy & ANGLE_MASK] * fighter->statureScale) >> 20;
     } else if (fighter->currentInput.held & PADLdown) {
         fighter->velocity.x =
-            (gSinLutQ12[(fighter->angles.heading + ANGLE_QUARTER) & ANGLE_MASK] * fighter->statureScale) >> 20;
+            (gSinLutQ12[(fighter->angles.vy + ANGLE_QUARTER) & ANGLE_MASK] * fighter->statureScale) >> 20;
         fighter->velocity.z =
-            (gSinLutQ12[(fighter->angles.heading + ANGLE_HALF) & ANGLE_MASK] * fighter->statureScale) >> 20;
+            (gSinLutQ12[(fighter->angles.vy + ANGLE_HALF) & ANGLE_MASK] * fighter->statureScale) >> 20;
     }
 }
 
@@ -640,6 +640,8 @@ void UpdateBladeLockState(void)
     }
 }
 
+/* Separates overlapping fighter torso/pelvis spheres weighted by clashPower, and
+ * triggers head-on stumble or sprint-bump stagger when a sprinting fighter collides. */
 void ResolveFighterBodyCollision(void)
 {
     int side, i, j;
@@ -733,7 +735,7 @@ void ResolveFighterBodyCollision(void)
             (gFighters[0].animInfo->flags & ANIM_FLAG_RUN) && gFighters[0].runSpeed > FIGHTER_SPRINT_THRESHOLD;
         p2RunningFast =
             (gFighters[1].animInfo->flags & ANIM_FLAG_RUN) && gFighters[1].runSpeed > FIGHTER_SPRINT_THRESHOLD;
-        headingDiff = (gFighters[0].angles.heading - gFighters[1].angles.heading) & ANGLE_MASK;
+        headingDiff = (gFighters[0].angles.vy - gFighters[1].angles.vy) & ANGLE_MASK;
         if (headingDiff >= ANGLE_HALF) {
             headingDiff = ANGLE_FULL - headingDiff;
         }

@@ -6,7 +6,7 @@
 #include <libgpu.h>
 #include "display_buffer.h"
 #include "tim.h"
-#include "gradient_bg.h"
+#include "menu_ui.h"
 #include "main.h"
 
 static POLY_G4 gMenuBackdropQuads[DISPLAY_BUFFER_COUNT];
