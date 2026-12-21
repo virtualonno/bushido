@@ -5,6 +5,8 @@ PlayStation / PS1) in C and MIPS assembly. One tree builds the Japanese, North A
 each identical byte for byte to the one on its retail disc under the original compiler, assembler, and linker.
 Sony's Runtime Library, which the game links, is decompiled here too.
 
+The full documentation is published as a static reference at [virtualonno.github.io/bushido](https://virtualonno.github.io/bushido/).
+
 ![Matching progress](https://github.com/virtualonno/bushido/blob/pages/assets/progress.png?raw=true)
 
 ![Naming progress](https://github.com/virtualonno/bushido/blob/pages/assets/naming.png?raw=true)
@@ -114,6 +116,7 @@ North American build is the unconditioned text.
 
 ## Documents
 
+- [Online documentation](https://virtualonno.github.io/bushido/): all reference chapters, subsystem guides, and progress figures rendered as a static document.
 - [docs/building.md](docs/building.md): toolchain identification, library recipes, declared commons order, and verification bounds.
 - [docs/program-map.md](docs/program-map.md): memory map, main loop, key records, and subsystem index.
 - [docs/formats.md](docs/formats.md): disc archives and binary file formats with the routines that parse them.
