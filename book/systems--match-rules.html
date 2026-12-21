@@ -28,12 +28,12 @@
 <h1 id="the-rules-of-a-match">The rules of a match</h1>
 </header>
 <article class="prose chapter-prose" style="--ch-prefix: &quot;29.&quot;;">
-<p>A bout is game states 1 and 2: <code>InitCombatState</code> and <code>UpdateCombatState</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>). It has no
+<p>A bout is game states 1 and 2: <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L918"><code>InitCombatState</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L1293"><code>UpdateCombatState</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>). It has no
 clock, no rounds and no health: it ends when a fighter dies, and in Story mode also when a fighter falls out of
 the stage.</p>
 <h2 id="the-start">The start</h2>
-<p><code>InitCombatState</code> loads the sound banks (<a href="systems--audio.html">audio.md</a>), both fighters&#39; models (<a href="systems--models.html">models.md</a>),
-the motion archive for their pair of weapons and the stage (<a href="systems--stages.html">stages.md</a>). <code>InitFighterForScene</code>
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L918"><code>InitCombatState</code></a> loads the sound banks (<a href="systems--audio.html">audio.md</a>), both fighters&#39; models (<a href="systems--models.html">models.md</a>),
+the motion archive for their pair of weapons and the stage (<a href="systems--stages.html">stages.md</a>). <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L280"><code>InitFighterForScene</code></a>
 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) places each fighter and resets it for the bout: no wounds, both arms and legs intact, its
 sub-weapons, rounds for the gun, speeds and clash power from the tables (<a href="systems--weapons.html">weapons.md</a>), and the
 computer&#39;s state when it is not a player. Where it stands:</p>
@@ -56,18 +56,18 @@ opponent enters its class&#39;s intro placement instead (<code>storyIntroPlaceme
 computer&#39;s first decision is always to guard (<a href="systems--ai.html">ai.md</a>), and in Story mode the honour window opens
 (<a href="systems--story.html">story.md</a>). Blades, walls and props are not tested for clashes until the fourth frame.</p>
 <h2 id="during-the-bout">During the bout</h2>
-<p><code>UpdateCombatState</code> runs, each frame: pause, camera, both fighters&#39; input and frame, collisions, thrown items,
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L1293"><code>UpdateCombatState</code></a> runs, each frame: pause, camera, both fighters&#39; input and frame, collisions, thrown items,
 the honour window, stage events, the frame&#39;s drawing, sound and subtitles, then the mode&#39;s checks and a stage
 change (<a href="systems--frame.html">frame.md</a>). Nothing counts down. A bout can be
 paused from its fifth frame (<a href="systems--input.html">input.md</a>).</p>
 <h2 id="the-end-of-a-bout">The end of a bout</h2>
 <p><strong>A kill.</strong> The first time either fighter is in a dead (19), fatal (5) or defeated (21) action, or in a
-placement flagged fatal, <code>UpdateFighterFrame</code> records the other side as the winner in <code>gMatchWinnerSide</code>. Player
+placement flagged fatal, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L1174"><code>UpdateFighterFrame</code></a> records the other side as the winner in <code>gMatchWinnerSide</code>. Player
 one&#39;s frame runs first, so in a mutual kill on the same frame the winner recorded is player two; the routing
 below treats a mutual kill as a loss for both. With one human player, a fighter in the defeated action sets the
 winner again on every frame, over any earlier record. The defeated action is never set by code: it comes from
 the motion archive. A defeated fighter dies from any hit (<a href="systems--combat.html">combat.md</a>).</p>
-<p><strong>The count.</strong> From then on <code>UpdateCombatDistanceAndKoTimer</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>) advances <code>gPostKoTimer</code> each
+<p><strong>The count.</strong> From then on <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c#L204"><code>UpdateCombatDistanceAndKoTimer</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>) advances <code>gPostKoTimer</code> each
 frame, every other frame when exactly one fighter is defeated. At 106 frames the bout ends:</p>
 <div class="table-wrap">
 <table>
@@ -89,7 +89,7 @@ modes a fall ends nothing by itself.</p>
 <p><strong>The replay</strong> (17, 18; <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a>) shows the last 195 frames (six and a half seconds; 7.8 in Europe) from a
 ring of 256 frames of per-fighter snapshots, with the combat events re-fired from 64 recorded marks and thrown items
 flown again from their history; its camera is described in <a href="systems--camera.html">camera.md</a>. The winner&#39;s cancel button
-(player one&#39;s with one human player) ends it early. Then <code>TransitionAfterMatchOrReplay</code> routes:</p>
+(player one&#39;s with one human player) ends it early. Then <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c#L109"><code>TransitionAfterMatchOrReplay</code></a> routes:</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -111,13 +111,13 @@ step (<a href="systems--story.html">story.md</a>).</p>
 <p><strong>Continue</strong> (27, 28) counts down 300 frames (ten seconds; twelve in Europe), with the music fading. The loser&#39;s pad
 confirms (player one&#39;s with one human player, either pad after a mutual kill); 60 frames later the bout starts again
 with the same fighters, models and stage (<code>gIsContinueRestart</code>), and <code>gContinueCount</code> goes up. Cancel takes a second
-off the countdown. In VS and Link, continuing also adds the bout to the win counts (<code>IncrementVsWinCounts</code>: one to
+off the countdown. In VS and Link, continuing also adds the bout to the win counts (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L744"><code>IncrementVsWinCounts</code></a>: one to
 the side opposite each dead fighter), which are shown from then on. When the countdown runs out the game returns to
 the main menu, except after a Story challenge won by player one, when the story resumes. A continue taken in Story
 mode rules out the true ending, and in Slash mode Katze.</p>
 <h2 id="moving-between-stages">Moving between stages</h2>
 <p>Twelve stages are joined by 27 one-way portals (<code>gStageTransitions</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_tables.c"><code>src/stage_tables.c</code></a>;
-<code>StageTransition</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/stage_tables.h"><code>include/stage_tables.h</code></a>):</p>
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/stage_tables.h#L15"><code>StageTransition</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/stage_tables.h"><code>include/stage_tables.h</code></a>):</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -140,11 +140,11 @@ mode rules out the true ending, and in Slash mode Katze.</p>
 </table>
 </div>
 <p>A portal is a box on its source stage and a pair of origins, one in each stage&#39;s coordinates.
-<code>CheckStageTransition</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>) takes it only in Story and Slash modes (Slash&#39;s stage 20 has none),
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L1181"><code>CheckStageTransition</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>) takes it only in Story and Slash modes (Slash&#39;s stage 20 has none),
 outside a blade lock, when both fighters are standing, crouching or downed and both stand inside the same box
-(<code>FindActiveStageTransition</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_hit.c"><code>src/fighter_hit.c</code></a>). The bout does not end: <code>gGameState</code> returns to
-<code>InitCombatState</code> with the new stage, which loads it and its ambient sounds but does not reset the fighters.
-<code>InitFighterForScene</code> moves each fighter, its anchor and its weapon&#39;s last points by the difference of the two
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_hit.c#L90"><code>FindActiveStageTransition</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_hit.c"><code>src/fighter_hit.c</code></a>). The bout does not end: <code>gGameState</code> returns to
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L918"><code>InitCombatState</code></a> with the new stage, which loads it and its ambient sounds but does not reset the fighters.
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L280"><code>InitFighterForScene</code></a> moves each fighter, its anchor and its weapon&#39;s last points by the difference of the two
 origins, keeping it at least 100 units inside the portal&#39;s box; the camera moves by the same amount. Wounds,
 motions and the honour flag carry over, and the honour window is not reopened. Thrown items are not moved: each
 keeps the stage it was thrown on and is drawn only there. VS,

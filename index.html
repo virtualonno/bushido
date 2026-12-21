@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bushido Blade</title>
-<meta name="description" content="A matching decompilation of Bushido Blade (ブシドーブレード, Lightweight / Square / Sony Computer Entertainment, 1997, PlayStation / PS1) in C and MIPS assembly. One tree builds the Japanese, North...">
+<meta name="description" content="A matching decompilation and disassembly of Bushido Blade (ブシドーブレード, Lightweight / Square / Sony Computer Entertainment, 1997, PlayStation / PS1) in C and MIPS assembly. One tree builds the...">
 <link rel="canonical" href="https://virtualonno.github.io/bushido/">
 <meta property="og:url" content="https://virtualonno.github.io/bushido/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bushido Blade">
-<meta property="og:description" content="A matching decompilation of Bushido Blade (ブシドーブレード, Lightweight / Square / Sony Computer Entertainment, 1997, PlayStation / PS1) in C and MIPS assembly. One tree builds the Japanese, North...">
+<meta property="og:description" content="A matching decompilation and disassembly of Bushido Blade (ブシドーブレード, Lightweight / Square / Sony Computer Entertainment, 1997, PlayStation / PS1) in C and MIPS assembly. One tree builds the...">
 <meta property="og:image" content="assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bushido Blade">
-<meta name="twitter:description" content="A matching decompilation of Bushido Blade (ブシドーブレード, Lightweight / Square / Sony Computer Entertainment, 1997, PlayStation / PS1) in C and MIPS assembly. One tree builds the Japanese, North...">
+<meta name="twitter:description" content="A matching decompilation and disassembly of Bushido Blade (ブシドーブレード, Lightweight / Square / Sony Computer Entertainment, 1997, PlayStation / PS1) in C and MIPS assembly. One tree builds the...">
 <meta name="twitter:image" content="assets/social-preview.png">
 <link rel="stylesheet" href="book/style.css">
 </head>
@@ -22,12 +22,13 @@
 <header class="maketitle">
 <h1 id="bushido">Bushido Blade</h1>
 <p class="doc-repo"><a href="https://github.com/virtualonno/bushido">github.com/virtualonno/bushido</a></p>
+<p class="doc-edition"><a href="book/complete.html">Single-page / print edition</a></p>
 </header>
 <section class="doc-preamble prose">
-<p>A matching decompilation of <strong>Bushido Blade</strong> (<em>ブシドーブレード</em>, Lightweight / Square / Sony Computer Entertainment, 1997,
+<p>A matching decompilation and disassembly of <strong>Bushido Blade</strong> (<em>ブシドーブレード</em>, Lightweight / Square / Sony Computer Entertainment, 1997,
 PlayStation / PS1) in C and MIPS assembly. One tree builds the Japanese, North American, and European executables,
 each identical byte for byte to the one on its retail disc under the original compiler, assembler, and linker.
-Sony&#39;s Runtime Library, which the game links, is decompiled here too.</p>
+Sony&#39;s Runtime Library, which the game links, is reconstructed in C and MIPS assembly here too.</p>
 </section>
 <section class="figures" aria-label="Figures">
 <figure class="plate">
@@ -126,7 +127,7 @@ one MODE2/2352 data track:</p>
 </ul>
 <h2 id="architecture">Architecture</h2>
 <ul>
-<li>Combat has no hit points: <code>gBaseHitSpheres</code> (scaled per fighter into RAM and transformed onto the 1 KB scratchpad each frame) are intersected against swept blade trajectories (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>), while <code>MotionPlacement</code> trigger graphs in the loaded motion archive drive every attack, guard, wound reaction, and blade lock (<a href="book/systems--combat.html">docs/systems/combat.md</a>, <a href="book/systems--fighter.html">docs/systems/fighter.md</a>).</li>
+<li>Combat has no hit points: <code>gBaseHitSpheres</code> (scaled per fighter into RAM and transformed onto the 1 KB scratchpad each frame) are intersected against swept blade trajectories (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>), while <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/fighter.h#L46"><code>MotionPlacement</code></a> trigger graphs in the loaded motion archive drive every attack, guard, wound reaction, and blade lock (<a href="book/systems--combat.html">docs/systems/combat.md</a>, <a href="book/systems--fighter.html">docs/systems/fighter.md</a>).</li>
 <li>Four hand-written MIPS/GTE assembly units (alongside a fifth callback thunk, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/call_thunk.s"><code>src/call_thunk.s</code></a>; <a href="book/assembly.html">docs/assembly.md</a>) transform and sort scene-graph meshes through the PlayStation&#39;s 1 KB scratchpad (<code>0x1F800000</code>) with perspective subdivision, first-person mannequin drawers, cuttable-prop fades, and VRAM palette-swap distance fog (<a href="book/systems--rendering.html">docs/systems/rendering.md</a>, <a href="book/systems--lighting.html">docs/systems/lighting.md</a>).</li>
 <li>A real-time mass-spring cloth solver animates fighter garments and stage banners against limb colliders (<a href="book/systems--cloth.html">docs/systems/cloth.md</a>), while stages connect through arena portals and support cuttable props (<a href="book/systems--stages.html">docs/systems/stages.md</a>).</li>
 <li>Japan (<code>SLPM-86020</code>), North America (<code>SCUS-94180</code>), and Europe (<code>SCES-00899</code>) build from one source tree (<code>#ifdef VERSION_JP</code> / <code>VERSION_EU</code>), preserving Japan&#39;s 24-bit direct-display <code>STR/</code> movie path and analog-controller menu alongside the Western 16-bit textured-strip <code>STR16/</code> subtitled movie player and PAL video timing (<a href="book/history.html">docs/history.md</a>, <a href="book/systems--movies.html">docs/systems/movies.md</a>).</li>

@@ -29,12 +29,12 @@
 </header>
 <article class="prose chapter-prose" style="--ch-prefix: &quot;11.&quot;;">
 <p>A fight&#39;s sounds and effects come from two sources, both in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c"><code>src/combat_event.c</code></a>. The animations carry **frame
-events**: a byte code in each clip&#39;s <code>AnimInfo</code> that fires footsteps, dust, voices and weapon sounds on given
+events**: a byte code in each clip&#39;s <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/fighter.h#L362"><code>AnimInfo</code></a> that fires footsteps, dust, voices and weapon sounds on given
 frames. The collision and hit code raises <strong>combat events</strong>: twenty numbered outcomes (a wound, a clash, a parry)
-that <code>EmitCombatEvent</code> turns into a sound, an effect and often a flash of light, and records for the replay.
+that <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L579"><code>EmitCombatEvent</code></a> turns into a sound, an effect and often a flash of light, and records for the replay.
 Positional sound itself is in <a href="systems--audio.html">audio.md</a>, the effects in <a href="systems--effects.html">effects.md</a>.</p>
 <h2 id="frame-events">Frame events</h2>
-<p><code>UpdateFighterFrame</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) calls <code>ProcessAnimFrameEvents</code> once a frame for each fighter, unless
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L1174"><code>UpdateFighterFrame</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) calls <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L333"><code>ProcessAnimFrameEvents</code></a> once a frame for each fighter, unless
 its animation frame stalled; the replay calls it again for the frames it plays back. The stream is
 <code>MOTION_FILE-&gt;animInfo[animClipId - 1].frameEvents</code>, in the motion archive, and ends at a zero byte:</p>
 <pre class="listing"><code>FF hi lo          the next event fires only for character classes whose bit is set in the 16-bit mask hi:lo
@@ -64,16 +64,16 @@ from 0x80, a special event:</p>
 </div>
 <p>The 43 is <code>SOUND_BANK_STRIDE</code>: the sound map has a block of 43 numbers per fighter and per weapon pair slot, so the
 same event plays each side&#39;s own voice or weapon (<a href="systems--audio.html">audio.md</a>). All of these are played with
-<code>PlaySpatialSound</code> from the fighter&#39;s position.</p>
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L168"><code>PlaySpatialSound</code></a> from the fighter&#39;s position.</p>
 <p><strong>Footsteps.</strong> On a footstep the foot&#39;s position is taken and, if the fighter&#39;s floor is within 500 of the foot, a
-footprint is laid (<code>SpawnFighterFootprint</code>) and, where the surface splashes, a puff of snow (on stage 4) or
+footprint is laid (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal_driver.c#L93"><code>SpawnFighterFootprint</code></a>) and, where the surface splashes, a puff of snow (on stage 4) or
 a water splash at the foot. The sound is the footstep number plus twice the surface&#39;s sound variant, so nine
 variants give the footstep sounds 0x16 to 0x27, then plus 43 x player.</p>
 <h2 id="surfaces">Surfaces</h2>
 <p>What a floor sounds like comes from <code>gStageSurfaceEffectTable[stage][surface]</code>, the surface being the low three
 bits of the floor polygon&#39;s attribute under the fighter (<code>FLOOR_ATTR_SURFACE_MASK</code>, <a href="systems--stages.html">stages.md</a>).
 Each byte packs a sound variant (bits 0 to 3), a debris field saying what a fighter can kick up and throw there
-(bits 4 to 6, read by <code>GetStageSurfaceParticleType</code>; 0 none, 1 to 4 the sub-weapons 8 to 11 of
+(bits 4 to 6, read by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L295"><code>GetStageSurfaceParticleType</code></a>; 0 none, 1 to 4 the sub-weapons 8 to 11 of
 <a href="systems--weapons.html">weapons.md</a>, whose bursts are the debris kinds 0 to 3 of <a href="systems--effects.html">effects.md</a>) and a splash
 flag (bit 7), which also suppresses foot dust. Surfaces not listed are 0 (variant 0, nothing to kick up):</p>
 <div class="table-wrap">
@@ -108,13 +108,13 @@ flag (bit 7), which also suppresses foot dust. Surfaces not listed are 0 (varian
 </table>
 </div>
 <p>On Executioner&#39;s Cove the surface is not read from the floor: it is 0 (splashing) on the low-X side of the moving
-wave edge and 2 on the other (<code>SampleOceanWaveEdgeX</code>).</p>
+wave edge and 2 on the other (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/ocean.c#L199"><code>SampleOceanWaveEdgeX</code></a>).</p>
 <h2 id="combat-events">Combat events</h2>
-<p><code>EmitCombatEvent(player, event, position)</code> dispatches the event (<code>DispatchCombatEventEffect</code>) and records it for
+<p><code>EmitCombatEvent(player, event, position)</code> dispatches the event (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L465"><code>DispatchCombatEventEffect</code></a>) and records it for
 the replay. The player argument chooses whose sound bank is used: for most events the fighter it names, but the
 wounds and the fatal hit name the fighter struck and play the striker&#39;s weapon sound, and a thrown item&#39;s bounce
-and moat splash name the side of the camera the item is on (<code>GetSoundListenerSide</code>, 0 or 1), so the bounce plays
-the weapon sound of whichever fighter has that index (<a href="findings.html">findings</a>). The numbers are <code>CombatEvent</code> in
+and moat splash name the side of the camera the item is on (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L147"><code>GetSoundListenerSide</code></a>, 0 or 1), so the bounce plays
+the weapon sound of whichever fighter has that index (<a href="findings.html">findings</a>). The numbers are <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/combat_event.h#L10"><code>CombatEvent</code></a> in
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/combat_event.h"><code>include/combat_event.h</code></a>:</p>
 <div class="table-wrap">
 <table>
@@ -122,50 +122,50 @@ the weapon sound of whichever fighter has that index (<a href="findings.html">fi
 <tr><th class="align-right">No.</th><th>Name</th><th>Raised by</th><th>Sound</th><th>Effect and light</th></tr>
 </thead>
 <tbody>
-<tr><td class="align-right">1</td><td><code>COMBAT_EVENT_TORSO_WOUND</code></td><td>a non-fatal hit on spheres 0 to 5 (<code>ApplyFighterHitImpact</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>)</td><td>striker&#39;s weapon 0x36</td><td>billboard 7, flash</td></tr>
-<tr><td class="align-right">2</td><td><code>COMBAT_EVENT_WEAPON_CLASH</code></td><td>blades meeting, for each fighter mid-attack (<code>ResolveWeaponVsBodyHits</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>); both fighters on entering the blade lock (<code>UpdateCombatCollisions</code>)</td><td>own weapon 0x3A</td><td>billboard 5, flash</td></tr>
-<tr><td class="align-right">3</td><td><code>COMBAT_EVENT_GUARD_PARRY</code></td><td>a guard that holds (<code>ApplyFighterHitImpact</code>, <code>ResolveBladeClashReaction</code>)</td><td>own weapon 0x38</td><td>sprite 0, flash</td></tr>
+<tr><td class="align-right">1</td><td><code>COMBAT_EVENT_TORSO_WOUND</code></td><td>a non-fatal hit on spheres 0 to 5 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c#L89"><code>ApplyFighterHitImpact</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>)</td><td>striker&#39;s weapon 0x36</td><td>billboard 7, flash</td></tr>
+<tr><td class="align-right">2</td><td><code>COMBAT_EVENT_WEAPON_CLASH</code></td><td>blades meeting, for each fighter mid-attack (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c#L326"><code>ResolveWeaponVsBodyHits</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>); both fighters on entering the blade lock (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c#L567"><code>UpdateCombatCollisions</code></a>)</td><td>own weapon 0x3A</td><td>billboard 5, flash</td></tr>
+<tr><td class="align-right">3</td><td><code>COMBAT_EVENT_GUARD_PARRY</code></td><td>a guard that holds (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c#L89"><code>ApplyFighterHitImpact</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c#L299"><code>ResolveBladeClashReaction</code></a>)</td><td>own weapon 0x38</td><td>sprite 0, flash</td></tr>
 <tr><td class="align-right">4</td><td><code>COMBAT_EVENT_FATAL_HIT</code></td><td>a killing hit, or any hit on a fighter already dead, dying or defeated</td><td>striker&#39;s weapon 0x37</td><td>billboards 4 and 6, flash, blood spray</td></tr>
-<tr><td class="align-right">5</td><td><code>COMBAT_EVENT_WEAPON_ENV_HIT</code></td><td>a blade striking a stage prop or a wall mid-attack (<code>CheckWeaponClashAndEnvHit</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>)</td><td>own weapon 0x39</td><td>sprite 1, flash</td></tr>
-<tr><td class="align-right">6</td><td><code>COMBAT_EVENT_SUB_WEAPON_BOUNCE</code></td><td>a thrown item bouncing (<code>EmitSubWeaponBounceEffect</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c"><code>src/subweapon.c</code></a>)</td><td>as 5, see below</td><td>as 5</td></tr>
-<tr><td class="align-right">7</td><td><code>COMBAT_EVENT_GUNSHOT</code></td><td>Katze firing (<code>FireGunshotRayAndCheckHit</code>), at the muzzle</td><td>own weapon 0x32</td><td>muzzle flash</td></tr>
+<tr><td class="align-right">5</td><td><code>COMBAT_EVENT_WEAPON_ENV_HIT</code></td><td>a blade striking a stage prop or a wall mid-attack (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c#L123"><code>CheckWeaponClashAndEnvHit</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>)</td><td>own weapon 0x39</td><td>sprite 1, flash</td></tr>
+<tr><td class="align-right">6</td><td><code>COMBAT_EVENT_SUB_WEAPON_BOUNCE</code></td><td>a thrown item bouncing (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L610"><code>EmitSubWeaponBounceEffect</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c"><code>src/subweapon.c</code></a>)</td><td>as 5, see below</td><td>as 5</td></tr>
+<tr><td class="align-right">7</td><td><code>COMBAT_EVENT_GUNSHOT</code></td><td>Katze firing (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c#L354"><code>FireGunshotRayAndCheckHit</code></a>), at the muzzle</td><td>own weapon 0x32</td><td>muzzle flash</td></tr>
 <tr><td class="align-right">8</td><td><code>COMBAT_EVENT_LIMB_WOUND</code></td><td>a non-fatal hit on spheres 6 to 21</td><td>striker&#39;s weapon 0x36</td><td>billboard 2, flash</td></tr>
-<tr><td class="align-right">9</td><td><code>COMBAT_EVENT_BODY_BUMP</code></td><td>a running fighter striking a standing one from behind (<code>ResolveFighterBodyCollision</code>)</td><td>0x0B</td><td>none</td></tr>
+<tr><td class="align-right">9</td><td><code>COMBAT_EVENT_BODY_BUMP</code></td><td>a running fighter striking a standing one from behind (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c#L645"><code>ResolveFighterBodyCollision</code></a>)</td><td>0x0B</td><td>none</td></tr>
 <tr><td class="align-right">10</td><td><code>COMBAT_EVENT_GUARD_BREAK</code></td><td>a guard that breaks</td><td>own weapon 0x39</td><td>sprite 0, flash</td></tr>
-<tr><td class="align-right">11</td><td><code>COMBAT_EVENT_BLADE_LOCK_SPARK</code></td><td>the blade lock, every eighth frame from frame 16, alternating sides, 200 above the fighters&#39; middle (<code>UpdateBladeLockState</code>)</td><td>0x05, one time in four</td><td>sprite 3, flash</td></tr>
-<tr><td class="align-right">12</td><td><code>COMBAT_EVENT_STORY_READY_VOICE</code></td><td>the Story opponent&#39;s honour window closing (<code>UpdateStoryHonorWindow</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>)</td><td>0x2A + 43, on voice 1</td><td>none</td></tr>
+<tr><td class="align-right">11</td><td><code>COMBAT_EVENT_BLADE_LOCK_SPARK</code></td><td>the blade lock, every eighth frame from frame 16, alternating sides, 200 above the fighters&#39; middle (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c#L581"><code>UpdateBladeLockState</code></a>)</td><td>0x05, one time in four</td><td>sprite 3, flash</td></tr>
+<tr><td class="align-right">12</td><td><code>COMBAT_EVENT_STORY_READY_VOICE</code></td><td>the Story opponent&#39;s honour window closing (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c#L136"><code>UpdateStoryHonorWindow</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>)</td><td>0x2A + 43, on voice 1</td><td>none</td></tr>
 <tr><td class="align-right">13</td><td><code>COMBAT_EVENT_GUN_IMPACT</code></td><td>a shot whose ray meets the floor or a wall, unless it struck a body nearer</td><td>own weapon 0x3E and 0x32</td><td>sprite 2</td></tr>
-<tr><td class="align-right">14</td><td><code>COMBAT_EVENT_PROP_CUT</code></td><td>a blade cutting a prop (<code>CheckWeaponStagePropHit</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>)</td><td>own weapon 0x40</td><td>billboard 15</td></tr>
-<tr><td class="align-right">15</td><td><code>COMBAT_EVENT_SUB_WEAPON_THROW</code></td><td>throwing a carried item (<code>SpawnSubWeapon</code>)</td><td>0x10</td><td>none</td></tr>
+<tr><td class="align-right">14</td><td><code>COMBAT_EVENT_PROP_CUT</code></td><td>a blade cutting a prop (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c#L42"><code>CheckWeaponStagePropHit</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>)</td><td>own weapon 0x40</td><td>billboard 15</td></tr>
+<tr><td class="align-right">15</td><td><code>COMBAT_EVENT_SUB_WEAPON_THROW</code></td><td>throwing a carried item (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L479"><code>SpawnSubWeapon</code></a>)</td><td>0x10</td><td>none</td></tr>
 <tr><td class="align-right">16</td><td><code>COMBAT_EVENT_SPARK_SOUND</code></td><td>nothing</td><td>0x05</td><td>none</td></tr>
-<tr><td class="align-right">17</td><td><code>COMBAT_EVENT_WATER_ENTRY</code></td><td>a fighter&#39;s Y passing 700 downward on Dozaemon Moat (<code>UpdateFighterFrame</code>)</td><td>0x0C</td><td>sprite 8</td></tr>
+<tr><td class="align-right">17</td><td><code>COMBAT_EVENT_WATER_ENTRY</code></td><td>a fighter&#39;s Y passing 700 downward on Dozaemon Moat (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L1174"><code>UpdateFighterFrame</code></a>)</td><td>0x0C</td><td>sprite 8</td></tr>
 <tr><td class="align-right">18</td><td><code>COMBAT_EVENT_SURFACE_THROW_KIND0</code></td><td>throwing debris of kind 0 (sub-weapon 8)</td><td>0x14</td><td>(the burst itself)</td></tr>
 <tr><td class="align-right">19</td><td><code>COMBAT_EVENT_SURFACE_THROW_OTHER</code></td><td>throwing debris of kinds 1 to 3 (sub-weapons 9 to 11)</td><td>0x0F</td><td>(the burst itself)</td></tr>
-<tr><td class="align-right">20</td><td><code>COMBAT_EVENT_WATER_SPLASH</code></td><td>a weapon point (<code>CheckWeaponStagePropHit</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>) or a thrown item (<code>UpdateAndDrawSubWeapons</code>) passing down through the moat&#39;s surface at 1200</td><td>0x0E</td><td>sprite 9 at the surface</td></tr>
+<tr><td class="align-right">20</td><td><code>COMBAT_EVENT_WATER_SPLASH</code></td><td>a weapon point (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c#L42"><code>CheckWeaponStagePropHit</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>) or a thrown item (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L622"><code>UpdateAndDrawSubWeapons</code></a>) passing down through the moat&#39;s surface at 1200</td><td>0x0E</td><td>sprite 9 at the surface</td></tr>
 </tbody>
 </table>
 </div>
 <p>&quot;Own weapon&quot; and &quot;striker&#39;s weapon&quot; are sound numbers offset by 43 times that fighter&#39;s weapon pair slot. The light
-is the point light&#39;s flash (<a href="systems--lighting.html">lighting.md</a>): <code>TriggerPointLightFlash</code> with the billboard kind for
-events with a billboard, <code>TriggerAltPointLightFlash</code> with the sprite type for the sparks and the blade lock. The
-gunshot&#39;s own effect is <code>SpawnGunMuzzleFlash</code>; Katze&#39;s shot is raised for the shooter, at its weapon&#39;s second point
+is the point light&#39;s flash (<a href="systems--lighting.html">lighting.md</a>): <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/point_light.c#L55"><code>TriggerPointLightFlash</code></a> with the billboard kind for
+events with a billboard, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/point_light.c#L99"><code>TriggerAltPointLightFlash</code></a> with the sprite type for the sparks and the blade lock. The
+gunshot&#39;s own effect is <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/muzzle_flash.c#L19"><code>SpawnGunMuzzleFlash</code></a>; Katze&#39;s shot is raised for the shooter, at its weapon&#39;s second point
 100 higher, even in the Slash clear cutscene, where nothing else of the shot is tested.</p>
 <h2 id="suppression-in-the-first-person-view">Suppression in the first-person view</h2>
 <p><code>ShouldSuppressRemoteEffects(player)</code> drops both kinds of event for the far fighter in the first-person view: the
 opponent (in a Link bout the fighter the other console plays) when the fighters stand more than 20,000 apart. A
 suppressed event plays nothing and is not recorded.</p>
 <h2 id="the-replay">The replay</h2>
-<p><code>RecordReplayCombatEvent</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a>) keeps at most one event per fighter per frame in that frame&#39;s
-<code>ReplayFrame</code>, with its position stored relative to the fighter in one of 64 marks (<code>gReplayEffectMarks</code>, taken in
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c#L231"><code>RecordReplayCombatEvent</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a>) keeps at most one event per fighter per frame in that frame&#39;s
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c#L74"><code>ReplayFrame</code></a>, with its position stored relative to the fighter in one of 64 marks (<code>gReplayEffectMarks</code>, taken in
 turn; an event is dropped when the next mark is still in use). A fatal hit also keeps the blood direction, shifted
-down by 5. Playing back, <code>UpdateBattleReplay</code> re-dispatches each recorded event through <code>DispatchCombatEventEffect</code>
+down by 5. Playing back, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c#L308"><code>UpdateBattleReplay</code></a> re-dispatches each recorded event through <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L465"><code>DispatchCombatEventEffect</code></a>
 and runs the frame events again from the recorded surface. A cut prop is dispatched directly and never recorded, so
 the replay shows no prop cut effect or sound.</p>
 <h2 id="other-routines-here">Other routines here</h2>
-<p><code>SolveBallisticJumpVelocity</code> gives the horizontal velocity that carries a jump from one point to another under a
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L587"><code>SolveBallisticJumpVelocity</code></a> gives the horizontal velocity that carries a jump from one point to another under a
 given upward speed and gravity, limiting the speed to 300 and lowering a speed under 150 by half its shortfall from
-150; <code>UpdateFighterFrame</code> uses it, with gravity 42, to aim a homing jump at the opponent&#39;s torso.
-<code>GetSoundListenerSide</code> returns which side of the camera a point lies on (0 or 1).</p>
+150; <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L1174"><code>UpdateFighterFrame</code></a> uses it, with gravity 42, to aim a homing jump at the opponent&#39;s torso.
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L147"><code>GetSoundListenerSide</code></a> returns which side of the camera a point lies on (0 or 1).</p>
 </article>
 <footer class="running-foot">
 <a class="foot-prev" href="systems--files-and-memory.html">&larr; 10. Files and memory</a>

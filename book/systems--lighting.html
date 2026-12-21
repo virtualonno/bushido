@@ -32,7 +32,7 @@
 or NCCT on the face&#39;s normal (<a href="systems--rendering.html">rendering.md</a>), which needs three matrices and a colour that this
 page describes. Fog is not done by the GTE at all; it is a palette swap.</p>
 <h2 id="light-slots">Light slots</h2>
-<p><code>gLightSlots[8]</code> holds eight <code>LightSlot</code> records (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/light.h"><code>include/light.h</code></a>, 96 bytes). Each has three directional
+<p><code>gLightSlots[8]</code> holds eight <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/light.h#L37"><code>LightSlot</code></a> records (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/light.h"><code>include/light.h</code></a>, 96 bytes). Each has three directional
 lights (<code>directions[3]</code>: pitch, yaw, on or off), the GTE light matrix built from them (<code>lightMatrix</code>), the
 light colour matrix (<code>colorMatrix</code>, column <code>i</code> the RGB of light <code>i</code>, 4096 for full), an ambient colour
 (<code>ambientRgb</code>, 0 to 255, loaded as the GTE&#39;s back colour) and a length <code>scale</code> (4096 by default).</p>
@@ -50,88 +50,88 @@ light colour matrix (<code>colorMatrix</code>, column <code>i</code> the RGB of 
 </tbody>
 </table>
 </div>
-<p><code>InitLightSlots</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/light_init.c"><code>src/light_init.c</code></a>) gives every slot light 0 at 0xE00 grey (0.875), pitch 0xE00 and yaw
-0xA00, the other two lights off, ambient 48. <code>RebuildLightDirectionMatrix</code> turns each light into a row of the
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/light_init.c#L41"><code>InitLightSlots</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/light_init.c"><code>src/light_init.c</code></a>) gives every slot light 0 at 0xE00 grey (0.875), pitch 0xE00 and yaw
+0xA00, the other two lights off, ambient 48. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/light_init.c#L134"><code>RebuildLightDirectionMatrix</code></a> turns each light into a row of the
 light matrix:</p>
 <p>row i = scale * ( -sin(yaw) cos(pitch),  sin(pitch),  -cos(yaw) cos(pitch) )     (zero when off)</p>
-<p>with angles of 4096 to the turn (<a href="systems--fixed-point.html">fixed-point.md</a>). <code>BeginSceneFrame</code> rebuilds slots 0, 1
+<p>with angles of 4096 to the turn (<a href="systems--fixed-point.html">fixed-point.md</a>). <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/scene.c#L62"><code>BeginSceneFrame</code></a> rebuilds slots 0, 1
 and 4 every frame.</p>
 <p>Light 0 is the stage&#39;s light, light 1 the point light below, light 2 an auxiliary light; no table in the source
 turns light 2 on.</p>
 <h2 id="how-a-node-is-lit">How a node is lit</h2>
 <p>The renderer&#39;s node handlers (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a>) load the GTE for each node: the light matrix is the slot&#39;s light
-matrix times the node&#39;s world rotation (<code>MulMatrix3x3Fast</code>), so the mesh&#39;s normals, stored in model space,
+matrix times the node&#39;s world rotation (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s#L8281"><code>MulMatrix3x3Fast</code></a>), so the mesh&#39;s normals, stored in model space,
 need no transform; the colour matrix and back colour are the slot&#39;s. Nodes drawn without a rotation of their
 own (world-aligned props, the ocean, stage tiles) take the slot&#39;s light matrix as it is. A skinned body is lit
-once per bone group before any face is drawn (<code>PrelightSkinnedMeshNormals</code>), with the light matrix times the
+once per bone group before any face is drawn (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s#L6393"><code>PrelightSkinnedMeshNormals</code></a>), with the light matrix times the
 bone&#39;s rotation (<a href="systems--rendering.html">rendering.md</a>).</p>
-<p>Code that draws outside the renderer loads a slot itself: stage 9&#39;s cloth strips call <code>ApplyLightSlotToGte</code>
+<p>Code that draws outside the renderer loads a slot itself: stage 9&#39;s cloth strips call <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_cull.c#L719"><code>ApplyLightSlotToGte</code></a>
 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_cull.c"><code>src/stage_cull.c</code></a>), which loads the stage slot into the GTE and also lights an upward normal into
 <code>gStageLitColor</code>, a colour nothing reads.</p>
 <h2 id="stage-lighting">Stage lighting</h2>
-<p><code>ApplyStageLighting</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c"><code>src/stage_light.c</code></a>) sets the slots when a stage loads, from one of two tables, day or
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c#L184"><code>ApplyStageLighting</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c"><code>src/stage_light.c</code></a>) sets the slots when a stage loads, from one of two tables, day or
 night (<code>gStageLightPresetsDay</code>, <code>gStageLightPresetsNight</code>, 27 rows: the 26 stages and the select scene). The
-day or night choice is the Options menu&#39;s daytime setting, passed in through <code>SetRendererDaytime</code>
+day or night choice is the Options menu&#39;s daytime setting, passed in through <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c#L398"><code>SetRendererDaytime</code></a>
 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/options_ui.c"><code>src/options_ui.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c"><code>src/opening_demo.c</code></a>). A row has
-two <code>SceneLightPreset</code>s, one for the fighters and one for the stage, each a light colour and an ambient
-colour in HSV, in Q12, and the light&#39;s pitch. <code>SetLightSlotFromHsvPreset</code> converts both colours with
-<code>ConvertHsvToRgbQ12</code> (the light colour into column 0 of the colour matrix, the ambient scaled to 0 to 255)
+two <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/scene_light.h#L24"><code>SceneLightPreset</code></a>s, one for the fighters and one for the stage, each a light colour and an ambient
+colour in HSV, in Q12, and the light&#39;s pitch. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c#L219"><code>SetLightSlotFromHsvPreset</code></a> converts both colours with
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c#L255"><code>ConvertHsvToRgbQ12</code></a> (the light colour into column 0 of the colour matrix, the ambient scaled to 0 to 255)
 and rebuilds the directions. All three slots share one yaw per stage, <code>gStageLightYaws</code>: 0x180 for most
 stages, 0x400 for stage 12 (Executioner&#39;s Cove), 0x200 for stage 20, 0xA00 for the select scene.</p>
 <p>By day, when a fighter&#39;s fog is on (below), both fighters take the stage&#39;s preset instead of the fighters&#39;.</p>
-<p>The stage&#39;s clear colour and the GTE&#39;s far colour are set together (<code>SetStageClearAndFogColor</code>): by day from
+<p>The stage&#39;s clear colour and the GTE&#39;s far colour are set together (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c#L243"><code>SetStageClearAndFogColor</code></a>): by day from
 <code>gStageSkyClearRgb</code>: a grey 0x9D9D9D on most stages, black on stages 11, 15, 18, 20 and 23 and the select scene,
 0x8B3006 on Executioner&#39;s Cove (12), 0x222424 on Dozaemon Moat (19), 0x140400 on Yahiro Road (24) and 0x0E0014 on
 Underground Grotto (25); by night black.</p>
 <h2 id="the-special-slot">The special slot</h2>
 <p>On Dozaemon Moat (stage 19), a fighter whose pelvis and head are both below a set depth in the water is switched
-to slot 6 (<code>UpdateMoatFighterEffects</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_moat.c"><code>src/stage_moat.c</code></a>, through <code>SetFighterUseSpecialLight</code>). The slot is
-filled from <code>gSpecialLightPreset</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c"><code>src/stage_light.c</code></a>), an array of seven ints that <code>SetLightSlotFromHsvPreset</code>
-reads as preset words. Those words are ints in Japan and shorts elsewhere (<code>SceneLightValue</code>,
+to slot 6 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_moat.c#L179"><code>UpdateMoatFighterEffects</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_moat.c"><code>src/stage_moat.c</code></a>, through <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c#L433"><code>SetFighterUseSpecialLight</code></a>). The slot is
+filled from <code>gSpecialLightPreset</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c"><code>src/stage_light.c</code></a>), an array of seven ints that <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c#L219"><code>SetLightSlotFromHsvPreset</code></a>
+reads as preset words. Those words are ints in Japan and shorts elsewhere (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/scene_light.h#L8"><code>SceneLightValue</code></a>,
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/scene_light.h"><code>include/scene_light.h</code></a>). Japan therefore reads no direct light, a dim ambient (H 1683, S 3384, V 725) and pitch
 3650; the North American and European builds read zeros for both colours and 1683 as the pitch, so a fighter
 under the special slot there has no light at all.</p>
 <h2 id="the-point-light">The point light</h2>
 <p>Hits, clashes, parries and the blade lock flash a coloured light on both fighters (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/point_light.c"><code>src/point_light.c</code></a>).
-<code>TriggerPointLightFlash</code> takes one of 20 presets in <code>gPointLightFlashPresets</code>, each a start and end colour in
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/point_light.c#L55"><code>TriggerPointLightFlash</code></a> takes one of 20 presets in <code>gPointLightFlashPresets</code>, each a start and end colour in
 Q12 and a fade rate (rows 0 to 14 for the billboard effect kinds, 15 to 19 for the 3D effects through
-<code>TriggerAltPointLightFlash</code>; a negative rate marks an unused row). Each frame <code>ApplyPointLightToTargets</code> dispatches
-<code>UpdatePointLight</code> on the active target bitmask (<code>PointLightTargetMask</code>: <code>POINT_LIGHT_TARGET_P2</code>,
-<code>POINT_LIGHT_TARGET_P1</code>, <code>POINT_LIGHT_TARGET_BOTH</code>), which blends the colour from start to end (<code>LoadAverageShort12</code>,
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/point_light.c#L99"><code>TriggerAltPointLightFlash</code></a>; a negative rate marks an unused row). Each frame <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/point_light.c#L193"><code>ApplyPointLightToTargets</code></a> dispatches
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/point_light.c#L107"><code>UpdatePointLight</code></a> on the active target bitmask (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/point_light.c#L187"><code>PointLightTargetMask</code></a>: <code>POINT_LIGHT_TARGET_P2</code>,
+<code>POINT_LIGHT_TARGET_P1</code>, <code>POINT_LIGHT_TARGET_BOTH</code>), which blends the colour from start to end (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/gte/msc06.s#L58"><code>LoadAverageShort12</code></a>,
 progress in Q12, advancing by the rate until 4096) and, for each fighter that registered as a target this frame
-(<code>RegisterPointLightTarget</code>, from <code>UpdateAndEnqueueFighterPose</code>), points that slot&#39;s light 1 from the flash to the
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/point_light.c#L176"><code>RegisterPointLightTarget</code></a>, from <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_pose.c#L71"><code>UpdateAndEnqueueFighterPose</code></a>), points that slot&#39;s light 1 from the flash to the
 fighter: yaw <code>ratan2(dx, dz)</code>,
 pitch from the height difference over the horizontal distance. A fighter more than 5,000 units from the flash
 (the squared length against 25,000,000, measured only while each delta is under 0x7000) gets no light 1; one
 with a delta of 0x7000 or more is lit however far it is (<a href="findings.html">findings.md</a>).</p>
 <h2 id="depth-cueing">Depth cueing</h2>
 <p>No drawer uses the GTE&#39;s depth cueing (DPCS, NCDS and their kind): the far colour register is set only so that
-the fog can read it back (<code>GetGteFarColor</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a>).</p>
+the fog can read it back (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s#L8637"><code>GetGteFarColor</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a>).</p>
 <h2 id="fog-by-palette-swap">Fog by palette swap</h2>
 <p>Stage textures take their palettes from one VRAM row, 320 entries at (0, 0x1E0). At load time
-<code>BuildFogClutTable</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fog.c"><code>src/fog.c</code></a>) reads that row, and writes 63 copies of it to VRAM, step <code>k</code> blended
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fog.c#L154"><code>BuildFogClutTable</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fog.c"><code>src/fog.c</code></a>) reads that row, and writes 63 copies of it to VRAM, step <code>k</code> blended
 <code>k/62</code> of the way to the far colour in Q12, palette entry 0 (transparent) left alone; the last step is the far
 colour itself. For each step it prepares a <code>DR_MOVE</code> that copies the step&#39;s row back over (0, 0x1E0). The
 steps fill the rest of rows 0x1E0 to 0x1FF, two to a row.</p>
-<p>Each frame <code>QueueStageFogClutMoves</code>, from <code>CullStageAndQueueFog</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_env.c"><code>src/stage_env.c</code></a>), links those moves into
+<p>Each frame <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fog.c#L58"><code>QueueStageFogClutMoves</code></a>, from <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_env.c#L22"><code>CullStageAndQueueFog</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_env.c"><code>src/stage_env.c</code></a>), links those moves into
 the ordering table at increasing depths. The fog starts at the camera&#39;s distance from its target (in the
 opening, its distance from the origin) and spreads over the smaller of 32,000 units (<code>gStageFogDepthSpans</code>)
 and what is left before 48,000; the steps are evenly spaced, and the last, the full fog colour, is linked at
 entry 4091. The ordering table is drawn from the back, so the GPU copies the full-fog palette first, then ever
 less fogged ones as it moves forward, and each primitive is drawn with whichever copy was last moved into the
 row. The depth of the last spaced step is also the renderer&#39;s far limit for floor tiles
-(<code>GetFogFarOtzBucket</code>): tiles beyond it would be drawn in the fog colour, which is the clear colour, and are
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fog.c#L364"><code>GetFogFarOtzBucket</code></a>): tiles beyond it would be drawn in the fog colour, which is the clear colour, and are
 skipped. Stage 23, the opening demo&#39;s, has no fog (<code>gStageFogConfigs</code>).</p>
 <p>One fighter can be fogged the same way. In the first-person view the opponent&#39;s fog is turned on
-(<code>EnableCharFogSlot</code>, from <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>): its character and weapon archives are loaded with their
-palettes moved to the block at (0, 0x1F8), 80 by 8 (<code>OffsetModelSlotTPageClut</code>, <code>LoadCharacterArchive</code>,
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fog.c#L337"><code>EnableCharFogSlot</code></a>, from <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>): its character and weapon archives are loaded with their
+palettes moved to the block at (0, 0x1F8), 80 by 8 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tpage_reloc.c#L59"><code>OffsetModelSlotTPageClut</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c#L211"><code>LoadCharacterArchive</code></a>,
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c"><code>src/model_arena.c</code></a>; the fogged weapons come from <code>DATA1/H13.DAT</code> to <code>H18.DAT</code>), the stage gets 31 steps
 instead of 63 to make room in VRAM, and that block gets 15 steps of its own, moved at the same depths.</p>
 <h2 id="monochrome">Monochrome</h2>
-<p>The monochrome option (<code>gRendererMonochrome</code>, <code>SetRendererMonochrome</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tim.c"><code>src/tim.c</code></a>) acts when things are set
-up, not in the drawers: palettes turn grey as they are uploaded, <code>ConvertHsvToRgbQ12</code> drops the saturation of
+<p>The monochrome option (<code>gRendererMonochrome</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tim.c#L327"><code>SetRendererMonochrome</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tim.c"><code>src/tim.c</code></a>) acts when things are set
+up, not in the drawers: palettes turn grey as they are uploaded, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c#L255"><code>ConvertHsvToRgbQ12</code></a> drops the saturation of
 every light colour, and the clear colour, text tints and flashes use the luminance of their colours
-(<code>ConvertRgbToLuminance</code>). The first-person mannequin has a grey model of its own on the disc (<code>DATA5/T1.DAT</code>).</p>
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tim.c#L359"><code>ConvertRgbToLuminance</code></a>). The first-person mannequin has a grey model of its own on the disc (<code>DATA5/T1.DAT</code>).</p>
 </article>
 <footer class="running-foot">
 <a class="foot-prev" href="systems--input.html">&larr; 13. Input</a>

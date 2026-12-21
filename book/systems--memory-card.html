@@ -34,25 +34,25 @@ its encoded save word are in <a href="systems--files-and-memory.html">files-and-
 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c"><code>src/memcard_io.c</code></a>) and the probe, command and transfer machine that drives them a step per frame
 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c"><code>src/memcard.c</code></a>). Their constants and enumerations are in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/memcard_io.h"><code>include/memcard_io.h</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/memcard.h"><code>include/memcard.h</code></a>.</p>
 <h2 id="the-kernels-side">The kernel&#39;s side</h2>
-<p><code>InitMemoryCard</code>, called once from <code>InitSystem</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>), starts the card driver (<code>InitCARD(1)</code>, <code>StartCARD</code>,
-<code>_bu_init</code>, <code>ChangeClearPAD(0)</code>) and opens eight events: the four outcomes of a card operation (done, error,
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L16"><code>InitMemoryCard</code></a>, called once from <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c#L134"><code>InitSystem</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>), starts the card driver (<code>InitCARD(1)</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/card/init.c#L21"><code>StartCARD</code></a>,
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/api/c112.s#L7"><code>_bu_init</code></a>, <code>ChangeClearPAD(0)</code>) and opens eight events: the four outcomes of a card operation (done, error,
 timeout, new card) once for the software driver (<code>ev0</code> to <code>ev3</code>, <code>SwCARD</code>) and once for the hardware (<code>ev10</code> to
 <code>ev13</code>, <code>HwCARD</code>). Three ways of reading them:</p>
 <ul>
-<li><code>PollSwCardEvent</code> tests the four software events once and returns the first that fired, or none.</li>
-<li><code>PollSwCardEventWithTimeout</code> tests all four (a later one wins) and counts its calls in <code>event_time_out</code>; once the count reaches 120 the answer is an error whatever fired.</li>
-<li><code>WaitHwCardEvent</code> loops until a hardware event fires. It has no limit.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L68"><code>PollSwCardEvent</code></a> tests the four software events once and returns the first that fired, or none.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L46"><code>PollSwCardEventWithTimeout</code></a> tests all four (a later one wins) and counts its calls in <code>event_time_out</code>; once the count reaches 120 the answer is an error whatever fired.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L93"><code>WaitHwCardEvent</code></a> loops until a hardware event fires. It has no limit.</li>
 </ul>
-<p>The file calls go through the kernel&#39;s file system on device <code>bu00:</code>. <code>ReadMemoryCardDirectory</code> lists the card into
-<code>slot_dir</code> (15 <code>DIRENTRY</code>s), <code>GetMemoryCardFreeBlocks</code> subtracts the listed sizes in 8 KB blocks from 15, and
-<code>MemoryCardHasFile</code> compares each entry&#39;s name with the save&#39;s name (<code>gMemoryCardFilename</code>) up to the latter&#39;s end,
-so a longer name that starts with it also counts. <code>StartMemoryCardRead</code> and <code>StartMemoryCardWrite</code> open the file
+<p>The file calls go through the kernel&#39;s file system on device <code>bu00:</code>. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L123"><code>ReadMemoryCardDirectory</code></a> lists the card into
+<code>slot_dir</code> (15 <code>DIRENTRY</code>s), <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L141"><code>GetMemoryCardFreeBlocks</code></a> subtracts the listed sizes in 8 KB blocks from 15, and
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L154"><code>MemoryCardHasFile</code></a> compares each entry&#39;s name with the save&#39;s name (<code>gMemoryCardFilename</code>) up to the latter&#39;s end,
+so a longer name that starts with it also counts. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L181"><code>StartMemoryCardRead</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L201"><code>StartMemoryCardWrite</code></a> open the file
 without waiting (<code>O_NOWAIT</code>), creating it first with its block count in the open mode&#39;s high bits when asked, clear
-both event sets, issue the <code>read</code> or <code>write</code> of 0x2A0 bytes from <code>gSharedWorkBuffer</code>, and wait for the hardware
-event; anything but done fails the call. Completion is left to the caller to poll. <code>FormatMemoryCard</code> calls
+both event sets, issue the <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/api/a52.s#L7"><code>read</code></a> or <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/api/a53.s#L7"><code>write</code></a> of 0x2A0 bytes from <code>gSharedWorkBuffer</code>, and wait for the hardware
+event; anything but done fails the call. Completion is left to the caller to poll. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L320"><code>FormatMemoryCard</code></a> calls
 <code>format(&quot;bu00:&quot;)</code>.</p>
 <h2 id="the-probe">The probe</h2>
-<p><code>StepMemoryCardProbe</code> finds out, one step per call, whether a usable card is present. It keeps its step in
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L233"><code>StepMemoryCardProbe</code></a> finds out, one step per call, whether a usable card is present. It keeps its step in
 <code>gMemoryCardProbeStep</code> and its last answer in <code>card_sts</code>, published only at the end of a round:</p>
 <pre class="listing"><code>INFO       _card_info(channel); answer BUSY until published
 WAIT_INFO  wait for a software event:
@@ -70,45 +70,45 @@ PUBLISH    card_sts = the answer; back to INFO
 </code></pre>
 <p>So a round takes at least three calls for a card already known and five for one just inserted, and any failure
 clears <code>gMemoryCardLoaded</code>, making the next round read the directory again. The probe runs whenever
-<code>UpdateMemoryCard</code> is called with no transfer under way, idle or not.</p>
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L427"><code>UpdateMemoryCard</code></a> is called with no transfer under way, idle or not.</p>
 <h2 id="commands">Commands</h2>
 <p>A command starts with one of four calls, each of which sets the status and puts the machine into its probe phase
-(<code>gMemoryCardPhase</code>, <code>MemoryCardPhase</code>):</p>
+(<code>gMemoryCardPhase</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/memcard.h#L7"><code>MemoryCardPhase</code></a>):</p>
 <div class="table-wrap">
 <table>
 <thead>
 <tr><th>Call</th><th>Command</th><th>Used by</th></tr>
 </thead>
 <tbody>
-<tr><td><code>BeginMemoryCardLoad</code></td><td>load</td><td>the boot auto-load, the options menu</td></tr>
-<tr><td><code>BeginMemoryCardSave</code></td><td>save, refusing to replace a save</td><td>the options menu</td></tr>
-<tr><td><code>BeginMemoryCardOverwriteSave</code></td><td>save over any save</td><td>the auto-save, the options menu after a yes</td></tr>
-<tr><td><code>BeginMemoryCardFormat</code></td><td>format</td><td>the options menu after a yes</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L395"><code>BeginMemoryCardLoad</code></a></td><td>load</td><td>the boot auto-load, the options menu</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L403"><code>BeginMemoryCardSave</code></a></td><td>save, refusing to replace a save</td><td>the options menu</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L411"><code>BeginMemoryCardOverwriteSave</code></a></td><td>save over any save</td><td>the auto-save, the options menu after a yes</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L419"><code>BeginMemoryCardFormat</code></a></td><td>format</td><td>the options menu after a yes</td></tr>
 </tbody>
 </table>
 </div>
-<p><code>UpdateMemoryCard</code>, called once a frame by the state that waits, steps the probe, then the command
-(<code>StepMemoryCardCommand</code>), then the transfer (<code>PollMemoryCardTransfer</code>), and returns <code>gMemoryCardStatus</code>
-(<code>MemoryCardStatus</code>, sixteen values).</p>
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L427"><code>UpdateMemoryCard</code></a>, called once a frame by the state that waits, steps the probe, then the command
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L261"><code>StepMemoryCardCommand</code></a>), then the transfer (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L355"><code>PollMemoryCardTransfer</code></a>), and returns <code>gMemoryCardStatus</code>
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/memcard.h#L41"><code>MemoryCardStatus</code></a>, sixteen values).</p>
 <p>In the probe phase the command waits for a published answer. OK or a new card goes on to load, save or format. An
 unformatted card ends the command with <code>MEMORY_CARD_STATUS_UNFORMATTED</code> unless it is a format. No card ends it with
 <code>MEMORY_CARD_STATUS_NO_CARD</code> on the fourth such answer (<code>MEMORY_CARD_NO_CARD_RETRY_LIMIT</code>). An error, or the busy
 answer, leaves the command waiting, and the probe tries again; nothing limits these retries.</p>
 <ul>
-<li><strong>Save.</strong> List the card. If the save exists, a plain save stops with <code>MEMORY_CARD_STATUS_EXISTS</code> and an overwrite writes over it; if not, the file is created, unless no block is free (<code>MEMORY_CARD_STATUS_NO_FREE_BLOCKS</code>). The buffer is cleared and filled (<code>BuildMemoryCardHeader</code>, <code>EncodeSavePayload</code>), the write started, and the phase moves to waiting for it.</li>
+<li><strong>Save.</strong> List the card. If the save exists, a plain save stops with <code>MEMORY_CARD_STATUS_EXISTS</code> and an overwrite writes over it; if not, the file is created, unless no block is free (<code>MEMORY_CARD_STATUS_NO_FREE_BLOCKS</code>). The buffer is cleared and filled (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L219"><code>BuildMemoryCardHeader</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L72"><code>EncodeSavePayload</code></a>), the write started, and the phase moves to waiting for it.</li>
 <li><strong>Load.</strong> List the card; no save gives <code>MEMORY_CARD_STATUS_NO_DATA</code>; otherwise start the read and wait.</li>
-<li><strong>Format.</strong> <code>FormatMemoryCard</code> runs to completion and the status becomes <code>MEMORY_CARD_STATUS_FORMAT_OK</code> whatever it returned; nothing sets <code>MEMORY_CARD_STATUS_FORMAT_ERROR</code>, though the menus handle it.</li>
+<li><strong>Format.</strong> <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c#L320"><code>FormatMemoryCard</code></a> runs to completion and the status becomes <code>MEMORY_CARD_STATUS_FORMAT_OK</code> whatever it returned; nothing sets <code>MEMORY_CARD_STATUS_FORMAT_ERROR</code>, though the menus handle it.</li>
 </ul>
-<p>While a transfer runs, <code>PollMemoryCardTransfer</code> tests the software events each frame. When one fires it closes the
-file; done gives <code>MEMORY_CARD_STATUS_SAVE_OK</code>, or for a read <code>MEMORY_CARD_STATUS_LOAD_OK</code> once <code>DecodeSavePayload</code>
+<p>While a transfer runs, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L355"><code>PollMemoryCardTransfer</code></a> tests the software events each frame. When one fires it closes the
+file; done gives <code>MEMORY_CARD_STATUS_SAVE_OK</code>, or for a read <code>MEMORY_CARD_STATUS_LOAD_OK</code> once <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L99"><code>DecodeSavePayload</code></a>
 has accepted the word and applied it to the options (<code>MEMORY_CARD_STATUS_CORRUPT_DATA</code> if no 17 copies agree);
 anything else is a save or load error. A file call that fails to start also closes the file and ends in that error.
 Each ending returns the machine to idle.</p>
 <h2 id="who-drives-it">Who drives it</h2>
 <ul>
-<li><strong>Boot</strong> (states 33, 34, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c"><code>src/memcard.c</code></a>): <code>InitBootAutoLoadState</code> starts a load; <code>UpdateBootAutoLoadState</code> calls <code>UpdateMemoryCard</code> until the status is no longer saving, loading or formatting, then goes to the opening whatever the outcome. A save that decodes has by then restored the options and unlocks.</li>
-<li><strong>Auto-save</strong> (states 31, 32): <code>InitAutoSaveState</code> starts an overwrite save. On a save error, no free block, no card or an unformatted card (and the load and format errors, which a save cannot give), <code>UpdateAutoSaveState</code> stops the CD, loads the options menu&#39;s art (<code>LoadOptionsMenuAssets</code>) and draws the error (<code>DrawAutoSaveErrorOverlay</code>) until cross is pressed on either pad, the cross button on every build rather than the region&#39;s confirm button. Then, or at once on success, it goes to <code>gAutoSaveReturnState</code>, which the caller set: the main menu after the options and after Katze&#39;s entrance (<code>UpdateSlashClearCutsceneState</code>, with the menu&#39;s cursor on VS), the opening after the credits (<code>UpdateCreditsState</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>).</li>
-<li><strong>The options menu</strong> (<code>UpdateOptionsMenu</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>): confirm on the memory card row starts a load or a plain save, as the row&#39;s value says, and opens the status screen, which shows the message <code>gMemoryCardStatusToMsg</code> gives for the status and plays a success or error sound once. A finished outcome waits for confirm. An unformatted card or an existing save opens a yes-or-no screen instead (the cursor starting on yes): yes starts a format or an overwrite save, no returns to the rows. A formatted card is not loaded or saved afterwards: the player starts again.</li>
+<li><strong>Boot</strong> (states 33, 34, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c"><code>src/memcard.c</code></a>): <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L489"><code>InitBootAutoLoadState</code></a> starts a load; <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L495"><code>UpdateBootAutoLoadState</code></a> calls <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L427"><code>UpdateMemoryCard</code></a> until the status is no longer saving, loading or formatting, then goes to the opening whatever the outcome. A save that decodes has by then restored the options and unlocks.</li>
+<li><strong>Auto-save</strong> (states 31, 32): <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L445"><code>InitAutoSaveState</code></a> starts an overwrite save. On a save error, no free block, no card or an unformatted card (and the load and format errors, which a save cannot give), <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c#L453"><code>UpdateAutoSaveState</code></a> stops the CD, loads the options menu&#39;s art (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/options_ui.c#L601"><code>LoadOptionsMenuAssets</code></a>) and draws the error (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/options_ui.c#L615"><code>DrawAutoSaveErrorOverlay</code></a>) until cross is pressed on either pad, the cross button on every build rather than the region&#39;s confirm button. Then, or at once on success, it goes to <code>gAutoSaveReturnState</code>, which the caller set: the main menu after the options and after Katze&#39;s entrance (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L671"><code>UpdateSlashClearCutsceneState</code></a>, with the menu&#39;s cursor on VS), the opening after the credits (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L904"><code>UpdateCreditsState</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>).</li>
+<li><strong>The options menu</strong> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L514"><code>UpdateOptionsMenu</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>): confirm on the memory card row starts a load or a plain save, as the row&#39;s value says, and opens the status screen, which shows the message <code>gMemoryCardStatusToMsg</code> gives for the status and plays a success or error sound once. A finished outcome waits for confirm. An unformatted card or an existing save opens a yes-or-no screen instead (the cursor starting on yes): yes starts a format or an overwrite save, no returns to the rows. A formatted card is not loaded or saved afterwards: the player starts again.</li>
 </ul>
 </article>
 <footer class="running-foot">

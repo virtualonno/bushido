@@ -31,11 +31,11 @@
 <p>Character, weapon and stage are chosen on one screen that is half 3D scene and half 2D layer. Three figures stand
 on a stage: player one&#39;s fighter on one side, player two&#39;s on the other, and between them a third figure, the host,
 who hands each fighter the weapon chosen; a scripted camera moves between them. Over the scene lie the portraits,
-cursors, weapon cards and stage list. The states are <code>InitCharacterSelect</code> and <code>UpdateCharacterSelect</code>
+cursors, weapon cards and stage list. The states are <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L218"><code>InitCharacterSelect</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L305"><code>UpdateCharacterSelect</code></a>
 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>, states 9 and 10), the scene <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a> and the 2D layer <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_ui.c"><code>src/select_ui.c</code></a>. What each
 mode does with the choice is in <a href="systems--game-flow.html">game-flow.md</a>.</p>
 <h2 id="modes">Modes</h2>
-<p><code>InitCharacterSelect</code> turns the play mode into one of eight <code>SelectGameMode</code>s and a costume layout
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L218"><code>InitCharacterSelect</code></a> turns the play mode into one of eight <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/select_scene.h#L10"><code>SelectGameMode</code></a>s and a costume layout
 (<code>gModeCharSelectLayout</code>): Story and Slash use the story set of fighters (ids 6 to 11), the others the versus set
 (0 to 5).</p>
 <div class="table-wrap">
@@ -55,33 +55,33 @@ mode does with the choice is in <a href="systems--game-flow.html">game-flow.md</
 </tbody>
 </table>
 </div>
-<p>It then loads the screen (<code>InitCharacterSelectScene</code>) into the dynamic load area and the auxiliary resource buffer,
-starts XA track 9 repeating, and waits for the link cable&#39;s partner if there is one. <code>UpdateCharacterSelect</code> reads
+<p>It then loads the screen (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L168"><code>InitCharacterSelectScene</code></a>) into the dynamic load area and the auxiliary resource buffer,
+starts XA track 9 repeating, and waits for the link cable&#39;s partner if there is one. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L305"><code>UpdateCharacterSelect</code></a> reads
 left, right and confirm from each pad (and up and down outside Japan, for the stage list) and calls
-<code>UpdateCharacterSelectFrame</code>. When that reports the end, it reads the choices (<code>FinalizeCharacterWeaponSelect</code>),
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L296"><code>UpdateCharacterSelectFrame</code></a>. When that reports the end, it reads the choices (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L1435"><code>FinalizeCharacterWeaponSelect</code></a>),
 stores them in <code>gSelectedFighter</code> and <code>gSelectedWeapon</code> with the costume set&#39;s offset, sets the stage from the
 mode&#39;s table and starts the mode: Story through the prologue, the rest straight into a bout. Player two pressing
 start during Story&#39;s select starts a challenger: a banner for 90 frames, then the screen resets in mode 2
 (<a href="systems--story.html">story.md</a>).</p>
 <h2 id="loading">Loading</h2>
-<p><code>InitCharacterSelectScene</code> reads <code>DATA3/O02.DAT</code> (file 0x53: three groups of interface pictures, uploaded at once,
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L168"><code>InitCharacterSelectScene</code></a> reads <code>DATA3/O02.DAT</code> (file 0x53: three groups of interface pictures, uploaded at once,
 and Katze&#39;s group, uploaded only when the gun is chosen), then loads the host, character archive 18, into the model
-arena (<code>LoadSelectAuxModel</code>). Five of the six fighters of the costume set are cached in the main buffer and the
-sixth in the auxiliary one (<code>LoadResourceGroup</code>, groups 3 to 6 of <code>gResourceGroupIds</code>,
+arena (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L1322"><code>LoadSelectAuxModel</code></a>). Five of the six fighters of the costume set are cached in the main buffer and the
+sixth in the auxiliary one (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/resource_cache.c#L34"><code>LoadResourceGroup</code></a>, groups 3 to 6 of <code>gResourceGroupIds</code>,
 <a href="systems--files-and-memory.html">files-and-memory.md</a>), so moving the cursor copies a fighter from memory instead of reading
-the disc (<code>ReloadSelectFighterModels</code>, which also gives the fighter&#39;s hands the select screen&#39;s hand meshes, two
+the disc (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L1289"><code>ReloadSelectFighterModels</code></a>, which also gives the fighter&#39;s hands the select screen&#39;s hand meshes, two
 per character). <code>DATA3/O03.DAT</code> (file 0x54) goes to the auxiliary buffer: the screen&#39;s pose stream, a camera track
-of one <code>SelectCameraKey</code> (position and three angles) per frame, the weapon models and the hand models, registered
-as model slots 0x10 and 0x11. The lights use the preset after the 26 stages&#39; (<code>ApplyStageLighting</code> with 0x1A). The
+of one <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/menu_animation.h#L68"><code>SelectCameraKey</code></a> (position and three angles) per frame, the weapon models and the hand models, registered
+as model slots 0x10 and 0x11. The lights use the preset after the 26 stages&#39; (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c#L184"><code>ApplyStageLighting</code></a> with 0x1A). The
 scene draws from the auxiliary packet buffers and tracks their peak use in <code>gSelectPeakPacketBytes</code>.</p>
 <h2 id="the-figures-and-their-scripts">The figures and their scripts</h2>
-<p>Each figure is a <code>MenuAnimState</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/menu_animation.h"><code>include/menu_animation.h</code></a>) running a script of halfwords: an entry without bit
+<p>Each figure is a <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/menu_animation.h#L57"><code>MenuAnimState</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/menu_animation.h"><code>include/menu_animation.h</code></a>) running a script of halfwords: an entry without bit
 15 plays that clip of <code>gMenuAnimClips</code> (42 clips, a first frame in the pose stream and a length), one with bit 15
-is an opcode (<code>MenuAnimOpcode</code>): wait for a flag, holding the current frame or looping the clip; halt; play the
+is an opcode (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/menu_animation.h#L35"><code>MenuAnimOpcode</code></a>): wait for a flag, holding the current frame or looping the clip; halt; play the
 character&#39;s own clip (the argument plus four times the class: clips 12 to 35 are four per character); branch by one
-or two players or by a condition (<code>MenuAnimBranchCond</code>: <code>MENU_ANIM_COND_P1_WEAPON_UNCONFIRMED</code>,
-<code>MENU_ANIM_COND_P2_IS_KATZE</code>); jump; do nothing. <code>UpdateMenuAnimScript</code> advances a figure when its clip ends.
-<code>ApplyMenuShowcasePose</code> decodes frame <code>startFrame + timer</code> from the pose stream and places the root in polar form
+or two players or by a condition (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L52"><code>MenuAnimBranchCond</code></a>: <code>MENU_ANIM_COND_P1_WEAPON_UNCONFIRMED</code>,
+<code>MENU_ANIM_COND_P2_IS_KATZE</code>); jump; do nothing. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L1161"><code>UpdateMenuAnimScript</code></a> advances a figure when its clip ends.
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L1371"><code>ApplyMenuShowcasePose</code></a> decodes frame <code>startFrame + timer</code> from the pose stream and places the root in polar form
 (height, yaw, radius) about the figure&#39;s spot: player one at (900, 0, 900), player two at (-900, 0, 900), the host
 at the origin.</p>
 <ul>
@@ -89,7 +89,7 @@ at the origin.</p>
 <li><strong>Player two</strong> (<code>gSelectP2Script</code>): the same with its own clips, waiting after its weapon for a cue the host gives at step 18 (<code>SELECT_HOST_STEP_WAIT_P2_WEAPON</code>) of its script.</li>
 <li><strong>The host</strong> (<code>gSelectHostScript</code>): clips 0 to 11, branching on one or two players, on whether player one&#39;s weapon is confirmed and on whether player two chose Katze.</li>
 </ul>
-<p>The flags tie them together through <code>SelectPlayerStep</code> and <code>SelectHostStep</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a>):</p>
+<p>The flags tie them together through <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L99"><code>SelectPlayerStep</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L109"><code>SelectHostStep</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a>):</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -114,9 +114,9 @@ at the origin.</p>
 weapon in its hand, and the players&#39; clips <code>SELECT_CLIP_P1_TAKE_WEAPON</code> (38, frame 19) and <code>SELECT_CLIP_P2_TAKE_WEAPON</code>
 (37, frame 17) move it to theirs, at a fixed offset from the right hand. Weapon nodes draw from model slot 0x10,
 mesh = weapon id, shadow = weapon id + 8.</p>
-<p>The camera steps through <code>SelectCamPhase</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a>) while playing segments of the track
+<p>The camera steps through <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L148"><code>SelectCamPhase</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a>) while playing segments of the track
 (<code>gSelectCamScript1P</code>: four, <code>gSelectCamScript2P</code>: six), each a first key and a length, with yaw turned half a turn;
-the eight tested clip cues are named in <code>SelectAnimClip</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a>):</p>
+the eight tested clip cues are named in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L117"><code>SelectAnimClip</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a>):</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -137,7 +137,7 @@ the eight tested clip cues are named in <code>SelectAnimClip</code> (<a class="s
 <p>When the last segment ends, Story, the challenger and Slash are done; the other modes fade in from white (fast) onto
 the stage list.</p>
 <h2 id="the-2d-layer">The 2D layer</h2>
-<p><code>UpdateAndDrawSelectScreenUi</code> draws the phase&#39;s sprites, the frame pieces in the last ordering-table entry and the
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_ui.c#L589"><code>UpdateAndDrawSelectScreenUi</code></a> draws the phase&#39;s sprites, the frame pieces in the last ordering-table entry and the
 rest at the front.</p>
 <p><strong>Characters.</strong> Six portraits in a row at Y 152, X 32 to 512 every 96, in the order of <code>gSelectSlotToCharacter</code>:
 Red Shadow, Tatsumi, Mikado, Black Lotus, Utsusemi, Kannuki, then Katze (slot 6, fighter id 14) in mode 7. Player
@@ -153,11 +153,11 @@ Sledgehammer, Nodachi, Long Sword, Saber, Broadsword; slot 8, the Gun, is set wh
 confirms the weapon and skips the phase. A weapon can be moved to only while the host is at the right step of its
 script. Confirming stamps the card: a seal (<code>gWeaponConfirmStampQuad</code>) turned to a random angle, drawn 120 right
 and 40 down of the card, while the card shakes by -1 to 2 pixels, the shake halving each frame
-(<code>UpdateAndDrawWeaponConfirmStamp</code>).</p>
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_ui.c#L800"><code>UpdateAndDrawWeaponConfirmStamp</code></a>).</p>
 <p><strong>Stages.</strong> The list is a set of name plates laid out by mode (<code>gStageSelectLayouts</code>, each a row count and, per
 row, a name sprite and a place). Outside Japan VS and Link have two columns of four at X 64 and 328 (Link&#39;s last
 place empty), Practice one column of three; up and down move within a column and left and right between them
-(<code>StepStageSelectCursor</code>). The Japanese build lays the plates in one row across the screen and moves with left and
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_ui.c#L870"><code>StepStageSelectCursor</code></a>). The Japanese build lays the plates in one row across the screen and moves with left and
 right only. In the two-player modes either pad may move and confirm. Confirm blinks the chosen plate for 30 frames
 and ends the screen. <code>DATA3/O02.DAT</code> holds these nine plates and no other, so the stages without a name in
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/stage_id.h"><code>include/stage_id.h</code></a> have none. The name sprite each row shows is fixed by the layout, the stage by the mode&#39;s
@@ -180,10 +180,10 @@ table:</p>
 </table>
 </div>
 <h2 id="leaving">Leaving</h2>
-<p><code>FinalizeCharacterWeaponSelect</code> turns the slots into fighter and weapon ids, reloads the models when either fighter
-uses the fog palettes (<code>IsCharFogSlotActive</code>; <code>UpdateCharacterSelect</code> turns them on for the first-person modes with
-<code>EnableCharFogSlot</code>, <a href="systems--lighting.html">lighting.md</a>), clears the resource cache, marks the cloth for rebuilding and
-sets day or night. <code>UpdateCharacterSelect</code> stops the CD before the next state.</p>
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c#L1435"><code>FinalizeCharacterWeaponSelect</code></a> turns the slots into fighter and weapon ids, reloads the models when either fighter
+uses the fog palettes (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fog.c#L359"><code>IsCharFogSlotActive</code></a>; <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L305"><code>UpdateCharacterSelect</code></a> turns them on for the first-person modes with
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fog.c#L337"><code>EnableCharFogSlot</code></a>, <a href="systems--lighting.html">lighting.md</a>), clears the resource cache, marks the cloth for rebuilding and
+sets day or night. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L305"><code>UpdateCharacterSelect</code></a> stops the CD before the next state.</p>
 </article>
 <footer class="running-foot">
 <a class="foot-prev" href="systems--audio.html">&larr; 5. Audio</a>

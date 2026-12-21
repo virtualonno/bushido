@@ -32,8 +32,8 @@
 archive&#39;s triggers decide what each button does in each placement (<a href="systems--fighter.html">fighter.md</a>). Three things
 stand in for a controller: the computer opponent, the link cable and scripted cutscenes.</p>
 <h2 id="the-controller-frame">The controller frame</h2>
-<p><code>PollControllers</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c"><code>src/pad.c</code></a>) runs first in every pass of the main loop. It reads the two ports&#39; receive
-buffers (<code>gPadReceiveBuffers</code>, handed to <code>InitPAD</code> in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>) and builds a <code>PadInputFrame</code>
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L185"><code>PollControllers</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c"><code>src/pad.c</code></a>) runs first in every pass of the main loop. It reads the two ports&#39; receive
+buffers (<code>gPadReceiveBuffers</code>, handed to <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/api/pad.c#L41"><code>InitPAD</code></a> in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>) and builds a <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/pad.h#L45"><code>PadInputFrame</code></a>
 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/pad.h"><code>include/pad.h</code></a>):</p>
 <div class="table-wrap">
 <table>
@@ -41,7 +41,7 @@ buffers (<code>gPadReceiveBuffers</code>, handed to <code>InitPAD</code> in <a c
 <tr><th>Field</th><th>Holds</th></tr>
 </thead>
 <tbody>
-<tr><td><code>type[2]</code></td><td>the controller kind from the pad&#39;s id byte (<code>PadType</code>); a missing pad reads as digital</td></tr>
+<tr><td><code>type[2]</code></td><td>the controller kind from the pad&#39;s id byte (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/pad.h#L18"><code>PadType</code></a>); a missing pad reads as digital</td></tr>
 <tr><td><code>connected[2]</code></td><td>outside Japan only: whether each port answered</td></tr>
 <tr><td><code>held</code></td><td>buttons down now: port 1 in bits 0 to 15, port 2 in bits 16 to 31, <code>libetc.h</code>&#39;s <code>PAD*</code> bits</td></tr>
 <tr><td><code>pressed</code></td><td>down now and not last frame</td></tr>
@@ -53,25 +53,25 @@ buffers (<code>gPadReceiveBuffers</code>, handed to <code>InitPAD</code> in <a c
 </div>
 <p>A mouse, a Namco gun or a multitap gives no buttons. The result is kept in <code>gPadState</code>; menus read it directly.</p>
 <p>The builds differ. In Japan, analog pads keep their type, their sticks are scaled to calibrated centres and
-ranges (<code>CalibratePadSticks</code>; the analog controller menu captures the centres with <code>CapturePadStickCentres</code>), and
+ranges (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L119"><code>CalibratePadSticks</code></a>; the analog controller menu captures the centres with <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L144"><code>CapturePadStickCentres</code></a>), and
 during a bout the left stick also presses the d-pad and the right stick the four face buttons, past 96 from
-centre (<code>StickToDpadButtons</code>, <code>StickToFaceButtons</code>). Elsewhere both analog types are reported as digital, so the
-analog steering in <code>UpdateFighterRunSteering</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) is reached only in the Japanese build.</p>
+centre (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L81"><code>StickToDpadButtons</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L100"><code>StickToFaceButtons</code></a>). Elsewhere both analog types are reported as digital, so the
+analog steering in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L720"><code>UpdateFighterRunSteering</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) is reached only in the Japanese build.</p>
 <h2 id="from-pad-to-fighter">From pad to fighter</h2>
 <p>Each bout frame, <code>BuildFighterInput(player, out)</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>) makes one fighter&#39;s frame:</p>
 <ol>
 <li>In Story mode, while the challenger banner is up, the input is empty.</li>
-<li>A computer fighter&#39;s frame comes from <code>UpdateFighterAiInput</code> (<a href="systems--ai.html">ai.md</a>).</li>
-<li>Otherwise the player&#39;s 16 bits are taken from <code>gPadState</code>. For player two, outside Link play, the d-pad is mirrored (left with right, up with down) and the left stick inverted (<code>REVERSE_DPAD</code>).</li>
+<li>A computer fighter&#39;s frame comes from <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_ai.c#L407"><code>UpdateFighterAiInput</code></a> (<a href="systems--ai.html">ai.md</a>).</li>
+<li>Otherwise the player&#39;s 16 bits are taken from <code>gPadState</code>. For player two, outside Link play, the d-pad is mirrored (left with right, up with down) and the left stick inverted (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L82"><code>REVERSE_DPAD</code></a>).</li>
 <li>The held buttons are pushed into <code>gFighterInputHistory</code>, an eight-frame history per player that nothing in the source reads.</li>
 </ol>
-<p><code>UpdateFighterFrame</code> then copies the frame into <code>Fighter.currentInput</code>, a <code>PadInputFrame</code> like the pad state. On
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L1174"><code>UpdateFighterFrame</code></a> then copies the frame into <code>Fighter.currentInput</code>, a <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/pad.h#L45"><code>PadInputFrame</code></a> like the pad state. On
 a fighter&#39;s first frame of a bout the buttons are cleared. In the first-person view the d-pad of a human fighter
-is turned a quarter (<code>ROTATE_DPAD_POV</code>): up acts as right, the direction toward the opponent in the third-person
+is turned a quarter (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L66"><code>ROTATE_DPAD_POV</code></a>): up acts as right, the direction toward the opponent in the third-person
 view, and so on round.</p>
 <h2 id="buttons-into-moves">Buttons into moves</h2>
 <p>Every placement lists triggers; each names a button mask, an edge (pressed, released, held or not held) and the
-placement it leads to. While the current frame is below the placement&#39;s <code>triggerLimit</code>, <code>UpdateFighterFrame</code>
+placement it leads to. While the current frame is below the placement&#39;s <code>triggerLimit</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L1174"><code>UpdateFighterFrame</code></a>
 tests them in order and takes the first that matches. Where the code itself reads the d-pad, as in steering a
 run (<code>gDpadAngleTable</code>), right is toward the opponent, left away, up and down to either side. Outside Japan, a
 trigger fired by select alone also shows the character&#39;s taunt subtitle.</p>
@@ -89,30 +89,30 @@ it in place. Each frame the heading takes <code>turnRemaining</code> times the a
 at normal speed.</p>
 <h2 id="outside-a-bouts-moves">Outside a bout&#39;s moves</h2>
 <ul>
-<li><strong>Pause</strong>: start (either pad&#39;s when two play), from the fifth frame of a bout. While paused, holding start and select (outside Japan also L1, L2, R1 and R2) on one pad quits to the main menu (<code>UpdateCombatState</code>).</li>
+<li><strong>Pause</strong>: start (either pad&#39;s when two play), from the fifth frame of a bout. While paused, holding start and select (outside Japan also L1, L2, R1 and R2) on one pad quits to the main menu (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L1293"><code>UpdateCombatState</code></a>).</li>
 <li><strong>Challenger</strong>: player two&#39;s start during a Story bout halts it and opens character select for two players (<a href="systems--game-flow.html">game-flow.md</a>).</li>
 <li><strong>Skipping</strong>: the region&#39;s cancel button (<code>MENU_CANCEL</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/pad.h"><code>include/pad.h</code></a>) ends the replay, the victory scene and the story cutscenes early.</li>
 </ul>
 <h2 id="rumble">Rumble</h2>
-<p><code>TriggerFighterRumble</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) sets a duration in frames and a duty from <code>gPrimaryRumbleTable</code> (12
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L2477"><code>TriggerFighterRumble</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) sets a duration in frames and a duty from <code>gPrimaryRumbleTable</code> (12
 presets: fatal hit, wound, clash, parry, guard break, landing, body bump, debris hit, gunshot, prop cut, wall
 hit); the first five also shake the opponent&#39;s pad from <code>gOpponentRumbleTable</code>, unless the opponent holds the gun.
-Each frame <code>UpdateFighterFrame</code> copies a human fighter&#39;s rumble into <code>gRumblePulses</code>, and
-<code>UpdateControllerRumble</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c"><code>src/pad.c</code></a>), called every vertical blank, turns the duty into on and off pulses of the
+Each frame <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L1174"><code>UpdateFighterFrame</code></a> copies a human fighter&#39;s rumble into <code>gRumblePulses</code>, and
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L294"><code>UpdateControllerRumble</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c"><code>src/pad.c</code></a>), called every vertical blank, turns the duty into on and off pulses of the
 motor, stopping a pulse train after 60 blanks. The option <code>gOptionRumbleEnabled</code> gates the motor. It defaults on in
-Japan and off elsewhere (<code>ResetGameOptions</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>), and only the Japanese analog controller menu changes
+Japan and off elsewhere (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c#L77"><code>ResetGameOptions</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>), and only the Japanese analog controller menu changes
 it, so outside Japan the motor never runs unless a save says otherwise.</p>
 <h2 id="the-computer-as-a-controller">The computer as a controller</h2>
-<p><code>UpdateFighterAiInput</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_ai.c"><code>src/fighter_ai.c</code></a>) returns the same frame a pad would: it computes held buttons from a
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_ai.c#L407"><code>UpdateFighterAiInput</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_ai.c"><code>src/fighter_ai.c</code></a>) returns the same frame a pad would: it computes held buttons from a
 script or the behaviour states and derives pressed and released from its previous frame. Its fighter therefore
 moves through exactly the same triggers, queueing and buffering as a human.</p>
 <h2 id="the-link-cable">The link cable</h2>
 <p>Two consoles joined by a link cable each run the whole game; they stay identical by exchanging their controllers
-every frame inside <code>PollControllers</code> (<code>ExchangeLinkInputPacket</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/link.c"><code>src/link.c</code></a>). The lobby (<code>UpdateLinkLobbyState</code>)
+every frame inside <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L185"><code>PollControllers</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/link.c#L284"><code>ExchangeLinkInputPacket</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/link.c"><code>src/link.c</code></a>). The lobby (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/link.c#L455"><code>UpdateLinkLobbyState</code></a>)
 opens libcomb&#39;s serial device at 2,073,600 baud and settles the roles by the handshake lines: the console that
 sees clear-to-send already raised is the client. A session forces Link mode, two players and the first-person
 view.</p>
-<p>Each frame each console sends an 8-byte <code>LinkPacket</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/link.h"><code>include/link.h</code></a>): its role, a disconnect request, its sync
+<p>Each frame each console sends an 8-byte <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/link.h#L17"><code>LinkPacket</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/link.h"><code>include/link.h</code></a>): its role, a disconnect request, its sync
 phase, its daytime option, its pad type, its 16 buttons, its left stick, and a 16-bit XOR checksum of the upper
 halves. The host waits for the client&#39;s packet, then sends its own; the client sends after reading. The host
 builds <code>held</code> as the client&#39;s buttons in the high half and its own current buttons in the low half; the client
@@ -120,17 +120,17 @@ puts its own previous packet in the high half and the host&#39;s in the low half
 same pair every frame: the host&#39;s buttons of this frame and the client&#39;s of the frame before. Only the left
 stick and pad type of each side cross the cable; pressed and released are derived afterwards as for a local pad.
 The client takes the host&#39;s daytime option.</p>
-<p>Around every load, <code>BeginLinkSyncPause</code> and <code>WaitLinkSyncBarrier</code> exchange idle packets until both sides reach
+<p>Around every load, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/link.c#L401"><code>BeginLinkSyncPause</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/link.c#L409"><code>WaitLinkSyncBarrier</code></a> exchange idle packets until both sides reach
 the barrier. A bad checksum, a write that times out, or a read that fails five times sets <code>gLinkErrorFlag</code>, and
 the main loop sends the game to the link abort state. Two counters of the button bits sent and received
 (<code>gLinkTxButtonBitCount</code>, <code>gLinkRxButtonBitCount</code>) are kept and never read.</p>
 <h2 id="scripted-input">Scripted input</h2>
 <p>Cutscenes drive fighters by building frames in code: the approach cutscene walks player one forward with
-d-pad, L1, R2 and R1 on fixed frames (<code>UpdateApproachCutsceneState</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>), the Slash clear has
-Katze press left twice and then triangle (<code>UpdateSlashClearCutsceneState</code>), and the victory and Continue screens
+d-pad, L1, R2 and R1 on fixed frames (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L526"><code>UpdateApproachCutsceneState</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>), the Slash clear has
+Katze press left twice and then triangle (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L671"><code>UpdateSlashClearCutsceneState</code></a>), and the victory and Continue screens
 run both fighters on empty frames.</p>
 <h2 id="the-replay">The replay</h2>
-<p>The instant replay does not replay input. <code>RecordFighterReplayFrame</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a>) stores each fighter&#39;s
+<p>The instant replay does not replay input. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c#L189"><code>RecordFighterReplayFrame</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a>) stores each fighter&#39;s
 placement, frame, position, heading, look angles and face for each of the last 256 frames, and playback
 decodes poses from those snapshots (<a href="systems--match-rules.html">match-rules.md</a>).</p>
 </article>

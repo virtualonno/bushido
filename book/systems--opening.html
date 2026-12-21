@@ -34,7 +34,7 @@ overlays and two kinds of 3D scene. There are three variants, played in turn. Be
 shows the publisher&#39;s splash screen. The code is <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_state.c"><code>src/opening_state.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c"><code>src/opening_demo.c</code></a> and
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_overlay.c"><code>src/opening_overlay.c</code></a>, with the ribbon trail of <a href="systems--effects.html">effects.md</a>.</p>
 <h2 id="the-splash-screen">The splash screen</h2>
-<p><code>PlayBootSplashScreen</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/splash.c"><code>src/splash.c</code></a>) runs once from <code>main</code>, before the main loop, with its own display set-up
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/splash.c#L34"><code>PlayBootSplashScreen</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/splash.c"><code>src/splash.c</code></a>) runs once from <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c#L201"><code>main</code></a>, before the main loop, with its own display set-up
 and loop. It reads its pictures from the motion archive category of the file table, files 44 and 45 after the
 weapon pairs, into the dynamic load area and uploads them to VRAM at X 640. The North American build shows one
 4-bit picture 640 by 60 at line 210 of a 640 by 480 screen; the European build shows an 8-bit picture of 640 by
@@ -42,24 +42,24 @@ weapon pairs, into the dynamic load area and uploads them to VRAM at X 640. The 
 over 64 and out from frame 237, through a subtractive tile over the picture. VRAM is cleared after it. The Japanese
 build has no splash.</p>
 <h2 id="the-opening-state">The opening state</h2>
-<p><code>InitOpeningState</code> (state 3) loads the next variant (<code>gOpeningVariantIndex</code>, cycling through <code>OpeningDemoVariant</code> in
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_state.c#L21"><code>InitOpeningState</code></a> (state 3) loads the next variant (<code>gOpeningVariantIndex</code>, cycling through <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/opening_demo.h#L8"><code>OpeningDemoVariant</code></a> in
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/opening_demo.h"><code>include/opening_demo.h</code></a>: 0 <code>OPENING_VARIANT_RED_SHADOW</code>, 1 <code>OPENING_VARIANT_KANNUKI</code>, 2
-<code>OPENING_VARIANT_BLACK_LOTUS</code>) and cues the opening music, XA track 8, paused; <code>UpdateOpeningState</code> lets the stream
+<code>OPENING_VARIANT_BLACK_LOTUS</code>) and cues the opening music, XA track 8, paused; <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_state.c#L36"><code>UpdateOpeningState</code></a> lets the stream
 go at frame 195, runs the demo each frame, and moves to the demo battle when the script ends or to the main menu
 when start is pressed on either pad.</p>
-<p><code>InitOpeningDemo</code> reads <code>DATA3/O01.DAT</code> (an <code>OpeningDemoArchiveHeader</code>: a pose stream, one camera track per variant
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L194"><code>InitOpeningDemo</code></a> reads <code>DATA3/O01.DAT</code> (an <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L185"><code>OpeningDemoArchiveHeader</code></a>: a pose stream, one camera track per variant
 for the fighter scene, one camera track for the stage scene, a TIM archive) into the dynamic load area and sets up
-the scene (<code>SetupOpeningDemoStage</code>): the cameras and lights, stage 23, which only the opening loads
+the scene (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L391"><code>SetupOpeningDemoStage</code></a>): the cameras and lights, stage 23, which only the opening loads
 (<code>STAGE_ID_OPENING_DEMO</code>), with its lighting, a copy of the stage palette row (Y 0x1E0) into rows 0x1E1 and 0x1E2,
-the second tinted to 7/8 red and green and 11/16 blue (<code>BuildOpeningTintedCluts</code>), and one fighter model loaded
+the second tinted to 7/8 red and green and 11/16 blue (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L867"><code>BuildOpeningTintedCluts</code></a>), and one fighter model loaded
 without a weapon: character file 34, 32 or 33 (<code>DATA6/A09.DAT</code>, <code>A07.DAT</code>, <code>A08.DAT</code>) for variants 0, 1, 2
 (<code>gOpeningDemoModels</code>). It starts the pose stream decoder on the file&#39;s pose stream, both camera track readers, the
 overlays and ribbon trail 0.</p>
 <h2 id="the-script">The script</h2>
 <p>Each variant has a script of shorts (<code>gOpeningDemoScripts</code>): a delay in frames since the previous step, then one or
-more operations, each an opcode (<code>OpeningScriptOp</code>) and an argument, chained by a 0 (<code>OPENING_OP_NOP</code>) between them.
-<code>StepOpeningDemoScript</code> waits for the delay, runs the step&#39;s operations and moves on; opcode 5 (<code>OPENING_OP_END</code>)
-ends the script, and <code>UpdateOpeningDemo</code> then returns 0.</p>
+more operations, each an opcode (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L57"><code>OpeningScriptOp</code></a>) and an argument, chained by a 0 (<code>OPENING_OP_NOP</code>) between them.
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L287"><code>StepOpeningDemoScript</code></a> waits for the delay, runs the step&#39;s operations and moves on; opcode 5 (<code>OPENING_OP_END</code>)
+ends the script, and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L243"><code>UpdateOpeningDemo</code></a> then returns 0.</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -69,10 +69,10 @@ ends the script, and <code>UpdateOpeningDemo</code> then returns 0.</p>
 <tr><td class="align-right">1 <code>OPENING_OP_FADE</code></td><td>Start a screen fade with the argument as preset (<a href="systems--rendering.html">rendering.md</a>), or stop fading with -1 (<code>OPENING_FADE_STOP</code>)</td></tr>
 <tr><td class="align-right">2 <code>OPENING_OP_OVERLAY</code></td><td>Overlay cue 0 to 9: upload its pictures and start its banner and cards (below)</td></tr>
 <tr><td class="align-right">3 <code>OPENING_OP_LOAD_TIM</code></td><td>Upload a group of the TIM archive (no script uses it)</td></tr>
-<tr><td class="align-right">4 <code>OPENING_OP_FIGHTER_SCENE</code></td><td>The fighter scene (<code>OpeningSceneCommand</code>): 0 <code>OPENING_SCENE_START</code>, 1 <code>OPENING_SCENE_STOP</code>, 2 <code>OPENING_SCENE_RESET_FRAME</code></td></tr>
+<tr><td class="align-right">4 <code>OPENING_OP_FIGHTER_SCENE</code></td><td>The fighter scene (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L68"><code>OpeningSceneCommand</code></a>): 0 <code>OPENING_SCENE_START</code>, 1 <code>OPENING_SCENE_STOP</code>, 2 <code>OPENING_SCENE_RESET_FRAME</code></td></tr>
 <tr><td class="align-right">5 <code>OPENING_OP_END</code></td><td>End</td></tr>
-<tr><td class="align-right">6 <code>OPENING_OP_CAMERA_SCENE</code></td><td>The camera scene (<code>OpeningSceneCommand</code>): 0 start, 1 stop, 2 restart its pose frame</td></tr>
-<tr><td class="align-right">7 <code>OPENING_OP_CALL_NOP</code></td><td><code>OpeningDemoScriptNoOp</code>, which does nothing; only variant 0&#39;s script calls it</td></tr>
+<tr><td class="align-right">6 <code>OPENING_OP_CAMERA_SCENE</code></td><td>The camera scene (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L68"><code>OpeningSceneCommand</code></a>): 0 start, 1 stop, 2 restart its pose frame</td></tr>
+<tr><td class="align-right">7 <code>OPENING_OP_CALL_NOP</code></td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L889"><code>OpeningDemoScriptNoOp</code></a>, which does nothing; only variant 0&#39;s script calls it</td></tr>
 </tbody>
 </table>
 </div>
@@ -104,29 +104,29 @@ ends the script, and <code>UpdateOpeningDemo</code> then returns 0.</p>
 <p>The delays of every variant add up to 2,386 frames. In the European build each 166 is 102 and the last 300 is 210
 (1,912 frames).</p>
 <h2 id="the-two-scenes">The two scenes</h2>
-<p><strong>The fighter scene</strong> (<code>UpdateOpeningDemoFighterScene</code>) is a performance: the camera comes from the variant&#39;s
+<p><strong>The fighter scene</strong> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L423"><code>UpdateOpeningDemoFighterScene</code></a>) is a performance: the camera comes from the variant&#39;s
 camera track (channel 0 of the decoder in <a href="systems--story-presentation.html">story-presentation.md</a>), offset from the world
 origin and turned half a turn, and the fighter&#39;s pose from frame <code>variant x 900 + n</code> of the file&#39;s pose stream,
-decoded like a bout&#39;s (<a href="systems--models.html">models.md</a>) but applied by <code>ApplyOpeningDemoPose</code>: entry 0 places the root in
+decoded like a bout&#39;s (<a href="systems--models.html">models.md</a>) but applied by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L521"><code>ApplyOpeningDemoPose</code></a>: entry 0 places the root in
 polar form (height, heading, distance), entries 1 to 17 are joint angles in the order of <code>gOpeningDemoBoneOrder</code>. A
 ribbon trail follows two points on the right hand node, at offsets that differ per variant (from about 70 to 1,320
 along it). The fighter&#39;s cloth runs. The stage is culled as in a bout, with the sixteen cells around the origin
 forced to detail level 2. After 900 frames the pose and both camera tracks start over.</p>
-<p><strong>The camera scene</strong> (<code>UpdateOpeningDemoCameraScene</code>) flies the camera along the stage track (channel 1, shared by
+<p><strong>The camera scene</strong> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L496"><code>UpdateOpeningDemoCameraScene</code></a>) flies the camera along the stage track (channel 1, shared by
 the three variants) over the empty stage.</p>
 <h2 id="overlays">Overlays</h2>
 <p>Each cue uploads one group of the TIM archive (cue 0 group 8, cues 1 and 3 to 9 groups 0 to 7; cue 2 none), starts
 a title banner for cues 3 to 8 (<code>gOpeningOverlayToBanner</code>), and starts up to two card overlays from
 <code>gOpeningOverlayGroups</code>. Their textures are in <code>gOpeningOverlayTextures</code>: five frames of each of six banners, then
 seventeen cards.</p>
-<p><strong>Banners</strong> (<code>UpdateOpeningBannerPackets</code>, one at a time): a 160-pixel-wide sprite at the banner&#39;s place
+<p><strong>Banners</strong> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_overlay.c#L169"><code>UpdateOpeningBannerPackets</code></a>, one at a time): a 160-pixel-wide sprite at the banner&#39;s place
 (<code>gOpeningBannerEntries</code>) whose texture slides 32 texels left or right over 128 frames; after 60 frames a second
 sprite below it steps through the banner&#39;s other frames, one every two frames. The banner fades in over 8 frames,
 holds until frame 150 (86 in Europe) and fades out by 8 a frame.</p>
-<p><strong>Cards</strong> (<code>gOpeningOverlayDescs</code>, four slots, <code>UpdateSlashOverlays</code>): each has a place, a glow colour, a hold
+<p><strong>Cards</strong> (<code>gOpeningOverlayDescs</code>, four slots, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_overlay.c#L745"><code>UpdateSlashOverlays</code></a>): each has a place, a glow colour, a hold
 time, a kind and a delay. The slash kinds (0 to 4) draw a horizontal or diagonal cut as gradient lines in the glow
 colour, fading as the card holds, while the picture grows from its middle line one line a frame, its upper half
-drawn to the right and its lower half to the left by two pixels a line until they meet (<code>EmitHorizontalSplitQuad</code>,
+drawn to the right and its lower half to the left by two pixels a line until they meet (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_overlay.c#L521"><code>EmitHorizontalSplitQuad</code></a>,
 or two growing triangles for the diagonal kind); then the card fades out over 16 frames. The wide kinds draw a
 picture wider than a texture page as a row of sprites: kind 5 after a white flash fading over 20 frames, kind 6 at
 once, kind 7 fading in over 20 frames, each holding and fading out over 20; kinds 6 and 7 also cover the screen
@@ -136,10 +136,10 @@ cuts, cues 3 to 8 one or two cuts after 12 frames, held 108 frames (44 in Europe
 <p>All overlay packets are linked at the front of the ordering table.</p>
 <h2 id="builds">Builds</h2>
 <p>Apart from the European timings above, the Japanese build builds the pose&#39;s joint matrices with
-<code>BuildRotMatrixZYX</code>, the others with <code>BuildRotationMatrixFast</code>.</p>
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/rot_matrix.c#L25"><code>BuildRotMatrixZYX</code></a>, the others with <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s#L225"><code>BuildRotationMatrixFast</code></a>.</p>
 <h2 id="a-title-menu-nothing-calls">A title menu nothing calls</h2>
-<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c"><code>src/opening_demo.c</code></a> also holds a menu of seven entries over a logo and a white backdrop: <code>InitOpeningTitleMenu</code>,
-<code>UpdateAndDrawOpeningTitleMenu</code> (an entry scrolling in from above or below at 3 lines a frame, arrows that flash
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c"><code>src/opening_demo.c</code></a> also holds a menu of seven entries over a logo and a white backdrop: <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L680"><code>InitOpeningTitleMenu</code></a>,
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c#L758"><code>UpdateAndDrawOpeningTitleMenu</code></a> (an entry scrolling in from above or below at 3 lines a frame, arrows that flash
 when pressed) and their sprite tables. No routine of any build calls them.</p>
 </article>
 <footer class="running-foot">

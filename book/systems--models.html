@@ -33,41 +33,41 @@ animation plays is the fighter&#39;s (<a href="systems--fighter.html">fighter.md
 <a href="formats.html">formats.md</a>.</p>
 <h2 id="model-tables">Model tables</h2>
 <p>A model is reached as <code>gModelTables[slot][mesh]</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_table.c"><code>src/model_table.c</code></a>): 20 slots, each pointing at an
-archive&#39;s table of mesh offsets. <code>RegisterModelTable</code> turns the offsets into addresses in place and sets bit 15
+archive&#39;s table of mesh offsets. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_table.c#L56"><code>RegisterModelTable</code></a> turns the offsets into addresses in place and sets bit 15
 of the table&#39;s count (<code>MODEL_TABLE_RELOCATED</code>) so a table registered twice is not moved twice;
-<code>RelocateModelTable</code> shifts every pointer when the arena moves the archive.</p>
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_table.c#L77"><code>RelocateModelTable</code></a> shifts every pointer when the arena moves the archive.</p>
 <div class="table-wrap">
 <table>
 <thead>
 <tr><th class="align-right">Slot</th><th>Holds</th><th>Registered by</th></tr>
 </thead>
 <tbody>
-<tr><td class="align-right">4, 5</td><td>Player one&#39;s and two&#39;s character meshes</td><td><code>LoadCharacterArchive</code></td></tr>
-<tr><td class="align-right">6, 7</td><td>Their shadow meshes</td><td><code>LoadCharacterArchive</code></td></tr>
-<tr><td class="align-right">8, 9</td><td>Their weapons</td><td><code>LoadWeaponArchive</code></td></tr>
-<tr><td class="align-right">10, 11</td><td>The stage&#39;s models and its extra models</td><td><code>LoadStageArchive</code>, <code>InitCuttableProps</code></td></tr>
-<tr><td class="align-right">15</td><td>The first-person mannequin</td><td><code>LoadPovOverlayModel</code></td></tr>
+<tr><td class="align-right">4, 5</td><td>Player one&#39;s and two&#39;s character meshes</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c#L211"><code>LoadCharacterArchive</code></a></td></tr>
+<tr><td class="align-right">6, 7</td><td>Their shadow meshes</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c#L211"><code>LoadCharacterArchive</code></a></td></tr>
+<tr><td class="align-right">8, 9</td><td>Their weapons</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c#L286"><code>LoadWeaponArchive</code></a></td></tr>
+<tr><td class="align-right">10, 11</td><td>The stage&#39;s models and its extra models</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c#L400"><code>LoadStageArchive</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cuttable_prop.c#L41"><code>InitCuttableProps</code></a></td></tr>
+<tr><td class="align-right">15</td><td>The first-person mannequin</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pov_overlay.c#L49"><code>LoadPovOverlayModel</code></a></td></tr>
 <tr><td class="align-right">16, 17</td><td>The select scene&#39;s weapons and hands</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a></td></tr>
 </tbody>
 </table>
 </div>
 <h2 id="the-model-arena">The model arena</h2>
 <p>Characters, weapons and the stage live in <code>gModelArena</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c"><code>src/model_arena.c</code></a>), 167,936 bytes, as five groups:
-each fighter&#39;s character, each fighter&#39;s weapon, and the stage (<code>ArenaGroup</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/model_arena.h"><code>include/model_arena.h</code></a>). Groups
-are packed one after another in load order. <code>LoadArenaGroup</code> returns at once when the group already holds the
+each fighter&#39;s character, each fighter&#39;s weapon, and the stage (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/model_arena.h#L70"><code>ArenaGroup</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/model_arena.h"><code>include/model_arena.h</code></a>). Groups
+are packed one after another in load order. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c#L119"><code>LoadArenaGroup</code></a> returns at once when the group already holds the
 requested resource. Reloading the last group, or the only one, reuses its place; reloading one in the middle
-slides every later group down over it (<code>CopyWordsFast</code>), fixes their pointers (<code>RelocateArenaGroup</code>: model
+slides every later group down over it (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s#L7777"><code>CopyWordsFast</code></a>), fixes their pointers (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c#L481"><code>RelocateArenaGroup</code></a>: model
 tables, override tables, cloth buffers, the floor, camera walls and prop markers) and loads the new resource at
 the end. After each load the eight characters &quot;MdlTable&quot; are written at the end of the used space, and the
 canary at the end of the effect texture buffer is checked. Where the arena lies in memory is in
 <a href="systems--files-and-memory.html">files-and-memory.md</a>.</p>
-<p>A character archive (<code>CharacterArchiveHeader</code>) holds the meshes, a pose-part override table, the shadow meshes
+<p>A character archive (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/model_arena.h#L5"><code>CharacterArchiveHeader</code></a>) holds the meshes, a pose-part override table, the shadow meshes
 and a texture group. Its textures are uploaded to VRAM at once (player two&#39;s three texture pages to the right of
-player one&#39;s, the meshes moved to match by <code>OffsetModelSlotTPageClut</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tpage_reloc.c"><code>src/tpage_reloc.c</code></a>), and the space they
-occupied becomes the fighter&#39;s cloth work buffer, sized by <code>CalcFighterClothWorkSize</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_cloth.c"><code>src/fighter_cloth.c</code></a>). A
-weapon archive holds every weapon of a character; <code>CompactArchiveSubset</code> keeps only the meshes the bout needs
+player one&#39;s, the meshes moved to match by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tpage_reloc.c#L59"><code>OffsetModelSlotTPageClut</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tpage_reloc.c"><code>src/tpage_reloc.c</code></a>), and the space they
+occupied becomes the fighter&#39;s cloth work buffer, sized by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_cloth.c#L370"><code>CalcFighterClothWorkSize</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_cloth.c"><code>src/fighter_cloth.c</code></a>). A
+weapon archive holds every weapon of a character; <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_table.c#L92"><code>CompactArchiveSubset</code></a> keeps only the meshes the bout needs
 (three for an ordinary weapon), in place, before the textures are uploaded. Which archive a fighter or weapon
-uses is decided in <code>LoadWeaponArchive</code> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>.</p>
+uses is decided in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c#L286"><code>LoadWeaponArchive</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>.</p>
 <h2 id="meshes-as-the-drawers-read-them">Meshes as the drawers read them</h2>
 <p>A mesh is a stream of batches (<a href="systems--rendering.html">rendering.md</a>): a word with a count and a kind, the vertices,
 then groups of faces, each group a halfword count, a halfword type and that many records, ended by a count of
@@ -93,7 +93,7 @@ then groups of faces, each group a halfword count, a halfword type and that many
 and colour into one copy and links it. The vertex word holds 8-bit vertex indices (three, or four for a quad).
 Normals are Q12 <code>SVECTOR</code>s. A dynamic record carries no packet; its drawer builds one from these fields.
 Moving a mesh to other texture pages (player two, the fogged fighter) rewrites the texture page and palette
-fields of every record in place (<code>OffsetMeshStreamTPageClut</code> and its kin).</p>
+fields of every record in place (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tpage_reloc.c#L90"><code>OffsetMeshStreamTPageClut</code></a> and its kin).</p>
 <h2 id="the-skeleton">The skeleton</h2>
 <p>A fighter is <code>gFighterSkeletons[side]</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_pose.c"><code>src/fighter_pose.c</code></a>): node 0 places the fighter (position and
 facing), and nodes 1 to 18 are the 18 joints, each a scene node parented as <code>gSkeletonParentIndices</code>
@@ -107,18 +107,18 @@ facing), and nodes 1 to 18 are the 18 joints, each a scene node parented as <cod
 <p>The rest pose is a translation per joint from its parent (<code>gSkeletonRestOffsets</code>), scaled by the character&#39;s
 height (<code>gCharHeightScales</code>). A character&#39;s override table pairs mesh indices with joints; where two meshes
 hang on one joint the second is a clone node that copies its source&#39;s world matrix each frame
-(<code>GetSkeletonCloneParts</code>). The weapon meshes hang on the hands; the shadow parts are a second set of nodes of
-render type 3 drawn from the shadow meshes (<code>InitFighterShadowParts</code>).</p>
-<p><code>UpdateAndEnqueueFighterPose</code> poses and queues it all once a frame. In the normal mode it copies joint angles
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_skeleton.c#L254"><code>GetSkeletonCloneParts</code></a>). The weapon meshes hang on the hands; the shadow parts are a second set of nodes of
+render type 3 drawn from the shadow meshes (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_skeleton.c#L140"><code>InitFighterShadowParts</code></a>).</p>
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_pose.c#L71"><code>UpdateAndEnqueueFighterPose</code></a> poses and queues it all once a frame. In the normal mode it copies joint angles
 from the decoded pose: <code>gAnimToSkeletonJointMap</code> says which pose entry drives each of joints 1 to 17 (joint 0
 takes no rotation), with the Y and Z angles negated. It then rebuilds the world matrices, fills the 18-entry
 skin matrix list in the order the skinned body expects (joints 5, 4, 3, 9, 8, 7, 2, 1, 16, 15, 13, 12, 11, the
 13 that bend the body, then 0, 6, 10, 17, 14), and queues the skinned body, the joints that carry meshes, the
-clones and the shadows (not where Dozaemon Moat&#39;s floor dips, <code>GetMoatFloorHeight</code>). Other modes take the angles
-from the opening demo, the select screen or a story cutscene. <code>BlendPoseJointRotations</code> instead blends two poses
-joint by joint through <code>InterpolateOrthonormalMatrix</code> and leaves the result as precomputed local matrices.</p>
+clones and the shadows (not where Dozaemon Moat&#39;s floor dips, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_moat.c#L324"><code>GetMoatFloorHeight</code></a>). Other modes take the angles
+from the opening demo, the select screen or a story cutscene. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_pose.c#L231"><code>BlendPoseJointRotations</code></a> instead blends two poses
+joint by joint through <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s#L7884"><code>InterpolateOrthonormalMatrix</code></a> and leaves the result as precomputed local matrices.</p>
 <h2 id="the-skinned-body">The skinned body</h2>
-<p>The skinned mesh, as <code>RenderSkinnedSkeletalMesh</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a>) reads it, starts with groups of normals,
+<p>The skinned mesh, as <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s#L5142"><code>RenderSkinnedSkeletalMesh</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a>) reads it, starts with groups of normals,
 each a bone index, a count and the normals, ended by -1; they are lit into <code>gSkinnedPrelitColors</code> before
 anything is drawn. Then, for each of the 13 bones in turn, five vertex lists, each a count and records:</p>
 <ol>
@@ -134,9 +134,9 @@ projected vertices from one place in the buffer to another, and the index where 
 begin. Kept and placed vertices are how a vertex on one bone is positioned from another&#39;s: the purpose of each
 list beyond what the code does with it is not stated anywhere in the source.</p>
 <h2 id="the-pose-stream">The pose stream</h2>
-<p>A clip is a run of frames in the motion archive&#39;s pose stream (<a href="formats.html">formats.md</a>); <code>DecodePoseFrame</code>
+<p>A clip is a run of frames in the motion archive&#39;s pose stream (<a href="formats.html">formats.md</a>); <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pose_stream.c#L79"><code>DecodePoseFrame</code></a>
 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pose_stream.c"><code>src/pose_stream.c</code></a>) decodes one frame into 54 halfwords: three root values, then 51 joint angles (17 joints
-by three). <code>InitPoseStream</code> reads the header: 51 default angles of 12 bits and 51 delta modes of 2 bits, padded
+by three). <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pose_stream.c#L52"><code>InitPoseStream</code></a> reads the header: 51 default angles of 12 bits and 51 delta modes of 2 bits, padded
 to 92 bytes, followed by a table of 24-bit big-endian bit offsets, one per group of eight frames.</p>
 <p>The first frame of a group is a key frame: each root value is a flag bit and, if set, 16 bits (else 0); each
 angle a flag bit and, if set, 12 bits (else its default). The seven frames after it are second-order deltas.
@@ -158,11 +158,11 @@ angle gains velocity plus <code>c</code> and the velocity gains <code>c</code>. 
 </div>
 <p>Decoding frame <code>n</code> from its key frame would cost up to seven frames&#39; work, so <code>gPoseDecodeCache</code> keeps the last
 four decoded frames with their velocities and the bit reader&#39;s position, and a frame whose predecessor is
-cached is decoded in one step. <code>DecodePoseFramePair</code> decodes two frames with the modes read once; the fighter
+cached is decoded in one step. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pose_stream.c#L279"><code>DecodePoseFramePair</code></a> decodes two frames with the modes read once; the fighter
 uses it for the current frame and the next (<a href="systems--fighter.html">fighter.md</a>).</p>
 <h2 id="attached-parts">Attached parts</h2>
 <p><code>gAttachedPartPool</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/attached_part.c"><code>src/attached_part.c</code></a>) lends out 30 scene nodes for parts hung on a fighter for a while,
-updated each frame by <code>UpdateAttachedPartPool</code>. The one kind is Katze&#39;s muzzle flash (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/muzzle_flash.c"><code>src/muzzle_flash.c</code></a>): a
+updated each frame by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/attached_part.c#L47"><code>UpdateAttachedPartPool</code></a>. The one kind is Katze&#39;s muzzle flash (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/muzzle_flash.c"><code>src/muzzle_flash.c</code></a>): a
 node on the right hand stepping through meshes 16 to 19, one a frame, with a billboard flash at the barrel.</p>
 </article>
 <footer class="running-foot">

@@ -33,11 +33,11 @@ of ending, and a code of honour the game checks in a few precise places. It runs
 <a href="systems--game-flow.html">game-flow.md</a>; the state routines are in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a> and
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>.</p>
 <h2 id="progress">Progress</h2>
-<p>Choosing a character in Story mode calls <code>ResetStoryProgress</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>): stage 0, bout 0, honour
+<p>Choosing a character in Story mode calls <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L264"><code>ResetStoryProgress</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>): stage 0, bout 0, honour
 intact (<code>gBushidoHonorIntact</code>), the no-damage flag set (<code>gStoryNoDamageFlag</code>), no opponents beaten, no wounds
-shown. The character&#39;s prologue plays (<code>InitStoryPrologueState</code>, a picture slideshow with its own music), then
+shown. The character&#39;s prologue plays (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L834"><code>InitStoryPrologueState</code></a>, a picture slideshow with its own music), then
 the first bout.</p>
-<p><code>gStoryBoutIndex</code> counts bouts won. <code>InitCombatState</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>) picks the opponent from
+<p><code>gStoryBoutIndex</code> counts bouts won. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L918"><code>InitCombatState</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>) picks the opponent from
 <code>gStoryOpponentTable[class][bout]</code> (fighter id minus 6) and, for bouts 0 to 4, the weapon from
 <code>gStoryOpponentWeapons</code>; later opponents bring their own weapons (<a href="systems--weapons.html">weapons.md</a>). Bouts 0 to 4 are the
 five other playable characters, as fighter ids 6 to 11 (the set Story mode gives the player too):</p>
@@ -61,18 +61,18 @@ them <code>FIGHTER_CLASS_BOUT6_BOSS</code> and so on by the bout they appear in)
 <p><strong>Where.</strong> Bouts 0 to 3 are fought on the stages joined by portals, starting on stage 0: each bout begins on
 the stage where the last one ended, and the fighters may cross into neighbouring stages during it
 (<a href="systems--match-rules.html">match-rules.md</a>); a bout that starts on stage 4 or 10 picks its spawn points by the height
-player one ended at. After bout 3 an approach cutscene plays (<code>UpdateApproachCutsceneState</code>): 151 frames on
+player one ended at. After bout 3 an approach cutscene plays (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L526"><code>UpdateApproachCutsceneState</code></a>): 151 frames on
 stage 3 and 151 on stage 9, or only the second, by where bout 3 ended (<code>gApproachCutsceneStartPart</code>); bout 4 is
 on Underground Grotto (25). Bouts 5 to 9 are on stage 11, Executioner&#39;s Cove (12), stage 13, Meikyokan (15)
 and Yagura Point (17) (<code>gStoryBoutStageIds</code>). Each beaten opponent&#39;s class is recorded in <code>gStoryDefeatedMask</code>,
 which decides whether an opponent appears with every wound texture (always for Kannuki&#39;s bout 9).</p>
-<p><strong>Between bouts.</strong> After a won bout and its replay, <code>TransitionAfterMatchOrReplay</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a>) runs the
-story cutscene of the bout just won (<code>InitStoryCutsceneState</code>, <a href="systems--story-presentation.html">story-presentation.md</a>);
+<p><strong>Between bouts.</strong> After a won bout and its replay, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c#L109"><code>TransitionAfterMatchOrReplay</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a>) runs the
+story cutscene of the bout just won (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L165"><code>InitStoryCutsceneState</code></a>, <a href="systems--story-presentation.html">story-presentation.md</a>);
 when it ends or is skipped,
-<code>UpdateStoryCutsceneState</code> starts the next bout, the approach cutscene, or an ending. A lost bout goes to the
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L198"><code>UpdateStoryCutsceneState</code></a> starts the next bout, the approach cutscene, or an ending. A lost bout goes to the
 Continue screen, or with continues switched off to the main menu.</p>
 <h2 id="the-code-of-honour">The code of honour</h2>
-<p><code>gBushidoHonorIntact</code> is cleared in exactly three places, all in <code>UpdateFighterFrame</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>), and all
+<p><code>gBushidoHonorIntact</code> is cleared in exactly three places, all in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L1174"><code>UpdateFighterFrame</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>), and all
 concern the computer opponent:</p>
 <ol>
 <li>it receives any forced reaction (struck, parried, guard broken, recoiling from a clash, bumped) while the <strong>honour window</strong> is open;</li>
@@ -80,7 +80,7 @@ concern the computer opponent:</p>
 <li>while it is <strong>climbing</strong>, it is staggered, wounded, killed or made to recoil, at any time in the bout.</li>
 </ol>
 <p>The window opens at the start of every Story bout with <code>gStoryHonorWindowTimer</code> at 5 and is run by
-<code>UpdateStoryHonorWindow</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>):</p>
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c#L136"><code>UpdateStoryHonorWindow</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>):</p>
 <ul>
 <li>it does not count while the opponent is still in its intro clip (a neutral clip whose first active frame is 1), nor on frames where player one is attacking;</li>
 <li>it closes at once when the opponent attacks;</li>
@@ -95,23 +95,23 @@ Nothing else is checked.</p>
 story cutscene, or directly after bouts 8 and 9), and a story without honour ends in the dishonourable ending
 instead of continuing.</p>
 <h2 id="endings">Endings</h2>
-<p>After bout 8 is won (<code>gStoryBoutIndex</code> 9), <code>TransitionAfterMatchOrReplay</code> decides:</p>
+<p>After bout 8 is won (<code>gStoryBoutIndex</code> 9), <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c#L109"><code>TransitionAfterMatchOrReplay</code></a> decides:</p>
 <pre class="listing"><code>honour lost                                  -&gt; dishonourable ending
 honour kept, IsTrueEndingEligible()          -&gt; cutscene, then bout 9 -&gt; true ending
 honour kept, not eligible                    -&gt; normal ending
 </code></pre>
-<p><code>IsTrueEndingEligible</code> asks for three things: player one never struck by a blade, a gunshot or a sub-weapon in
-the whole story (<code>gStoryNoDamageFlag</code>, cleared in <code>ApplyFighterHitImpact</code> and <code>CheckSubWeaponFighterHits</code>), no
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L185"><code>IsTrueEndingEligible</code></a> asks for three things: player one never struck by a blade, a gunshot or a sub-weapon in
+the whole story (<code>gStoryNoDamageFlag</code>, cleared in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c#L89"><code>ApplyFighterHitImpact</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L756"><code>CheckSubWeaponFighterHits</code></a>), no
 continue taken (<code>gContinueCount</code> 0), and stage 9 reached during bouts 0 to 3 (<code>gReachedStage9Flag</code>, set when
 a Story bout starts on stage 9 or the fighters cross into it). Bout 9 itself is fought only on this path, and
 losing honour in it also ends in the dishonourable ending.</p>
 <ul>
-<li><strong>Normal and true endings</strong>: <code>PlayStoryEndingMovieState</code> plays movie <code>class + 1</code> (normal) or <code>class + 7</code> (true), marks it in <code>gUnlockedMoviesMask</code> (bits 0 to 5 normal, 6 to 11 true) for the movie theatre, and goes to the staff credits; after them the game saves if auto-save is on and returns to the opening.</li>
-<li><strong>Dishonourable ending</strong>: <code>InitBadEndingSlideState</code> shows one of five pictures at random with its own music; cancel returns to the main menu. No movie is unlocked and no credits roll.</li>
+<li><strong>Normal and true endings</strong>: <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L760"><code>PlayStoryEndingMovieState</code></a> plays movie <code>class + 1</code> (normal) or <code>class + 7</code> (true), marks it in <code>gUnlockedMoviesMask</code> (bits 0 to 5 normal, 6 to 11 true) for the movie theatre, and goes to the staff credits; after them the game saves if auto-save is on and returns to the opening.</li>
+<li><strong>Dishonourable ending</strong>: <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L797"><code>InitBadEndingSlideState</code></a> shows one of five pictures at random with its own music; cancel returns to the main menu. No movie is unlocked and no credits roll.</li>
 </ul>
 <h2 id="special-results">Special results</h2>
 <ul>
-<li><strong>Ring out.</strong> On stages 4, 9 and 10 a fighter that drops below a set height (4000, 3000 and -2000) starts <code>pitFallTimer</code>. When one fighter&#39;s timer leads the other&#39;s by more than 150 frames (the opponent&#39;s) or 210 (player one&#39;s), <code>UpdateCombatState</code> ends the bout as <code>STORY_EVENT_RING_OUT</code>, counts it as won by player one (whichever fighter fell), advances the bout and goes straight to the victory scene. It also increments <code>gStoryFallCount</code>, which nothing reads.</li>
+<li><strong>Ring out.</strong> On stages 4, 9 and 10 a fighter that drops below a set height (4000, 3000 and -2000) starts <code>pitFallTimer</code>. When one fighter&#39;s timer leads the other&#39;s by more than 150 frames (the opponent&#39;s) or 210 (player one&#39;s), <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L1293"><code>UpdateCombatState</code></a> ends the bout as <code>STORY_EVENT_RING_OUT</code>, counts it as won by player one (whichever fighter fell), advances the bout and goes straight to the victory scene. It also increments <code>gStoryFallCount</code>, which nothing reads.</li>
 <li><strong>Stage 9.</strong> When player one falls on stage 9, the bout is restarted on stage 25 (<code>STORY_EVENT_STAGE9_P1_FALL</code>, or <code>STORY_EVENT_STAGE9_BOTH_FALL</code> if both fell). If the opponent was already dying or legless, the story skips to bout 4; otherwise the next won bout skips there (<code>gStoryStage9FallSkip</code>).</li>
 </ul>
 <h2 id="a-challenger">A challenger</h2>

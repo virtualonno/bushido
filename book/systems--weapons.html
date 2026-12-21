@@ -55,14 +55,14 @@ sub-weapons are ids 1 to 5, and 8 to 11 are bursts thrown up from the ground (<a
 </table>
 </div>
 <ul>
-<li><strong>Edge points</strong> (<code>gWeaponEdgeOffsets</code>, counts in <code>gWeaponEdgePointCounts</code>) are offsets from the right-hand weapon joint; along the weapon&#39;s length they run, for instance, from 72 to 996 for the katana, from 325 to 1051 for the broadsword, and from -1201 behind the hand to 1319 ahead of it for the naginata. The class 7 boss uses its own pair (<code>gFinalBossAltWeaponEdgeOffsets</code>). The <strong>body segments</strong> are the point pairs whose sweep is tested against the opponent&#39;s spheres (<code>ResolveWeaponVsBodyHits</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>); blade against blade uses one pair per weapon (<code>CheckWeaponClashAndEnvHit</code>: 2 to 1 for the naginata and weapon 9, 2 to 3 for the sledgehammer, 0 to 1 otherwise). The naginata&#39;s second segment, from behind the hand to the first point, never makes a vital contact, so it wounds where the first kills (<a href="systems--combat.html">combat.md</a>).</li>
+<li><strong>Edge points</strong> (<code>gWeaponEdgeOffsets</code>, counts in <code>gWeaponEdgePointCounts</code>) are offsets from the right-hand weapon joint; along the weapon&#39;s length they run, for instance, from 72 to 996 for the katana, from 325 to 1051 for the broadsword, and from -1201 behind the hand to 1319 ahead of it for the naginata. The class 7 boss uses its own pair (<code>gFinalBossAltWeaponEdgeOffsets</code>). The <strong>body segments</strong> are the point pairs whose sweep is tested against the opponent&#39;s spheres (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c#L326"><code>ResolveWeaponVsBodyHits</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>); blade against blade uses one pair per weapon (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c#L123"><code>CheckWeaponClashAndEnvHit</code></a>: 2 to 1 for the naginata and weapon 9, 2 to 3 for the sledgehammer, 0 to 1 otherwise). The naginata&#39;s second segment, from behind the hand to the first point, never makes a vital contact, so it wounds where the first kills (<a href="systems--combat.html">combat.md</a>).</li>
 <li><strong>Traction weight</strong> adds to the character&#39;s own (<code>tractionWeight</code>), which lowers <code>velocityRetention</code>, the share of velocity kept, and so stops the fighter sooner (<a href="systems--fighter.html">fighter.md</a>).</li>
-<li><strong>Cutting props</strong>: the sledgehammer never cuts a cuttable prop, the naginata cuts only with part of its sweep (<code>CheckWeaponStagePropHit</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>).</li>
+<li><strong>Cutting props</strong>: the sledgehammer never cuts a cuttable prop, the naginata cuts only with part of its sweep (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c#L42"><code>CheckWeaponStagePropHit</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>).</li>
 <li><strong>Motion</strong>: <code>gWeaponPairMotionFiles</code> picks one of 44 motion archives from the two fighters&#39; weapons; weapon 9 uses the naginata&#39;s motions and sounds, and no archive exists for gun against gun. All moves, stances and guards belong to the archive, so a weapon&#39;s repertoire is data, not code.</li>
 <li>The slash trails (<code>gWeaponTrailCount</code>, <code>gWeaponTrailEndpoints</code>) are drawn by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c"><code>src/weapon_trail.c</code></a> (<a href="systems--rendering.html">rendering.md</a>); clips flagged <code>ANIM_FLAG_RED_TRAIL</code> draw them red.</li>
 </ul>
 <h2 id="character-and-weapon-together">Character and weapon together</h2>
-<p><code>InitFighterForScene</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) reads two Q12 tables by class and weapon: <code>gFighterAnimSpeed</code>, the
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L280"><code>InitFighterForScene</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) reads two Q12 tables by class and weapon: <code>gFighterAnimSpeed</code>, the
 fighter&#39;s base animation speed, and <code>gFighterClashPower</code>, which decides parries, guard breaks, body pushes and
 the blade-lock meter (<a href="systems--combat.html">combat.md</a>). 4096 is 1.0:</p>
 <div class="table-wrap">
@@ -101,7 +101,7 @@ the blade-lock meter (<a href="systems--combat.html">combat.md</a>). 4096 is 1.0
 class 9 the katana, class 10 weapon 9, class 11 the rapier; the Slash mode enemies (fighter ids 19 to 22) the
 katana.</p>
 <h2 id="katzes-gun">Katze&#39;s gun</h2>
-<p>Katze starts with 10 rounds and 9 magazines. <code>FireGunshotRayAndCheckHit</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>) fires once, on the
+<p>Katze starts with 10 rounds and 9 magazines. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c#L354"><code>FireGunshotRayAndCheckHit</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>) fires once, on the
 first active frame of an attack clip, while rounds remain: the ray runs level from the gun&#39;s two points, 128
 times their length, and is tested against the 22 spheres with outer and vital radii like a blade (except spheres
 8 to 11 once the left arm is crippled, <a href="findings.html">findings.md</a>). It then marches
@@ -114,10 +114,10 @@ count is 0.</p>
 2, Mikado one of id 5, Black Lotus one of id 4, Red Shadow five of id 1, Utsusemi two of id 3; Tatsumi and the
 other classes carry none. A fighter can hold 16 (11 in Japan).</p>
 <p><strong>Throwing.</strong> A throw clip releases on its first active frame, if the left arm is intact and the fighter is one
-of the twelve playable ids (<code>ThrowFighterSubWeapon</code>). A throw placement flagged <code>MOTION_FLAG_SURFACE_SUBWEAPON</code>
-throws the ground instead: the stage&#39;s surface under the fighter gives a burst kind (<code>GetStageSurfaceParticleType</code>,
+of the twelve playable ids (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L544"><code>ThrowFighterSubWeapon</code></a>). A throw placement flagged <code>MOTION_FLAG_SURFACE_SUBWEAPON</code>
+throws the ground instead: the stage&#39;s surface under the fighter gives a burst kind (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L295"><code>GetStageSurfaceParticleType</code></a>,
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c"><code>src/combat_event.c</code></a>) and the item is id kind + 7; a surface with no kind throws nothing. Otherwise the first
-carried item goes and the rest move up. <code>SpawnSubWeapon</code> takes a free slot of <code>gSubWeaponSlots</code> (in the
+carried item goes and the rest move up. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L479"><code>SpawnSubWeapon</code></a> takes a free slot of <code>gSubWeaponSlots</code> (in the
 Japanese build its search masks with 10, so only slots 0, 2, 8 and 10 are ever taken) and launches the item
 along the fighter&#39;s heading with the speeds of <code>gSubWeaponParams</code>:</p>
 <div class="table-wrap">
@@ -135,22 +135,22 @@ along the fighter&#39;s heading with the speeds of <code>gSubWeaponParams</code>
 </tbody>
 </table>
 </div>
-<p><strong>Flight</strong> (<code>UpdateAndDrawSubWeapons</code>): gravity adds 8 a frame (7 for debris, whose horizontal speed also falls
+<p><strong>Flight</strong> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L622"><code>UpdateAndDrawSubWeapons</code></a>): gravity adds 8 a frame (7 for debris, whose horizontal speed also falls
 by a sixteenth); under the water of Dozaemon Moat (stage 19) the item slows to three quarters each frame and
 its fall gains 4 a frame, up to 32; spin loses an eighth each frame. Where there is no floor (a wall) the item
-rebounds at an eighth of its speed; a steep surface reflects it (<code>ReflectSubWeaponVelocity</code>); a floor bounces it
+rebounds at an eighth of its speed; a steep surface reflects it (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L262"><code>ReflectSubWeaponVelocity</code></a>); a floor bounces it
 back up at a quarter of its fall. Any contact makes it harmless, and debris vanishes. Once nearly still it
 settles and can be picked up.</p>
-<p><strong>Hitting</strong> (<code>CheckSubWeaponFighterHits</code>): a flying, still harmful item&#39;s path this frame is tested against the
-other fighter&#39;s outer spheres, in index order. The first touched takes <code>ApplyFighterHitImpact</code> as a sub-weapon or
+<p><strong>Hitting</strong> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L756"><code>CheckSubWeaponFighterHits</code></a>): a flying, still harmful item&#39;s path this frame is tested against the
+other fighter&#39;s outer spheres, in index order. The first touched takes <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c#L89"><code>ApplyFighterHitImpact</code></a> as a sub-weapon or
 debris hit, its angle measured against the item&#39;s flight. Items 1 and 3 are parried by a guard, 2, 4 and 5 break
-it; none makes a vital contact. The item then deflects off the body (<code>DeflectThrownSubWeapon</code>), losing three
+it; none makes a vital contact. The item then deflects off the body (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L731"><code>DeflectThrownSubWeapon</code></a>), losing three
 quarters or seven eighths of its speed; debris instead pushes the target along. An item never hits its thrower.</p>
-<p><strong>Picking up</strong> (<code>PickupNearbySubWeapons</code>): on a pickup clip&#39;s first active frame, and every frame while crouching
+<p><strong>Picking up</strong> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L578"><code>PickupNearbySubWeapons</code></a>): on a pickup clip&#39;s first active frame, and every frame while crouching
 or downed, every settled item within 1000 across and 100 in height of the fighter joins its list, the opponent&#39;s
 included.</p>
 <p>Each slot keeps a ring of its last 16 events (thrown, deflected, settled, cleared) so the replay can fly the items
-again (<code>RecordSubWeaponHistory</code>, <code>RewindSubWeaponsForReplay</code>).</p>
+again (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L201"><code>RecordSubWeaponHistory</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L384"><code>RewindSubWeaponsForReplay</code></a>).</p>
 </article>
 <footer class="running-foot">
 <a class="foot-prev" href="systems--vram.html">&larr; 30. Video memory</a>

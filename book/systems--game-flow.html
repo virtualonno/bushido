@@ -48,10 +48,10 @@ other     41 link abort; 30, 42 and 44 wait for a button and 43 leads to 44, but
 </code></pre>
 <p>The bout states are described in <a href="systems--match-rules.html">match-rules.md</a>, the story states in <a href="systems--story.html">story.md</a>.</p>
 <h2 id="boot-and-the-attract-loop">Boot and the attract loop</h2>
-<p><code>main</code> (<a href="systems--frame.html">frame.md</a>) starts at state 0, which prints the build&#39;s version and moves to the boot load
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c#L201"><code>main</code></a> (<a href="systems--frame.html">frame.md</a>) starts at state 0, which prints the build&#39;s version and moves to the boot load
 (33, 34): the memory card is read once and, if a save is found, the options and unlocks are restored. The
-opening follows (<code>InitOpeningState</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_state.c"><code>src/opening_state.c</code></a>): one of three opening demos in turn, with its music
-(<a href="systems--opening.html">opening.md</a>). When it ends, a demo battle starts (<code>InitDemoBattle</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>): two
+opening follows (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_state.c#L21"><code>InitOpeningState</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_state.c"><code>src/opening_state.c</code></a>): one of three opening demos in turn, with its music
+(<a href="systems--opening.html">opening.md</a>). When it ends, a demo battle starts (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L688"><code>InitDemoBattle</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>): two
 computer fighters from <code>gDemoFighterPairs</code> (six pairs in turn) on the next of eleven stages in
 <code>gDemoStageOrder</code>, each with a random weapon from 0 to 7. It ends when the post-kill count reaches 106
 (<a href="systems--match-rules.html">match-rules.md</a>) or after 900 frames, and the opening plays again. Start in the opening or the
@@ -81,26 +81,26 @@ state, a player count and whether it is always available:</p>
 </tbody>
 </table>
 </div>
-<p>The menu&#39;s cursor (<code>UpdateAndDrawMainMenu</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main_menu_ui.c"><code>src/main_menu_ui.c</code></a>) covers entries 0 to 7, and 8 in Japan when an
+<p>The menu&#39;s cursor (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main_menu_ui.c#L177"><code>UpdateAndDrawMainMenu</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main_menu_ui.c"><code>src/main_menu_ui.c</code></a>) covers entries 0 to 7, and 8 in Japan when an
 analog pad is plugged in; entries 9 to 11 cannot be chosen. Entry 5 (Link) and the last three are also marked as not
-always available, which <code>gAllMenuModesEnabled</code> would unlock: <code>InitMainMenuState</code> tests L1, R1 and R2 held on entry when
-that variable is negative, but <code>InitSystem</code> sets it to 1 and nothing makes it negative.</p>
+always available, which <code>gAllMenuModesEnabled</code> would unlock: <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L101"><code>InitMainMenuState</code></a> tests L1, R1 and R2 held on entry when
+that variable is negative, but <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c#L134"><code>InitSystem</code></a> sets it to 1 and nothing makes it negative.</p>
 <ul>
 <li><strong>Story</strong>: one player against the computer through the story (<a href="systems--story.html">story.md</a>).</li>
 <li><strong>VS</strong>: two players on a stage from <code>gVsStageSelectTable</code> (eight stages). The win counts appear once a rematch has been played; with VS&#39;s first-person entry, one player fights the computer on <code>gPovStageSelectTable</code>, and the computer grows faster with the player&#39;s wins (<a href="systems--ai.html">ai.md</a>). After a bout, the victory scene, then Continue or the main menu.</li>
-<li><strong>Practice</strong>: player one against the computer on a stage from <code>gPracticeStageSelectTable</code>, with their own sound bank and, on every weapon, texture group 8 of its archive in place of the weapon&#39;s own (<code>LoadWeaponArchive</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c"><code>src/model_arena.c</code></a>): one brown texture streaked like wood grain, the same in every archive. A bout has no end: a win is counted 105 frames after a fall, and from frame 106 a face button starts both fighters again, player one where it stands and the opponent at a clear spot 5000 away if one is found (<code>FindPracticeRespawnPos</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>).</li>
-<li><strong>Slash</strong>: one player against a hundred opponents in ten levels of ten, on stage 20, always with the katana. The opponents are fighter ids 19 to 22 with the katana, coloured by level (<code>SelectSlashOpponent</code>, <code>gSlashEnemyTints</code>), and faster with each level (<a href="systems--ai.html">ai.md</a>). The next opponent replaces the last 61 frames after it falls (106 after a level&#39;s tenth); player one is not reset between them, so wounds carry over. A Continue restarts the current level from its first opponent. Clearing level 10 leads to the victory scene and, if <code>TryUnlockKatze</code> allows, Katze&#39;s entrance (13, 14) and a save.</li>
+<li><strong>Practice</strong>: player one against the computer on a stage from <code>gPracticeStageSelectTable</code>, with their own sound bank and, on every weapon, texture group 8 of its archive in place of the weapon&#39;s own (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c#L286"><code>LoadWeaponArchive</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c"><code>src/model_arena.c</code></a>): one brown texture streaked like wood grain, the same in every archive. A bout has no end: a win is counted 105 frames after a fall, and from frame 106 a face button starts both fighters again, player one where it stands and the opponent at a clear spot 5000 away if one is found (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L84"><code>FindPracticeRespawnPos</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>).</li>
+<li><strong>Slash</strong>: one player against a hundred opponents in ten levels of ten, on stage 20, always with the katana. The opponents are fighter ids 19 to 22 with the katana, coloured by level (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L872"><code>SelectSlashOpponent</code></a>, <code>gSlashEnemyTints</code>), and faster with each level (<a href="systems--ai.html">ai.md</a>). The next opponent replaces the last 61 frames after it falls (106 after a level&#39;s tenth); player one is not reset between them, so wounds carry over. A Continue restarts the current level from its first opponent. Clearing level 10 leads to the victory scene and, if <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L939"><code>TryUnlockKatze</code></a> allows, Katze&#39;s entrance (13, 14) and a save.</li>
 <li><strong>Link</strong>: two consoles, one fighter each, always in the first-person view, on <code>gLinkStageSelectTable</code> (<a href="systems--input.html">input.md</a>).</li>
 </ul>
 <h2 id="character-select">Character select</h2>
-<p><code>InitCharacterSelect</code> opens the select screen in one of eight variants (<code>SelectGameMode</code>): story, story
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L218"><code>InitCharacterSelect</code></a> opens the select screen in one of eight variants (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/select_scene.h#L10"><code>SelectGameMode</code></a>): story, story
 challenger, VS, VS with Katze, first-person VS, practice, link and slash. Story and Slash give player one the
 fighter ids 6 to 11, the other modes 0 to 5 (<code>gModeCharSelectLayout</code>). When it finishes,
-<code>UpdateCharacterSelect</code> stores the choices in <code>gSelectedFighter</code> and <code>gSelectedWeapon</code>, picks the stage from the
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L305"><code>UpdateCharacterSelect</code></a> stores the choices in <code>gSelectedFighter</code> and <code>gSelectedWeapon</code>, picks the stage from the
 mode&#39;s table and starts the mode. The screen itself is <a href="systems--character-select.html">character-select.md</a>&#39;s.</p>
 <h2 id="options">Options</h2>
-<p><code>UpdateOptionsMenu</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>) edits eight rows, each a pointer in <code>gOptionValuePtrs</code>; defaults are set
-by <code>ResetGameOptions</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>):</p>
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L514"><code>UpdateOptionsMenu</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>) edits eight rows, each a pointer in <code>gOptionValuePtrs</code>; defaults are set
+by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c#L77"><code>ResetGameOptions</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>):</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -112,7 +112,7 @@ by <code>ResetGameOptions</code> (<a class="src-ref" href="https://github.com/vi
 <tr><td class="align-right">2</td><td><code>gOptionBgmEnabled</code></td><td>1</td><td>bout music</td></tr>
 <tr><td class="align-right">3</td><td><code>gOptionMonochrome</code></td><td>0</td><td>grey colours</td></tr>
 <tr><td class="align-right">4</td><td><code>gOptionContinueEnabled</code></td><td>1</td><td>the Continue screen after a loss</td></tr>
-<tr><td class="align-right">5</td><td><code>gOptionDaytime</code></td><td>1 (0 in Japan)</td><td>day or night rendering (<code>SetRendererDaytime</code>) and ambient sounds</td></tr>
+<tr><td class="align-right">5</td><td><code>gOptionDaytime</code></td><td>1 (0 in Japan)</td><td>day or night rendering (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c#L398"><code>SetRendererDaytime</code></a>) and ambient sounds</td></tr>
 <tr><td class="align-right">6</td><td>memory card</td><td></td><td>save or load now</td></tr>
 <tr><td class="align-right">7</td><td><code>gOptionAutoSave</code></td><td>0</td><td>save after the credits and on leaving the options</td></tr>
 </tbody>
@@ -121,7 +121,7 @@ by <code>ResetGameOptions</code> (<a class="src-ref" href="https://github.com/vi
 <p>The rumble option is not a row; see <a href="systems--input.html">input.md</a>. Leaving the options saves when auto-save is on.</p>
 <h2 id="unlocks-and-the-movie-theatre">Unlocks and the movie theatre</h2>
 <p>Two things are unlocked and saved: Katze for VS (<code>gKatzeUnlocked</code>, which switches VS&#39;s select screen to the
-variant with Katze and changes the save&#39;s title), and the endings seen (<code>gUnlockedMoviesMask</code>). <code>TryUnlockKatze</code>
+variant with Katze and changes the save&#39;s title), and the endings seen (<code>gUnlockedMoviesMask</code>). <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L939"><code>TryUnlockKatze</code></a>
 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>) unlocks Katze when Slash mode is cleared with no continue taken, the difficulty option on,
 and the wall-bump option off. The movie theatre (49, 50) offers the opening and, for each character whose ending
 has been seen, the normal ending on confirm and the true ending on a second button if that has been seen too.</p>

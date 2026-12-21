@@ -30,38 +30,38 @@
 <article class="prose chapter-prose" style="--ch-prefix: &quot;27.&quot;;">
 <p>The main menu, the options menu and the Japanese build&#39;s analog controller menu are flat screens of textured
 rectangles: each loads one picture file from <code>DATA3/</code> into the model arena, uploads it, and every frame draws lists
-of <code>TexturedRectEntry</code> sprites (<code>DrawTexturedRectList</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sprite2d.c"><code>src/sprite2d.c</code></a>) over a backdrop. Which modes the main
+of <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/sprite2d.h#L21"><code>TexturedRectEntry</code></a> sprites (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sprite2d.c#L78"><code>DrawTexturedRectList</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sprite2d.c"><code>src/sprite2d.c</code></a>) over a backdrop. Which modes the main
 menu offers and what the options do are in <a href="systems--game-flow.html">game-flow.md</a>; character, weapon and stage selection have
 a page of their own, <a href="systems--character-select.html">character-select.md</a>. The states are in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a> and
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>, the drawing in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main_menu_ui.c"><code>src/main_menu_ui.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/options_ui.c"><code>src/options_ui.c</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/analog_menu.c"><code>src/analog_menu.c</code></a>.</p>
 <h2 id="sprite-lists">Sprite lists</h2>
-<p>A <code>TexturedRectEntry</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/sprite2d.h"><code>include/sprite2d.h</code></a>) is a ready <code>POLY_FT4</code> header (tint, four UV corners, palette and texture
-page, <code>GlyphTexture</code>) followed by a count and that many screen rectangles; bit 31 of the count marks the last entry
+<p>A <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/sprite2d.h#L21"><code>TexturedRectEntry</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/sprite2d.h"><code>include/sprite2d.h</code></a>) is a ready <code>POLY_FT4</code> header (tint, four UV corners, palette and texture
+page, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/sprite2d.h#L9"><code>GlyphTexture</code></a>) followed by a count and that many screen rectangles; bit 31 of the count marks the last entry
 of a list. <code>DrawTexturedRectList(list, x, y, layer)</code> turns each rectangle into a <code>POLY_FT4</code> at the packet cursor,
 offset by (x, y), linked into ordering-table entry <code>layer</code> (0, the front, for most menu sprites). The UVs stay
 fixed and the rectangle sets the size on screen, so a sprite is stretched or squashed by changing its rectangle.
 Menus dim and brighten a sprite by writing its tint (0x80 is the texture&#39;s own brightness), and mirror a piece by
 swapping its U coordinates. Large flat areas are a few texels stretched over the screen. The Japanese build also
-has <code>DrawTexturedRectListAtOrigin</code>, linked at the head of the table.</p>
-<p>Behind the menus lies <code>SubmitMenuGradientBackdrop</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/gradient_bg.c"><code>src/gradient_bg.c</code></a>): one <code>POLY_G4</code> from Y 16 to the bottom of
+has <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sprite2d.c#L31"><code>DrawTexturedRectListAtOrigin</code></a>, linked at the head of the table.</p>
+<p>Behind the menus lies <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/gradient_bg.c#L82"><code>SubmitMenuGradientBackdrop</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/gradient_bg.c"><code>src/gradient_bg.c</code></a>): one <code>POLY_G4</code> from Y 16 to the bottom of
 the screen in the last ordering-table entry, red (0xC0, 0, 0) at the top shading to yellow (0xC0, 0xC0, 0) at the
 bottom, or solid black with palette 1, in grey when the monochrome option is on.</p>
 <h2 id="the-main-menu">The main menu</h2>
-<p><code>InitMainMenuState</code> (state 7) disconnects the link cable, stops the CD, resets the story and Continue state, loads
-the menu sound bank and calls <code>InitMainMenu</code>, which reads <code>DATA3/O12.DAT</code>. <code>UpdateMainMenuState</code> reads up and down
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L101"><code>InitMainMenuState</code></a> (state 7) disconnects the link cable, stops the CD, resets the story and Continue state, loads
+the menu sound bank and calls <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main_menu_ui.c#L250"><code>InitMainMenu</code></a>, which reads <code>DATA3/O12.DAT</code>. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L129"><code>UpdateMainMenuState</code></a> reads up and down
 from player one&#39;s pad, or from player two&#39;s when player one pressed neither, and confirm from both, and calls
-<code>UpdateAndDrawMainMenu</code>:</p>
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main_menu_ui.c#L177"><code>UpdateAndDrawMainMenu</code></a>:</p>
 <ul>
-<li><strong>The strip.</strong> One entry is shown at a time, at Y 189 inside a frame of eight pieces (<code>gMainMenuFrameSprites</code>) under the two halves of the logo (<code>gMainMenuLogoSprites</code>), with arrows above and below. Moving rolls the strip: over 18 lines, 4 a frame, the outgoing entry&#39;s sprite is squashed toward one edge while the incoming one grows from the other (<code>SetMenuSpriteListYAndHeight</code>). The entries&#39; sprites are <code>gMainMenuItemSprites</code>, in the order of <code>gMainMenuEntries</code>: Story, VS, Slash, Practice, first-person VS, Link, the movie theatre, Options and, in Japan, the analog controller menu. Japanese labels wider than 255 pixels are two sprites.</li>
-<li><strong>The count.</strong> Eight entries, nine in Japan when either pad reports an analog type (<code>IsPadAnalog</code>). When the pad is unplugged with the cursor on the ninth, the strip rolls back up by itself.</li>
+<li><strong>The strip.</strong> One entry is shown at a time, at Y 189 inside a frame of eight pieces (<code>gMainMenuFrameSprites</code>) under the two halves of the logo (<code>gMainMenuLogoSprites</code>), with arrows above and below. Moving rolls the strip: over 18 lines, 4 a frame, the outgoing entry&#39;s sprite is squashed toward one edge while the incoming one grows from the other (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main_menu_ui.c#L239"><code>SetMenuSpriteListYAndHeight</code></a>). The entries&#39; sprites are <code>gMainMenuItemSprites</code>, in the order of <code>gMainMenuEntries</code>: Story, VS, Slash, Practice, first-person VS, Link, the movie theatre, Options and, in Japan, the analog controller menu. Japanese labels wider than 255 pixels are two sprites.</li>
+<li><strong>The count.</strong> Eight entries, nine in Japan when either pad reports an analog type (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L169"><code>IsPadAnalog</code></a>). When the pad is unplugged with the cursor on the ninth, the strip rolls back up by itself.</li>
 <li><strong>Confirm.</strong> A one-player entry takes confirm from player one only; Link too; the other entries from either pad, and outside Japan two-player VS needs both pads connected. An entry whose <code>alwaysUnlocked</code> is 0 needs <code>gAllMenuModesEnabled</code> (<a href="findings.html">findings</a>). Accepted, the entry sets the play mode, the first-person flag and the player count, clears the VS win counts for VS and Practice, and goes to its state; refused, a sound plays.</li>
 <li><strong>Idle.</strong> 900 frames (30 seconds; 36 in Europe) with no button held return to the opening.</li>
 </ul>
 <p>Sounds come from <code>PlayMenuSound(index)</code>, which looks the index up in <code>gMenuSoundIds</code> (36 entries, 255 for none; the
 table lives in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c"><code>src/memcard.c</code></a>) and queues it at volume 0x60.</p>
 <h2 id="options">Options</h2>
-<p><code>InitOptionsMenu</code> (state 23) puts the cursor on the first row and loads <code>DATA3/O04.DAT</code> (<code>LoadOptionsMenuAssets</code>,
-which also sets the red-to-yellow backdrop). Each frame <code>UpdateOptionsMenu</code> draws the screen (<code>DrawOptionsMenu</code>)
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L458"><code>InitOptionsMenu</code></a> (state 23) puts the cursor on the first row and loads <code>DATA3/O04.DAT</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/options_ui.c#L601"><code>LoadOptionsMenuAssets</code></a>,
+which also sets the red-to-yellow backdrop). Each frame <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c#L514"><code>UpdateOptionsMenu</code></a> draws the screen (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/options_ui.c#L494"><code>DrawOptionsMenu</code></a>)
 and handles one of three sub-screens (<code>gOptionsSubScreen</code>): the rows, a memory card status box, or a yes-or-no box
 (<a href="systems--memory-card.html">memory-card.md</a>).</p>
 <p>The eight rows are the pointers of <code>gOptionValuePtrs</code>: difficulty, wall bump, music, monochrome, Continue, daytime,
@@ -91,15 +91,15 @@ cancel (or triangle outside Japan) saves first when auto-save is on.</p>
 box (<code>gOptionsMsgBoxSprite</code>); the two questions add the prompt and a highlight on yes or no. Message 15
 (<code>gOptionsMsgCheckingCardSprites</code>), whose texture in <code>DATA3/O04.DAT</code> reads &quot;Checking memory card, Just one
 moment.&quot; (in Japan メモリーカードを　調べておる　しばし　待たれよ), is mapped from no status and never shows. The
-auto-save reuses the options art to show its error (<code>DrawAutoSaveErrorOverlay</code>). In the Japanese build the
+auto-save reuses the options art to show its error (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/options_ui.c#L615"><code>DrawAutoSaveErrorOverlay</code></a>). In the Japanese build the
 values are dimmed through their red channel alone (<a href="findings.html">findings</a>).</p>
 <h2 id="the-analog-controller-menu-japan">The analog controller menu (Japan)</h2>
-<p>Main menu entry 8 leads to states 45 and 46, empty outside Japan. <code>LoadAnalogControllerAssets</code> reads
-<code>DATA3/O13.DAT</code>; <code>UpdateAnalogControllerMenuState</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>) has two rows, up and down moving between
+<p>Main menu entry 8 leads to states 45 and 46, empty outside Japan. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/analog_menu.c#L300"><code>LoadAnalogControllerAssets</code></a> reads
+<code>DATA3/O13.DAT</code>; <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c#L998"><code>UpdateAnalogControllerMenuState</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>) has two rows, up and down moving between
 them and cancel returning to the main menu:</p>
 <ul>
 <li><strong>Rumble</strong>: left turns it on, right off (<code>gOptionRumbleEnabled</code>), the active word bright and the other dim.</li>
-<li><strong>Stick test</strong>: for each pad that reports an analog type, its panel is lit and two dots show the left and right sticks, moved from their rest place by the stick&#39;s deflection, an eighth of it across and a sixteenth down (<code>DrawAnalogControllerMenu</code>). Confirm on this row records both pads&#39; current stick positions as their centres (<code>CapturePadStickCentres</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c"><code>src/pad.c</code></a>, kept inside each stick&#39;s measured range). How the centres are used is in <a href="systems--input.html">input.md</a>.</li>
+<li><strong>Stick test</strong>: for each pad that reports an analog type, its panel is lit and two dots show the left and right sticks, moved from their rest place by the stick&#39;s deflection, an eighth of it across and a sixteenth down (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/analog_menu.c#L196"><code>DrawAnalogControllerMenu</code></a>). Confirm on this row records both pads&#39; current stick positions as their centres (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L144"><code>CapturePadStickCentres</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c"><code>src/pad.c</code></a>, kept inside each stick&#39;s measured range). How the centres are used is in <a href="systems--input.html">input.md</a>.</li>
 </ul>
 <p>The backdrop repeats a 32 by 16 texel pattern through a texture window, as the movie theatre&#39;s does.</p>
 </article>

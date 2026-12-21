@@ -38,7 +38,7 @@ own pool, builds its own GPU packets at <code>gPacketCursor</code> and links the
 <tr><th>Pool</th><th>Holds</th><th>Unit</th><th>Size</th></tr>
 </thead>
 <tbody>
-<tr><td><code>gEffectPool</code></td><td>3D effects: sprite sheets, splashes, debris, blood, spray</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c"><code>src/effect.c</code></a></td><td>24 <code>EffectSlot</code>s</td></tr>
+<tr><td><code>gEffectPool</code></td><td>3D effects: sprite sheets, splashes, debris, blood, spray</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c"><code>src/effect.c</code></a></td><td>24 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/effect_slot.h#L104"><code>EffectSlot</code></a>s</td></tr>
 <tr><td><code>gBillboardEffects</code></td><td>Wound and clash billboards; a delayed sound</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard.c"><code>src/billboard.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard_driver.c"><code>src/billboard_driver.c</code></a></td><td>16</td></tr>
 <tr><td><code>gGroundDecals</code></td><td>Footprints</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal.c"><code>src/decal.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal_driver.c"><code>src/decal_driver.c</code></a></td><td>16, a ring</td></tr>
 <tr><td><code>gWeaponTrails</code></td><td>Blade slash trails</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c"><code>src/weapon_trail.c</code></a></td><td>3 per fighter</td></tr>
@@ -46,28 +46,28 @@ own pool, builds its own GPU packets at <code>gPacketCursor</code> and links the
 </tbody>
 </table>
 </div>
-<p>A full pool drops the new effect: <code>AllocEffectSlot</code> and <code>SpawnBillboardEffect</code> return nothing when every slot is
-taken. <code>EndSceneFrame</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/scene.c"><code>src/scene.c</code></a>) runs the billboards and then the 3D effects after the stage is culled; the
+<p>A full pool drops the new effect: <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L39"><code>AllocEffectSlot</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard.c#L111"><code>SpawnBillboardEffect</code></a> return nothing when every slot is
+taken. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/scene.c#L99"><code>EndSceneFrame</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/scene.c"><code>src/scene.c</code></a>) runs the billboards and then the 3D effects after the stage is culled; the
 decals run from the stage&#39;s post-cull routine, as does the weather (<a href="systems--weather.html">weather.md</a>). The 3D effects,
 billboards, decals and ribbons halve the Y row of the view matrix, because the 640 by 240 screen&#39;s pixels are twice
-as tall as wide (<code>UpdateAspectCorrectedCameraMatrix</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_callbacks.c"><code>src/stage_callbacks.c</code></a>). Distances are world units and Y
+as tall as wide (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_callbacks.c#L118"><code>UpdateAspectCorrectedCameraMatrix</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_callbacks.c"><code>src/stage_callbacks.c</code></a>). Distances are world units and Y
 grows downward.</p>
 <h2 id="3d-effects">3D effects</h2>
-<p>An <code>EffectSlot</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/effect_slot.h"><code>include/effect_slot.h</code></a>, 44 bytes) holds a state (free, active, or updated but not drawn), a
+<p>An <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/effect_slot.h#L104"><code>EffectSlot</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/effect_slot.h"><code>include/effect_slot.h</code></a>, 44 bytes) holds a state (free, active, or updated but not drawn), a
 position, a mesh, an update routine, two counters and a union of per-kind parameters: a sprite&#39;s frame count and
-rate, a particle&#39;s velocity in sixteenths of a unit, or a blood emitter&#39;s angles. Each frame <code>UpdateAndDrawEffects</code>
-calls every slot&#39;s update and, if the slot is active, <code>DrawEffectMesh</code>.</p>
-<p><strong>The mesh stream.</strong> An effect mesh (<code>EFFECT_MESH</code>) is a header (mode flags and a position), a vertex list, and a
+rate, a particle&#39;s velocity in sixteenths of a unit, or a blood emitter&#39;s angles. Each frame <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L51"><code>UpdateAndDrawEffects</code></a>
+calls every slot&#39;s update and, if the slot is active, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L369"><code>DrawEffectMesh</code></a>.</p>
+<p><strong>The mesh stream.</strong> An effect mesh (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/effect_slot.h#L76"><code>EFFECT_MESH</code></a>) is a header (mode flags and a position), a vertex list, and a
 quad list of which <code>quadCount</code> quads from <code>quadStart</code> are drawn, each quad a ready <code>POLY_FT4</code> tint, its UVs,
 texture page, palette and four vertex indices. Meshes may be chained, bit 31 of the flags ending the chain.
-<code>SetupEffectTransform</code> puts the mesh&#39;s position in camera space, scaled down by 2 or 4 when it is farther than
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L443"><code>SetupEffectTransform</code></a> puts the mesh&#39;s position in camera space, scaled down by 2 or 4 when it is farther than
 0x5A00 or 0xB500 on any axis so the offsets fit the GTE&#39;s 16 bits; a billboard mesh (mode 0) gets an identity
 rotation with Y halved, so its quad always faces the camera, and a world mesh (mode 1) the camera&#39;s rotation.
 Billboard quads are sorted 500 depth units nearer than their anchor. Most updates animate by moving <code>quadStart</code>
 through the frames of a sprite sheet; meshes are shared by every slot of their kind, so each update writes its
 slot&#39;s position into the mesh just before it is drawn.</p>
 <p><strong>Sprite effects.</strong> <code>SpawnEffect(type, x, y, z)</code> starts one of the fourteen types of <code>gEffectTypeTable</code>; most play
-a sheet once and free the slot (<code>UpdateSpriteEffect</code>):</p>
+a sheet once and free the slot (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L537"><code>UpdateSpriteEffect</code></a>):</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -85,24 +85,24 @@ a sheet once and free the slot (<code>UpdateSpriteEffect</code>):</p>
 <tr><td class="align-right">9</td><td><code>gWaterSurfaceSplashMesh</code></td><td>5 x 3</td><td>600 by 600</td><td>a blade or item breaking that water</td></tr>
 <tr><td class="align-right">10</td><td><code>gWaterRippleEffectMesh</code></td><td>own update</td><td>800 square</td><td>a fighter wading in the moat, every eighth frame (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_moat.c"><code>src/stage_moat.c</code></a>)</td></tr>
 <tr><td class="align-right">11</td><td><code>gWaterFootstepSplashMesh</code></td><td>5 x 2</td><td>400 by 500</td><td>footsteps on splashing ground</td></tr>
-<tr><td class="align-right">12</td><td><code>gSprayParticleMesh</code></td><td>7 x 1</td><td>600 square</td><td>nothing through <code>SpawnEffect</code></td></tr>
+<tr><td class="align-right">12</td><td><code>gSprayParticleMesh</code></td><td>7 x 1</td><td>600 square</td><td>nothing through <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L501"><code>SpawnEffect</code></a></td></tr>
 <tr><td class="align-right">13</td><td><code>gSnowFootstepPuffMesh</code></td><td>5 x 2</td><td>400 by 500</td><td>footsteps on stage 4&#39;s splashing ground</td></tr>
 </tbody>
 </table>
 </div>
-<p>The muzzle flash is also a model: <code>SpawnGunMuzzleFlash</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/muzzle_flash.c"><code>src/muzzle_flash.c</code></a>) attaches a node to Katze&#39;s right
+<p>The muzzle flash is also a model: <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/muzzle_flash.c#L19"><code>SpawnGunMuzzleFlash</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/muzzle_flash.c"><code>src/muzzle_flash.c</code></a>) attaches a node to Katze&#39;s right
 hand that shows meshes 16 to 19 of his model, one a frame, and places sprite type 5 or 6 at an offset of (-38, 138,</p>
 <ol start="91">
 <li>from the hand.</li>
 </ol>
-<p><strong>Water.</strong> Type 8 (<code>SpawnWaterSplashEffect</code>) takes two slots or none: a world-space ring of nine vertices at the
+<p><strong>Water.</strong> Type 8 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L684"><code>SpawnWaterSplashEffect</code></a>) takes two slots or none: a world-space ring of nine vertices at the
 water surface (<code>MOAT_WATER_SURFACE_Y</code>, 1200) whose radius closes an eighth of the way to 3,000 each frame while its
 shade falls from 128 to 0 over 30 frames, and a 2,400 by 1,600 billboard 500 above it showing eight frames, one
-every second frame. Type 10 (<code>SpawnWaterRippleEffect</code>) is a flat 800-unit square of four quads stepping through
+every second frame. Type 10 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L835"><code>SpawnWaterRippleEffect</code></a>) is a flat 800-unit square of four quads stepping through
 four frames, two frames each.</p>
-<p><strong>The blade lock flash.</strong> <code>SpawnBladeLockFlashEffect</code> draws two chained billboards (one sheet each) for three
+<p><strong>The blade lock flash.</strong> <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L1118"><code>SpawnBladeLockFlashEffect</code></a> draws two chained billboards (one sheet each) for three
 frames, shown only on even ticks, so it flickers.</p>
-<p><strong>Debris.</strong> A thrown burst of surface debris (<code>SpawnParticleBurst</code>, from a thrown sub-weapon of id 8 to 11,
+<p><strong>Debris.</strong> A thrown burst of surface debris (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L1235"><code>SpawnParticleBurst</code></a>, from a thrown sub-weapon of id 8 to 11,
 <a href="systems--weapons.html">weapons.md</a>) starts eight ballistic particles in four rings of two: pitch 320 and 512 for the first
 ring, 64 more per ring (in 4096ths of a turn), speed 800 rising by 720, all turned to the throw&#39;s heading. They
 start 800 below the item and each falls under gravity 180 (in sixteenths) a frame, steps its five-frame sheet
@@ -113,12 +113,12 @@ is what stage 4&#39;s snow gives.</p>
 attacker&#39;s blade tip velocity (<code>gBloodSprayDir</code>, <a href="systems--combat.html">combat.md</a>). It takes one slot as an emitter that is
 updated but never drawn: every third frame it rotates the three velocities of <code>gBloodSprayLocalVelocities</code> (three
 directions about 11 degrees off the axis, speed about 2,560) into the spray&#39;s direction and starts three blood
-drops, twice, then frees itself. A drop (<code>UpdateBloodDropParticle</code>) falls under gravity 140 and plays a five-frame
+drops, twice, then frees itself. A drop (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L1286"><code>UpdateBloodDropParticle</code></a>) falls under gravity 140 and plays a five-frame
 sheet, four frames each. Its tint is chosen when the spray starts: <code>gDefaultBloodColor</code> (the record carries the
 text &quot;BLOOD COLOR&quot;), which is 0xE0, 0, 0 opaque in the North American and European builds and 0xA0, 0x80, 0
 semi-transparent in the Japanese, or a semi-transparent grey 0x74 when the monochrome option is on.</p>
 <p><strong>Spray.</strong> <code>SpawnDirectionalSpray(kind, position, direction, scale)</code> turns the velocities of one of the
-<code>gSprayVelocityTables</code> into a direction and starts a particle for each. The kinds (<code>SprayParticleKind</code>):</p>
+<code>gSprayVelocityTables</code> into a direction and starts a particle for each. The kinds (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/effect_slot.h#L18"><code>SprayParticleKind</code></a>):</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -128,25 +128,25 @@ semi-transparent in the Japanese, or a semi-transparent grey 0x74 when the monoc
 <tr><td>1 stream</td><td>Stage 25, each foot lower than 1800, every fourth frame</td><td class="align-right">1</td><td class="align-right">200</td><td>after 6 frames of 2 ticks</td></tr>
 <tr><td>2 waterfall</td><td>Stage 1&#39;s two columns every fourth frame, and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/water_anim.c"><code>src/water_anim.c</code></a></td><td class="align-right">1</td><td class="align-right">140</td><td>after 7 frames of 2 ticks</td></tr>
 <tr><td>3 water surface</td><td>nothing</td><td class="align-right">3</td><td class="align-right">200</td><td>below the water surface</td></tr>
-<tr><td>4 shoreline</td><td>Executioner&#39;s Cove, each foot on the low-X side of the wave edge (<code>SampleOceanWaveEdgeX</code>), every fourth frame, scaled by the wave&#39;s speed</td><td class="align-right">1</td><td class="align-right">200</td><td>below height 400</td></tr>
+<tr><td>4 shoreline</td><td>Executioner&#39;s Cove, each foot on the low-X side of the wave edge (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/ocean.c#L199"><code>SampleOceanWaveEdgeX</code></a>), every fourth frame, scaled by the wave&#39;s speed</td><td class="align-right">1</td><td class="align-right">200</td><td>below height 400</td></tr>
 </tbody>
 </table>
 </div>
 <p>Stream and shoreline spray is drawn opaque, the others semi-transparent.</p>
-<p><strong>Stage 4&#39;s light glows.</strong> <code>SpawnStage4LightGlows</code> places two 1,600-unit glows at fixed points. Their brightness is
+<p><strong>Stage 4&#39;s light glows.</strong> <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L569"><code>SpawnStage4LightGlows</code></a> places two 1,600-unit glows at fixed points. Their brightness is
 the camera&#39;s distance beyond 6,000 (halved, at most 4096) times a flickering 64 to 79, over 4096; nearer than 6,000
 they are not drawn.</p>
-<p><code>ClearEffectPool</code> empties the pool when a stage is set up, at the replay, and when the story states reset the
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L30"><code>ClearEffectPool</code></a> empties the pool when a stage is set up, at the replay, and when the story states reset the
 scene.</p>
 <h2 id="billboards">Billboards</h2>
-<p><code>SpawnBillboardEffect(kind, position)</code> takes the first free of 16 slots; <code>UpdateAndBuildBillboardEffects</code> calls the
+<p><code>SpawnBillboardEffect(kind, position)</code> takes the first free of 16 slots; <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard.c#L537"><code>UpdateAndBuildBillboardEffects</code></a> calls the
 kind&#39;s handler in <code>gBillboardEffectHandlers</code>, which builds one camera-facing <code>POLY_FT4</code> from the kind&#39;s
-<code>SpriteDesc</code> (width, height, ticks, colour word, UV frames, texture, a Y offset), then
-<code>UpdateAndDrawBillboardEffects</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard_driver.c"><code>src/billboard_driver.c</code></a>) links them 200 depth units nearer. A billboard is turned
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/billboard.h#L56"><code>SpriteDesc</code></a> (width, height, ticks, colour word, UV frames, texture, a Y offset), then
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard_driver.c#L39"><code>UpdateAndDrawBillboardEffects</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard_driver.c"><code>src/billboard_driver.c</code></a>) links them 200 depth units nearer. A billboard is turned
 only about the vertical axis, to face the eye along the ground.</p>
-<p><code>InitBillboardEffects</code> loads the common effect texture file (<code>LoadCommonEffectTextures</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c"><code>src/model_arena.c</code></a>)
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard_driver.c#L73"><code>InitBillboardEffects</code></a> loads the common effect texture file (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c#L526"><code>LoadCommonEffectTextures</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c"><code>src/model_arena.c</code></a>)
 and builds each kind&#39;s texture page and palette from <code>gEffectTextureSources</code>, then each frame&#39;s UVs from the
-frame size and sheet layout (<code>BuildEffectTextureUVs</code>). Only six kinds are given a texture, and five of them are
+frame size and sheet layout (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard.c#L74"><code>BuildEffectTextureUVs</code></a>). Only six kinds are given a texture, and five of them are
 spawned; kind 15 is spawned too but draws nothing:</p>
 <div class="table-wrap">
 <table>
@@ -164,42 +164,42 @@ spawned; kind 15 is spawned too but draws nothing:</p>
 </tbody>
 </table>
 </div>
-<p>Kind 15 draws nothing: two frames after it starts, <code>UpdateDelayedAmbientTrigger</code> plays the stage&#39;s first ambient
+<p>Kind 15 draws nothing: two frames after it starts, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard.c#L502"><code>UpdateDelayedAmbientTrigger</code></a> plays the stage&#39;s first ambient
 sound from its position and frees the slot (<a href="findings.html">findings</a>).</p>
 <h2 id="footprints">Footprints</h2>
-<p>A footstep frame event lays a footprint (<code>SpawnFighterFootprint</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal_driver.c"><code>src/decal_driver.c</code></a>): a 200-unit square at the
-foot, turned to the foot&#39;s heading, in a ring of 16 (<code>SpawnGroundDecal</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal.c"><code>src/decal.c</code></a>), so the seventeenth
-replaces the first. The texture is a 2 by 2 atlas of 8-texel tiles (<code>InitGroundDecalAtlas</code>): fighter id 0 uses
+<p>A footstep frame event lays a footprint (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal_driver.c#L93"><code>SpawnFighterFootprint</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal_driver.c"><code>src/decal_driver.c</code></a>): a 200-unit square at the
+foot, turned to the foot&#39;s heading, in a ring of 16 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal.c#L71"><code>SpawnGroundDecal</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal.c"><code>src/decal.c</code></a>), so the seventeenth
+replaces the first. The texture is a 2 by 2 atlas of 8-texel tiles (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal.c#L47"><code>InitGroundDecalAtlas</code></a>): fighter id 0 uses
 tiles 0 and 1 (left, right), every other fighter tiles 2 and 3. A footprint lasts 300 frames, drawn subtractively
 so it darkens the ground, at full strength until its last 128 frames and then fading; on Executioner&#39;s Cove one on
 the low-X side of the wave edge fades nine times as fast. A print is drawn only when its projected winding has
 one sign (<code>gte_nclip</code>), so it is one-sided, and buckets nearer than the floor tiles&#39; clip are dropped. The stages
-with snow and Executioner&#39;s Cove set the atlas up (<code>InitStageGroundDecals</code>); on the others nothing draws the ring.
-<code>UpdateFootDecalContact</code>, which would lay a print when a foot rises above height -200, is never called.</p>
+with snow and Executioner&#39;s Cove set the atlas up (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal_driver.c#L30"><code>InitStageGroundDecals</code></a>); on the others nothing draws the ring.
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal_driver.c#L114"><code>UpdateFootDecalContact</code></a>, which would lay a print when a foot rises above height -200, is never called.</p>
 <h2 id="slash-trails">Slash trails</h2>
 <p>Each fighter has one trail per blade edge pair of its weapon (<code>gWeaponTrailCount</code>, <code>gWeaponTrailEndpoints</code>,
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>): two for the Nodachi and weapon 9, none for the gun (<a href="systems--weapons.html">weapons.md</a>).
-<code>DrawAllWeaponTrails</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c"><code>src/weapon_trail.c</code></a>) runs after the collisions and in the replay; a trail is a ring of
-eight edges (a hilt and tip point each). Every frame <code>DrawWeaponTrail</code> writes the new edge two places ahead and
-fills the place between with a point smoothed from the edges before and after (<code>SmoothTrailPoint</code>: the turn between
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c#L467"><code>DrawAllWeaponTrails</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c"><code>src/weapon_trail.c</code></a>) runs after the collisions and in the replay; a trail is a ring of
+eight edges (a hilt and tip point each). Every frame <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c#L242"><code>DrawWeaponTrail</code></a> writes the new edge two places ahead and
+fills the place between with a point smoothed from the edges before and after (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c#L146"><code>SmoothTrailPoint</code></a>: the turn between
 the two segments weights them), so the ring advances by two. It draws the newest six segments as semi-transparent
 <code>POLY_GT4</code>s, additive, shading from 128 at the newest edge to 0 at the oldest; when the clip is flagged
 <code>ANIM_FLAG_RED_TRAIL</code> the colour is red (up to 255 with green and blue at half), grey in monochrome. Across the
 blade each segment is cut into 8, 4, 2 or 1 slices as the blade&#39;s middle lies within 500, 1,000, 2,000 or 4,000 of
-the camera (<code>TrailSubdivisionLevel</code>). The texture is a 64-texel strip at row 200 of the fighter&#39;s texture page, at
+the camera (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c#L108"><code>TrailSubdivisionLevel</code></a>). The texture is a 64-texel strip at row 200 of the fighter&#39;s texture page, at
 X 0x300 for player one and 0x3C0 for player two, split along the blade between the fighter&#39;s trails; the
 first-person opponent&#39;s trail uses the palette at (0x40, 0x1FF) instead.</p>
 <p>No trail is drawn during a first-person bout (its replay draws them), and a dead or defeated fighter&#39;s trails are
 reset.</p>
 <p>The opening&#39;s ribbon trails (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/ribbon_trail.c"><code>src/ribbon_trail.c</code></a>) are the same method on ten slots fed a hilt and tip each frame,
-from a bone (<code>UpdateRibbonTrailFromBone</code>) or directly, always white (<a href="systems--opening.html">opening.md</a>). A thrown item&#39;s
+from a bone (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/ribbon_driver.c#L64"><code>UpdateRibbonTrailFromBone</code></a>) or directly, always white (<a href="systems--opening.html">opening.md</a>). A thrown item&#39;s
 trail is simpler: one gouraud quad from its last position to its current one, the item&#39;s <code>trailRgb</code> fading to
-black, and a flat quad at the head (<code>DrawSubWeaponTrail</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c"><code>src/subweapon.c</code></a>).</p>
+black, and a flat quad at the head (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L72"><code>DrawSubWeaponTrail</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c"><code>src/subweapon.c</code></a>).</p>
 <h2 id="limits">Limits</h2>
 <p>Effects that find their pool full are lost without trace; the 24 3D slots are shared by blood, dust, splashes,
 debris and spray, and a fatal hit alone takes up to seven. Each effect is drawn only where its depth falls inside
 the ordering table. What nothing spawns: sprite types 4, 7 and 12, spray kind 3, billboard kinds 1, 3 and 8 to 14,
-and <code>SpawnUvAnimEffect</code> and <code>SpawnBodyJointUvEffects</code>, which would place a small UV-scrolled sheet at twelve of a
+and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L900"><code>SpawnUvAnimEffect</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c#L940"><code>SpawnBodyJointUvEffects</code></a>, which would place a small UV-scrolled sheet at twelve of a
 fighter&#39;s joints.</p>
 </article>
 <footer class="running-foot">

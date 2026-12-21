@@ -53,18 +53,18 @@ carry their own sound (<a href="systems--files-and-memory.html">files-and-memory
 </tbody>
 </table>
 </div>
-<p>A load is two calls with one <code>SoundLoadRequest</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/sound.h"><code>include/sound.h</code></a>): <code>RequestSoundBankLoad</code> starts
-the read of the archive into a staging buffer, and once the drive is idle <code>CommitSoundBankLoad</code> copies the
+<p>A load is two calls with one <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/sound.h#L38"><code>SoundLoadRequest</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/sound.h"><code>include/sound.h</code></a>): <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L204"><code>RequestSoundBankLoad</code></a> starts
+the read of the archive into a staging buffer, and once the drive is idle <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L416"><code>CommitSoundBankLoad</code></a> copies the
 archive&#39;s VAB headers into a resident header buffer (<code>gSoundVabHeaderWork</code>, 0x8000 bytes; Slash mode&#39;s at
-0x801EF000) and hands each header and body to <code>TransferSoundVabSet</code>, which opens the header (<code>SsVabOpenHead</code>) and
-sends the body to the sound processor (<code>SsVabTransBody</code>), waiting for each transfer. The staging buffer for a
+0x801EF000) and hands each header and body to <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L647"><code>TransferSoundVabSet</code></a>, which opens the header (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/snd/vm/vs_vh.c#L18"><code>SsVabOpenHead</code></a>) and
+sends the body to the sound processor (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/snd/vm/vs_vtb.c#L12"><code>SsVabTransBody</code></a>), waiting for each transfer. The staging buffer for a
 bout is the dynamic load area at 0x8014C000, used before the bout&#39;s motion archive is read over it
-(<code>LoadCombatSoundBanks</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>). The archive&#39;s own layout is in <a href="formats.html">formats.md</a>.</p>
-<p><code>InitSoundSystem</code> starts LIBSND afresh for a stage (<code>SsInit</code>, 60 ticks a second, a sequence table of one
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L115"><code>LoadCombatSoundBanks</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>). The archive&#39;s own layout is in <a href="formats.html">formats.md</a>.</p>
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L371"><code>InitSoundSystem</code></a> starts LIBSND afresh for a stage (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/snd/ssinit_c.c#L10"><code>SsInit</code></a>, 60 ticks a second, a sequence table of one
 entry, though the game&#39;s code opens no sequence), picks the sound map, and turns reverb on for two stages: hall
-reverb on Underground Grotto (25), room reverb on Meikyokan (15), at depths 0x40 and 0x20 (<code>StartSoundSystem</code>).</p>
+reverb on Underground Grotto (25), room reverb on Meikyokan (15), at depths 0x40 and 0x20 (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L760"><code>StartSoundSystem</code></a>).</p>
 <h2 id="the-voice-queue">The voice queue</h2>
-<p>The game does not let LIBSND choose voices. <code>gSoundVoiceQueue</code> has one 6-byte entry per voice (<code>SoundVoiceState</code>,
+<p>The game does not let LIBSND choose voices. <code>gSoundVoiceQueue</code> has one 6-byte entry per voice (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/voice_state.h#L17"><code>SoundVoiceState</code></a>,
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/voice_state.h"><code>include/voice_state.h</code></a>: a sound id and two volumes), and <code>gSoundVoiceCooldowns</code> a timer per voice:</p>
 <div class="table-wrap">
 <table>
@@ -72,24 +72,24 @@ reverb on Underground Grotto (25), room reverb on Meikyokan (15), at depths 0x40
 <tr><th>Voices</th><th>Use</th><th>Queued by</th></tr>
 </thead>
 <tbody>
-<tr><td>0</td><td>Player one&#39;s voice, story dialogue, the pause and interface cues</td><td><code>QueuePriorityVoice0</code></td></tr>
-<tr><td>1</td><td>Player two&#39;s voice</td><td><code>QueuePriorityVoice1</code></td></tr>
-<tr><td>2 to 16</td><td>Effects</td><td><code>QueueSoundEffect</code></td></tr>
-<tr><td>17 to 23</td><td>The stage&#39;s ambience</td><td><code>QueueSoundOnVoice</code></td></tr>
+<tr><td>0</td><td>Player one&#39;s voice, story dialogue, the pause and interface cues</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L103"><code>QueuePriorityVoice0</code></a></td></tr>
+<tr><td>1</td><td>Player two&#39;s voice</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L117"><code>QueuePriorityVoice1</code></a></td></tr>
+<tr><td>2 to 16</td><td>Effects</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L69"><code>QueueSoundEffect</code></a></td></tr>
+<tr><td>17 to 23</td><td>The stage&#39;s ambience</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L89"><code>QueueSoundOnVoice</code></a></td></tr>
 </tbody>
 </table>
 </div>
-<p><code>QueueSoundEffect</code> takes the first effect voice whose cooldown has run out and sets the cooldown to 30 frames;
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L69"><code>QueueSoundEffect</code></a> takes the first effect voice whose cooldown has run out and sets the cooldown to 30 frames;
 when all fifteen are cooling down the sound is dropped. The voices 0 and 1 have no cooldown: a new line simply
 replaces the old. Volumes are scaled by 114/128 as they are queued. The main loop counts the cooldowns down each
-frame (<code>TickSoundVoiceCooldowns</code>, <a href="systems--frame.html">frame.md</a>).</p>
-<p>Nothing sounds until <code>FlushQueuedSounds</code> runs, which each state calls once near the end of its frame. For every
+frame (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L190"><code>TickSoundVoiceCooldowns</code></a>, <a href="systems--frame.html">frame.md</a>).</p>
+<p>Nothing sounds until <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L611"><code>FlushQueuedSounds</code></a> runs, which each state calls once near the end of its frame. For every
 voice with a queued sound it keys the voice off, looks the sound up in the active map (<code>gNormalSoundMap</code>, 134
-entries, or <code>gSlashSoundMap</code>; each a <code>SoundMapEntry</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c"><code>src/sound.c</code></a>: a bank in six bits with two bits choosing
-the program, and a tone) and keys it on (<code>SsUtKeyOnV</code>) with that bank&#39;s VAB, program and tone at note 60 and the
+entries, or <code>gSlashSoundMap</code>; each a <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/sound.h#L48"><code>SoundMapEntry</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c"><code>src/sound.c</code></a>: a bank in six bits with two bits choosing
+the program, and a tone) and keys it on (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/snd/vm/ut_keyv.c#L16"><code>SsUtKeyOnV</code></a>) with that bank&#39;s VAB, program and tone at note 60 and the
 queued volumes. So a sound&#39;s identity is its index in the map, and which sample plays depends on which archive
 is in the bank at the time. Slash mode rewrites the bank numbers of its map for the current enemy
-(<code>PatchSlashWeaponBankIds</code>, <code>PatchSlashEnemyBankIds</code>).</p>
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L285"><code>PatchSlashWeaponBankIds</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c#L297"><code>PatchSlashEnemyBankIds</code></a>).</p>
 <h2 id="positional-sound">Positional sound</h2>
 <p><code>PlaySpatialSound(sound, position)</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c"><code>src/combat_event.c</code></a>) plays a sound from a point in the world. The listener
 is the battle camera&#39;s eye, worked out from <code>gCameraState</code>&#39;s target, yaw and distance; height is ignored. The
@@ -102,34 +102,34 @@ high byte is 1 and voice 1 otherwise; from 0x10000 a named voice (bits 8 to 15) 
 the volume also panned by the bearing; from 0x20000 only that voice&#39;s volume is changed. Footsteps, wounds,
 clashes and the animation events that call it are <a href="systems--combat-events.html">combat-events.md</a>&#39;s.</p>
 <h2 id="ambience">Ambience</h2>
-<p>Each stage has a list of <code>StageAmbientSound</code> entries (<code>gStageAmbientSoundLists</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>;
+<p>Each stage has a list of <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/stage_ambient_sound.h#L45"><code>StageAmbientSound</code></a> entries (<code>gStageAmbientSoundLists</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>;
 <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/stage_ambient_sound.h"><code>include/stage_ambient_sound.h</code></a>), entry <code>i</code> playing sound 0x79 + <code>i</code> on voice 17 + <code>i</code> from bank 9. An entry&#39;s
 flags choose a loop started with the stage, a random trigger, or a random trigger that also fires the next
 entry, and whether it sounds by day, by night or both. A random entry waits at least its delay in seconds, then
-each frame fires with a chance of 1 in 30 times its divisor (<code>UpdateAmbientSounds</code>), at its volume with the left
+each frame fires with a chance of 1 in 30 times its divisor (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L582"><code>UpdateAmbientSounds</code></a>), at its volume with the left
 channel up to a quarter quieter at random. During a story cutscene the ambience plays at half volume. Stage 0&#39;s
-first two entries are placed in the world through <code>PlaySpatialSound</code>; Yahiro Road (stage 24) runs its pair by a
+first two entries are placed in the world through <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L168"><code>PlaySpatialSound</code></a>; Yahiro Road (stage 24) runs its pair by a
 small state machine of its own by day.</p>
 <h2 id="music">Music</h2>
 <p>The four files of <code>XA/</code> each interleave four channels, so the game has 16 tracks; track <code>t</code> is channel <code>t &amp; 3</code>
-of file <code>t &gt;&gt; 2</code> (<code>XaTrack</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/cd.h"><code>include/cd.h</code></a>). The named ones: the prologues from 0, the prologue introduction at
+of file <code>t &gt;&gt; 2</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/cd.h#L23"><code>XaTrack</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/cd.h"><code>include/cd.h</code></a>). The named ones: the prologues from 0, the prologue introduction at
 6, the opening at 8, the select screen at 9, the credits at 10, the dishonourable ending at 11, two VS themes at
 12 and 14, Practice at 13 and Slash mode at 15.</p>
-<p><code>StartXaTrack</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cd.c"><code>src/cd.c</code></a>) sets the CD filter to the channel and puts the driver into its audio states: set the
-drive&#39;s mode for real-time XA through the channel filter, seek, then read. <code>UpdateCdSubsystem</code>, called at the
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cd.c#L1576"><code>StartXaTrack</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cd.c"><code>src/cd.c</code></a>) sets the CD filter to the channel and puts the driver into its audio states: set the
+drive&#39;s mode for real-time XA through the channel filter, seek, then read. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cd.c#L298"><code>UpdateCdSubsystem</code></a>, called at the
 top of every frame, steps the state machine one state at a time, so music never blocks the game. Once playing,
 it sets the mix to the track&#39;s volume from <code>gXaTrackVolumes</code> (0x70 to 0x7F; not while the game is paused) and
 from then on reads the drive&#39;s position every other frame. Each track has an end sector: the file&#39;s length less
 150 sectors, or for tracks 12 to 15 a length in <code>gBgmTrackSectorCounts</code> (16,762, 18,938, 18,825 and 24,487
 sectors). Within 75 sectors of the end a countdown takes over; at the end the mix is muted and the track either
-stops or, when repeat is on (<code>SetCdAudioRepeat</code>), starts again from its first sector. The drive does one thing
+stops or, when repeat is on (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cd.c#L1605"><code>SetCdAudioRepeat</code></a>), starts again from its first sector. The drive does one thing
 at a time: a file read cannot start while music streams, so loading code stops the music first
-(<code>StopAndWaitCdIdle</code>).</p>
-<p>A bout&#39;s music is chosen by <code>StartCombatBgm</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>) when the music option is on: the Slash
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cd.c#L1644"><code>StopAndWaitCdIdle</code></a>).</p>
+<p>A bout&#39;s music is chosen by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c#L704"><code>StartCombatBgm</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>) when the music option is on: the Slash
 theme, one of the two VS themes by alternate rounds (none in the first-person view), or the Practice theme, all
 repeating; Story and Link bouts have none. Other states start their own tracks (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>,
-<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_state.c"><code>src/opening_state.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>), <code>CueXaTrackPaused</code> readying one to start later. CD-DA playback (a
-negative channel) and volume fades (<code>StartCdAudioMixFade</code>: the four mix values move linearly over a number of
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_state.c"><code>src/opening_state.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>), <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cd.c#L1592"><code>CueXaTrackPaused</code></a> readying one to start later. CD-DA playback (a
+negative channel) and volume fades (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cd.c#L32"><code>StartCdAudioMixFade</code></a>: the four mix values move linearly over a number of
 frames) are also supported by the driver.</p>
 </article>
 <footer class="running-foot">

@@ -90,6 +90,20 @@ a:hover {
   font-variant-ligatures: none;
 }
 
+.doc-edition {
+  margin: 0.35rem 0 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.print-chapter {
+  margin-top: 3.4rem;
+  padding-top: 2.4rem;
+  border-top: 0.5px solid var(--edge);
+}
+
 .doc-preamble {
   margin: 0 0 1.85rem;
 }
@@ -519,18 +533,18 @@ a:hover {
 .prose th {
   font-weight: 700;
   vertical-align: bottom;
-  white-space: nowrap;
 }
 
 .prose td code {
   font-size: 0.8em;
-  overflow-wrap: anywhere;
-  word-break: break-word;
 }
 
-.prose td.cell-hash code {
+.prose td.cell-hash code,
+.prose td code.cell-hash {
   display: block;
   max-width: 33ch;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .prose th:first-child,
@@ -622,9 +636,18 @@ a:hover {
     background: #ffffff;
   }
 
+  .doc-edition,
   .running-head a,
   .running-foot {
     display: none;
+  }
+
+  .print-chapter {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    break-before: page;
+    page-break-before: always;
   }
 
   a {
