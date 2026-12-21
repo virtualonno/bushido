@@ -1,9 +1,9 @@
 # Bushido
 
-A matching decompilation of **Bushido Blade** (*ブシドーブレード*, Lightweight / Square / Sony Computer Entertainment, 1997,
+A matching decompilation and disassembly of **Bushido Blade** (*ブシドーブレード*, Lightweight / Square / Sony Computer Entertainment, 1997,
 PlayStation / PS1) in C and MIPS assembly. One tree builds the Japanese, North American, and European executables,
 each identical byte for byte to the one on its retail disc under the original compiler, assembler, and linker.
-Sony's Runtime Library, which the game links, is decompiled here too.
+Sony's Runtime Library, which the game links, is reconstructed in C and MIPS assembly here too.
 
 The full documentation is published as a static reference at [virtualonno.github.io/bushido](https://virtualonno.github.io/bushido/).
 
