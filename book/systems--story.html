@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Story mode and the code of honour — Bushido Blade</title>
 <meta name="description" content="Story mode and the code of honour — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--story.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--story.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Story mode and the code of honour — Bushido Blade">
 <meta property="og:description" content="Story mode and the code of honour — Bushido Blade">
@@ -16,94 +18,26 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html" class="active" aria-current="page"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;20 Story mode and the code of honour</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 20. Story mode and the code of honour</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 20</p>
 <h1 id="story-mode-and-the-code-of-honour">Story mode and the code of honour</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;20.&quot;;">
 <p>Story mode is one player against a fixed series of computer opponents, with cutscenes between bouts, three kinds
 of ending, and a code of honour the game checks in a few precise places. It runs on the game states listed in
-<a href="systems--game-flow.html">game-flow.md</a>; the state routines are in <code>src/story_state.c</code>, <code>src/replay.c</code> and
-<code>src/combat_state.c</code>.</p>
+<a href="systems--game-flow.html">game-flow.md</a>; the state routines are in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a> and
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>.</p>
 <h2 id="progress">Progress</h2>
-<p>Choosing a character in Story mode calls <code>ResetStoryProgress</code> (<code>src/menu_state.c</code>): stage 0, bout 0, honour
+<p>Choosing a character in Story mode calls <code>ResetStoryProgress</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>): stage 0, bout 0, honour
 intact (<code>gBushidoHonorIntact</code>), the no-damage flag set (<code>gStoryNoDamageFlag</code>), no opponents beaten, no wounds
 shown. The character&#39;s prologue plays (<code>InitStoryPrologueState</code>, a picture slideshow with its own music), then
 the first bout.</p>
-<p><code>gStoryBoutIndex</code> counts bouts won. <code>InitCombatState</code> (<code>src/combat_state.c</code>) picks the opponent from
+<p><code>gStoryBoutIndex</code> counts bouts won. <code>InitCombatState</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>) picks the opponent from
 <code>gStoryOpponentTable[class][bout]</code> (fighter id minus 6) and, for bouts 0 to 4, the weapon from
 <code>gStoryOpponentWeapons</code>; later opponents bring their own weapons (<a href="systems--weapons.html">weapons.md</a>). Bouts 0 to 4 are the
 five other playable characters, as fighter ids 6 to 11 (the set Story mode gives the player too):</p>
@@ -132,13 +66,13 @@ stage 3 and 151 on stage 9, or only the second, by where bout 3 ended (<code>gAp
 on Underground Grotto (25). Bouts 5 to 9 are on stage 11, Executioner&#39;s Cove (12), stage 13, Meikyokan (15)
 and Yagura Point (17) (<code>gStoryBoutStageIds</code>). Each beaten opponent&#39;s class is recorded in <code>gStoryDefeatedMask</code>,
 which decides whether an opponent appears with every wound texture (always for Kannuki&#39;s bout 9).</p>
-<p><strong>Between bouts.</strong> After a won bout and its replay, <code>TransitionAfterMatchOrReplay</code> (<code>src/replay.c</code>) runs the
+<p><strong>Between bouts.</strong> After a won bout and its replay, <code>TransitionAfterMatchOrReplay</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a>) runs the
 story cutscene of the bout just won (<code>InitStoryCutsceneState</code>, <a href="systems--story-presentation.html">story-presentation.md</a>);
 when it ends or is skipped,
 <code>UpdateStoryCutsceneState</code> starts the next bout, the approach cutscene, or an ending. A lost bout goes to the
 Continue screen, or with continues switched off to the main menu.</p>
 <h2 id="the-code-of-honour">The code of honour</h2>
-<p><code>gBushidoHonorIntact</code> is cleared in exactly three places, all in <code>UpdateFighterFrame</code> (<code>src/fighter.c</code>), and all
+<p><code>gBushidoHonorIntact</code> is cleared in exactly three places, all in <code>UpdateFighterFrame</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>), and all
 concern the computer opponent:</p>
 <ol>
 <li>it receives any forced reaction (struck, parried, guard broken, recoiling from a clash, bumped) while the <strong>honour window</strong> is open;</li>
@@ -146,7 +80,7 @@ concern the computer opponent:</p>
 <li>while it is <strong>climbing</strong>, it is staggered, wounded, killed or made to recoil, at any time in the bout.</li>
 </ol>
 <p>The window opens at the start of every Story bout with <code>gStoryHonorWindowTimer</code> at 5 and is run by
-<code>UpdateStoryHonorWindow</code> (<code>src/match_setup.c</code>):</p>
+<code>UpdateStoryHonorWindow</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>):</p>
 <ul>
 <li>it does not count while the opponent is still in its intro clip (a neutral clip whose first active frame is 1), nor on frames where player one is attacking;</li>
 <li>it closes at once when the opponent attacks;</li>
@@ -162,7 +96,7 @@ story cutscene, or directly after bouts 8 and 9), and a story without honour end
 instead of continuing.</p>
 <h2 id="endings">Endings</h2>
 <p>After bout 8 is won (<code>gStoryBoutIndex</code> 9), <code>TransitionAfterMatchOrReplay</code> decides:</p>
-<pre><code>honour lost                                  -&gt; dishonourable ending
+<pre class="listing"><code>honour lost                                  -&gt; dishonourable ending
 honour kept, IsTrueEndingEligible()          -&gt; cutscene, then bout 9 -&gt; true ending
 honour kept, not eligible                    -&gt; normal ending
 </code></pre>
@@ -187,12 +121,11 @@ halts it: a banner shows for 60 or 90 frames, then character select opens for tw
 resumes where it was (through the Continue screen when continues are on); if player two wins, the story is over
 unless a continue restarts the fight.</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--stages.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;19</span> Stages</span></a>
-<a class="pager-link pager-next" href="systems--story-presentation.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;21</span> Story presentation &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--stages.html">&larr; 19. Stages</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--story-presentation.html">21. Story presentation &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

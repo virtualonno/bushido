@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The camera — Bushido Blade</title>
 <meta name="description" content="The camera — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--camera.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--camera.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The camera — Bushido Blade">
 <meta property="og:description" content="The camera — Bushido Blade">
@@ -16,97 +18,29 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html" class="active" aria-current="page"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;22 The camera</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 22. The camera</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 22</p>
 <h1 id="the-camera">The camera</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;22.&quot;;">
 <p>Every 3D view is set from one record, a focus point, three angles and a distance. A bout&#39;s camera follows the
 two fighters and climbs over the stage&#39;s camera walls; the first-person camera rides a fighter&#39;s head; the
 end-of-bout scenes move the record by formula; the opening and the story cutscenes play recorded camera
-tracks. All of it is in <code>src/camera.c</code> and <code>src/camera_track.c</code> unless said otherwise.</p>
+tracks. All of it is in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/camera.c"><code>src/camera.c</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/camera_track.c"><code>src/camera_track.c</code></a> unless said otherwise.</p>
 <h2 id="the-record-and-how-it-places-the-eye">The record and how it places the eye</h2>
-<p><code>CameraState</code> (<code>include/camera.h</code>, 0x1C bytes) holds <code>target</code> (a world point), <code>angles</code> (pitch, yaw, roll,
+<p><code>CameraState</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/camera.h"><code>include/camera.h</code></a>, 0x1C bytes) holds <code>target</code> (a world point), <code>angles</code> (pitch, yaw, roll,
 4096 to the turn) and <code>distance</code>. The game&#39;s one instance is <code>gCameraState</code>.</p>
-<p><code>BeginSceneFrame</code> (<code>src/scene.c</code>) turns the record into the camera node: the eye is at
+<p><code>BeginSceneFrame</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/scene.c"><code>src/scene.c</code></a>) turns the record into the camera node: the eye is at
 <code>target + R(-angles) * (0, 0, -distance)</code> and the node&#39;s rotation is the negated angles, built in the fast
 order. With a distance of 0 the eye is the target itself, which the first-person and aimed cameras use.</p>
 <p>The projection is set separately: <code>SetGeomScreen</code> with 320 times the cotangent of half the field of view
-(<code>CalcGeomScreenFromFov</code>, <code>src/opening_overlay.c</code>). A bout uses 45 degrees, or 80 in the first-person view
-(<code>DEFAULT_SCENE_FOV</code>, <code>include/camera.h</code>; <code>COMBAT_FOV_POV</code>, <code>src/combat_state.c</code>).</p>
+(<code>CalcGeomScreenFromFov</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_overlay.c"><code>src/opening_overlay.c</code></a>). A bout uses 45 degrees, or 80 in the first-person view
+(<code>DEFAULT_SCENE_FOV</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/camera.h"><code>include/camera.h</code></a>; <code>COMBAT_FOV_POV</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>).</p>
 <h2 id="the-battle-camera">The battle camera</h2>
 <p><code>UpdateBattleCamera</code> runs once a frame in a bout and in the attract demo; the instant replay runs it in its
 second mode. Unless <code>gBattleCameraLocked</code> is set, it eases the record toward a goal:</p>
@@ -120,7 +54,7 @@ second mode. Unless <code>gBattleCameraLocked</code> is set, it eases the record
 mode the focus slides between the winner and the loser as the replay frame advances, and the yaw sweeps half a
 turn over 195 frames (<a href="systems--match-rules.html">match-rules.md</a> has the replay itself).</p>
 <h3 id="camera-walls">Camera walls</h3>
-<p>A stage archive carries a list of camera walls (<code>StageCameraWall</code>, <code>include/camera.h</code>: an XZ segment and a top
+<p>A stage archive carries a list of camera walls (<code>StageCameraWall</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/camera.h"><code>include/camera.h</code></a>: an XZ segment and a top
 height; <a href="systems--stages.html">stages.md</a>). Each frame the camera tests the segment from each fighter to the current eye
 against every wall with <code>IntersectAxisAlignedWall</code>. Walls run along X or Z, and the order of their two ends says
 which side blocks, so a wall hides the fighter from one side only. When the line is cut, the pitch at which the
@@ -132,7 +66,7 @@ higher than 4,000 are ignored. The whole computation uses the scratchpad (<code>
 <p>A wall that raises the camera also leaves an occlusion marker: the grid cell where the line crossed it, nudged
 to the near side (<code>gOcclusionMarkers</code>). The next frame <code>ApplyCameraOcclusionMarkers</code> marks those cells
 semi-transparent in the stage&#39;s detail grid.</p>
-<p>After the fighters move, <code>TraceCameraSightlineTo</code> (<code>src/sightline.c</code>) walks the grid cell by cell from the eye
+<p>After the fighters move, <code>TraceCameraSightlineTo</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sightline.c"><code>src/sightline.c</code></a>) walks the grid cell by cell from the eye
 to each fighter, a line through the 3,200-unit cells. Every cell it crosses is marked occluded unless it is
 already semi-transparent; from the fourth cell on, and at the fighter&#39;s own cell, it is also marked
 semi-transparent. When the stage is culled (<a href="systems--stages.html">stages.md</a>), tiles flagged as hideable vanish in a cell
@@ -149,7 +83,7 @@ of the way toward the angle to the opponent, weighted by how directly the fighte
 the fighter stands upright and the opponent stands still 8,000 units or more away. The mannequin drawn over this
 view is in <a href="systems--rendering.html">rendering.md</a>.</p>
 <h2 id="scene-cameras">Scene cameras</h2>
-<p>Each is called once a frame with a Q12 progress (<code>src/story_state.c</code>): the victory and Continue cameras&#39; count up from 0
+<p>Each is called once a frame with a Q12 progress (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>): the victory and Continue cameras&#39; count up from 0
 to 4096, the Slash-clear camera&#39;s counts down from 4096 to 0, and the approach cutscene&#39;s camera ignores it.</p>
 <div class="table-wrap">
 <table>
@@ -167,25 +101,24 @@ to 4096, the Slash-clear camera&#39;s counts down from 4096 to 0, and the approa
 <p>These clear the occlusion markers, so nothing is made see-through.</p>
 <h2 id="recorded-camera-tracks">Recorded camera tracks</h2>
 <p>The opening demo and the story cutscenes move the camera from tracks in their archives (<code>DATA3/O01.DAT</code>,
-<code>DATA7/V*.DAT</code>). <code>src/camera_track.c</code> keeps two readers. <code>InitCameraTrackReader</code> points one at a stream;
+<code>DATA7/V*.DAT</code>). <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/camera_track.c"><code>src/camera_track.c</code></a> keeps two readers. <code>InitCameraTrackReader</code> points one at a stream;
 <code>DecodeCameraTrackFrame</code> reads one frame: for each of six values (position x, y, z and angles x, y, z) a
 4-bit width (0 meaning 16) and a signed delta of that width, most significant bit first, added to the running
 value.</p>
 <p>The caller writes the result straight into the camera node, bypassing <code>gCameraState</code>: the position with X and Z
-negated (offset from an anchor point in a cutscene, <code>src/story_cutscene.c</code>), the angles with a constant added
+negated (offset from an anchor point in a cutscene, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_cutscene.c"><code>src/story_cutscene.c</code></a>), the angles with a constant added
 to the yaw (<code>OPENING_CAMERA_YAW_OFFSET</code>, <code>CUTSCENE_CAMERA_YAW_OFFSET</code>). It then does by hand what
 <code>BeginSceneFrame</code> would: <code>BuildNegatedNodeRotation</code>, <code>UpdateAspectCorrectedCameraMatrix</code>, the detail grid stamp,
 and the light directions of slots 0, 1 and 2.</p>
 <h2 id="the-camera-as-a-listener">The camera as a listener</h2>
 <p>Positional sound is heard from the battle camera&#39;s eye, computed from <code>gCameraState</code> (<code>PlaySpatialSound</code>,
-<code>src/combat_event.c</code>): see <a href="systems--audio.html">audio.md</a>.</p>
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c"><code>src/combat_event.c</code></a>): see <a href="systems--audio.html">audio.md</a>.</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--story-presentation.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;21</span> Story presentation</span></a>
-<a class="pager-link pager-next" href="systems--ai.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;23</span> The computer opponent &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--story-presentation.html">&larr; 21. Story presentation</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--ai.html">23. The computer opponent &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

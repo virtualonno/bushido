@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Movies — Bushido Blade</title>
 <meta name="description" content="Movies — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--movies.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--movies.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Movies — Bushido Blade">
 <meta property="og:description" content="Movies — Bushido Blade">
@@ -16,93 +18,25 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html" class="active" aria-current="page"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;16 Movies</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 16. Movies</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 16</p>
 <h1 id="movies">Movies</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;16.&quot;;">
 <p>The game has thirteen movies: the opening (movie 0) and the twelve endings, the normal ending of character class
 <code>c</code> as movie <code>c + 1</code> and its true ending as <code>c + 7</code> (<a href="systems--story.html">story.md</a>). They are STR files, category 5 of the
 disc&#39;s file table: MDEC-compressed video sectors interleaved with XA sound (<a href="formats.html">formats.md</a>). The
-player is <code>src/movie.c</code>, built two ways: the Japanese build decodes 24-bit frames straight into its display area,
+player is <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c"><code>src/movie.c</code></a>, built two ways: the Japanese build decodes 24-bit frames straight into its display area,
 the North American and European builds decode 16-bit frames into memory and draw them as textured tiles, so that
 subtitles can be drawn over them (<a href="history.html">history.md</a>). The movie theatre, the one place the opening movie
-plays, is in <code>src/story_state.c</code> and <code>src/theater_ui.c</code>.</p>
+plays, is in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/theater_ui.c"><code>src/theater_ui.c</code></a>.</p>
 <h2 id="playing-a-movie">Playing a movie</h2>
-<p><code>PlayFmvMovie(movieId)</code> (<code>src/story_state.c</code>) is the whole of it, called by the ending state and the theatre. It
+<p><code>PlayFmvMovie(movieId)</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>) is the whole of it, called by the ending state and the theatre. It
 saves the display buffers&#39; environments, turns on CD audio to the sound processor (<code>EnableCdSpuAudio</code>), plays the
 movie and restores the environments. Outside Japan it first starts the movie&#39;s subtitles if it has any
 (<code>gMovieSubtitleTracks</code>: none for the opening, the normal endings on tracks 0, 2, ... 10 and the true endings on 1,
@@ -147,7 +81,7 @@ waiting only for the vertical blank: there are no ordering tables, no tiles and 
 services the CD (<code>StCdInterrupt</code>) when the streaming library has flagged it.</p>
 <h2 id="the-movie-theatre">The movie theatre</h2>
 <p>States 49 and 50 (<code>InitMovieTheaterState</code>, <code>UpdateMovieTheaterState</code>). <code>LoadMovieTheaterAssets</code>
-(<code>src/theater_ui.c</code>) reads <code>DATA3/O14.DAT</code> into the model arena and uploads its textures; outside Japan the file
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/theater_ui.c"><code>src/theater_ui.c</code></a>) reads <code>DATA3/O14.DAT</code> into the model arena and uploads its textures; outside Japan the file
 also holds the movie subtitle bank, which it relocates. <code>DrawMovieTheaterMenu</code> draws the header, the opening&#39;s and
 endings&#39; labels, six portraits and, for a character, its name and two ending rows, each the ending&#39;s title or a
 locked bar, over a backdrop that repeats a 32 by 16 texel pattern through a texture window.</p>
@@ -162,12 +96,11 @@ the theatre reloads its art and the menu sounds.</p>
 <code>gUnlockedMoviesMask</code>, loads the movie subtitle bank from <code>DATA3/O20.DAT</code> outside Japan, plays the movie and goes
 to the credits.</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--models.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;15</span> Models and animation</span></a>
-<a class="pager-link pager-next" href="systems--fixed-point.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;17</span> Numbers and units &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--models.html">&larr; 15. Models and animation</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--fixed-point.html">17. Numbers and units &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

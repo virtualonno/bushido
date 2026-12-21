@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frame events and combat events — Bushido Blade</title>
 <meta name="description" content="Frame events and combat events — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--combat-events.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--combat-events.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Frame events and combat events — Bushido Blade">
 <meta property="og:description" content="Frame events and combat events — Bushido Blade">
@@ -16,94 +18,26 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html" class="active" aria-current="page"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;11 Frame events and combat events</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 11. Frame events and combat events</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 11</p>
 <h1 id="frame-events-and-combat-events">Frame events and combat events</h1>
-<p>A fight&#39;s sounds and effects come from two sources, both in <code>src/combat_event.c</code>. The animations carry **frame
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;11.&quot;;">
+<p>A fight&#39;s sounds and effects come from two sources, both in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c"><code>src/combat_event.c</code></a>. The animations carry **frame
 events**: a byte code in each clip&#39;s <code>AnimInfo</code> that fires footsteps, dust, voices and weapon sounds on given
 frames. The collision and hit code raises <strong>combat events</strong>: twenty numbered outcomes (a wound, a clash, a parry)
 that <code>EmitCombatEvent</code> turns into a sound, an effect and often a flash of light, and records for the replay.
 Positional sound itself is in <a href="systems--audio.html">audio.md</a>, the effects in <a href="systems--effects.html">effects.md</a>.</p>
 <h2 id="frame-events">Frame events</h2>
-<p><code>UpdateFighterFrame</code> (<code>src/fighter.c</code>) calls <code>ProcessAnimFrameEvents</code> once a frame for each fighter, unless
+<p><code>UpdateFighterFrame</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) calls <code>ProcessAnimFrameEvents</code> once a frame for each fighter, unless
 its animation frame stalled; the replay calls it again for the frames it plays back. The stream is
 <code>MOTION_FILE-&gt;animInfo[animClipId - 1].frameEvents</code>, in the motion archive, and ends at a zero byte:</p>
-<pre><code>FF hi lo          the next event fires only for character classes whose bit is set in the 16-bit mask hi:lo
+<pre class="listing"><code>FF hi lo          the next event fires only for character classes whose bit is set in the 16-bit mask hi:lo
 ev frame          fires when the clip plays forward and reaches frame
 ev FF frame       fires when the clip plays backward and reaches frame
 </code></pre>
@@ -181,33 +115,33 @@ the replay. The player argument chooses whose sound bank is used: for most event
 wounds and the fatal hit name the fighter struck and play the striker&#39;s weapon sound, and a thrown item&#39;s bounce
 and moat splash name the side of the camera the item is on (<code>GetSoundListenerSide</code>, 0 or 1), so the bounce plays
 the weapon sound of whichever fighter has that index (<a href="findings.html">findings</a>). The numbers are <code>CombatEvent</code> in
-<code>include/combat_event.h</code>:</p>
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/combat_event.h"><code>include/combat_event.h</code></a>:</p>
 <div class="table-wrap">
 <table>
 <thead>
 <tr><th class="align-right">No.</th><th>Name</th><th>Raised by</th><th>Sound</th><th>Effect and light</th></tr>
 </thead>
 <tbody>
-<tr><td class="align-right">1</td><td><code>COMBAT_EVENT_TORSO_WOUND</code></td><td>a non-fatal hit on spheres 0 to 5 (<code>ApplyFighterHitImpact</code>, <code>src/combat_hit.c</code>)</td><td>striker&#39;s weapon 0x36</td><td>billboard 7, flash</td></tr>
-<tr><td class="align-right">2</td><td><code>COMBAT_EVENT_WEAPON_CLASH</code></td><td>blades meeting, for each fighter mid-attack (<code>ResolveWeaponVsBodyHits</code>, <code>src/collision.c</code>); both fighters on entering the blade lock (<code>UpdateCombatCollisions</code>)</td><td>own weapon 0x3A</td><td>billboard 5, flash</td></tr>
+<tr><td class="align-right">1</td><td><code>COMBAT_EVENT_TORSO_WOUND</code></td><td>a non-fatal hit on spheres 0 to 5 (<code>ApplyFighterHitImpact</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>)</td><td>striker&#39;s weapon 0x36</td><td>billboard 7, flash</td></tr>
+<tr><td class="align-right">2</td><td><code>COMBAT_EVENT_WEAPON_CLASH</code></td><td>blades meeting, for each fighter mid-attack (<code>ResolveWeaponVsBodyHits</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>); both fighters on entering the blade lock (<code>UpdateCombatCollisions</code>)</td><td>own weapon 0x3A</td><td>billboard 5, flash</td></tr>
 <tr><td class="align-right">3</td><td><code>COMBAT_EVENT_GUARD_PARRY</code></td><td>a guard that holds (<code>ApplyFighterHitImpact</code>, <code>ResolveBladeClashReaction</code>)</td><td>own weapon 0x38</td><td>sprite 0, flash</td></tr>
 <tr><td class="align-right">4</td><td><code>COMBAT_EVENT_FATAL_HIT</code></td><td>a killing hit, or any hit on a fighter already dead, dying or defeated</td><td>striker&#39;s weapon 0x37</td><td>billboards 4 and 6, flash, blood spray</td></tr>
-<tr><td class="align-right">5</td><td><code>COMBAT_EVENT_WEAPON_ENV_HIT</code></td><td>a blade striking a stage prop or a wall mid-attack (<code>CheckWeaponClashAndEnvHit</code>, <code>src/collision.c</code>)</td><td>own weapon 0x39</td><td>sprite 1, flash</td></tr>
-<tr><td class="align-right">6</td><td><code>COMBAT_EVENT_SUB_WEAPON_BOUNCE</code></td><td>a thrown item bouncing (<code>EmitSubWeaponBounceEffect</code>, <code>src/subweapon.c</code>)</td><td>as 5, see below</td><td>as 5</td></tr>
+<tr><td class="align-right">5</td><td><code>COMBAT_EVENT_WEAPON_ENV_HIT</code></td><td>a blade striking a stage prop or a wall mid-attack (<code>CheckWeaponClashAndEnvHit</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>)</td><td>own weapon 0x39</td><td>sprite 1, flash</td></tr>
+<tr><td class="align-right">6</td><td><code>COMBAT_EVENT_SUB_WEAPON_BOUNCE</code></td><td>a thrown item bouncing (<code>EmitSubWeaponBounceEffect</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c"><code>src/subweapon.c</code></a>)</td><td>as 5, see below</td><td>as 5</td></tr>
 <tr><td class="align-right">7</td><td><code>COMBAT_EVENT_GUNSHOT</code></td><td>Katze firing (<code>FireGunshotRayAndCheckHit</code>), at the muzzle</td><td>own weapon 0x32</td><td>muzzle flash</td></tr>
 <tr><td class="align-right">8</td><td><code>COMBAT_EVENT_LIMB_WOUND</code></td><td>a non-fatal hit on spheres 6 to 21</td><td>striker&#39;s weapon 0x36</td><td>billboard 2, flash</td></tr>
 <tr><td class="align-right">9</td><td><code>COMBAT_EVENT_BODY_BUMP</code></td><td>a running fighter striking a standing one from behind (<code>ResolveFighterBodyCollision</code>)</td><td>0x0B</td><td>none</td></tr>
 <tr><td class="align-right">10</td><td><code>COMBAT_EVENT_GUARD_BREAK</code></td><td>a guard that breaks</td><td>own weapon 0x39</td><td>sprite 0, flash</td></tr>
 <tr><td class="align-right">11</td><td><code>COMBAT_EVENT_BLADE_LOCK_SPARK</code></td><td>the blade lock, every eighth frame from frame 16, alternating sides, 200 above the fighters&#39; middle (<code>UpdateBladeLockState</code>)</td><td>0x05, one time in four</td><td>sprite 3, flash</td></tr>
-<tr><td class="align-right">12</td><td><code>COMBAT_EVENT_STORY_READY_VOICE</code></td><td>the Story opponent&#39;s honour window closing (<code>UpdateStoryHonorWindow</code>, <code>src/match_setup.c</code>)</td><td>0x2A + 43, on voice 1</td><td>none</td></tr>
+<tr><td class="align-right">12</td><td><code>COMBAT_EVENT_STORY_READY_VOICE</code></td><td>the Story opponent&#39;s honour window closing (<code>UpdateStoryHonorWindow</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>)</td><td>0x2A + 43, on voice 1</td><td>none</td></tr>
 <tr><td class="align-right">13</td><td><code>COMBAT_EVENT_GUN_IMPACT</code></td><td>a shot whose ray meets the floor or a wall, unless it struck a body nearer</td><td>own weapon 0x3E and 0x32</td><td>sprite 2</td></tr>
-<tr><td class="align-right">14</td><td><code>COMBAT_EVENT_PROP_CUT</code></td><td>a blade cutting a prop (<code>CheckWeaponStagePropHit</code>, <code>src/stage_prop_hit.c</code>)</td><td>own weapon 0x40</td><td>billboard 15</td></tr>
+<tr><td class="align-right">14</td><td><code>COMBAT_EVENT_PROP_CUT</code></td><td>a blade cutting a prop (<code>CheckWeaponStagePropHit</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>)</td><td>own weapon 0x40</td><td>billboard 15</td></tr>
 <tr><td class="align-right">15</td><td><code>COMBAT_EVENT_SUB_WEAPON_THROW</code></td><td>throwing a carried item (<code>SpawnSubWeapon</code>)</td><td>0x10</td><td>none</td></tr>
 <tr><td class="align-right">16</td><td><code>COMBAT_EVENT_SPARK_SOUND</code></td><td>nothing</td><td>0x05</td><td>none</td></tr>
 <tr><td class="align-right">17</td><td><code>COMBAT_EVENT_WATER_ENTRY</code></td><td>a fighter&#39;s Y passing 700 downward on Dozaemon Moat (<code>UpdateFighterFrame</code>)</td><td>0x0C</td><td>sprite 8</td></tr>
 <tr><td class="align-right">18</td><td><code>COMBAT_EVENT_SURFACE_THROW_KIND0</code></td><td>throwing debris of kind 0 (sub-weapon 8)</td><td>0x14</td><td>(the burst itself)</td></tr>
 <tr><td class="align-right">19</td><td><code>COMBAT_EVENT_SURFACE_THROW_OTHER</code></td><td>throwing debris of kinds 1 to 3 (sub-weapons 9 to 11)</td><td>0x0F</td><td>(the burst itself)</td></tr>
-<tr><td class="align-right">20</td><td><code>COMBAT_EVENT_WATER_SPLASH</code></td><td>a weapon point (<code>CheckWeaponStagePropHit</code>, <code>src/stage_prop_hit.c</code>) or a thrown item (<code>UpdateAndDrawSubWeapons</code>) passing down through the moat&#39;s surface at 1200</td><td>0x0E</td><td>sprite 9 at the surface</td></tr>
+<tr><td class="align-right">20</td><td><code>COMBAT_EVENT_WATER_SPLASH</code></td><td>a weapon point (<code>CheckWeaponStagePropHit</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>) or a thrown item (<code>UpdateAndDrawSubWeapons</code>) passing down through the moat&#39;s surface at 1200</td><td>0x0E</td><td>sprite 9 at the surface</td></tr>
 </tbody>
 </table>
 </div>
@@ -221,7 +155,7 @@ gunshot&#39;s own effect is <code>SpawnGunMuzzleFlash</code>; Katze&#39;s shot i
 opponent (in a Link bout the fighter the other console plays) when the fighters stand more than 20,000 apart. A
 suppressed event plays nothing and is not recorded.</p>
 <h2 id="the-replay">The replay</h2>
-<p><code>RecordReplayCombatEvent</code> (<code>src/replay.c</code>) keeps at most one event per fighter per frame in that frame&#39;s
+<p><code>RecordReplayCombatEvent</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a>) keeps at most one event per fighter per frame in that frame&#39;s
 <code>ReplayFrame</code>, with its position stored relative to the fighter in one of 64 marks (<code>gReplayEffectMarks</code>, taken in
 turn; an event is dropped when the next mark is still in use). A fatal hit also keeps the blood direction, shifted
 down by 5. Playing back, <code>UpdateBattleReplay</code> re-dispatches each recorded event through <code>DispatchCombatEventEffect</code>
@@ -233,12 +167,11 @@ given upward speed and gravity, limiting the speed to 300 and lowering a speed u
 150; <code>UpdateFighterFrame</code> uses it, with gravity 42, to aim a homing jump at the opponent&#39;s torso.
 <code>GetSoundListenerSide</code> returns which side of the camera a point lies on (0 or 1).</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--files-and-memory.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;10</span> Files and memory</span></a>
-<a class="pager-link pager-next" href="systems--game-flow.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;12</span> Game flow &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--files-and-memory.html">&larr; 10. Files and memory</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--game-flow.html">12. Game flow &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

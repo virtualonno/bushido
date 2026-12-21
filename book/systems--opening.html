@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The opening — Bushido Blade</title>
 <meta name="description" content="The opening — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--opening.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--opening.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The opening — Bushido Blade">
 <meta property="og:description" content="The opening — Bushido Blade">
@@ -16,91 +18,23 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html" class="active" aria-current="page"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;28 The opening</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 28. The opening</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 28</p>
 <h1 id="the-opening">The opening</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;28.&quot;;">
 <p>Left alone, the game alternates between the opening and a demo battle (<a href="systems--game-flow.html">game-flow.md</a>). The opening
 is not a movie: it is drawn in real time from one file, <code>DATA3/O01.DAT</code>, played by a small script of fades,
 overlays and two kinds of 3D scene. There are three variants, played in turn. Before it, outside Japan, the boot
-shows the publisher&#39;s splash screen. The code is <code>src/opening_state.c</code>, <code>src/opening_demo.c</code> and
-<code>src/opening_overlay.c</code>, with the ribbon trail of <a href="systems--effects.html">effects.md</a>.</p>
+shows the publisher&#39;s splash screen. The code is <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_state.c"><code>src/opening_state.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c"><code>src/opening_demo.c</code></a> and
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_overlay.c"><code>src/opening_overlay.c</code></a>, with the ribbon trail of <a href="systems--effects.html">effects.md</a>.</p>
 <h2 id="the-splash-screen">The splash screen</h2>
-<p><code>PlayBootSplashScreen</code> (<code>src/splash.c</code>) runs once from <code>main</code>, before the main loop, with its own display set-up
+<p><code>PlayBootSplashScreen</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/splash.c"><code>src/splash.c</code></a>) runs once from <code>main</code>, before the main loop, with its own display set-up
 and loop. It reads its pictures from the motion archive category of the file table, files 44 and 45 after the
 weapon pairs, into the dynamic load area and uploads them to VRAM at X 640. The North American build shows one
 4-bit picture 640 by 60 at line 210 of a 640 by 480 screen; the European build shows an 8-bit picture of 640 by
@@ -109,7 +43,7 @@ over 64 and out from frame 237, through a subtractive tile over the picture. VRA
 build has no splash.</p>
 <h2 id="the-opening-state">The opening state</h2>
 <p><code>InitOpeningState</code> (state 3) loads the next variant (<code>gOpeningVariantIndex</code>, cycling through <code>OpeningDemoVariant</code> in
-<code>include/opening_demo.h</code>: 0 <code>OPENING_VARIANT_RED_SHADOW</code>, 1 <code>OPENING_VARIANT_KANNUKI</code>, 2
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/opening_demo.h"><code>include/opening_demo.h</code></a>: 0 <code>OPENING_VARIANT_RED_SHADOW</code>, 1 <code>OPENING_VARIANT_KANNUKI</code>, 2
 <code>OPENING_VARIANT_BLACK_LOTUS</code>) and cues the opening music, XA track 8, paused; <code>UpdateOpeningState</code> lets the stream
 go at frame 195, runs the demo each frame, and moves to the demo battle when the script ends or to the main menu
 when start is pressed on either pad.</p>
@@ -204,16 +138,15 @@ cuts, cues 3 to 8 one or two cuts after 12 frames, held 108 frames (44 in Europe
 <p>Apart from the European timings above, the Japanese build builds the pose&#39;s joint matrices with
 <code>BuildRotMatrixZYX</code>, the others with <code>BuildRotationMatrixFast</code>.</p>
 <h2 id="a-title-menu-nothing-calls">A title menu nothing calls</h2>
-<p><code>src/opening_demo.c</code> also holds a menu of seven entries over a logo and a white backdrop: <code>InitOpeningTitleMenu</code>,
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c"><code>src/opening_demo.c</code></a> also holds a menu of seven entries over a logo and a white backdrop: <code>InitOpeningTitleMenu</code>,
 <code>UpdateAndDrawOpeningTitleMenu</code> (an entry scrolling in from above or below at 3 lines a frame, arrows that flash
 when pressed) and their sprite tables. No routine of any build calls them.</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--menus.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;27</span> The menus</span></a>
-<a class="pager-link pager-next" href="systems--match-rules.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;29</span> The rules of a match &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--menus.html">&larr; 27. The menus</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--match-rules.html">29. The rules of a match &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

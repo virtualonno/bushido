@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Character select — Bushido Blade</title>
 <meta name="description" content="Character select — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--character-select.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--character-select.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Character select — Bushido Blade">
 <meta property="og:description" content="Character select — Bushido Blade">
@@ -16,89 +18,21 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html" class="active" aria-current="page"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;6 Character select</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 6. Character select</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 6</p>
 <h1 id="character-select">Character select</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;6.&quot;;">
 <p>Character, weapon and stage are chosen on one screen that is half 3D scene and half 2D layer. Three figures stand
 on a stage: player one&#39;s fighter on one side, player two&#39;s on the other, and between them a third figure, the host,
 who hands each fighter the weapon chosen; a scripted camera moves between them. Over the scene lie the portraits,
 cursors, weapon cards and stage list. The states are <code>InitCharacterSelect</code> and <code>UpdateCharacterSelect</code>
-(<code>src/menu_state.c</code>, states 9 and 10), the scene <code>src/select_scene.c</code> and the 2D layer <code>src/select_ui.c</code>. What each
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>, states 9 and 10), the scene <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a> and the 2D layer <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_ui.c"><code>src/select_ui.c</code></a>. What each
 mode does with the choice is in <a href="systems--game-flow.html">game-flow.md</a>.</p>
 <h2 id="modes">Modes</h2>
 <p><code>InitCharacterSelect</code> turns the play mode into one of eight <code>SelectGameMode</code>s and a costume layout
@@ -141,7 +75,7 @@ of one <code>SelectCameraKey</code> (position and three angles) per frame, the w
 as model slots 0x10 and 0x11. The lights use the preset after the 26 stages&#39; (<code>ApplyStageLighting</code> with 0x1A). The
 scene draws from the auxiliary packet buffers and tracks their peak use in <code>gSelectPeakPacketBytes</code>.</p>
 <h2 id="the-figures-and-their-scripts">The figures and their scripts</h2>
-<p>Each figure is a <code>MenuAnimState</code> (<code>include/menu_animation.h</code>) running a script of halfwords: an entry without bit
+<p>Each figure is a <code>MenuAnimState</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/menu_animation.h"><code>include/menu_animation.h</code></a>) running a script of halfwords: an entry without bit
 15 plays that clip of <code>gMenuAnimClips</code> (42 clips, a first frame in the pose stream and a length), one with bit 15
 is an opcode (<code>MenuAnimOpcode</code>): wait for a flag, holding the current frame or looping the clip; halt; play the
 character&#39;s own clip (the argument plus four times the class: clips 12 to 35 are four per character); branch by one
@@ -155,7 +89,7 @@ at the origin.</p>
 <li><strong>Player two</strong> (<code>gSelectP2Script</code>): the same with its own clips, waiting after its weapon for a cue the host gives at step 18 (<code>SELECT_HOST_STEP_WAIT_P2_WEAPON</code>) of its script.</li>
 <li><strong>The host</strong> (<code>gSelectHostScript</code>): clips 0 to 11, branching on one or two players, on whether player one&#39;s weapon is confirmed and on whether player two chose Katze.</li>
 </ul>
-<p>The flags tie them together through <code>SelectPlayerStep</code> and <code>SelectHostStep</code> (<code>src/select_scene.c</code>):</p>
+<p>The flags tie them together through <code>SelectPlayerStep</code> and <code>SelectHostStep</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a>):</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -180,9 +114,9 @@ at the origin.</p>
 weapon in its hand, and the players&#39; clips <code>SELECT_CLIP_P1_TAKE_WEAPON</code> (38, frame 19) and <code>SELECT_CLIP_P2_TAKE_WEAPON</code>
 (37, frame 17) move it to theirs, at a fixed offset from the right hand. Weapon nodes draw from model slot 0x10,
 mesh = weapon id, shadow = weapon id + 8.</p>
-<p>The camera steps through <code>SelectCamPhase</code> (<code>src/select_scene.c</code>) while playing segments of the track
+<p>The camera steps through <code>SelectCamPhase</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a>) while playing segments of the track
 (<code>gSelectCamScript1P</code>: four, <code>gSelectCamScript2P</code>: six), each a first key and a length, with yaw turned half a turn;
-the eight tested clip cues are named in <code>SelectAnimClip</code> (<code>src/select_scene.c</code>):</p>
+the eight tested clip cues are named in <code>SelectAnimClip</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a>):</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -226,7 +160,7 @@ place empty), Practice one column of three; up and down move within a column and
 (<code>StepStageSelectCursor</code>). The Japanese build lays the plates in one row across the screen and moves with left and
 right only. In the two-player modes either pad may move and confirm. Confirm blinks the chosen plate for 30 frames
 and ends the screen. <code>DATA3/O02.DAT</code> holds these nine plates and no other, so the stages without a name in
-<code>include/stage_id.h</code> have none. The name sprite each row shows is fixed by the layout, the stage by the mode&#39;s
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/stage_id.h"><code>include/stage_id.h</code></a> have none. The name sprite each row shows is fixed by the layout, the stage by the mode&#39;s
 table:</p>
 <div class="table-wrap">
 <table>
@@ -251,12 +185,11 @@ uses the fog palettes (<code>IsCharFogSlotActive</code>; <code>UpdateCharacterSe
 <code>EnableCharFogSlot</code>, <a href="systems--lighting.html">lighting.md</a>), clears the resource cache, marks the cloth for rebuilding and
 sets day or night. <code>UpdateCharacterSelect</code> stops the CD before the next state.</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--audio.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;5</span> Audio</span></a>
-<a class="pager-link pager-next" href="systems--cloth.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;7</span> Cloth &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--audio.html">&larr; 5. Audio</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--cloth.html">7. Cloth &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

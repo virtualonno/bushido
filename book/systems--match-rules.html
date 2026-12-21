@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The rules of a match — Bushido Blade</title>
 <meta name="description" content="The rules of a match — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--match-rules.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--match-rules.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The rules of a match — Bushido Blade">
 <meta property="og:description" content="The rules of a match — Bushido Blade">
@@ -16,91 +18,23 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html" class="active" aria-current="page"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;29 The rules of a match</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 29. The rules of a match</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 29</p>
 <h1 id="the-rules-of-a-match">The rules of a match</h1>
-<p>A bout is game states 1 and 2: <code>InitCombatState</code> and <code>UpdateCombatState</code> (<code>src/combat_state.c</code>). It has no
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;29.&quot;;">
+<p>A bout is game states 1 and 2: <code>InitCombatState</code> and <code>UpdateCombatState</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>). It has no
 clock, no rounds and no health: it ends when a fighter dies, and in Story mode also when a fighter falls out of
 the stage.</p>
 <h2 id="the-start">The start</h2>
 <p><code>InitCombatState</code> loads the sound banks (<a href="systems--audio.html">audio.md</a>), both fighters&#39; models (<a href="systems--models.html">models.md</a>),
 the motion archive for their pair of weapons and the stage (<a href="systems--stages.html">stages.md</a>). <code>InitFighterForScene</code>
-(<code>src/fighter.c</code>) places each fighter and resets it for the bout: no wounds, both arms and legs intact, its
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) places each fighter and resets it for the bout: no wounds, both arms and legs intact, its
 sub-weapons, rounds for the gun, speeds and clash power from the tables (<a href="systems--weapons.html">weapons.md</a>), and the
 computer&#39;s state when it is not a player. Where it stands:</p>
 <div class="table-wrap">
@@ -109,7 +43,7 @@ computer&#39;s state when it is not a player. Where it stands:</p>
 <tr><th>Mode</th><th>Spawn points</th></tr>
 </thead>
 <tbody>
-<tr><td>VS</td><td>one of the stage&#39;s four pairs at random (<code>gStageSpawnPositions</code>, <code>src/stage_tables.c</code>)</td></tr>
+<tr><td>VS</td><td>one of the stage&#39;s four pairs at random (<code>gStageSpawnPositions</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_tables.c"><code>src/stage_tables.c</code></a>)</td></tr>
 <tr><td>Story</td><td>pair 0; on stages 4 and 10 pair 0 or 2 by the height player one ended the last bout at</td></tr>
 <tr><td>Slash</td><td>player one at the origin, each opponent 5000 away along Z, to either side at random after the first</td></tr>
 <tr><td>Practice</td><td>pair 0 at first; on restart near player one (<a href="systems--game-flow.html">game-flow.md</a>)</td></tr>
@@ -133,7 +67,7 @@ one&#39;s frame runs first, so in a mutual kill on the same frame the winner rec
 below treats a mutual kill as a loss for both. With one human player, a fighter in the defeated action sets the
 winner again on every frame, over any earlier record. The defeated action is never set by code: it comes from
 the motion archive. A defeated fighter dies from any hit (<a href="systems--combat.html">combat.md</a>).</p>
-<p><strong>The count.</strong> From then on <code>UpdateCombatDistanceAndKoTimer</code> (<code>src/match_setup.c</code>) advances <code>gPostKoTimer</code> each
+<p><strong>The count.</strong> From then on <code>UpdateCombatDistanceAndKoTimer</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>) advances <code>gPostKoTimer</code> each
 frame, every other frame when exactly one fighter is defeated. At 106 frames the bout ends:</p>
 <div class="table-wrap">
 <table>
@@ -152,7 +86,7 @@ frame, every other frame when exactly one fighter is defeated. At 106 frames the
 its <code>pitFallTimer</code>, and either a ring-out or a restart on stage 25 follows (<a href="systems--story.html">story.md</a>). In the other
 modes a fall ends nothing by itself.</p>
 <h2 id="after-the-bout">After the bout</h2>
-<p><strong>The replay</strong> (17, 18; <code>src/replay.c</code>) shows the last 195 frames (six and a half seconds; 7.8 in Europe) from a
+<p><strong>The replay</strong> (17, 18; <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a>) shows the last 195 frames (six and a half seconds; 7.8 in Europe) from a
 ring of 256 frames of per-fighter snapshots, with the combat events re-fired from 64 recorded marks and thrown items
 flown again from their history; its camera is described in <a href="systems--camera.html">camera.md</a>. The winner&#39;s cancel button
 (player one&#39;s with one human player) ends it early. Then <code>TransitionAfterMatchOrReplay</code> routes:</p>
@@ -170,7 +104,7 @@ flown again from their history; its camera is described in <a href="systems--cam
 </tbody>
 </table>
 </div>
-<p><strong>The victory scene</strong> (19, 20; <code>src/story_state.c</code>) plays the winner&#39;s victory placement (the legs-lost one if
+<p><strong>The victory scene</strong> (19, 20; <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>) plays the winner&#39;s victory placement (the legs-lost one if
 its legs are crippled) for up to 150 frames; the winner&#39;s cancel ends it. Then VS goes to Continue (or the main
 menu with continues off), Link to Continue, Slash to Katze&#39;s entrance or the main menu, and Story to its next
 step (<a href="systems--story.html">story.md</a>).</p>
@@ -182,8 +116,8 @@ the side opposite each dead fighter), which are shown from then on. When the cou
 the main menu, except after a Story challenge won by player one, when the story resumes. A continue taken in Story
 mode rules out the true ending, and in Slash mode Katze.</p>
 <h2 id="moving-between-stages">Moving between stages</h2>
-<p>Twelve stages are joined by 27 one-way portals (<code>gStageTransitions</code>, <code>src/stage_tables.c</code>;
-<code>StageTransition</code>, <code>include/stage_tables.h</code>):</p>
+<p>Twelve stages are joined by 27 one-way portals (<code>gStageTransitions</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_tables.c"><code>src/stage_tables.c</code></a>;
+<code>StageTransition</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/stage_tables.h"><code>include/stage_tables.h</code></a>):</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -206,9 +140,9 @@ mode rules out the true ending, and in Slash mode Katze.</p>
 </table>
 </div>
 <p>A portal is a box on its source stage and a pair of origins, one in each stage&#39;s coordinates.
-<code>CheckStageTransition</code> (<code>src/combat_state.c</code>) takes it only in Story and Slash modes (Slash&#39;s stage 20 has none),
+<code>CheckStageTransition</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>) takes it only in Story and Slash modes (Slash&#39;s stage 20 has none),
 outside a blade lock, when both fighters are standing, crouching or downed and both stand inside the same box
-(<code>FindActiveStageTransition</code>, <code>src/fighter_hit.c</code>). The bout does not end: <code>gGameState</code> returns to
+(<code>FindActiveStageTransition</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_hit.c"><code>src/fighter_hit.c</code></a>). The bout does not end: <code>gGameState</code> returns to
 <code>InitCombatState</code> with the new stage, which loads it and its ambient sounds but does not reset the fighters.
 <code>InitFighterForScene</code> moves each fighter, its anchor and its weapon&#39;s last points by the difference of the two
 origins, keeping it at least 100 units inside the portal&#39;s box; the camera moves by the same amount. Wounds,
@@ -216,12 +150,11 @@ motions and the honour flag carry over, and the honour window is not reopened. T
 keeps the stage it was thrown on and is drawn only there. VS,
 Practice and Link never change stage, even on stages with portals.</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--opening.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;28</span> The opening</span></a>
-<a class="pager-link pager-next" href="systems--vram.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;30</span> Video memory &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--opening.html">&larr; 28. The opening</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--vram.html">30. Video memory &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

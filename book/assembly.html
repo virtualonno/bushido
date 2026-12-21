@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Assembly units — Bushido Blade</title>
 <meta name="description" content="Assembly units — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/assembly.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/assembly.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Assembly units — Bushido Blade">
 <meta property="og:description" content="Assembly units — Bushido Blade">
@@ -16,89 +18,21 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html" class="active" aria-current="page"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Appendices</span><span aria-hidden="true">/</span><span>&sect;C Assembly units</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Appendix C. Assembly units</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Appendix C</p>
 <h1 id="assembly-units">Assembly units</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;C.&quot;;">
 <p>All 98 of Bushido Blade&#39;s own C translation units are decompiled to C; <strong>zero</strong> compiled-C assembly units
 remain in the tree. Five game units under <code>src/</code> remain MIPS R3000A assembly (four GTE rendering units plus one
 callback thunk) because the retail machine code exhibits hand-written instruction and ABI patterns that the
 game&#39;s C compiler never emits. This tree assembles them with SN Systems <code>ASMPSX</code> using reconstructed assembler
-directives (<code>opt c+,at-,m+</code> / <code>opt at+</code>) and PsyQ <code>INLINE_A.H</code> / <code>include/gte_word.inc</code> macro spellings that
+directives (<code>opt c+,at-,m+</code> / <code>opt at+</code>) and PsyQ <code>INLINE_A.H</code> / <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/gte_word.inc"><code>include/gte_word.inc</code></a> macro spellings that
 reproduce the retail bytes; those directive and macro spellings are a reconstruction choice here, not recovered
 original source text. Separately, <code>src/lib/</code> holds 90 assembly modules from Sony&#39;s PlayStation Runtime Library
 alongside 106 C modules.</p>
@@ -109,11 +43,11 @@ alongside 106 C modules.</p>
 <tr><th>Unit</th><th class="align-right">Routines (<code>SCUS</code>/<code>SCES</code> / <code>SLPM</code>)</th><th><code>.text</code> span (<code>SCUS</code>/<code>SCES</code>)</th><th class="align-right"><code>.rdata</code></th><th>Role</th></tr>
 </thead>
 <tbody>
-<tr><td><code>src/call_thunk.s</code></td><td class="align-right">1 / 1</td><td><code>0x8002837C..0x800283A8</code> (44 B)</td><td class="align-right">—</td><td>Unused callback thunk preserving its first argument</td></tr>
-<tr><td><code>src/render.s</code></td><td class="align-right">68 / 74</td><td><code>0x800283BC..0x8002FE94</code> (31,448 B)</td><td class="align-right">1,004 B</td><td>Core 3D display-list renderer, polygon drawers, and GTE math</td></tr>
-<tr><td><code>src/pov_tex.s</code></td><td class="align-right">2 / 2</td><td><code>0x800336DC..0x80033A5C</code> (896 B)</td><td class="align-right">—</td><td>First-person POV overlay textured polygon drawers</td></tr>
-<tr><td><code>src/cuttable_fade.s</code></td><td class="align-right">2 / 2</td><td><code>0x80036528..0x80036918</code> (1,008 B)</td><td class="align-right">—</td><td>Fading textured drawers for falling cut props</td></tr>
-<tr><td><code>src/pov_flat.s</code></td><td class="align-right">2 / 2</td><td><code>0x80037DB0..0x8003815C</code> (940 B)</td><td class="align-right">—</td><td>First-person POV overlay flat-shaded polygon drawers</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/call_thunk.s"><code>src/call_thunk.s</code></a></td><td class="align-right">1 / 1</td><td><code>0x8002837C..0x800283A8</code> (44 B)</td><td class="align-right">—</td><td>Unused callback thunk preserving its first argument</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a></td><td class="align-right">68 / 74</td><td><code>0x800283BC..0x8002FE94</code> (31,448 B)</td><td class="align-right">1,004 B</td><td>Core 3D display-list renderer, polygon drawers, and GTE math</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pov_tex.s"><code>src/pov_tex.s</code></a></td><td class="align-right">2 / 2</td><td><code>0x800336DC..0x80033A5C</code> (896 B)</td><td class="align-right">—</td><td>First-person POV overlay textured polygon drawers</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cuttable_fade.s"><code>src/cuttable_fade.s</code></a></td><td class="align-right">2 / 2</td><td><code>0x80036528..0x80036918</code> (1,008 B)</td><td class="align-right">—</td><td>Fading textured drawers for falling cut props</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pov_flat.s"><code>src/pov_flat.s</code></a></td><td class="align-right">2 / 2</td><td><code>0x80037DB0..0x8003815C</code> (940 B)</td><td class="align-right">—</td><td>First-person POV overlay flat-shaded polygon drawers</td></tr>
 </tbody>
 </table>
 </div>
@@ -123,39 +57,39 @@ alongside 106 C modules.</p>
 <li><strong>Trapping signed arithmetic (<code>add</code>, <code>addi</code>, <code>sub</code>):</strong> <code>CC1PSX</code> emits only non-trapping <code>addu</code>, <code>addiu</code>, and <code>subu</code> for integer arithmetic and stack adjustments; across all five retail spans there are 628 trapping <code>add</code>, <code>addi</code>, and <code>sub</code> instructions (1 in <code>call_thunk.s</code>, 596 in <code>render.s</code>, 13 in <code>pov_tex.s</code>, 5 in <code>cuttable_fade.s</code>, and 13 in <code>pov_flat.s</code>).</li>
 <li><strong>Direct <code>$at</code> register use (in the four rendering units):</strong> the retail rendering routines use <code>$at</code> as a general scratch register across address calculations and depth-limit comparisons outside assembler macro expansions; the reconstructed <code>ASMPSX</code> source expresses this under <code>opt at-</code>, toggling <code>opt at+</code> only around symbolic global stores such as <code>sw s6,gPacketCursor</code>.</li>
 <li><strong>Non-ABI register contracts (in the four rendering units):</strong> the polygon drawers and scene-node handlers pass state across calls in callee-saved registers (<code>$s0</code> mesh stream, <code>$s1</code> scratchpad base <code>0x1F800000</code>, <code>$s2</code> <code>SceneNode</code>, <code>$s3</code> <code>LightSlot</code>, <code>$s4</code> primitive dispatch table, <code>$s5</code> coordinate shift, <code>$s6</code> view matrix, <code>$s7</code> render queue cursor) rather than through <code>$a0..$a3</code>.</li>
-<li><strong>Direct GTE coprocessor scheduling (in the four rendering units):</strong> the retail code interleaves <code>lwc2</code>/<code>swc2</code>/<code>mtc2</code>/<code>mfc2</code>/<code>ctc2</code> and GTE coprocessor instructions with MIPS loads, stores, and delay slots in sequences that PsyQ&#39;s <code>inline_c.h</code>/<code>inline_o.h</code> C macros cannot express (spelled here using <code>INLINE_A.H</code> and <code>include/gte_word.inc</code> macros such as <code>NCLIP</code>, <code>nRTPT</code>/<code>RTPT</code>, <code>NCS</code>, <code>NCCS</code>, <code>GPF</code>/<code>GPL</code>, <code>MVMVA</code>, and <code>wAVSZ3</code>). <code>src/call_thunk.s</code> contains no GTE instructions and is identified as hand-written assembly by its trapping <code>addi sp,sp,24</code> stack-frame release.</li>
+<li><strong>Direct GTE coprocessor scheduling (in the four rendering units):</strong> the retail code interleaves <code>lwc2</code>/<code>swc2</code>/<code>mtc2</code>/<code>mfc2</code>/<code>ctc2</code> and GTE coprocessor instructions with MIPS loads, stores, and delay slots in sequences that PsyQ&#39;s <code>inline_c.h</code>/<code>inline_o.h</code> C macros cannot express (spelled here using <code>INLINE_A.H</code> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/gte_word.inc"><code>include/gte_word.inc</code></a> macros such as <code>NCLIP</code>, <code>nRTPT</code>/<code>RTPT</code>, <code>NCS</code>, <code>NCCS</code>, <code>GPF</code>/<code>GPL</code>, <code>MVMVA</code>, and <code>wAVSZ3</code>). <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/call_thunk.s"><code>src/call_thunk.s</code></a> contains no GTE instructions and is identified as hand-written assembly by its trapping <code>addi sp,sp,24</code> stack-frame release.</li>
 </ul>
-<h3 id="srccall_thunks"><code>src/call_thunk.s</code></h3>
+<h3 id="srccall_thunks"><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/call_thunk.s"><code>src/call_thunk.s</code></a></h3>
 <p>Holds one unreferenced 11-instruction routine, <code>CallWithPreservedReturn(value, fn, arg)</code>, which saves <code>$a0</code>
 in <code>$s0</code>, calls <code>fn(arg)</code> via <code>jalr ra,a1</code>, restores <code>$s0</code> into <code>$v0</code>, and frees its 24-byte stack frame in
 the <code>jr ra</code> delay slot with trapping <code>addi sp,sp,24</code>. Because <code>CC1PSX</code> always uses <code>addiu</code> for stack-pointer
-adjustments, this thunk is verified hand-written assembly. It links between compiled C units <code>src/foliage.c</code>
-and <code>src/gte_ir.c</code>.</p>
-<h3 id="srcrenders"><code>src/render.s</code></h3>
+adjustments, this thunk is verified hand-written assembly. It links between compiled C units <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/foliage.c"><code>src/foliage.c</code></a>
+and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/gte_ir.c"><code>src/gte_ir.c</code></a>.</p>
+<h3 id="srcrenders"><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a></h3>
 <p>The game&#39;s main 3D renderer and GTE math core (68 routines in <code>SCUS</code>/<code>SCES</code>, 74 in <code>SLPM</code>, plus 1,004 bytes
 of <code>.rdata</code> holding <code>gSceneNodeRenderDispatch</code>, <code>gMeshBatchDispatch</code>, <code>gTilePrimRenderDispatch</code>,
 <code>gClothPrimRenderDispatch</code>, <code>gRecipSqrtLutQ12</code>, and <code>gSqrtLutQ9</code>):</p>
 <ul>
 <li><strong>Display-list engine:</strong> <code>RenderSceneDisplayList</code> enters once, sets up <code>$s0..$s7</code>, and jumps through <code>gSceneNodeRenderDispatch</code> and <code>gMeshBatchDispatch</code> into internal handlers that branch directly back to <code>.walk_node_mesh</code>, <code>.mesh_batch_done</code>, or <code>.scene_node_done</code> under the same stack frame.</li>
 <li><strong>Vertex projection and subdivision:</strong> <code>TransformVertices8ByteRtpt</code> and <code>TransformVertices6ByteRtpt</code> software-pipeline three-vertex <code>nRTPT</code>/<code>RTPT</code> batches into scratchpad screen-XY and Z buffers while storing the previous triple&#39;s depths; <code>SubdividePolyFt3Recursive</code> and <code>SubdividePolyFt4Recursive</code> manage explicit recursion frames inside the scratchpad (<code>0x1F800000</code>).</li>
-<li><strong>Primitive drawers:</strong> flat, Gouraud, textured, double-lit, unlit, prelit skinned-mesh, cloth softbody, stage tile (with LOD/area mipmap selection), and shadow polygon emitters (<code>POLY_F3</code>..<code>POLY_GT4</code>) sharing the scratchpad layout defined in <code>include/render_scratch.inc</code>.</li>
+<li><strong>Primitive drawers:</strong> flat, Gouraud, textured, double-lit, unlit, prelit skinned-mesh, cloth softbody, stage tile (with LOD/area mipmap selection), and shadow polygon emitters (<code>POLY_F3</code>..<code>POLY_GT4</code>) sharing the scratchpad layout defined in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/render_scratch.inc"><code>include/render_scratch.inc</code></a>.</li>
 <li><strong>Vector and matrix math:</strong> <code>BuildRotationMatrixFast</code>, <code>InterpolateOrthonormalMatrix</code>, <code>NormalizeGteIrVector</code>, <code>ComputeVectorLength3D</code>, <code>ComputeVectorLengthSq3D</code>, <code>LerpSvector</code>, <code>LerpMatrix3x3</code>, <code>MulMatrix3x3Fast</code>, <code>TransformSvectorByMatrix</code>, and the seven frameless GTE leaves at the tail (<code>SetGteRotAndTransMatrix</code> through <code>TriggerDebugTrap</code>, loading directly into <code>$t0..$t7</code> and writing <code>ctc2 zero,...</code> without the <code>$12</code> temporary move emitted by <code>inline_o.h</code>).</li>
 <li><strong>Japanese-only routines (<code>#ifdef VERSION_JP</code>):</strong> <code>SLPM</code> retains six additional hand-written routines removed before the Western builds: <code>GetPackedSinCos</code>, <code>GetPackedSin</code>, <code>GetPackedCos</code>, <code>BuildRotationMatrixPackedLut</code>, <code>BuildRotationMatrixSumAngles</code>, and the unreached <code>ProbeGteMvmva</code> hardware probe.</li>
 </ul>
-<h3 id="srcpov_texs"><code>src/pov_tex.s</code></h3>
+<h3 id="srcpov_texs"><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pov_tex.s"><code>src/pov_tex.s</code></a></h3>
 <p>Links between compiled C units and holds two routines, <code>DrawOverlayPolyFt3</code> and <code>DrawOverlayPolyFt4</code>,
 dispatched from <code>gPovPrimRenderDispatch</code> for the first-person POV overlay mannequin. Both follow <code>render.s</code>&#39;s
 internal register convention (<code>$a0</code> face count, <code>$s0</code> <code>MFT3</code>/<code>MFT4</code> face stream), apply <code>OVERLAY_DEPTH_BIAS</code>
 (<code>5500</code>), light with <code>NCS</code>, and link primitives directly into <code>gOverlayOt</code>. They contain 13 trapping
 <code>add</code>/<code>addi</code> instructions and 25 GTE operations.</p>
-<h3 id="srccuttable_fades"><code>src/cuttable_fade.s</code></h3>
-<p>Links between <code>src/sightline.c</code> and <code>src/options_ui.c</code> and holds <code>DrawFadingPolyFt3</code> and <code>DrawFadingPolyFt4</code>
+<h3 id="srccuttable_fades"><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cuttable_fade.s"><code>src/cuttable_fade.s</code></a></h3>
+<p>Links between <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sightline.c"><code>src/sightline.c</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/options_ui.c"><code>src/options_ui.c</code></a> and holds <code>DrawFadingPolyFt3</code> and <code>DrawFadingPolyFt4</code>
 (dynamic primitive types 42 and 43), used when cut props fall and fade out. They mirror <code>render.s</code>&#39;s
 packed-vertex textured drawers but load <code>SN_propFade(s2)</code> into <code>C2_IR0</code> and follow <code>NCS</code> with <code>GPF 1</code> to
 scale the lit colour by the piece&#39;s fade factor. They contain 5 trapping <code>add</code>/<code>addi</code> instructions, explicit
 <code>$at</code> control around <code>gPacketCursor</code>, and 29 GTE operations.</p>
-<h3 id="srcpov_flats"><code>src/pov_flat.s</code></h3>
-<p>Links between <code>src/font_hud.c</code> and <code>src/main_menu_ui.c</code> and holds <code>DrawOverlayPolyF3</code> and
+<h3 id="srcpov_flats"><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pov_flat.s"><code>src/pov_flat.s</code></a></h3>
+<p>Links between <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/font_hud.c"><code>src/font_hud.c</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main_menu_ui.c"><code>src/main_menu_ui.c</code></a> and holds <code>DrawOverlayPolyF3</code> and
 <code>DrawOverlayPolyF4</code> (POV primitive types 0 and 8) for flat-shaded triangles and quads on the first-person
 overlay mannequin. Both apply <code>OVERLAY_FLAT_DEPTH_BIAS</code> (<code>1000</code>), check <code>DEPTH_LIMIT</code> using explicit <code>$at</code>
 under <code>opt at-</code>, light with <code>NCCS</code>, and link into <code>gOverlayOt</code>. They contain 13 trapping <code>add</code>/<code>addi</code>
@@ -164,13 +98,13 @@ instructions and 27 GTE operations.</p>
 <p>The game&#39;s assembly units share seven assembler include files under <code>include/</code> defining GTE word encodings
 and record offsets kept in sync with the C headers:</p>
 <ul>
-<li><code>include/gte_word.inc</code>: raw GTE macro encodings (<code>wAVSZ3</code>, <code>wGPF</code>, <code>wGPL</code>, <code>nRTPT</code>, <code>nMVMVA</code>)</li>
-<li><code>include/libgpu.inc</code>: GPU primitive packet offsets and tags (<code>POLY_F3</code>..<code>POLY_GT4</code>, <code>OT_ADDR_MASK</code>)</li>
-<li><code>include/libgte.inc</code>: <code>MATRIX</code>, <code>SVECTOR</code>, <code>VECTOR</code>, and <code>CVECTOR</code> field offsets</li>
-<li><code>include/mesh_prims.inc</code>: static and dynamic mesh face record layouts (<code>MF3</code>, <code>MF4</code>, <code>MFT3</code>, <code>MFT4</code>, <code>DTRI</code>, <code>DQUAD</code>)</li>
-<li><code>include/pov_overlay.inc</code>: POV overlay ordering-table length constant</li>
-<li><code>include/render_scratch.inc</code>: scratchpad (<code>0x1F800000</code>) vertex, depth, and dispatch buffer layout</li>
-<li><code>include/scene_node.inc</code>: <code>SceneNode</code> struct offsets read by the renderer and fading drawers</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/gte_word.inc"><code>include/gte_word.inc</code></a>: raw GTE macro encodings (<code>wAVSZ3</code>, <code>wGPF</code>, <code>wGPL</code>, <code>nRTPT</code>, <code>nMVMVA</code>)</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/libgpu.inc"><code>include/libgpu.inc</code></a>: GPU primitive packet offsets and tags (<code>POLY_F3</code>..<code>POLY_GT4</code>, <code>OT_ADDR_MASK</code>)</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/libgte.inc"><code>include/libgte.inc</code></a>: <code>MATRIX</code>, <code>SVECTOR</code>, <code>VECTOR</code>, and <code>CVECTOR</code> field offsets</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/mesh_prims.inc"><code>include/mesh_prims.inc</code></a>: static and dynamic mesh face record layouts (<code>MF3</code>, <code>MF4</code>, <code>MFT3</code>, <code>MFT4</code>, <code>DTRI</code>, <code>DQUAD</code>)</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/pov_overlay.inc"><code>include/pov_overlay.inc</code></a>: POV overlay ordering-table length constant</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/render_scratch.inc"><code>include/render_scratch.inc</code></a>: scratchpad (<code>0x1F800000</code>) vertex, depth, and dispatch buffer layout</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/scene_node.inc"><code>include/scene_node.inc</code></a>: <code>SceneNode</code> struct offsets read by the renderer and fading drawers</li>
 </ul>
 <h2 id="sony-runtime-library-assembly-srclib">Sony Runtime Library assembly (<code>src/lib/</code>)</h2>
 <p>The 90 assembly modules in <code>src/lib/</code> are distributed as follows:</p>
@@ -182,15 +116,14 @@ and record offsets kept in sync with the C headers:</p>
 <li><code>src/lib/libsn/</code> (1 file): <code>snmain.s</code> startup (<code>$gp</code> setup, <code>.bss</code> clear, constructor walk)</li>
 <li><code>src/lib/press/</code> (1 file): <code>vlc.s</code>, the hand-written MDEC variable-length-code Huffman decoder (<code>DecDCTvlc</code>)</li>
 </ul>
-<p>Two data-only modules are counted as C: <code>src/lib/gte/sqrtbl.c</code> defines the 192 halfwords of <code>SQRT</code>, and
-<code>src/lib/libsn/sndef.c</code> defines the default stack and RAM sizes read by <code>snmain.s</code>.</p>
+<p>Two data-only modules are counted as C: <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/gte/sqrtbl.c"><code>src/lib/gte/sqrtbl.c</code></a> defines the 192 halfwords of <code>SQRT</code>, and
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/libsn/sndef.c"><code>src/lib/libsn/sndef.c</code></a> defines the default stack and RAM sizes read by <code>snmain.s</code>.</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="names.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;B</span> Names</span></a>
-<a class="pager-link pager-next" href="kept-constructs.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;D</span> Constructs the original&#39;s bytes need &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="names.html">&larr; B. Names</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="kept-constructs.html">D. Constructs the original&#39;s bytes need &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

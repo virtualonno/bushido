@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lighting and fog — Bushido Blade</title>
 <meta name="description" content="Lighting and fog — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--lighting.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--lighting.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Lighting and fog — Bushido Blade">
 <meta property="og:description" content="Lighting and fog — Bushido Blade">
@@ -16,89 +18,21 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html" class="active" aria-current="page"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;14 Lighting and fog</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 14. Lighting and fog</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 14</p>
 <h1 id="lighting-and-fog">Lighting and fog</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;14.&quot;;">
 <p>All lighting is done by the GTE&#39;s colour pipeline: per face (or per corner) the drawers run NCS, NCCS, NCT
 or NCCT on the face&#39;s normal (<a href="systems--rendering.html">rendering.md</a>), which needs three matrices and a colour that this
 page describes. Fog is not done by the GTE at all; it is a palette swap.</p>
 <h2 id="light-slots">Light slots</h2>
-<p><code>gLightSlots[8]</code> holds eight <code>LightSlot</code> records (<code>include/light.h</code>, 96 bytes). Each has three directional
+<p><code>gLightSlots[8]</code> holds eight <code>LightSlot</code> records (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/light.h"><code>include/light.h</code></a>, 96 bytes). Each has three directional
 lights (<code>directions[3]</code>: pitch, yaw, on or off), the GTE light matrix built from them (<code>lightMatrix</code>), the
 light colour matrix (<code>colorMatrix</code>, column <code>i</code> the RGB of light <code>i</code>, 4096 for full), an ambient colour
 (<code>ambientRgb</code>, 0 to 255, loaded as the GTE&#39;s back colour) and a length <code>scale</code> (4096 by default).</p>
@@ -116,7 +50,7 @@ light colour matrix (<code>colorMatrix</code>, column <code>i</code> the RGB of 
 </tbody>
 </table>
 </div>
-<p><code>InitLightSlots</code> (<code>src/light_init.c</code>) gives every slot light 0 at 0xE00 grey (0.875), pitch 0xE00 and yaw
+<p><code>InitLightSlots</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/light_init.c"><code>src/light_init.c</code></a>) gives every slot light 0 at 0xE00 grey (0.875), pitch 0xE00 and yaw
 0xA00, the other two lights off, ambient 48. <code>RebuildLightDirectionMatrix</code> turns each light into a row of the
 light matrix:</p>
 <p>row i = scale * ( -sin(yaw) cos(pitch),  sin(pitch),  -cos(yaw) cos(pitch) )     (zero when off)</p>
@@ -125,20 +59,20 @@ and 4 every frame.</p>
 <p>Light 0 is the stage&#39;s light, light 1 the point light below, light 2 an auxiliary light; no table in the source
 turns light 2 on.</p>
 <h2 id="how-a-node-is-lit">How a node is lit</h2>
-<p>The renderer&#39;s node handlers (<code>src/render.s</code>) load the GTE for each node: the light matrix is the slot&#39;s light
+<p>The renderer&#39;s node handlers (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a>) load the GTE for each node: the light matrix is the slot&#39;s light
 matrix times the node&#39;s world rotation (<code>MulMatrix3x3Fast</code>), so the mesh&#39;s normals, stored in model space,
 need no transform; the colour matrix and back colour are the slot&#39;s. Nodes drawn without a rotation of their
 own (world-aligned props, the ocean, stage tiles) take the slot&#39;s light matrix as it is. A skinned body is lit
 once per bone group before any face is drawn (<code>PrelightSkinnedMeshNormals</code>), with the light matrix times the
 bone&#39;s rotation (<a href="systems--rendering.html">rendering.md</a>).</p>
 <p>Code that draws outside the renderer loads a slot itself: stage 9&#39;s cloth strips call <code>ApplyLightSlotToGte</code>
-(<code>src/stage_cull.c</code>), which loads the stage slot into the GTE and also lights an upward normal into
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_cull.c"><code>src/stage_cull.c</code></a>), which loads the stage slot into the GTE and also lights an upward normal into
 <code>gStageLitColor</code>, a colour nothing reads.</p>
 <h2 id="stage-lighting">Stage lighting</h2>
-<p><code>ApplyStageLighting</code> (<code>src/stage_light.c</code>) sets the slots when a stage loads, from one of two tables, day or
+<p><code>ApplyStageLighting</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c"><code>src/stage_light.c</code></a>) sets the slots when a stage loads, from one of two tables, day or
 night (<code>gStageLightPresetsDay</code>, <code>gStageLightPresetsNight</code>, 27 rows: the 26 stages and the select scene). The
 day or night choice is the Options menu&#39;s daytime setting, passed in through <code>SetRendererDaytime</code>
-(<code>src/options_ui.c</code>, <code>src/select_scene.c</code>, <code>src/opening_demo.c</code>). A row has
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/options_ui.c"><code>src/options_ui.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/select_scene.c"><code>src/select_scene.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c"><code>src/opening_demo.c</code></a>). A row has
 two <code>SceneLightPreset</code>s, one for the fighters and one for the stage, each a light colour and an ambient
 colour in HSV, in Q12, and the light&#39;s pitch. <code>SetLightSlotFromHsvPreset</code> converts both colours with
 <code>ConvertHsvToRgbQ12</code> (the light colour into column 0 of the colour matrix, the ambient scaled to 0 to 255)
@@ -151,14 +85,14 @@ stages, 0x400 for stage 12 (Executioner&#39;s Cove), 0x200 for stage 20, 0xA00 f
 Underground Grotto (25); by night black.</p>
 <h2 id="the-special-slot">The special slot</h2>
 <p>On Dozaemon Moat (stage 19), a fighter whose pelvis and head are both below a set depth in the water is switched
-to slot 6 (<code>UpdateMoatFighterEffects</code>, <code>src/stage_moat.c</code>, through <code>SetFighterUseSpecialLight</code>). The slot is
-filled from <code>gSpecialLightPreset</code> (<code>src/stage_light.c</code>), an array of seven ints that <code>SetLightSlotFromHsvPreset</code>
+to slot 6 (<code>UpdateMoatFighterEffects</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_moat.c"><code>src/stage_moat.c</code></a>, through <code>SetFighterUseSpecialLight</code>). The slot is
+filled from <code>gSpecialLightPreset</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_light.c"><code>src/stage_light.c</code></a>), an array of seven ints that <code>SetLightSlotFromHsvPreset</code>
 reads as preset words. Those words are ints in Japan and shorts elsewhere (<code>SceneLightValue</code>,
-<code>include/scene_light.h</code>). Japan therefore reads no direct light, a dim ambient (H 1683, S 3384, V 725) and pitch
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/scene_light.h"><code>include/scene_light.h</code></a>). Japan therefore reads no direct light, a dim ambient (H 1683, S 3384, V 725) and pitch
 3650; the North American and European builds read zeros for both colours and 1683 as the pitch, so a fighter
 under the special slot there has no light at all.</p>
 <h2 id="the-point-light">The point light</h2>
-<p>Hits, clashes, parries and the blade lock flash a coloured light on both fighters (<code>src/point_light.c</code>).
+<p>Hits, clashes, parries and the blade lock flash a coloured light on both fighters (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/point_light.c"><code>src/point_light.c</code></a>).
 <code>TriggerPointLightFlash</code> takes one of 20 presets in <code>gPointLightFlashPresets</code>, each a start and end colour in
 Q12 and a fade rate (rows 0 to 14 for the billboard effect kinds, 15 to 19 for the 3D effects through
 <code>TriggerAltPointLightFlash</code>; a negative rate marks an unused row). Each frame <code>ApplyPointLightToTargets</code> dispatches
@@ -172,14 +106,14 @@ pitch from the height difference over the horizontal distance. A fighter more th
 with a delta of 0x7000 or more is lit however far it is (<a href="findings.html">findings.md</a>).</p>
 <h2 id="depth-cueing">Depth cueing</h2>
 <p>No drawer uses the GTE&#39;s depth cueing (DPCS, NCDS and their kind): the far colour register is set only so that
-the fog can read it back (<code>GetGteFarColor</code>, <code>src/render.s</code>).</p>
+the fog can read it back (<code>GetGteFarColor</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a>).</p>
 <h2 id="fog-by-palette-swap">Fog by palette swap</h2>
 <p>Stage textures take their palettes from one VRAM row, 320 entries at (0, 0x1E0). At load time
-<code>BuildFogClutTable</code> (<code>src/fog.c</code>) reads that row, and writes 63 copies of it to VRAM, step <code>k</code> blended
+<code>BuildFogClutTable</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fog.c"><code>src/fog.c</code></a>) reads that row, and writes 63 copies of it to VRAM, step <code>k</code> blended
 <code>k/62</code> of the way to the far colour in Q12, palette entry 0 (transparent) left alone; the last step is the far
 colour itself. For each step it prepares a <code>DR_MOVE</code> that copies the step&#39;s row back over (0, 0x1E0). The
 steps fill the rest of rows 0x1E0 to 0x1FF, two to a row.</p>
-<p>Each frame <code>QueueStageFogClutMoves</code>, from <code>CullStageAndQueueFog</code> (<code>src/stage_env.c</code>), links those moves into
+<p>Each frame <code>QueueStageFogClutMoves</code>, from <code>CullStageAndQueueFog</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_env.c"><code>src/stage_env.c</code></a>), links those moves into
 the ordering table at increasing depths. The fog starts at the camera&#39;s distance from its target (in the
 opening, its distance from the origin) and spreads over the smaller of 32,000 units (<code>gStageFogDepthSpans</code>)
 and what is left before 48,000; the steps are evenly spaced, and the last, the full fog colour, is linked at
@@ -189,22 +123,21 @@ row. The depth of the last spaced step is also the renderer&#39;s far limit for 
 (<code>GetFogFarOtzBucket</code>): tiles beyond it would be drawn in the fog colour, which is the clear colour, and are
 skipped. Stage 23, the opening demo&#39;s, has no fog (<code>gStageFogConfigs</code>).</p>
 <p>One fighter can be fogged the same way. In the first-person view the opponent&#39;s fog is turned on
-(<code>EnableCharFogSlot</code>, from <code>src/menu_state.c</code>): its character and weapon archives are loaded with their
+(<code>EnableCharFogSlot</code>, from <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>): its character and weapon archives are loaded with their
 palettes moved to the block at (0, 0x1F8), 80 by 8 (<code>OffsetModelSlotTPageClut</code>, <code>LoadCharacterArchive</code>,
-<code>src/model_arena.c</code>; the fogged weapons come from <code>DATA1/H13.DAT</code> to <code>H18.DAT</code>), the stage gets 31 steps
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c"><code>src/model_arena.c</code></a>; the fogged weapons come from <code>DATA1/H13.DAT</code> to <code>H18.DAT</code>), the stage gets 31 steps
 instead of 63 to make room in VRAM, and that block gets 15 steps of its own, moved at the same depths.</p>
 <h2 id="monochrome">Monochrome</h2>
-<p>The monochrome option (<code>gRendererMonochrome</code>, <code>SetRendererMonochrome</code>, <code>src/tim.c</code>) acts when things are set
+<p>The monochrome option (<code>gRendererMonochrome</code>, <code>SetRendererMonochrome</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tim.c"><code>src/tim.c</code></a>) acts when things are set
 up, not in the drawers: palettes turn grey as they are uploaded, <code>ConvertHsvToRgbQ12</code> drops the saturation of
 every light colour, and the clear colour, text tints and flashes use the luminance of their colours
 (<code>ConvertRgbToLuminance</code>). The first-person mannequin has a grey model of its own on the disc (<code>DATA5/T1.DAT</code>).</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--input.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;13</span> Input</span></a>
-<a class="pager-link pager-next" href="systems--models.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;15</span> Models and animation &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--input.html">&larr; 13. Input</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--models.html">15. Models and animation &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

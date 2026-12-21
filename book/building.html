@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building — Bushido Blade</title>
 <meta name="description" content="Building — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/building.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/building.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Building — Bushido Blade">
 <meta property="og:description" content="Building — Bushido Blade">
@@ -16,113 +18,45 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html" class="active" aria-current="page"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Appendices</span><span aria-hidden="true">/</span><span>&sect;A Building</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Appendix A. Building</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Appendix A</p>
 <h1 id="building">Building</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;A.&quot;;">
 <p>Bushido Blade was built with SN Systems&#39; PsyQ development kit and Sony&#39;s Runtime Library 3.6. The tree is built
 with the same tools, each named below with the evidence that it is the one the game was built with; Sony&#39;s
 libraries are built from the decompiled modules in <code>src/lib</code>; one link input is not source. The build is
 stated as facts (the last section lists them), and <code>build.sh</code> runs them directly with the original tools.</p>
 <h2 id="the-pipeline">The pipeline</h2>
 <p>Each game unit in <code>src/</code> becomes one object, and the objects are linked in the order
-<code>config/bushidoblade/SCUS.LNK</code> lists them, followed by the libraries:</p>
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/SCUS.LNK"><code>config/bushidoblade/SCUS.LNK</code></a> lists them, followed by the libraries:</p>
 <ol>
 <li><strong>Preprocess</strong> a C unit with CPPPSX, under the build&#39;s define (<code>VERSION_JP</code> for Japan, <code>VERSION_EU</code> for Europe, none for North America).</li>
 <li><strong>Compile</strong> with CC1PSX at <code>-O2 -G8</code>.</li>
 <li><strong>Assemble</strong> the compiler&#39;s output with ASPSX 2.21.</li>
-<li><strong>Post-process</strong> the one unit that uses the GTE macros of <code>inline_c.h</code> (<code>src/gte_ir.c</code>) with DMPSX, which rewrites the macros&#39; placeholder words into coprocessor instructions. Every other GTE unit spells its instructions through <code>inline_o.h</code>, one <code>asm</code> statement each, and needs no post-processing.</li>
+<li><strong>Post-process</strong> the one unit that uses the GTE macros of <code>inline_c.h</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/gte_ir.c"><code>src/gte_ir.c</code></a>) with DMPSX, which rewrites the macros&#39; placeholder words into coprocessor instructions. Every other GTE unit spells its instructions through <code>inline_o.h</code>, one <code>asm</code> statement each, and needs no post-processing.</li>
 <li><strong>Assemble</strong> the five hand-written units (<code>src/*.s</code>) with ASMPSX.</li>
 <li><strong>Build each library</strong> from <code>src/lib/&lt;library&gt;/</code> by its own recipe (below) into an archive whose members are those its <code>.LST</code> file lists.</li>
 <li><strong>Link</strong> with PSYLINK 2.27: the 103 game objects in order, the libraries in the order the original&#39;s linker read them, and the declared order of uninitialized globals. The entry point is LIBSN&#39;s startup.</li>
-<li><strong>Convert</strong> the linked image into a PlayStation executable, whose SHA-256 is the retail executable&#39;s (<code>config/bushidoblade/builds.tsv</code>).</li>
+<li><strong>Convert</strong> the linked image into a PlayStation executable, whose SHA-256 is the retail executable&#39;s (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/builds.tsv"><code>config/bushidoblade/builds.tsv</code></a>).</li>
 </ol>
-<p>One array is not in the tree: the loading-screen picture (<code>gNowLoadingTim</code> in <code>src/font_hud.c</code>, a TIM that
+<p>One array is not in the tree: the loading-screen picture (<code>gNowLoadingTim</code> in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/font_hud.c"><code>src/font_hud.c</code></a>, a TIM that
 differs in the Japanese build), which the unit includes from a file holding the bytes at its address in the
-retail executable. <code>config/bushidoblade/assets.tsv</code> gives each build&#39;s include file, address, size and SHA-256.</p>
+retail executable. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/assets.tsv"><code>config/bushidoblade/assets.tsv</code></a> gives each build&#39;s include file, address, size and SHA-256.</p>
 <h2 id="what-buildsh-does">What <code>build.sh</code> does</h2>
 <p>Run <code>sh build.sh</code> from the repository root with [your own PsyQ kits, runners and retail
 executables](../README.md#verifying-with-buildsh). The script builds all three regions locally,
 stopping at the first input or output whose SHA-256 does not match the tables:</p>
 <ol>
-<li><strong>Check the tools and headers.</strong> Every tool in <code>config/bushidoblade/tools.tsv</code> is checked by file name and SHA-256, and every Runtime Library 3.6 header by <code>config/bushidoblade/headers.sha256</code>.</li>
-<li><strong>Extract the loading-screen picture.</strong> The TIM array (1,472 bytes in <code>SCUS_941.80</code> and <code>SCES_008.99</code>, 2,240 bytes in <code>SLPM_860.20</code>) is read from each retail executable at the address and size <code>config/bushidoblade/assets.tsv</code> gives, checked by SHA-256, and written as the include file <code>src/font_hud.c</code> reads.</li>
-<li><strong>Compile and archive all 12 libraries.</strong> Each library under <code>src/lib/</code> is built from its source modules by the recipe in <code>config/bushidoblade/flags.tsv</code> and packed in its <code>.LST</code> order.</li>
-<li><strong>Compile and link all three builds.</strong> Each of the 103 game units in <code>src/</code> is compiled or assembled under its build&#39;s define (<code>VERSION_JP</code>, <code>VERSION_EU</code>, or none), linked with PSYLINK 2.27 using <code>config/bushidoblade/SCUS.LNK</code> and the declared commons order (<code>config/bushidoblade/commons.tsv</code>), converted to a PlayStation executable, and checked against its retail SHA-256 in <code>config/bushidoblade/builds.tsv</code>.</li>
+<li><strong>Check the tools and headers.</strong> Every tool in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/tools.tsv"><code>config/bushidoblade/tools.tsv</code></a> is checked by file name and SHA-256, and every Runtime Library 3.6 header by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/headers.sha256"><code>config/bushidoblade/headers.sha256</code></a>.</li>
+<li><strong>Extract the loading-screen picture.</strong> The TIM array (1,472 bytes in <code>SCUS_941.80</code> and <code>SCES_008.99</code>, 2,240 bytes in <code>SLPM_860.20</code>) is read from each retail executable at the address and size <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/assets.tsv"><code>config/bushidoblade/assets.tsv</code></a> gives, checked by SHA-256, and written as the include file <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/font_hud.c"><code>src/font_hud.c</code></a> reads.</li>
+<li><strong>Compile and archive all 12 libraries.</strong> Each library under <code>src/lib/</code> is built from its source modules by the recipe in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/flags.tsv"><code>config/bushidoblade/flags.tsv</code></a> and packed in its <code>.LST</code> order.</li>
+<li><strong>Compile and link all three builds.</strong> Each of the 103 game units in <code>src/</code> is compiled or assembled under its build&#39;s define (<code>VERSION_JP</code>, <code>VERSION_EU</code>, or none), linked with PSYLINK 2.27 using <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/SCUS.LNK"><code>config/bushidoblade/SCUS.LNK</code></a> and the declared commons order (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/commons.tsv"><code>config/bushidoblade/commons.tsv</code></a>), converted to a PlayStation executable, and checked against its retail SHA-256 in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/builds.tsv"><code>config/bushidoblade/builds.tsv</code></a>.</li>
 </ol>
 <p>Pass <code>--build-dir DIR</code> to choose the working directory and <code>--report DIR</code> to copy the verified per-executable
 match reports from <code>config/bushidoblade/reports/</code> once all SHA-256 checks pass (<code>sh build.sh --help</code> lists
@@ -133,7 +67,7 @@ tools and linked with the declared commons order, reproduces <code>SCUS_941.80</
 (604,160 B) and <code>SCES_008.99</code> (595,968 B) byte for byte. Of each executable, only the single loading-screen
 TIM array (1,472 B in USA and Europe; 2,240 B in Japan) is extracted from the retail binary rather than
 compiled from source.</p>
-<p>It does not prove that the uninitialized globals&#39; order comes from source: <code>config/bushidoblade/commons.tsv</code>
+<p>It does not prove that the uninitialized globals&#39; order comes from source: <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/commons.tsv"><code>config/bushidoblade/commons.tsv</code></a>
 declares that order because PSYLINK 2.27 places commons by a hash of the authors&#39; original names, most of which
 are lost. Nor does it prove that the source text is the authors&#39; own spelling wherever two C forms compile to
 the same bytes.</p>
@@ -161,15 +95,15 @@ hardware planes, reaching 2,100 of 4,398 catalogued regional routine entries (1,
 and 716 of 1,427 library entries, counted per regional Program), 57 observed states, and 46 of 369 disc files.</p>
 <p><strong>Routine-count crosswalk (4,398 vs 4,404).</strong> Three counting granularities appear across the repository&#39;s tables
 and reports; every library count is identical (481 Japan / 473 North America / 473 Europe = 1,427), and the sole
-difference is two <code>src/render.s</code> assembly routines per region (<code>DrawPolyFt3DoubleLit</code> and <code>IntegerSqrt</code>):</p>
+difference is two <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a> assembly routines per region (<code>DrawPolyFt3DoubleLit</code> and <code>IntegerSqrt</code>):</p>
 <div class="table-wrap">
 <table>
 <thead>
-<tr><th>Counting basis</th><th class="align-right">Japan (<code>SLPM_860.20</code>)</th><th class="align-right">North America (<code>SCUS_941.80</code>)</th><th class="align-right">Europe (<code>SCES_008.99</code>)</th><th class="align-right">Combined</th><th>Difference in <code>src/render.s</code></th></tr>
+<tr><th>Counting basis</th><th class="align-right">Japan (<code>SLPM_860.20</code>)</th><th class="align-right">North America (<code>SCUS_941.80</code>)</th><th class="align-right">Europe (<code>SCES_008.99</code>)</th><th class="align-right">Combined</th><th>Difference in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a></th></tr>
 </thead>
 <tbody>
 <tr><td>Runtime coverage catalogue &amp; <a href="../index.html#builds">README</a> (<code>game + lib</code>)</td><td class="align-right">1,486 (1,005 + 481)</td><td class="align-right">1,456 (983 + 473)</td><td class="align-right">1,456 (983 + 473)</td><td class="align-right">4,398 (2,971 + 1,427)</td><td>Baseline taken while <code>DrawPolyFt3DoubleLit</code> and <code>IntegerSqrt</code> were grouped inside adjacent extents.</td></tr>
-<tr><td>Symbol tables (<code>config/bushidoblade/symbols/*.tsv</code>) &amp; <a href="findings.html">findings.md</a></td><td class="align-right">1,006 game (+ 481 lib = 1,487)</td><td class="align-right">984 game (+ 473 lib = 1,457)</td><td class="align-right">984 game (+ 473 lib = 1,457)</td><td class="align-right">2,974 game (+ 1,427 lib = 4,401)</td><td>Adds <code>DrawPolyFt3DoubleLit</code> (456 B: <code>0x8002AE98</code> JP, <code>0x800296C4</code> NA/EU); <code>IntegerSqrt</code> stays exported in <code>src/render.s</code> without a TSV row.</td></tr>
+<tr><td>Symbol tables (<code>config/bushidoblade/symbols/*.tsv</code>) &amp; <a href="findings.html">findings.md</a></td><td class="align-right">1,006 game (+ 481 lib = 1,487)</td><td class="align-right">984 game (+ 473 lib = 1,457)</td><td class="align-right">984 game (+ 473 lib = 1,457)</td><td class="align-right">2,974 game (+ 1,427 lib = 4,401)</td><td>Adds <code>DrawPolyFt3DoubleLit</code> (456 B: <code>0x8002AE98</code> JP, <code>0x800296C4</code> NA/EU); <code>IntegerSqrt</code> stays exported in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a> without a TSV row.</td></tr>
 <tr><td><code>objdiff</code> match reports (<code>config/bushidoblade/reports/*.json</code>)</td><td class="align-right">1,488 (1,007 + 481)</td><td class="align-right">1,458 (985 + 473)</td><td class="align-right">1,458 (985 + 473)</td><td class="align-right">4,404 (2,977 + 1,427)</td><td>Counts both <code>DrawPolyFt3DoubleLit</code> and <code>IntegerSqrt</code> (120 B: <code>0x80031188</code> JP, <code>0x8002F9B4</code> NA/EU): +2 per region (+6 total) over 4,398.</td></tr>
 </tbody>
 </table>
@@ -198,22 +132,22 @@ accesses** in the watched <code>0x80012654..0x80013654</code> range. Upward grow
 <a href="program-map.html#layout-in-memory">program-map.md</a>), so +4,096 B of upward growth fits in North America and
 Europe whereas Japan&#39;s 1,496 B headroom bounds growth there below +4,096 B.</p>
 <h2 id="the-tools">The tools</h2>
-<p>All hashes are SHA-256; <code>config/bushidoblade/tools.tsv</code> lists each by hash.</p>
+<p>All hashes are SHA-256; <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/tools.tsv"><code>config/bushidoblade/tools.tsv</code></a> lists each by hash.</p>
 <div class="table-wrap">
 <table>
 <thead>
 <tr><th>Role</th><th>Tool</th><th>Version</th><th>SHA-256</th><th>Where it ships</th></tr>
 </thead>
 <tbody>
-<tr><td>Preprocessor</td><td>CPPPSX</td><td>GNU C 2.7.2.SN32.3.7 Build 0001</td><td><code>130748835d42c59880ee0d33dd0313d4c9b1a48ad5c2d67e2a3c34419590d4ec</code></td><td>Japanese PsyQ 4.0 disc (DTL-S2320), Win32</td></tr>
-<tr><td>Compiler (game)</td><td>CC1PSX</td><td>GNU C 2.7.2.SN32.3.7 Build 0001, linked 1997-02-10</td><td><code>5594a2241d1ddaa26a61a68597d529faf9a843f89b7c288671bb325b8bc72f90</code></td><td>Japanese PsyQ 4.0 disc (DTL-S2320), Win32</td></tr>
-<tr><td>Assembler (game, LIBSN)</td><td>ASPSX</td><td>2.21, 1995-06-22, 60,665 B</td><td><code>b52bf3d40a516333e679f18e9297883158e3015e8d97ac501e108b049617ce41</code></td><td>PsyQ 3.3 kit, DOS behind the X-32 extender</td></tr>
-<tr><td>GTE post-processor</td><td>DMPSX</td><td>3.04</td><td><code>d4b19e89d485fb5536303200f7dd53e328178d9b5e80fe079a7d4ce36955eb92</code></td><td>Japanese PsyQ 4.3 disc (DTL-S2340), Win32</td></tr>
-<tr><td>Assembler (hand-written units)</td><td>ASMPSX</td><td>2.34</td><td><code>a004d4befb77bcbadfd6b042bd5f384bd33ee16061f694812ccb9a8a4c661fe5</code></td><td>Japanese PsyQ 4.0 disc, Win32</td></tr>
-<tr><td>Linker</td><td>PSYLINK</td><td>2.27, 1995-08-30, 55,881 B</td><td><code>39c9e16ba84ddfb366004dc36f9c0b5a30f9908e56f8fca4b06ddb6eb748243b</code></td><td>PsyQ 3.3 kit, DOS behind the X-32 extender</td></tr>
-<tr><td>Compiler (Runtime Library 3.6)</td><td>CC1PSX</td><td>GNU C 2.6.0 [AL 1.1, MM 40] Sony Playstation, 1994-10-07</td><td><code>6587ed37f9f8795f8e47601d3a71167e93c832959f2f314e08d11c53be04661e</code></td><td>PsyQ 3.3 and 3.5 kits (Japanese Runtime Library 3.5 disc, DTL-S2300), DOS (DJGPP)</td></tr>
-<tr><td>Assembler (Runtime Library 3.6)</td><td>ASPSX</td><td>2.34</td><td><code>313b950580ab63eeed5c69f1adc96628c65b20ab5f6e5438cb414eae22c8c68b</code></td><td>PsyQ 3.5 and 3.6 kits, DOS</td></tr>
-<tr><td>Assembler (LIBGPU 3.7)</td><td>ASPSX</td><td>2.56</td><td><code>7f928fa89e143facd75737822b08bb63fb41a06415ba943393db727aa398efc8</code></td><td>Japanese PsyQ 4.0 disc, Win32</td></tr>
+<tr><td>Preprocessor</td><td>CPPPSX</td><td>GNU C 2.7.2.SN32.3.7 Build 0001</td><td class="cell-hash"><code>130748835d42c59880ee0d33dd0313d4c9b1a48ad5c2d67e2a3c34419590d4ec</code></td><td>Japanese PsyQ 4.0 disc (DTL-S2320), Win32</td></tr>
+<tr><td>Compiler (game)</td><td>CC1PSX</td><td>GNU C 2.7.2.SN32.3.7 Build 0001, linked 1997-02-10</td><td class="cell-hash"><code>5594a2241d1ddaa26a61a68597d529faf9a843f89b7c288671bb325b8bc72f90</code></td><td>Japanese PsyQ 4.0 disc (DTL-S2320), Win32</td></tr>
+<tr><td>Assembler (game, LIBSN)</td><td>ASPSX</td><td>2.21, 1995-06-22, 60,665 B</td><td class="cell-hash"><code>b52bf3d40a516333e679f18e9297883158e3015e8d97ac501e108b049617ce41</code></td><td>PsyQ 3.3 kit, DOS behind the X-32 extender</td></tr>
+<tr><td>GTE post-processor</td><td>DMPSX</td><td>3.04</td><td class="cell-hash"><code>d4b19e89d485fb5536303200f7dd53e328178d9b5e80fe079a7d4ce36955eb92</code></td><td>Japanese PsyQ 4.3 disc (DTL-S2340), Win32</td></tr>
+<tr><td>Assembler (hand-written units)</td><td>ASMPSX</td><td>2.34</td><td class="cell-hash"><code>a004d4befb77bcbadfd6b042bd5f384bd33ee16061f694812ccb9a8a4c661fe5</code></td><td>Japanese PsyQ 4.0 disc, Win32</td></tr>
+<tr><td>Linker</td><td>PSYLINK</td><td>2.27, 1995-08-30, 55,881 B</td><td class="cell-hash"><code>39c9e16ba84ddfb366004dc36f9c0b5a30f9908e56f8fca4b06ddb6eb748243b</code></td><td>PsyQ 3.3 kit, DOS behind the X-32 extender</td></tr>
+<tr><td>Compiler (Runtime Library 3.6)</td><td>CC1PSX</td><td>GNU C 2.6.0 [AL 1.1, MM 40] Sony Playstation, 1994-10-07</td><td class="cell-hash"><code>6587ed37f9f8795f8e47601d3a71167e93c832959f2f314e08d11c53be04661e</code></td><td>PsyQ 3.3 and 3.5 kits (Japanese Runtime Library 3.5 disc, DTL-S2300), DOS (DJGPP)</td></tr>
+<tr><td>Assembler (Runtime Library 3.6)</td><td>ASPSX</td><td>2.34</td><td class="cell-hash"><code>313b950580ab63eeed5c69f1adc96628c65b20ab5f6e5438cb414eae22c8c68b</code></td><td>PsyQ 3.5 and 3.6 kits, DOS</td></tr>
+<tr><td>Assembler (LIBGPU 3.7)</td><td>ASPSX</td><td>2.56</td><td class="cell-hash"><code>7f928fa89e143facd75737822b08bb63fb41a06415ba943393db727aa398efc8</code></td><td>Japanese PsyQ 4.0 disc, Win32</td></tr>
 </tbody>
 </table>
 </div>
@@ -271,7 +205,7 @@ available (3.0, 3.5 Japanese and North American, 3.6 Japanese and North American
 <p>Apart from <code>C114.OBJ</code>&#39;s stamp, every module&#39;s data, compared byte for byte, equals that of the release its row
 names (for <code>PAD.OBJ</code> and <code>COMB.OBJ</code>, 3.7&#39;s).</p>
 <p>Every module is decompiled in <code>src/lib</code>, and each library is built by the recipe that reproduces Sony&#39;s
-objects (<code>config/bushidoblade/flags.tsv</code>):</p>
+objects (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/flags.tsv"><code>config/bushidoblade/flags.tsv</code></a>):</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -298,7 +232,7 @@ by the authors&#39; names.**</p>
 <p>Those names are lost: the executables keep no symbols, and no symbol file of the game is known. With the
 names this tree uses, the linker would place the commons in another order and every address after the first
 would move. The original&#39;s order is therefore declared instead:
-<code>config/bushidoblade/commons.tsv</code> lists every common, in the order the original holds them, with each build&#39;s
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/commons.tsv"><code>config/bushidoblade/commons.tsv</code></a> lists every common, in the order the original holds them, with each build&#39;s
 address and extent. It was derived from the image itself: each row is a global whose address the original&#39;s
 code binds, read from that code, so the table records what the image shows and nothing the image does not. It
 has 335 rows: 192 small and 143 large, of which 63 are the libraries&#39; (they interleave with the game&#39;s, so they
@@ -332,14 +266,14 @@ picture, and states those by hash:</p>
 <tr><th>File</th><th>Holds</th></tr>
 </thead>
 <tbody>
-<tr><td><code>config/bushidoblade/tools.tsv</code></td><td>Each tool by file name, version and SHA-256, and what it is used for.</td></tr>
-<tr><td><code>config/bushidoblade/flags.tsv</code></td><td>For the game&#39;s code and each library: the compiler and its options, the assembler, and whether divides are checked.</td></tr>
-<tr><td><code>config/bushidoblade/builds.tsv</code></td><td>Each executable: its command file, define and SHA-256.</td></tr>
-<tr><td><code>config/bushidoblade/SCUS.LNK</code></td><td>The link order: the 103 objects, then the libraries.</td></tr>
-<tr><td><code>config/bushidoblade/libraries.tsv</code></td><td>Each library&#39;s member list, and the SHA-256 of the library Sony shipped.</td></tr>
-<tr><td><code>config/bushidoblade/commons.tsv</code></td><td>The declared order of the uninitialized globals.</td></tr>
-<tr><td><code>config/bushidoblade/assets.tsv</code></td><td>The loading-screen picture each executable embeds: address, size and SHA-256.</td></tr>
-<tr><td><code>config/bushidoblade/headers.sha256</code></td><td>The Runtime Library 3.6 headers by SHA-256.</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/tools.tsv"><code>config/bushidoblade/tools.tsv</code></a></td><td>Each tool by file name, version and SHA-256, and what it is used for.</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/flags.tsv"><code>config/bushidoblade/flags.tsv</code></a></td><td>For the game&#39;s code and each library: the compiler and its options, the assembler, and whether divides are checked.</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/builds.tsv"><code>config/bushidoblade/builds.tsv</code></a></td><td>Each executable: its command file, define and SHA-256.</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/SCUS.LNK"><code>config/bushidoblade/SCUS.LNK</code></a></td><td>The link order: the 103 objects, then the libraries.</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/libraries.tsv"><code>config/bushidoblade/libraries.tsv</code></a></td><td>Each library&#39;s member list, and the SHA-256 of the library Sony shipped.</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/commons.tsv"><code>config/bushidoblade/commons.tsv</code></a></td><td>The declared order of the uninitialized globals.</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/assets.tsv"><code>config/bushidoblade/assets.tsv</code></a></td><td>The loading-screen picture each executable embeds: address, size and SHA-256.</td></tr>
+<tr><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/config/bushidoblade/headers.sha256"><code>config/bushidoblade/headers.sha256</code></a></td><td>The Runtime Library 3.6 headers by SHA-256.</td></tr>
 <tr><td><code>config/bushidoblade/reports/*.json</code></td><td>The per-executable <code>objdiff</code> match reports (<code>SCUS_941.80.json</code>, <code>SLPM_860.20.json</code>, <code>SCES_008.99.json</code>).</td></tr>
 </tbody>
 </table>
@@ -352,12 +286,11 @@ PSYLINK 2.27, CC1PSX 2.6.0 and ASPSX 2.34), the others Win32 programs; how to ru
 on pushes to <code>master</code> without compiling in CI and skips cleanly on forks. Local byte-for-byte verification runs
 through <code>sh build.sh</code> as described above.</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--weather.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;32</span> Weather</span></a>
-<a class="pager-link pager-next" href="names.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;B</span> Names &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--weather.html">&larr; 32. Weather</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="names.html">B. Names &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

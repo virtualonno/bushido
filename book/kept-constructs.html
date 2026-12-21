@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Constructs the original&#39;s bytes need — Bushido Blade</title>
 <meta name="description" content="Constructs the original&#39;s bytes need — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/kept-constructs.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/kept-constructs.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Constructs the original&#39;s bytes need — Bushido Blade">
 <meta property="og:description" content="Constructs the original&#39;s bytes need — Bushido Blade">
@@ -16,84 +18,16 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html" class="active" aria-current="page"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Appendices</span><span aria-hidden="true">/</span><span>&sect;D Constructs the original&#39;s bytes need</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Appendix D. Constructs the original&#39;s bytes need</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Appendix D</p>
 <h1 id="constructs-the-originals-bytes-need">Constructs the original&#39;s bytes need</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;D.&quot;;">
 <p>The original&#39;s code has constructs that plain C would not write. Each one below is in the source
 because the original&#39;s bytes need it: written in its plain form, it compiles to different code. The
 first list says what each is and why; the second keeps the few where the cause, or whether the
@@ -102,76 +36,75 @@ authors wrote it so, is not established.</p>
 <h2 id="what-the-original-has-and-why">What the original has, and why</h2>
 <p>The original&#39;s frame keeps room for a local that no instruction touches: the source declares the local and does not use it. (21)</p>
 <ul>
-<li><code>src/cloth.c</code>, <code>SolveFighterClothLinks</code>: <code>unsigned char unused[8];</code> An 8-byte local is declared and unused to hold the original&#39;s 40-byte frame (without it the frame shrinks to 32 bytes and 8 stack offsets shift).</li>
-<li><code>src/cloth.c</code>, <code>StepFighterClothModel</code>: <code>unsigned char unused[8];</code> An 8-byte local is declared and unused to hold the original 120-byte frame, and if (distStart &gt;= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants 3 and -2 between $s5 and $s6 across all three builds.</li>
-<li><code>src/cloth.c</code>, <code>StepStageClothModel</code>: <code>unsigned char unused[8];</code> An 8-byte local is declared and unused to hold the original 112-byte frame, and if (distStart &gt;= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants -2 and 22 between $s4 and $s5 across all three builds.</li>
-<li><code>src/effect.c</code>, <code>UpdateStage4LightGlow</code>: <code>unsigned char unused[16];</code> A 16-byte local, declared and unused.</li>
-<li><code>src/fighter.c</code>, <code>CanClimbRecordedLedge</code>: <code>unsigned char unused[16];</code> A 16-byte aggregate local (unsigned char unused[16]) is declared and unused; without it, GCC 2.7.2 at -O2 shrinks the frame from 72 to 56 bytes and shifts all 20 stack offsets across SCUS, SLPM and SCES.</li>
-<li><code>src/main_menu_ui.c</code>, <code>UpdateAndDrawMainMenu</code>: <code>DRAWENV env;</code>; <code>RECT window;</code> RECT window and DRAWENV env are declared and unused to hold the original&#39;s 152-byte frame, and the guard on analog and MAIN_MENU_ITEM_ANALOG compiles to nothing outside Japan where analog is always false.</li>
-<li><code>src/model_table.c</code>, <code>DrawBillboardQuadNode</code>: <code>SVECTOR unused;</code> SVECTOR unused is declared and unused to hold Japan&#39;s 88-byte frame (without it the frame shrinks to 80 bytes and 20 stack offsets shift).</li>
-<li><code>src/movie.c</code>, <code>CleanupMoviePlayback</code>: <code>RECT screen;</code> RECT screen is used by ClearImage in the USA and Europe builds and declared unused in Japan, where the original keeps a 32-byte frame with 8 untouched stack bytes; guarding the declaration under #ifndef VERSION_JP shrinks Japan&#39;s frame to 24 bytes and differs in 4 of 21 rows because GCC 2.7.2 at -O2 still allocates a stack slot for an unused aggregate local.</li>
-<li><code>src/movie.c</code>, <code>RunMoviePlaybackLoop</code>: <code>unsigned char unused[8];</code> An 8-byte local (unsigned char unused[8]) is declared and unused in Japan&#39;s RunMoviePlaybackLoop; removing it shrinks the original 64-byte frame to 56 bytes and shifts stack offsets across SLPM because GCC 2.7.2 at -O2 reserves a stack slot for an unused aggregate local (the other 8 untouched bytes belong to the compiler&#39;s folded division by 2 in DecDCTout).</li>
-<li><code>src/opening_demo.c</code>, <code>OpeningDemoScriptNoOp</code>: <code>unsigned char unused[8];</code> An 8-byte local, declared and unused.</li>
-<li><code>src/ribbon_trail.c</code>, <code>InterpolateRibbonMidpoint</code>: <code>unsigned char unused[24];</code> A 24-byte local, declared and unused.</li>
-<li><code>src/sound.c</code>, <code>RequestSoundBankLoad</code>: <code>unsigned char unused[16];</code> A 16-byte local is declared and unused to hold the original&#39;s 40-byte frame, and the weapon-pair lookup jumps to its load handler with goto foundPair because no structured form can place that block between SOUND_LOAD_LINK_LOBBY and SOUND_LOAD_SLASH_MODE while keeping the original&#39;s unfilled dialogue-branch delay slot.</li>
-<li><code>src/splash.c</code>, <code>PlayBootSplashScreen</code>: <code>unsigned char unused[24];</code> A 24-byte local, declared and unused.</li>
-<li><code>src/story_cutscene.c</code>, <code>ApplyCutsceneFighterPose</code>: <code>FighterPose pose;</code> FighterPose pose, a 108-byte local, declared and unused.</li>
-<li><code>src/story_cutscene.c</code>, <code>InitStoryCutscene</code>: <code>unsigned char unused[48];</code> A 48-byte local, declared and unused.</li>
-<li><code>src/story_slideshow.c</code>, <code>InitStorySlideshow</code>: <code>unsigned char unused[8];</code> An 8-byte local, declared and unused.</li>
-<li><code>src/tim.c</code>, <code>LoadTimGroup</code>: <code>TextureInfo info;</code> TextureInfo info (32 bytes) is declared and unused to hold the original&#39;s 72-byte frame (without it the frame shrinks to 40 bytes and 10 stack offsets shift).</li>
-<li><code>src/tim.c</code>, <code>LoadTimGroupWithOffset</code>: <code>TextureInfo info;</code> TextureInfo info (32 bytes) is declared and unused to hold the original&#39;s 80-byte frame (without it the frame shrinks to 48 bytes and 14 stack offsets shift).</li>
-<li><code>src/tim.c</code>, <code>LoadTimGroupWithSeparateOffsets</code>: <code>TextureInfo info;</code> TextureInfo info (32 bytes) is declared and unused to hold the original&#39;s 88-byte frame (without it the frame shrinks to 56 bytes and 20 stack offsets shift).</li>
-<li><code>src/weather.c</code>, <code>UpdateAndDrawSnow</code>: <code>unsigned char unused[384];</code> The 384-byte unused array holds the original&#39;s 472-byte stack frame (88 bytes without it, shifting 30 stack offsets), and gte_stszotz is the SDK GTE macro for reading screen Z depth rather than a compiler barrier.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cloth.c"><code>src/cloth.c</code></a>, <code>SolveFighterClothLinks</code>: <code>unsigned char unused[8];</code> An 8-byte local is declared and unused to hold the original&#39;s 40-byte frame (without it the frame shrinks to 32 bytes and 8 stack offsets shift).</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cloth.c"><code>src/cloth.c</code></a>, <code>StepFighterClothModel</code>: <code>unsigned char unused[8];</code> An 8-byte local is declared and unused to hold the original 120-byte frame, and if (distStart &gt;= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants 3 and -2 between $s5 and $s6 across all three builds.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cloth.c"><code>src/cloth.c</code></a>, <code>StepStageClothModel</code>: <code>unsigned char unused[8];</code> An 8-byte local is declared and unused to hold the original 112-byte frame, and if (distStart &gt;= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants -2 and 22 between $s4 and $s5 across all three builds.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c"><code>src/effect.c</code></a>, <code>UpdateStage4LightGlow</code>: <code>unsigned char unused[16];</code> A 16-byte local, declared and unused.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>, <code>CanClimbRecordedLedge</code>: <code>unsigned char unused[16];</code> A 16-byte aggregate local (unsigned char unused[16]) is declared and unused; without it, GCC 2.7.2 at -O2 shrinks the frame from 72 to 56 bytes and shifts all 20 stack offsets across SCUS, SLPM and SCES.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main_menu_ui.c"><code>src/main_menu_ui.c</code></a>, <code>UpdateAndDrawMainMenu</code>: <code>DRAWENV env;</code>; <code>RECT window;</code> RECT window and DRAWENV env are declared and unused to hold the original&#39;s 152-byte frame, and the guard on analog and MAIN_MENU_ITEM_ANALOG compiles to nothing outside Japan where analog is always false.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_table.c"><code>src/model_table.c</code></a>, <code>DrawBillboardQuadNode</code>: <code>SVECTOR unused;</code> SVECTOR unused is declared and unused to hold Japan&#39;s 88-byte frame (without it the frame shrinks to 80 bytes and 20 stack offsets shift).</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c"><code>src/movie.c</code></a>, <code>CleanupMoviePlayback</code>: <code>RECT screen;</code> RECT screen is used by ClearImage in the USA and Europe builds and declared unused in Japan, where the original keeps a 32-byte frame with 8 untouched stack bytes; guarding the declaration under #ifndef VERSION_JP shrinks Japan&#39;s frame to 24 bytes and differs in 4 of 21 rows because GCC 2.7.2 at -O2 still allocates a stack slot for an unused aggregate local.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c"><code>src/movie.c</code></a>, <code>RunMoviePlaybackLoop</code>: <code>unsigned char unused[8];</code> An 8-byte local (unsigned char unused[8]) is declared and unused in Japan&#39;s RunMoviePlaybackLoop; removing it shrinks the original 64-byte frame to 56 bytes and shifts stack offsets across SLPM because GCC 2.7.2 at -O2 reserves a stack slot for an unused aggregate local (the other 8 untouched bytes belong to the compiler&#39;s folded division by 2 in DecDCTout).</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c"><code>src/opening_demo.c</code></a>, <code>OpeningDemoScriptNoOp</code>: <code>unsigned char unused[8];</code> An 8-byte local, declared and unused.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/ribbon_trail.c"><code>src/ribbon_trail.c</code></a>, <code>InterpolateRibbonMidpoint</code>: <code>unsigned char unused[24];</code> A 24-byte local, declared and unused.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c"><code>src/sound.c</code></a>, <code>RequestSoundBankLoad</code>: <code>unsigned char unused[16];</code> A 16-byte local is declared and unused to hold the original&#39;s 40-byte frame, and the weapon-pair lookup jumps to its load handler with goto foundPair because no structured form can place that block between SOUND_LOAD_LINK_LOBBY and SOUND_LOAD_SLASH_MODE while keeping the original&#39;s unfilled dialogue-branch delay slot.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/splash.c"><code>src/splash.c</code></a>, <code>PlayBootSplashScreen</code>: <code>unsigned char unused[24];</code> A 24-byte local, declared and unused.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_cutscene.c"><code>src/story_cutscene.c</code></a>, <code>ApplyCutsceneFighterPose</code>: <code>FighterPose pose;</code> FighterPose pose, a 108-byte local, declared and unused.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_cutscene.c"><code>src/story_cutscene.c</code></a>, <code>InitStoryCutscene</code>: <code>unsigned char unused[48];</code> A 48-byte local, declared and unused.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_slideshow.c"><code>src/story_slideshow.c</code></a>, <code>InitStorySlideshow</code>: <code>unsigned char unused[8];</code> An 8-byte local, declared and unused.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tim.c"><code>src/tim.c</code></a>, <code>LoadTimGroup</code>: <code>TextureInfo info;</code> TextureInfo info (32 bytes) is declared and unused to hold the original&#39;s 72-byte frame (without it the frame shrinks to 40 bytes and 10 stack offsets shift).</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tim.c"><code>src/tim.c</code></a>, <code>LoadTimGroupWithOffset</code>: <code>TextureInfo info;</code> TextureInfo info (32 bytes) is declared and unused to hold the original&#39;s 80-byte frame (without it the frame shrinks to 48 bytes and 14 stack offsets shift).</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tim.c"><code>src/tim.c</code></a>, <code>LoadTimGroupWithSeparateOffsets</code>: <code>TextureInfo info;</code> TextureInfo info (32 bytes) is declared and unused to hold the original&#39;s 88-byte frame (without it the frame shrinks to 56 bytes and 20 stack offsets shift).</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weather.c"><code>src/weather.c</code></a>, <code>UpdateAndDrawSnow</code>: <code>unsigned char unused[384];</code> The 384-byte unused array holds the original&#39;s 472-byte stack frame (88 bytes without it, shifting 30 stack offsets), and gte_stszotz is the SDK GTE macro for reading screen Z depth rather than a compiler barrier.</li>
 </ul>
 <p>Both arms of a test are the same statements: the compiler keeps one copy of them and the test before it. (1)</p>
 <ul>
-<li><code>src/pad.c</code>, <code>PollControllers</code>: <code>if (analogMode) input.type[port] = PAD_TYPE_DIGITAL; else input.type[port] = PAD_TYPE_DIGITAL;</code> In the USA and Europe builds the original tests analogMode where both arms set input.type[port] to PAD_TYPE_DIGITAL, and the zero it gave analogMode is still loaded into a register that nothing reads; what told the arms apart is not known.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c"><code>src/pad.c</code></a>, <code>PollControllers</code>: <code>if (analogMode) input.type[port] = PAD_TYPE_DIGITAL; else input.type[port] = PAD_TYPE_DIGITAL;</code> In the USA and Europe builds the original tests analogMode where both arms set input.type[port] to PAD_TYPE_DIGITAL, and the zero it gave analogMode is still loaded into a register that nothing reads; what told the arms apart is not known.</li>
 </ul>
 <p>A loop that runs once whose body alone compiles differently; kept because the target bytes require the loop structure, without claiming whether the original source wrote the loop explicitly or expanded a macro. (2)</p>
 <ul>
-<li><code>src/model_table.c</code>, <code>SetMeshTexturedPrimsSemiTrans</code>: <code>do {</code> A single-pass loop wraps the mesh walk because only a loop statement emits the loop-boundary marker that both sets the prologue schedule and raises the register-allocation weight of mesh above the constant minus one.</li>
-<li><code>src/stage_moat.c</code>, <code>ConfigureSemiTransQuadPrims</code>: <code>do {</code> A single-pass loop wraps the mesh walk because only a loop statement emits the loop-boundary marker that both sets the prologue schedule and raises the register-allocation weight of the primitive-size table address above meshIndex.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_table.c"><code>src/model_table.c</code></a>, <code>SetMeshTexturedPrimsSemiTrans</code>: <code>do {</code> A single-pass loop wraps the mesh walk because only a loop statement emits the loop-boundary marker that both sets the prologue schedule and raises the register-allocation weight of mesh above the constant minus one.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_moat.c"><code>src/stage_moat.c</code></a>, <code>ConfigureSemiTransQuadPrims</code>: <code>do {</code> A single-pass loop wraps the mesh walk because only a loop statement emits the loop-boundary marker that both sets the prologue schedule and raises the register-allocation weight of the primitive-size table address above meshIndex.</li>
 </ul>
 <p>A jump the original takes where every loop and conditional tried compiles differently. (14)</p>
 <ul>
-<li><code>src/combat_event.c</code>, <code>SolveBallisticJumpVelocity</code>: <code>goto output;</code> The non-negative discriminant branch jumps over the trailing speed clamp with goto output so that three copies of the clamp stay separate through global register allocation, lowering the allocation weight of dx and dz below gravity before post-reload cross-jumping collapses them into the single clamp in the binary.</li>
-<li><code>src/combat_hit.c</code>, <code>UpdateBladeLockInput</code>: <code>goto sidestep_left;</code> The goto sidestep_left is the original&#39;s own branch: it tests PADLup on the held buttons it already has and jumps straight into the sidestep, while the path that falls through loads the held buttons again and tests PADLup a second time.</li>
-<li><code>src/lib/c2/sprintf.c</code>, <code>sprintf</code>: <code>goto do_dec;</code>; <code>goto do_hex;</code>; <code>goto do_upper_hex;</code>; <code>goto done;</code>; <code>goto next_mod;</code> (2 places); <code>goto reswitch;</code> The seven gotos (next_mod twice, reswitch, do_dec, do_upper_hex, do_hex, and done) are this formatter&#39;s jumps within and out of the conversion switch, and every structured form tried compiles differently.</li>
-<li><code>src/movie.c</code>, <code>UploadMovieFrameSlices</code>: <code>goto next_slice;</code> The slice upload loop repeats with goto next_slice because the loop optimizer hoists the image buffer index shift out of any structured for, while or do-while loop, whereas the original computes that shift on every iteration.</li>
-<li><code>src/point_light.c</code>, <code>UpdatePointLight</code>: <code>goto disable;</code> A target within the delta range but farther than POINT_LIGHT_MAX_RANGE_SQ jumps to the disable step with goto disable, where every structured form tried compiles differently on all three builds.</li>
-<li><code>src/pose_stream.c</code>, <code>DecodePoseFrame</code>: <code>goto decode;</code> The keyframe seek path jumps over the cache-resume block into the delta loop with goto decode because no structured conditional places the seek block before a single shared resume block without either repeating a cache-slot test or duplicating copy loops that post-reload cross-jumping cannot merge.</li>
-<li><code>src/sound.c</code>, <code>RequestSoundBankLoad</code>: <code>goto foundPair;</code> A 16-byte local is declared and unused to hold the original&#39;s 40-byte frame, and the weapon-pair lookup jumps to its load handler with goto foundPair because no structured form can place that block between SOUND_LOAD_LINK_LOBBY and SOUND_LOAD_SLASH_MODE while keeping the original&#39;s unfilled dialogue-branch delay slot.</li>
-<li><code>src/stage_prop_hit.c</code>, <code>CheckWeaponStagePropHit</code>: <code>goto done;</code> The naginata miss path exits with blocked = 1 and goto done so that its jump targets the trailing return label rather than the epilogue, preventing post-reload cross-jumping from merging it with the sledgehammer early return.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c"><code>src/combat_event.c</code></a>, <code>SolveBallisticJumpVelocity</code>: <code>goto output;</code> The non-negative discriminant branch jumps over the trailing speed clamp with goto output so that three copies of the clamp stay separate through global register allocation, lowering the allocation weight of dx and dz below gravity before post-reload cross-jumping collapses them into the single clamp in the binary.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>, <code>UpdateBladeLockInput</code>: <code>goto sidestep_left;</code> The goto sidestep_left is the original&#39;s own branch: it tests PADLup on the held buttons it already has and jumps straight into the sidestep, while the path that falls through loads the held buttons again and tests PADLup a second time.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/lib/c2/sprintf.c"><code>src/lib/c2/sprintf.c</code></a>, <code>sprintf</code>: <code>goto do_dec;</code>; <code>goto do_hex;</code>; <code>goto do_upper_hex;</code>; <code>goto done;</code>; <code>goto next_mod;</code> (2 places); <code>goto reswitch;</code> The seven gotos (next_mod twice, reswitch, do_dec, do_upper_hex, do_hex, and done) are this formatter&#39;s jumps within and out of the conversion switch, and every structured form tried compiles differently.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c"><code>src/movie.c</code></a>, <code>UploadMovieFrameSlices</code>: <code>goto next_slice;</code> The slice upload loop repeats with goto next_slice because the loop optimizer hoists the image buffer index shift out of any structured for, while or do-while loop, whereas the original computes that shift on every iteration.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/point_light.c"><code>src/point_light.c</code></a>, <code>UpdatePointLight</code>: <code>goto disable;</code> A target within the delta range but farther than POINT_LIGHT_MAX_RANGE_SQ jumps to the disable step with goto disable, where every structured form tried compiles differently on all three builds.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pose_stream.c"><code>src/pose_stream.c</code></a>, <code>DecodePoseFrame</code>: <code>goto decode;</code> The keyframe seek path jumps over the cache-resume block into the delta loop with goto decode because no structured conditional places the seek block before a single shared resume block without either repeating a cache-slot test or duplicating copy loops that post-reload cross-jumping cannot merge.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/sound.c"><code>src/sound.c</code></a>, <code>RequestSoundBankLoad</code>: <code>goto foundPair;</code> A 16-byte local is declared and unused to hold the original&#39;s 40-byte frame, and the weapon-pair lookup jumps to its load handler with goto foundPair because no structured form can place that block between SOUND_LOAD_LINK_LOBBY and SOUND_LOAD_SLASH_MODE while keeping the original&#39;s unfilled dialogue-branch delay slot.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>, <code>CheckWeaponStagePropHit</code>: <code>goto done;</code> The naginata miss path exits with blocked = 1 and goto done so that its jump targets the trailing return label rather than the epilogue, preventing post-reload cross-jumping from merging it with the sledgehammer early return.</li>
 </ul>
 <p>A statement or declaration that leaves no instruction of its own but decides which registers hold the routine&#39;s values or the order of its instructions. (7)</p>
 <ul>
-<li><code>src/cloth.c</code>, <code>StepFighterClothModel</code>: <code>if (distStart &gt;= radius) continue;</code> An 8-byte local is declared and unused to hold the original 120-byte frame, and if (distStart &gt;= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants 3 and -2 between $s5 and $s6 across all three builds.</li>
-<li><code>src/cloth.c</code>, <code>StepStageClothModel</code>: <code>if (distStart &gt;= radius) continue;</code> An 8-byte local is declared and unused to hold the original 112-byte frame, and if (distStart &gt;= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants -2 and 22 between $s4 and $s5 across all three builds.</li>
-<li><code>src/main_menu_ui.c</code>, <code>UpdateAndDrawMainMenu</code>: <code>if (!analog &amp;&amp; gMainMenuIndex == MAIN_MENU_ITEM_ANALOG) {</code> RECT window and DRAWENV env are declared and unused to hold the original&#39;s 152-byte frame, and the guard on analog and MAIN_MENU_ITEM_ANALOG compiles to nothing outside Japan where analog is always false.</li>
-<li><code>src/pad.c</code>, <code>PollControllers</code>: <code>if (analogMode)</code> In the USA and Europe builds the original tests analogMode where both arms set input.type[port] to PAD_TYPE_DIGITAL, and the zero it gave analogMode is still loaded into a register that nothing reads; what told the arms apart is not known.</li>
-<li><code>src/weather.c</code>, <code>UpdateAndDrawRain</code>: <code>gte_stszotz(&amp;scratch-&gt;depth);</code> (2 places) gte_stszotz is the SDK GTE macro for reading screen Z depth (its expansion contains an inline nop clobber for the hardware delay), not a compiler steering barrier.</li>
-<li><code>src/weather.c</code>, <code>UpdateAndDrawSnow</code>: <code>gte_stszotz(&amp;scratch-&gt;depth);</code> The 384-byte unused array holds the original&#39;s 472-byte stack frame (88 bytes without it, shifting 30 stack offsets), and gte_stszotz is the SDK GTE macro for reading screen Z depth rather than a compiler barrier.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cloth.c"><code>src/cloth.c</code></a>, <code>StepFighterClothModel</code>: <code>if (distStart &gt;= radius) continue;</code> An 8-byte local is declared and unused to hold the original 120-byte frame, and if (distStart &gt;= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants 3 and -2 between $s5 and $s6 across all three builds.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/cloth.c"><code>src/cloth.c</code></a>, <code>StepStageClothModel</code>: <code>if (distStart &gt;= radius) continue;</code> An 8-byte local is declared and unused to hold the original 112-byte frame, and if (distStart &gt;= radius) continue; is repeated at the end of both arms of the square-root branch because hoisting one check after the if/else swaps the hoisted constants -2 and 22 between $s4 and $s5 across all three builds.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main_menu_ui.c"><code>src/main_menu_ui.c</code></a>, <code>UpdateAndDrawMainMenu</code>: <code>if (!analog &amp;&amp; gMainMenuIndex == MAIN_MENU_ITEM_ANALOG) {</code> RECT window and DRAWENV env are declared and unused to hold the original&#39;s 152-byte frame, and the guard on analog and MAIN_MENU_ITEM_ANALOG compiles to nothing outside Japan where analog is always false.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c"><code>src/pad.c</code></a>, <code>PollControllers</code>: <code>if (analogMode)</code> In the USA and Europe builds the original tests analogMode where both arms set input.type[port] to PAD_TYPE_DIGITAL, and the zero it gave analogMode is still loaded into a register that nothing reads; what told the arms apart is not known.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weather.c"><code>src/weather.c</code></a>, <code>UpdateAndDrawRain</code>: <code>gte_stszotz(&amp;scratch-&gt;depth);</code> (2 places) gte_stszotz is the SDK GTE macro for reading screen Z depth (its expansion contains an inline nop clobber for the hardware delay), not a compiler steering barrier.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weather.c"><code>src/weather.c</code></a>, <code>UpdateAndDrawSnow</code>: <code>gte_stszotz(&amp;scratch-&gt;depth);</code> The 384-byte unused array holds the original&#39;s 472-byte stack frame (88 bytes without it, shifting 30 stack offsets), and gte_stszotz is the SDK GTE macro for reading screen Z depth rather than a compiler barrier.</li>
 </ul>
 <p>A test or loop the compiler removes whose presence still shapes the code around it. (1)</p>
 <ul>
-<li><code>src/combat_state.c</code>, <code>InitCombatState</code>: <code>if (gBattleCameraLocked != 0 &amp;&amp; stageChanged) gBattleCameraLocked = 0;</code> The guard on gBattleCameraLocked and stageChanged can never pass and emits no instructions of its own, yet removing it (including storing the fighter midpoints directly into gCameraState.target or five other reorderings) differs by 11 to 15 rows (44 B) on SCUS, SLPM and SCES because its branches end the first CSE pass extended block before the heading address is formed; what the original tested here is not known.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>, <code>InitCombatState</code>: <code>if (gBattleCameraLocked != 0 &amp;&amp; stageChanged) gBattleCameraLocked = 0;</code> The guard on gBattleCameraLocked and stageChanged can never pass and emits no instructions of its own, yet removing it (including storing the fighter midpoints directly into gCameraState.target or five other reorderings) differs by 11 to 15 rows (44 B) on SCUS, SLPM and SCES because its branches end the first CSE pass extended block before the heading address is formed; what the original tested here is not known.</li>
 </ul>
 <h2 id="kept-with-the-cause-not-established">Kept with the cause not established</h2>
 <p>Each construct below is in the source because the original&#39;s bytes need it: every plainer form tried compiles differently, and why the compiler needs this one is not established. It stays as written until its cause is found. (6)</p>
 <ul>
-<li><code>src/camera.c</code>, <code>ApproachCameraAngles</code> (inlined): <code>static inline void ApproachCameraAngles(SVECTOR *targetAngles, int divisor)</code> Written in place, the record&#39;s base stays in a register; that the authors wrote helpers is not established.</li>
-<li><code>src/camera.c</code>, <code>ApproachCameraTarget</code> (inlined): <code>static inline void ApproachCameraTarget(VECTOR *focus)</code> Written in place, the record&#39;s base stays in a register; that the authors wrote helpers is not established.</li>
-<li><code>src/camera.c</code>, <code>UpdateBattleCamera</code>: <code>if (mode == BATTLE_CAMERA_LIVE) { minPitch = CAMERA_MIN_PITCH; requiredPitch = CAMERA_MIN_PITCH; } else { minPitch = CAMERA_MIN_PITCH; requiredPitch = CAMERA_MI</code> Both arms of the test on mode set minPitch and requiredPitch to 0x80 because the reload pass inserts a stack load of spilled mode for the branch before post-reload scheduling hoists it and post-reload cross-jumping collapses the identical arms without removing the now-dead load, while the routine&#39;s accesses to gCameraState are reproduced only by the three static inline helpers ApproachCameraTarget, UpdateCameraDistance and ApproachCameraAngles whose use by the authors is not established.</li>
-<li><code>src/camera.c</code>, <code>UpdateCameraDistance</code> (inlined): <code>static inline void UpdateCameraDistance(int targetDist, int mode, int bladeLockState)</code> Written in place, the record&#39;s base stays in a register; that the authors wrote helpers is not established.</li>
-<li><code>src/fighter.c</code>, <code>UpdateFighterFrame</code>: <code>fighter-&gt;jumpVel.x - fighter-&gt;position.vx + fighter-&gt;position.vx</code>; <code>fighter-&gt;jumpVel.z - fighter-&gt;position.vz + fighter-&gt;position.vz</code> After SolveBallisticJumpVelocity the original reloads and stores jumpVel.x and jumpVel.z unchanged while keeping two untouched 8-byte compiler spill slots after the spilled input and opponent parameters; the combine pass produces both the unchanged store-back and those two slots when an expression over a memory load cancels back to the original field, though which memory operand the authors wrote is not established from the bytes.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/camera.c"><code>src/camera.c</code></a>, <code>ApproachCameraAngles</code> (inlined): <code>static inline void ApproachCameraAngles(SVECTOR *targetAngles, int divisor)</code> Written in place, the record&#39;s base stays in a register; that the authors wrote helpers is not established.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/camera.c"><code>src/camera.c</code></a>, <code>ApproachCameraTarget</code> (inlined): <code>static inline void ApproachCameraTarget(VECTOR *focus)</code> Written in place, the record&#39;s base stays in a register; that the authors wrote helpers is not established.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/camera.c"><code>src/camera.c</code></a>, <code>UpdateBattleCamera</code>: <code>if (mode == BATTLE_CAMERA_LIVE) { minPitch = CAMERA_MIN_PITCH; requiredPitch = CAMERA_MIN_PITCH; } else { minPitch = CAMERA_MIN_PITCH; requiredPitch = CAMERA_MI</code> Both arms of the test on mode set minPitch and requiredPitch to 0x80 because the reload pass inserts a stack load of spilled mode for the branch before post-reload scheduling hoists it and post-reload cross-jumping collapses the identical arms without removing the now-dead load, while the routine&#39;s accesses to gCameraState are reproduced only by the three static inline helpers ApproachCameraTarget, UpdateCameraDistance and ApproachCameraAngles whose use by the authors is not established.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/camera.c"><code>src/camera.c</code></a>, <code>UpdateCameraDistance</code> (inlined): <code>static inline void UpdateCameraDistance(int targetDist, int mode, int bladeLockState)</code> Written in place, the record&#39;s base stays in a register; that the authors wrote helpers is not established.</li>
+<li><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>, <code>UpdateFighterFrame</code>: <code>fighter-&gt;jumpVel.x - fighter-&gt;position.vx + fighter-&gt;position.vx</code>; <code>fighter-&gt;jumpVel.z - fighter-&gt;position.vz + fighter-&gt;position.vz</code> After SolveBallisticJumpVelocity the original reloads and stores jumpVel.x and jumpVel.z unchanged while keeping two untouched 8-byte compiler spill slots after the spilled input and opponent parameters; the combine pass produces both the unchanged store-back and those two slots when an expression over a memory load cancels back to the original field, though which memory operand the authors wrote is not established from the bytes.</li>
 </ul>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="assembly.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;C</span> Assembly units</span></a>
-<a class="pager-link pager-next" href="../index.html"><span class="pager-label">Cover</span><span class="pager-title">Overview &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="assembly.html">&larr; C. Assembly units</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="../index.html">Title page &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

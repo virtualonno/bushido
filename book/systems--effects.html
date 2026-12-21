@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Effects — Bushido Blade</title>
 <meta name="description" content="Effects — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--effects.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--effects.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Effects — Bushido Blade">
 <meta property="og:description" content="Effects — Bushido Blade">
@@ -16,84 +18,16 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html" class="active" aria-current="page"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;9 Effects</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 9. Effects</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 9</p>
 <h1 id="effects">Effects</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;9.&quot;;">
 <p>Sparks, blood, dust, splashes, footprints and trails are drawn outside the scene-node renderer: each kind keeps its
 own pool, builds its own GPU packets at <code>gPacketCursor</code> and links them into the ordering table by depth itself
 (<a href="systems--rendering.html">rendering.md</a>). Nearly all are started by the combat and frame events of
@@ -104,22 +38,22 @@ own pool, builds its own GPU packets at <code>gPacketCursor</code> and links the
 <tr><th>Pool</th><th>Holds</th><th>Unit</th><th>Size</th></tr>
 </thead>
 <tbody>
-<tr><td><code>gEffectPool</code></td><td>3D effects: sprite sheets, splashes, debris, blood, spray</td><td><code>src/effect.c</code></td><td>24 <code>EffectSlot</code>s</td></tr>
-<tr><td><code>gBillboardEffects</code></td><td>Wound and clash billboards; a delayed sound</td><td><code>src/billboard.c</code>, <code>src/billboard_driver.c</code></td><td>16</td></tr>
-<tr><td><code>gGroundDecals</code></td><td>Footprints</td><td><code>src/decal.c</code>, <code>src/decal_driver.c</code></td><td>16, a ring</td></tr>
-<tr><td><code>gWeaponTrails</code></td><td>Blade slash trails</td><td><code>src/weapon_trail.c</code></td><td>3 per fighter</td></tr>
-<tr><td><code>gRibbonTrails</code></td><td>The opening&#39;s ribbon trails</td><td><code>src/ribbon_trail.c</code>, <code>src/ribbon_driver.c</code></td><td>10</td></tr>
+<tr><td><code>gEffectPool</code></td><td>3D effects: sprite sheets, splashes, debris, blood, spray</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c"><code>src/effect.c</code></a></td><td>24 <code>EffectSlot</code>s</td></tr>
+<tr><td><code>gBillboardEffects</code></td><td>Wound and clash billboards; a delayed sound</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard.c"><code>src/billboard.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard_driver.c"><code>src/billboard_driver.c</code></a></td><td>16</td></tr>
+<tr><td><code>gGroundDecals</code></td><td>Footprints</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal.c"><code>src/decal.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal_driver.c"><code>src/decal_driver.c</code></a></td><td>16, a ring</td></tr>
+<tr><td><code>gWeaponTrails</code></td><td>Blade slash trails</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c"><code>src/weapon_trail.c</code></a></td><td>3 per fighter</td></tr>
+<tr><td><code>gRibbonTrails</code></td><td>The opening&#39;s ribbon trails</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/ribbon_trail.c"><code>src/ribbon_trail.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/ribbon_driver.c"><code>src/ribbon_driver.c</code></a></td><td>10</td></tr>
 </tbody>
 </table>
 </div>
 <p>A full pool drops the new effect: <code>AllocEffectSlot</code> and <code>SpawnBillboardEffect</code> return nothing when every slot is
-taken. <code>EndSceneFrame</code> (<code>src/scene.c</code>) runs the billboards and then the 3D effects after the stage is culled; the
+taken. <code>EndSceneFrame</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/scene.c"><code>src/scene.c</code></a>) runs the billboards and then the 3D effects after the stage is culled; the
 decals run from the stage&#39;s post-cull routine, as does the weather (<a href="systems--weather.html">weather.md</a>). The 3D effects,
 billboards, decals and ribbons halve the Y row of the view matrix, because the 640 by 240 screen&#39;s pixels are twice
-as tall as wide (<code>UpdateAspectCorrectedCameraMatrix</code>, <code>src/stage_callbacks.c</code>). Distances are world units and Y
+as tall as wide (<code>UpdateAspectCorrectedCameraMatrix</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_callbacks.c"><code>src/stage_callbacks.c</code></a>). Distances are world units and Y
 grows downward.</p>
 <h2 id="3d-effects">3D effects</h2>
-<p>An <code>EffectSlot</code> (<code>include/effect_slot.h</code>, 44 bytes) holds a state (free, active, or updated but not drawn), a
+<p>An <code>EffectSlot</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/effect_slot.h"><code>include/effect_slot.h</code></a>, 44 bytes) holds a state (free, active, or updated but not drawn), a
 position, a mesh, an update routine, two counters and a union of per-kind parameters: a sprite&#39;s frame count and
 rate, a particle&#39;s velocity in sixteenths of a unit, or a blood emitter&#39;s angles. Each frame <code>UpdateAndDrawEffects</code>
 calls every slot&#39;s update and, if the slot is active, <code>DrawEffectMesh</code>.</p>
@@ -149,14 +83,14 @@ a sheet once and free the slot (<code>UpdateSpriteEffect</code>):</p>
 <tr><td class="align-right">7</td><td><code>gEffect7Mesh</code></td><td>6 x 1</td><td>400 by 400</td><td>nothing</td></tr>
 <tr><td class="align-right">8</td><td>ring and splash</td><td>own update</td><td></td><td>a fighter entering Dozaemon Moat&#39;s water</td></tr>
 <tr><td class="align-right">9</td><td><code>gWaterSurfaceSplashMesh</code></td><td>5 x 3</td><td>600 by 600</td><td>a blade or item breaking that water</td></tr>
-<tr><td class="align-right">10</td><td><code>gWaterRippleEffectMesh</code></td><td>own update</td><td>800 square</td><td>a fighter wading in the moat, every eighth frame (<code>src/stage_moat.c</code>)</td></tr>
+<tr><td class="align-right">10</td><td><code>gWaterRippleEffectMesh</code></td><td>own update</td><td>800 square</td><td>a fighter wading in the moat, every eighth frame (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_moat.c"><code>src/stage_moat.c</code></a>)</td></tr>
 <tr><td class="align-right">11</td><td><code>gWaterFootstepSplashMesh</code></td><td>5 x 2</td><td>400 by 500</td><td>footsteps on splashing ground</td></tr>
 <tr><td class="align-right">12</td><td><code>gSprayParticleMesh</code></td><td>7 x 1</td><td>600 square</td><td>nothing through <code>SpawnEffect</code></td></tr>
 <tr><td class="align-right">13</td><td><code>gSnowFootstepPuffMesh</code></td><td>5 x 2</td><td>400 by 500</td><td>footsteps on stage 4&#39;s splashing ground</td></tr>
 </tbody>
 </table>
 </div>
-<p>The muzzle flash is also a model: <code>SpawnGunMuzzleFlash</code> (<code>src/muzzle_flash.c</code>) attaches a node to Katze&#39;s right
+<p>The muzzle flash is also a model: <code>SpawnGunMuzzleFlash</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/muzzle_flash.c"><code>src/muzzle_flash.c</code></a>) attaches a node to Katze&#39;s right
 hand that shows meshes 16 to 19 of his model, one a frame, and places sprite type 5 or 6 at an offset of (-38, 138,</p>
 <ol start="91">
 <li>from the hand.</li>
@@ -192,7 +126,7 @@ semi-transparent in the Japanese, or a semi-transparent grey 0x74 when the monoc
 </thead>
 <tbody>
 <tr><td>1 stream</td><td>Stage 25, each foot lower than 1800, every fourth frame</td><td class="align-right">1</td><td class="align-right">200</td><td>after 6 frames of 2 ticks</td></tr>
-<tr><td>2 waterfall</td><td>Stage 1&#39;s two columns every fourth frame, and <code>src/water_anim.c</code></td><td class="align-right">1</td><td class="align-right">140</td><td>after 7 frames of 2 ticks</td></tr>
+<tr><td>2 waterfall</td><td>Stage 1&#39;s two columns every fourth frame, and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/water_anim.c"><code>src/water_anim.c</code></a></td><td class="align-right">1</td><td class="align-right">140</td><td>after 7 frames of 2 ticks</td></tr>
 <tr><td>3 water surface</td><td>nothing</td><td class="align-right">3</td><td class="align-right">200</td><td>below the water surface</td></tr>
 <tr><td>4 shoreline</td><td>Executioner&#39;s Cove, each foot on the low-X side of the wave edge (<code>SampleOceanWaveEdgeX</code>), every fourth frame, scaled by the wave&#39;s speed</td><td class="align-right">1</td><td class="align-right">200</td><td>below height 400</td></tr>
 </tbody>
@@ -208,9 +142,9 @@ scene.</p>
 <p><code>SpawnBillboardEffect(kind, position)</code> takes the first free of 16 slots; <code>UpdateAndBuildBillboardEffects</code> calls the
 kind&#39;s handler in <code>gBillboardEffectHandlers</code>, which builds one camera-facing <code>POLY_FT4</code> from the kind&#39;s
 <code>SpriteDesc</code> (width, height, ticks, colour word, UV frames, texture, a Y offset), then
-<code>UpdateAndDrawBillboardEffects</code> (<code>src/billboard_driver.c</code>) links them 200 depth units nearer. A billboard is turned
+<code>UpdateAndDrawBillboardEffects</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard_driver.c"><code>src/billboard_driver.c</code></a>) links them 200 depth units nearer. A billboard is turned
 only about the vertical axis, to face the eye along the ground.</p>
-<p><code>InitBillboardEffects</code> loads the common effect texture file (<code>LoadCommonEffectTextures</code>, <code>src/model_arena.c</code>)
+<p><code>InitBillboardEffects</code> loads the common effect texture file (<code>LoadCommonEffectTextures</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c"><code>src/model_arena.c</code></a>)
 and builds each kind&#39;s texture page and palette from <code>gEffectTextureSources</code>, then each frame&#39;s UVs from the
 frame size and sheet layout (<code>BuildEffectTextureUVs</code>). Only six kinds are given a texture, and five of them are
 spawned; kind 15 is spawned too but draws nothing:</p>
@@ -233,8 +167,8 @@ spawned; kind 15 is spawned too but draws nothing:</p>
 <p>Kind 15 draws nothing: two frames after it starts, <code>UpdateDelayedAmbientTrigger</code> plays the stage&#39;s first ambient
 sound from its position and frees the slot (<a href="findings.html">findings</a>).</p>
 <h2 id="footprints">Footprints</h2>
-<p>A footstep frame event lays a footprint (<code>SpawnFighterFootprint</code>, <code>src/decal_driver.c</code>): a 200-unit square at the
-foot, turned to the foot&#39;s heading, in a ring of 16 (<code>SpawnGroundDecal</code>, <code>src/decal.c</code>), so the seventeenth
+<p>A footstep frame event lays a footprint (<code>SpawnFighterFootprint</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal_driver.c"><code>src/decal_driver.c</code></a>): a 200-unit square at the
+foot, turned to the foot&#39;s heading, in a ring of 16 (<code>SpawnGroundDecal</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/decal.c"><code>src/decal.c</code></a>), so the seventeenth
 replaces the first. The texture is a 2 by 2 atlas of 8-texel tiles (<code>InitGroundDecalAtlas</code>): fighter id 0 uses
 tiles 0 and 1 (left, right), every other fighter tiles 2 and 3. A footprint lasts 300 frames, drawn subtractively
 so it darkens the ground, at full strength until its last 128 frames and then fading; on Executioner&#39;s Cove one on
@@ -244,8 +178,8 @@ with snow and Executioner&#39;s Cove set the atlas up (<code>InitStageGroundDeca
 <code>UpdateFootDecalContact</code>, which would lay a print when a foot rises above height -200, is never called.</p>
 <h2 id="slash-trails">Slash trails</h2>
 <p>Each fighter has one trail per blade edge pair of its weapon (<code>gWeaponTrailCount</code>, <code>gWeaponTrailEndpoints</code>,
-<code>src/fighter.c</code>): two for the Nodachi and weapon 9, none for the gun (<a href="systems--weapons.html">weapons.md</a>).
-<code>DrawAllWeaponTrails</code> (<code>src/weapon_trail.c</code>) runs after the collisions and in the replay; a trail is a ring of
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>): two for the Nodachi and weapon 9, none for the gun (<a href="systems--weapons.html">weapons.md</a>).
+<code>DrawAllWeaponTrails</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c"><code>src/weapon_trail.c</code></a>) runs after the collisions and in the replay; a trail is a ring of
 eight edges (a hilt and tip point each). Every frame <code>DrawWeaponTrail</code> writes the new edge two places ahead and
 fills the place between with a point smoothed from the edges before and after (<code>SmoothTrailPoint</code>: the turn between
 the two segments weights them), so the ring advances by two. It draws the newest six segments as semi-transparent
@@ -257,10 +191,10 @@ X 0x300 for player one and 0x3C0 for player two, split along the blade between t
 first-person opponent&#39;s trail uses the palette at (0x40, 0x1FF) instead.</p>
 <p>No trail is drawn during a first-person bout (its replay draws them), and a dead or defeated fighter&#39;s trails are
 reset.</p>
-<p>The opening&#39;s ribbon trails (<code>src/ribbon_trail.c</code>) are the same method on ten slots fed a hilt and tip each frame,
+<p>The opening&#39;s ribbon trails (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/ribbon_trail.c"><code>src/ribbon_trail.c</code></a>) are the same method on ten slots fed a hilt and tip each frame,
 from a bone (<code>UpdateRibbonTrailFromBone</code>) or directly, always white (<a href="systems--opening.html">opening.md</a>). A thrown item&#39;s
 trail is simpler: one gouraud quad from its last position to its current one, the item&#39;s <code>trailRgb</code> fading to
-black, and a flat quad at the head (<code>DrawSubWeaponTrail</code>, <code>src/subweapon.c</code>).</p>
+black, and a flat quad at the head (<code>DrawSubWeaponTrail</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c"><code>src/subweapon.c</code></a>).</p>
 <h2 id="limits">Limits</h2>
 <p>Effects that find their pool full are lost without trace; the 24 3D slots are shared by blood, dust, splashes,
 debris and spray, and a fatal hit alone takes up to seven. Each effect is drawn only where its depth falls inside
@@ -268,12 +202,11 @@ the ordering table. What nothing spawns: sprite types 4, 7 and 12, spray kind 3,
 and <code>SpawnUvAnimEffect</code> and <code>SpawnBodyJointUvEffects</code>, which would place a small UV-scrolled sheet at twelve of a
 fighter&#39;s joints.</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--combat.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;8</span> Combat</span></a>
-<a class="pager-link pager-next" href="systems--files-and-memory.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;10</span> Files and memory &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--combat.html">&larr; 8. Combat</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--files-and-memory.html">10. Files and memory &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

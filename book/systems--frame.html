@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The frame — Bushido Blade</title>
 <meta name="description" content="The frame — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--frame.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--frame.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The frame — Bushido Blade">
 <meta property="og:description" content="The frame — Bushido Blade">
@@ -16,108 +18,40 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html" class="active" aria-current="page"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;25 The frame</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 25. The frame</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 25</p>
 <h1 id="the-frame">The frame</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;25.&quot;;">
 <p>Bushido Blade runs one loop for its whole life: read the pads, run the current game state, wait for the
 vertical blank, show what was drawn. What a game state does is <a href="systems--game-flow.html">game-flow.md</a>; how the 3D
 scene becomes GPU packets is <a href="systems--rendering.html">rendering.md</a>.</p>
 <h2 id="boot">Boot</h2>
-<p><code>main</code> (<code>src/main.c</code>) begins differently per build: the Japanese build sets the stack to 0x801FFF00 and calls
+<p><code>main</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>) begins differently per build: the Japanese build sets the stack to 0x801FFF00 and calls
 <code>SetMem(2)</code>, the European build calls <code>SetVideoMode(MODE_PAL)</code>. <code>InitSystem</code> then brings the machine up in
 this order:</p>
 <ol>
 <li><code>ResetCallback</code>; the controllers (<code>InitPAD</code> on two 8-byte receive buffers, an empty rumble packet through <code>SendPAD</code>, <code>StartPAD</code>).</li>
-<li>The GPU (<code>ResetGraph(0)</code>, display masked), the CD (<code>InitCdSubsystem</code>) and the GTE (<code>InitGeom</code>), with the projection centre at (320, 120) and the projection distance for a 45 degree field of view (<code>CalcGeomScreenFromFov</code>, <code>src/opening_overlay.c</code>: 320 times the cotangent of half the angle, 772).</li>
+<li>The GPU (<code>ResetGraph(0)</code>, display masked), the CD (<code>InitCdSubsystem</code>) and the GTE (<code>InitGeom</code>), with the projection centre at (320, 120) and the projection distance for a 45 degree field of view (<code>CalcGeomScreenFromFov</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_overlay.c"><code>src/opening_overlay.c</code></a>: 320 times the cotangent of half the angle, 772).</li>
 <li>The two display buffers (below), a <code>ClearImage</code> of the whole 640 by 480 frame buffer.</li>
-<li>The memory card, the controller state, a black background clear, the 3D engine (<code>Init3dEngine</code>, <code>src/scene.c</code>), the frame timer (<code>InitHBlankRootCounter</code>, <code>src/timer.c</code>), the shared work buffer at 0x80148000, the stage portal table and the default options.</li>
+<li>The memory card, the controller state, a black background clear, the 3D engine (<code>Init3dEngine</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/scene.c"><code>src/scene.c</code></a>), the frame timer (<code>InitHBlankRootCounter</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/timer.c"><code>src/timer.c</code></a>), the shared work buffer at 0x80148000, the stage portal table and the default options.</li>
 </ol>
-<p>Outside Japan the publisher&#39;s splash screen plays next (<code>PlayBootSplashScreen</code>, <code>src/splash.c</code>). <code>main</code> then
+<p>Outside Japan the publisher&#39;s splash screen plays next (<code>PlayBootSplashScreen</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/splash.c"><code>src/splash.c</code></a>). <code>main</code> then
 installs <code>RumbleVSyncCallback</code>, which runs <code>UpdateControllerRumble</code> at every vertical blank, unmasks the
 display and enters the loop in state 0 (<code>RunBootVersionState</code>).</p>
 <p><code>Init3dEngine</code> resets the engine&#39;s pieces in order: the model arena, the rotation builders
 (<code>InitRotMatrixDispatchTable</code>), the cached GPU command codes (<code>InitGpuPrimCodeCache</code>), the 20 model table
-slots, the two camera nodes and eight light slots (<code>InitSceneCameras</code>, <code>InitLightSlots</code>, <code>src/light_init.c</code>),
+slots, the two camera nodes and eight light slots (<code>InitSceneCameras</code>, <code>InitLightSlots</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/light_init.c"><code>src/light_init.c</code></a>),
 the cloth system and the attached-part pool. It also clears the peak-usage counter of the packet buffer and
 turns monochrome rendering off.</p>
 <h2 id="display-buffers-and-ordering-tables">Display buffers and ordering tables</h2>
 <p>The frame is 640 by 240, drawn and shown non-interlaced. The two buffers are <code>db[2]</code> (<code>DisplayBuffer</code>,
-<code>include/display_buffer.h</code>), each a <code>DRAWENV</code>, a <code>DISPENV</code> and an ordering table of 4,101 entries
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/display_buffer.h"><code>include/display_buffer.h</code></a>), each a <code>DRAWENV</code>, a <code>DISPENV</code> and an ordering table of 4,101 entries
 (<code>DISPLAY_OT_LEN</code>, 0x1005): 0x4084 bytes a buffer.</p>
 <div class="table-wrap">
 <table>
@@ -139,7 +73,7 @@ index computed from its depth (<a href="systems--rendering.html">rendering.md</a
 must be in front go in at entry 0. <code>gCurrentOt</code> points at the table of the frame being built.</p>
 <h2 id="the-loop">The loop</h2>
 <p>Each pass is one frame:</p>
-<pre><code>PollControllers                      pads (or the link cable) -&gt; gPadState
+<pre class="listing"><code>PollControllers                      pads (or the link cable) -&gt; gPadState
 db[gFrameCounter &amp; 1]                this frame&#39;s buffer; ClearOTagR its table -&gt; gCurrentOt
 UpdateCdSubsystem                    one step of the CD read or music stream state machine
 TickSoundVoiceCooldowns              age the 24 voice slots
@@ -156,9 +90,9 @@ handlers are listed in <a href="program-map.html#the-game-states">program-map.md
 picks the buffer, the packet buffer and the static meshes&#39; packet copies (<a href="systems--rendering.html">rendering.md</a>), the
 GPU never reads a packet the processor is writing.</p>
 <p>When <code>gDisplayPresentEnabled</code> is clear the loop neither swaps nor draws: the last picture stays on screen and
-the frame counter stops. The bout (<code>src/combat_state.c</code>) clears it when the game is paused, on the frame that
+the frame counter stops. The bout (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>) clears it when the game is paused, on the frame that
 resets both fighters for another round or loads the next Slash-mode opponent, and on the frame that moves the
-bout to another stage; the link lobby clears it while the consoles synchronise (<code>src/link.c</code>), and the menu,
+bout to another stage; the link lobby clears it while the consoles synchronise (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/link.c"><code>src/link.c</code></a>), and the menu,
 opening and story states clear it on the frames they load.</p>
 <h2 id="timing">Timing</h2>
 <p>Root counter 1 counts horizontal blanks, free running (<code>InitHBlankRootCounter</code>, `SetRCnt(RCntCNT1, -1,
@@ -169,28 +103,28 @@ after: each frame lasts two fields, 30 frames a second on NTSC and 25 on PAL. A 
 two fields takes three. The loop itself makes no other allowance for PAL.</p>
 <p>The spin calls <code>rand</code> on every pass, so the random sequence advances by however many passes the frame left
 over. The Japanese build also has a routine that seeds <code>rand</code> from a checksum of the 0xB4000 bytes above
-0x8014C000, the dynamic load area (<code>SeedRandomFromLoadArea</code>, <code>src/main.c</code>); nothing calls it.</p>
+0x8014C000, the dynamic load area (<code>SeedRandomFromLoadArea</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>); nothing calls it.</p>
 <h2 id="one-frame-of-a-bout">One frame of a bout</h2>
-<p>A bout&#39;s state, <code>UpdateCombatState</code> (<code>src/combat_state.c</code>), is the busiest frame. Its order matters for the
+<p>A bout&#39;s state, <code>UpdateCombatState</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>), is the busiest frame. Its order matters for the
 engine because each step leaves state the next one reads:</p>
 <ol>
 <li><strong>Camera.</strong> <code>UpdateBattleCamera</code>, or <code>UpdatePovCamera</code> in the first-person view, moves <code>gCameraState</code> (<a href="systems--camera.html">camera.md</a>).</li>
-<li><strong>Scene begins.</strong> <code>UpdateSceneCameraAndWind</code> calls <code>BeginSceneFrame</code> (<code>src/scene.c</code>) with the camera&#39;s target, angles and distance. It places the camera node at <code>target + R(-angles) * (0, 0, -distance)</code>, builds the view matrices, stamps the stage&#39;s detail grid around the camera, clears the sightline grid, rebuilds the light direction matrices of the two fighters&#39; slots and the stage slot, takes this frame&#39;s packet buffer (<code>gPacketCursor</code>), runs the stage&#39;s frame callback, and resets the point-light targets and the cloth wind. The battle camera&#39;s wall markers are then applied and the stage&#39;s wind set.</li>
+<li><strong>Scene begins.</strong> <code>UpdateSceneCameraAndWind</code> calls <code>BeginSceneFrame</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/scene.c"><code>src/scene.c</code></a>) with the camera&#39;s target, angles and distance. It places the camera node at <code>target + R(-angles) * (0, 0, -distance)</code>, builds the view matrices, stamps the stage&#39;s detail grid around the camera, clears the sightline grid, rebuilds the light direction matrices of the two fighters&#39; slots and the stage slot, takes this frame&#39;s packet buffer (<code>gPacketCursor</code>), runs the stage&#39;s frame callback, and resets the point-light targets and the cloth wind. The battle camera&#39;s wall markers are then applied and the stage&#39;s wind set.</li>
 <li><strong>Fighters.</strong> For each side, input then <code>UpdateFighterFrame</code> (<a href="systems--fighter.html">fighter.md</a>); posing the skeleton queues its scene nodes in <code>gRenderQueue</code> (<code>UpdateAndEnqueueFighterPose</code>, <a href="systems--models.html">models.md</a>).</li>
 <li><strong>Collisions and items</strong> (<a href="systems--combat.html">combat.md</a>), which queue trails, sparks and thrown items.</li>
 <li><strong>Sightlines.</strong> In the third-person view, <code>TraceCameraSightlineTo</code> walks the stage grid from the camera to each fighter (<a href="systems--stages.html">stages.md</a>).</li>
-<li><strong>Scene ends.</strong> <code>EndSceneFrame</code> culls the stage into the render queue and links its fog (<code>CullStageAndQueueFog</code>), rebuilds and steps the fighters&#39; cloth, updates and draws the billboard and 3D effects and the attached parts, applies the point light, and hands the frame to the renderer (<code>SubmitSceneDisplayList</code>, <code>src/display_list.c</code>), which walks the queue and links every primitive into <code>gCurrentOt</code>.</li>
+<li><strong>Scene ends.</strong> <code>EndSceneFrame</code> culls the stage into the render queue and links its fog (<code>CullStageAndQueueFog</code>), rebuilds and steps the fighters&#39; cloth, updates and draws the billboard and 3D effects and the attached parts, applies the point light, and hands the frame to the renderer (<code>SubmitSceneDisplayList</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/display_list.c"><code>src/display_list.c</code></a>), which walks the queue and links every primitive into <code>gCurrentOt</code>.</li>
 <li><strong>Sound.</strong> Ambient sounds, then <code>FlushQueuedSounds</code> keys on every voice queued this frame (<a href="systems--audio.html">audio.md</a>). Subtitles and the 2D overlays follow.</li>
 </ol>
 <p>Scripted scenes (the opening demo, story cutscenes) do not call <code>BeginSceneFrame</code>: they write the camera node
 from a camera track and run the same stamping and light rebuilding themselves (<a href="systems--camera.html">camera.md</a>).</p>
 <h2 id="budgets-the-frame-checks">Budgets the frame checks</h2>
 <ul>
-<li><strong>GPU packets.</strong> Each frame&#39;s dynamic packets go into one of two buffers of 0x15800 (88,064) bytes (<code>GetGpuPacketBuffer</code>, <code>src/model_arena.c</code>). <code>EndSceneFrame</code> records the bytes used and the peak, and calls <code>TriggerDebugTrap</code> when a frame used more than the buffer holds.</li>
-<li><strong>Scene nodes.</strong> <code>gRenderQueue</code> holds 512 node pointers (<code>src/scene.c</code>). It is not bounds-checked.</li>
-<li><strong>The canary.</strong> The last word of the effect textures (<code>gAuxRegion.effectTextures</code>, <code>src/model_arena.c</code>), which is also the last word of packet buffer 1, holds 0x12345678 (<code>MODEL_ARENA_CANARY</code>). <code>LoadArenaGroup</code> checks it before and after every load, and <code>CheckModelArenaCanary</code> when the opening demo asks; a changed word calls <code>TriggerDebugTrap</code> (<a href="systems--files-and-memory.html">files-and-memory.md</a>).</li>
+<li><strong>GPU packets.</strong> Each frame&#39;s dynamic packets go into one of two buffers of 0x15800 (88,064) bytes (<code>GetGpuPacketBuffer</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c"><code>src/model_arena.c</code></a>). <code>EndSceneFrame</code> records the bytes used and the peak, and calls <code>TriggerDebugTrap</code> when a frame used more than the buffer holds.</li>
+<li><strong>Scene nodes.</strong> <code>gRenderQueue</code> holds 512 node pointers (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/scene.c"><code>src/scene.c</code></a>). It is not bounds-checked.</li>
+<li><strong>The canary.</strong> The last word of the effect textures (<code>gAuxRegion.effectTextures</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c"><code>src/model_arena.c</code></a>), which is also the last word of packet buffer 1, holds 0x12345678 (<code>MODEL_ARENA_CANARY</code>). <code>LoadArenaGroup</code> checks it before and after every load, and <code>CheckModelArenaCanary</code> when the opening demo asks; a changed word calls <code>TriggerDebugTrap</code> (<a href="systems--files-and-memory.html">files-and-memory.md</a>).</li>
 </ul>
-<p><code>TriggerDebugTrap</code> (<code>src/render.s</code>) stores zero to 0x1F800400, the first word past the scratchpad; on a retail
+<p><code>TriggerDebugTrap</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a>) stores zero to 0x1F800400, the first word past the scratchpad; on a retail
 console nothing happens. What it signalled on the authors&#39; hardware is not established.</p>
 <h2 id="where-to-look">Where to look</h2>
 <div class="table-wrap">
@@ -199,21 +133,20 @@ console nothing happens. What it signalled on the authors&#39; hardware is not e
 <tr><th>What</th><th>Where</th></tr>
 </thead>
 <tbody>
-<tr><td>The loop, <code>InitSystem</code>, the display buffers</td><td><code>src/main.c</code>, <code>include/display_buffer.h</code></td></tr>
-<tr><td>The frame timer</td><td><code>src/timer.c</code></td></tr>
-<tr><td>Beginning and ending the 3D frame</td><td><code>BeginSceneFrame</code>, <code>EndSceneFrame</code> (<code>src/scene.c</code>)</td></tr>
-<tr><td>Handing the frame to the renderer</td><td><code>SubmitSceneDisplayList</code> (<code>src/display_list.c</code>)</td></tr>
-<tr><td>The bout&#39;s frame</td><td><code>UpdateCombatState</code>, <code>UpdateSceneCameraAndWind</code> (<code>src/combat_state.c</code>)</td></tr>
+<tr><td>The loop, <code>InitSystem</code>, the display buffers</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/display_buffer.h"><code>include/display_buffer.h</code></a></td></tr>
+<tr><td>The frame timer</td><td><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/timer.c"><code>src/timer.c</code></a></td></tr>
+<tr><td>Beginning and ending the 3D frame</td><td><code>BeginSceneFrame</code>, <code>EndSceneFrame</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/scene.c"><code>src/scene.c</code></a>)</td></tr>
+<tr><td>Handing the frame to the renderer</td><td><code>SubmitSceneDisplayList</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/display_list.c"><code>src/display_list.c</code></a>)</td></tr>
+<tr><td>The bout&#39;s frame</td><td><code>UpdateCombatState</code>, <code>UpdateSceneCameraAndWind</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>)</td></tr>
 </tbody>
 </table>
 </div>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--fighter.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;24</span> The fighter</span></a>
-<a class="pager-link pager-next" href="systems--memory-card.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;26</span> The memory card &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--fighter.html">&larr; 24. The fighter</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--memory-card.html">26. The memory card &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

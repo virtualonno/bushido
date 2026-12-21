@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Combat — Bushido Blade</title>
 <meta name="description" content="Combat — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--combat.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--combat.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Combat — Bushido Blade">
 <meta property="og:description" content="Combat — Bushido Blade">
@@ -16,92 +18,24 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html" class="active" aria-current="page"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;8 Combat</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 8. Combat</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 8</p>
 <h1 id="combat">Combat</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;8.&quot;;">
 <p>There is no health. A hit&#39;s outcome is decided by which of the defender&#39;s 22 body spheres the blade passes
 through, whether it reaches a sphere&#39;s inner vital radius, which way the two fighters face, and what the defender
-is doing. All of it runs in <code>UpdateCombatCollisions</code> (<code>src/collision.c</code>) after both fighters&#39; frames
-(<a href="systems--fighter.html">fighter.md</a>), and lands through <code>src/combat_hit.c</code>.</p>
+is doing. All of it runs in <code>UpdateCombatCollisions</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>) after both fighters&#39; frames
+(<a href="systems--fighter.html">fighter.md</a>), and lands through <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>.</p>
 <h2 id="the-body-and-the-blade">The body and the blade</h2>
-<p><code>gBaseHitSpheres</code> (<code>src/fighter.c</code>) lists 22 spheres, each on a joint of the 18-joint skeleton
-(<code>FighterHitSphere</code> and <code>FighterHitSphereId</code>, <code>include/fighter_hit_sphere.h</code>; joints numbered as
-<code>FighterJointIndex</code> in <code>include/fighter_skeleton.h</code>: head 2, right arm 3 to 6, left arm 7 to 10, pelvis 11, right
+<p><code>gBaseHitSpheres</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) lists 22 spheres, each on a joint of the 18-joint skeleton
+(<code>FighterHitSphere</code> and <code>FighterHitSphereId</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/fighter_hit_sphere.h"><code>include/fighter_hit_sphere.h</code></a>; joints numbered as
+<code>FighterJointIndex</code> in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/fighter_skeleton.h"><code>include/fighter_skeleton.h</code></a>: head 2, right arm 3 to 6, left arm 7 to 10, pelvis 11, right
 leg 12 to 14, left leg 15 to 17):</p>
 <div class="table-wrap">
 <table>
@@ -119,89 +53,146 @@ leg 12 to 14, left leg 15 to 17):</p>
 </tbody>
 </table>
 </div>
-<p><code>gBaseHitSpheres</code> is initialized data (<code>src/fighter.c</code>); <code>ScaleFighterHitSpheres</code> (<code>src/fighter_hit.c</code>) scales
+<p><code>gBaseHitSpheres</code> is initialized data (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>); <code>ScaleFighterHitSpheres</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_hit.c"><code>src/fighter_hit.c</code></a>) scales
 offsets and radii by the fighter&#39;s stature into <code>gFighterHitSpheres</code> in main RAM; and <code>UpdateFighterHitGeometry</code>
 transforms those spheres into world space every frame. The same routine places the weapon&#39;s edge points: two to
 four offsets per weapon (<code>gWeaponEdgeOffsets</code>) from the right-hand weapon joint (<a href="systems--weapons.html">weapons.md</a>). Those
-per-frame working positions live on the 1 KB scratchpad (<code>CollisionScratch</code>, <code>include/collision_scratch.h</code>) as
-three-word <code>WorldVector</code> coordinates; rendering reuses the scratchpad afterward (<code>include/render_scratch.h</code>), so
+per-frame working positions live on the 1 KB scratchpad (<code>CollisionScratch</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/collision_scratch.h"><code>include/collision_scratch.h</code></a>) as
+three-word <code>WorldVector</code> coordinates; rendering reuses the scratchpad afterward (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/render_scratch.h"><code>include/render_scratch.h</code></a>), so
 scratchpad contents are never durable post-frame state.</p>
 <p>The head and torso spheres have a vital radius equal to the outer one: any blade that touches them makes a vital
 contact. Only the hips leave a ring 10 units deep where a blade wounds instead of killing (and the naginata&#39;s
 second segment, which never tests vital radii).</p>
 <h2 id="a-frame-of-collisions">A frame of collisions</h2>
-<pre><code>blade lock under way -&gt; UpdateBladeLockState, UpdateBladeLockSeparation; nothing else is tested
+<pre class="listing"><code>blade lock under way -&gt; UpdateBladeLockState, UpdateBladeLockSeparation; nothing else is tested
 otherwise            -&gt; ResolveFighterBodyCollision        bodies push apart
                         CheckWeaponClashAndEnvHit          weapon against props, walls, the other blade
                         a qualifying clash                 -&gt; start a blade lock
                         no lock                            -&gt; ResolveWeaponVsBodyHits
 then always          -&gt; keep this frame&#39;s edge points; CheckSubWeaponFighterHits; DrawAllWeaponTrails
 </code></pre>
-<div class="mermaid">flowchart TD
-    GEOM[&quot;UpdateFighterHitGeometry (src/fighter_hit.c): scale gBaseHitSpheres → gFighterHitSpheres, transform 22 spheres (6 vital: 0..5) and weapon edge points into CollisionScratch (0x1F800000)&quot;]
-    VSWING[&quot;UpdateFighterFrame (src/fighter.c): isVerticalSwing = IsWeaponSwingPlaneVertical (src/geometry.c) — unsigned normalYQ12 below 2896 and above -2896 (0xFFFFF4B0) is always 0&quot;]
-    AIBRANCH[&quot;RunAiDefendOrEvade (src/fighter_ai.c): vertical-swing evasion path never entered → always selects AI_EVADE_GUARD (0)&quot;]
-    LOCKCHK{&quot;gBladeLockState != BLADE_LOCK_NONE?&quot;}
-    LOCKRUN[&quot;UpdateBladeLockState + UpdateBladeLockSeparation (skip body/blade hit tests)&quot;]
-    BODYENV[&quot;ResolveFighterBodyCollision → CheckWeaponClashAndEnvHit (props, walls, 2-tri blade-vs-blade)&quot;]
-    QUALCLASH{&quot;Qualifying active same-stance clash, legs intact, groundDeltaY below 1000?&quot;}
-    INITLOCK[&quot;InitFighterBladeLock → gBladeLockState = BLADE_LOCK_ACTIVE&quot;]
-    SWEEP{&quot;ResolveWeaponVsBodyHits: squared tip move above 6,249,999 (at least 2,500 units)?&quot;}
-    TRI2[&quot;2 sweep triangles&quot;]
-    TRI4[&quot;4 subdivided sweep triangles (midpoint split)&quot;]
-    TEST[&quot;TestTriangleVsBodySpheres: AABB → sphere vs triangle/segment on 22 spheres (vital pass on 0..5; skips 8..11 when leftArmIntact == 0)&quot;]
-    NEAREST{&quot;Nearest contact to prev tip?&quot;}
-    CLASHRES[&quot;ResolveBladeClashReaction (stance cycle or guard parry/break) + COMBAT_EVENT_WEAPON_CLASH&quot;]
-    HITLIVE{&quot;attackActive and hitActive?&quot;}
-    PUSH[&quot;Blade push velocity only&quot;]
-    IMPACT[&quot;ApplyFighterHitImpact (src/combat_hit.c): clear hitActive&quot;]
-    GUARD{&quot;Guarding from front (not gunshot)?&quot;}
-    PARRY[&quot;Parry if clashPower ≥ attacker, else guard break&quot;]
-    VITAL{&quot;Vital hit on spheres 0..5 (or downed vital sphere)?&quot;}
-    KILL[&quot;Fatal reaction (11/12) → gMatchWinnerSide&quot;]
-    WOUND[&quot;Wound/cripple: 0..5 non-vital torsoWoundCount++, 6..9 leftArmIntact=0, 10..13 rightArmWoundCount++, 14..15/18..19 thighWoundCount++, 16..17/20..21 legsIntact=0&quot;]
-    DOWNSTREAM[&quot;Forced reaction (pendingAction), UpdateFighterAnimSpeed penalties, MarkFighterInjuredRegion, EmitCombatEvent → audio/effects/replay&quot;]
-
-    GEOM --&gt; VSWING
-    VSWING --&gt; AIBRANCH
-    GEOM --&gt; LOCKCHK
-    LOCKCHK --&gt;|&quot;Yes&quot;| LOCKRUN
-    LOCKCHK --&gt;|&quot;No&quot;| BODYENV
-    BODYENV --&gt; QUALCLASH
-    QUALCLASH --&gt;|&quot;Yes&quot;| INITLOCK
-    QUALCLASH --&gt;|&quot;No&quot;| SWEEP
-    SWEEP --&gt;|&quot;No (≤ 6,249,999)&quot;| TRI2
-    SWEEP --&gt;|&quot;Yes (≥ 2,500 units)&quot;| TRI4
-    TRI2 --&gt; TEST
-    TRI4 --&gt; TEST
-    TEST --&gt; NEAREST
-    NEAREST --&gt;|&quot;Clash nearer&quot;| CLASHRES
-    NEAREST --&gt;|&quot;Body sphere nearer&quot;| HITLIVE
-    HITLIVE --&gt;|&quot;No&quot;| PUSH
-    HITLIVE --&gt;|&quot;Yes&quot;| IMPACT
-    IMPACT --&gt; GUARD
-    GUARD --&gt;|&quot;Yes&quot;| PARRY
-    GUARD --&gt;|&quot;No&quot;| VITAL
-    VITAL --&gt;|&quot;Yes&quot;| KILL
-    VITAL --&gt;|&quot;No&quot;| WOUND
-    KILL --&gt; DOWNSTREAM
-    WOUND --&gt; DOWNSTREAM</div>
+<figure class="diagram-figure">
+<svg class="tikz-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 654.1 1226" width="654.1" height="1226" role="img" aria-label="Flowchart">
+<defs>
+<marker id="tikz-arr-0" viewBox="0 0 10 9" refX="8.5" refY="4.5" markerWidth="7.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 9 4.5 L 0 8 L 2.2 4.5 Z" fill="#000000"/></marker>
+<marker id="tikz-arr-s-0" viewBox="0 0 10 9" refX="1.5" refY="4.5" markerWidth="7.5" markerHeight="6.5" orient="auto"><path d="M 10 1 L 1 4.5 L 10 8 L 7.8 4.5 Z" fill="#000000"/></marker>
+</defs>
+<path d="M 195.4 73 C 195.4 89 178.6 89 178.6 105" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 178.6 179 C 178.6 201 117.2 201 117.2 223" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 458.7 73 C 458.7 89 485.3 89 485.3 105 L 485.3 125" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 564.9 159 L 564.9 179 C 564.9 201 543.3 201 543.3 223 L 543.3 238" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 405.6 159 L 405.6 179 C 405.6 201 333.5 201 333.5 223 L 333.5 230.5" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 333.5 304.5 L 333.5 312 C 333.5 328 327 328 327 344" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 187.8 378 C 187.8 400 173.7 400 173.7 422 L 173.7 423" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 466.3 378 C 466.3 400 464.2 400 464.2 422" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 381.4 468 C 381.4 490 179.5 490 179.5 512" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 547 468 C 547 490 397.4 490 397.4 512" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 179.5 542 C 179.5 558 197.4 558 197.4 574" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 397.4 542 C 397.4 558 456.7 558 456.7 574" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 327 618 L 327 650" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 327 696 C 327 718 191.1 718 191.1 740 L 191.1 741" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 327 696 C 327 718 491 718 491 740" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 491 786 C 491 808 207.9 808 207.9 830 L 207.9 837" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 491 786 C 491 808 416.2 808 416.2 830" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 416.2 874 C 416.2 890 327 890 327 906" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 263.2 940 C 263.2 962 158.9 962 158.9 984 L 158.9 986" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 390.9 940 C 390.9 962 483 962 483 984" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 390.8 1018 C 390.8 1040 176.5 1040 176.5 1062 L 176.5 1084" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 575.2 1018 C 575.2 1040 467.1 1040 467.1 1062" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 176.5 1114 L 176.5 1136 C 176.5 1152 196.5 1152 196.5 1168" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<path d="M 467.1 1136 C 467.1 1152 457.6 1152 457.6 1168" fill="none" stroke="#000000" stroke-width="0.9" marker-end="url(#tikz-arr-0)"/>
+<rect x="121.3" y="14" width="411.5" height="59" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="327" y="32.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="327">UpdateFighterHitGeometry (src/fighter_hit.c): scale gBaseHitSpheres</tspan><tspan x="327" dy="15">→ gFighterHitSpheres, transform 22 spheres (6 vital: 0..5)</tspan><tspan x="327" dy="15">and weapon edge points into CollisionScratch (0x1F800000)</tspan></text>
+<rect x="31.3" y="105" width="294.5" height="74" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="178.6" y="123.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="178.6">UpdateFighterFrame (src/fighter.c):</tspan><tspan x="178.6" dy="15">isVerticalSwing = IsWeaponSwingPlaneVertical</tspan><tspan x="178.6" dy="15">(src/geometry.c) — unsigned normalYQ12 below</tspan><tspan x="178.6" dy="15">2896 and above -2896 (0xFFFFF4B0) is always 0</tspan></text>
+<rect x="22" y="223" width="190.5" height="89" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="117.2" y="241.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="117.2">RunAiDefendOrEvade</tspan><tspan x="117.2" dy="15">(src/fighter_ai.c):</tspan><tspan x="117.2" dy="15">vertical-swing evasion path</tspan><tspan x="117.2" dy="15">never entered → always</tspan><tspan x="117.2" dy="15">selects AI_EVADE_GUARD (0)</tspan></text>
+<polygon points="360.8,125 609.8,125 622.8,142 609.8,159 360.8,159 347.8,142" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="485.3" y="145.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="485.3">gBladeLockState != BLADE_LOCK_NONE?</tspan></text>
+<rect x="454.6" y="238" width="177.6" height="59" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="543.3" y="256.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="543.3">UpdateBladeLockState +</tspan><tspan x="543.3" dy="15">UpdateBladeLockSeparation</tspan><tspan x="543.3" dy="15">(skip body/blade hit tests)</tspan></text>
+<rect x="234.4" y="230.5" width="198.1" height="74" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="333.5" y="248.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="333.5">ResolveFighterBodyCollision →</tspan><tspan x="333.5" dy="15">CheckWeaponClashAndEnvHit</tspan><tspan x="333.5" dy="15">(props, walls, 2-tri</tspan><tspan x="333.5" dy="15">blade-vs-blade)</tspan></text>
+<polygon points="109.4,344 544.7,344 557.7,361 544.7,378 109.4,378 96.4,361" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="327" y="364.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="327">Qualifying active same-stance clash, legs intact, groundDeltaY below 1000?</tspan></text>
+<rect x="47.6" y="423" width="252.3" height="44" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="173.7" y="441.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="173.7">InitFighterBladeLock → gBladeLockState</tspan><tspan x="173.7" dy="15">= BLADE_LOCK_ACTIVE</tspan></text>
+<polygon points="334.9,422 593.5,422 606.5,445 593.5,468 334.9,468 321.9,445" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="464.2" y="441.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="464.2">ResolveWeaponVsBodyHits: squared tip</tspan><tspan x="464.2" dy="15">move above 6,249,999 (at least 2,500 units)?</tspan></text>
+<rect x="120.1" y="512" width="118.8" height="30" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="179.5" y="530.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="179.5">2 sweep triangles</tspan></text>
+<rect x="260.9" y="512" width="273.1" height="30" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="397.4" y="530.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="397.4">4 subdivided sweep triangles (midpoint split)</tspan></text>
+<rect x="124.4" y="574" width="405.2" height="44" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="327" y="592.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="327">TestTriangleVsBodySpheres: AABB → sphere vs triangle/segment on</tspan><tspan x="327" dy="15">22 spheres (vital pass on 0..5; skips 8..11 when leftArmIntact == 0)</tspan></text>
+<polygon points="327,650 450.7,673 327,696 203.4,673" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="327" y="676.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="327">Nearest contact to prev tip?</tspan></text>
+<rect x="38.2" y="741" width="305.9" height="44" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="191.1" y="759.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="191.1">ResolveBladeClashReaction (stance cycle or guard</tspan><tspan x="191.1" dy="15">parry/break) + COMBAT_EVENT_WEAPON_CLASH</tspan></text>
+<polygon points="491,740 615.9,763 491,786 366.1,763" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="491" y="766.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="491">attackActive and hitActive?</tspan></text>
+<rect x="129.7" y="837" width="156.3" height="30" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="207.9" y="855.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="207.9">Blade push velocity only</tspan></text>
+<rect x="308" y="830" width="216.3" height="44" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="416.2" y="848.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="416.2">ApplyFighterHitImpact</tspan><tspan x="416.2" dy="15">(src/combat_hit.c): clear hitActive</tspan></text>
+<polygon points="227.3,906 426.8,906 439.8,923 426.8,940 227.3,940 214.3,923" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="327" y="926.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="327">Guarding from front (not gunshot)?</tspan></text>
+<rect x="14" y="986" width="289.9" height="30" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="158.9" y="1004.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="158.9">Parry if clashPower ≥ attacker, else guard break</tspan></text>
+<polygon points="338.9,984 627.1,984 640.1,1001 627.1,1018 338.9,1018 325.9,1001" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="483" y="1004.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="483">Vital hit on spheres 0..5 (or downed vital sphere)?</tspan></text>
+<rect x="47.4" y="1084" width="258.1" height="30" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="176.5" y="1102.9" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="176.5">Fatal reaction (11/12) → gMatchWinnerSide</tspan></text>
+<rect x="327.5" y="1062" width="279.1" height="74" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="467.1" y="1080.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="467.1">Wound/cripple: 0..5 non-vital</tspan><tspan x="467.1" dy="15">torsoWoundCount++, 6..9 leftArmIntact=0,</tspan><tspan x="467.1" dy="15">10..13 rightArmWoundCount++, 14..15/18..19</tspan><tspan x="467.1" dy="15">thighWoundCount++, 16..17/20..21 legsIntact=0</tspan></text>
+<rect x="123.1" y="1168" width="408" height="44" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+<text x="327" y="1186.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="11.5" fill="#000000"><tspan x="327">Forced reaction (pendingAction), UpdateFighterAnimSpeed penalties,</tspan><tspan x="327" dy="15">MarkFighterInjuredRegion, EmitCombatEvent → audio/effects/replay</tspan></text>
+<rect x="541" y="192.5" width="26.3" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="554.1" y="204.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="554.1">Yes</tspan></text>
+<rect x="359.2" y="192.5" width="20.7" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="369.6" y="204.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="369.6">No</tspan></text>
+<rect x="167.6" y="391.5" width="26.3" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="180.7" y="403.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="180.7">Yes</tspan></text>
+<rect x="454.9" y="391.5" width="20.7" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="465.3" y="403.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="465.3">No</tspan></text>
+<rect x="235.9" y="481.5" width="89.2" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="280.5" y="493.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="280.5">No (≤ 6,249,999)</tspan></text>
+<rect x="421.6" y="481.5" width="101.1" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="472.2" y="493.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="472.2">Yes (≥ 2,500 units)</tspan></text>
+<rect x="224.8" y="709.5" width="68.6" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="259.1" y="721.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="259.1">Clash nearer</tspan></text>
+<rect x="359.4" y="709.5" width="99.2" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="409" y="721.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="409">Body sphere nearer</tspan></text>
+<rect x="339.1" y="799.5" width="20.7" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="349.4" y="811.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="349.4">No</tspan></text>
+<rect x="440.5" y="799.5" width="26.3" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="453.6" y="811.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="453.6">Yes</tspan></text>
+<rect x="197.9" y="953.5" width="26.3" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="211.1" y="965.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="211.1">Yes</tspan></text>
+<rect x="426.6" y="953.5" width="20.7" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="436.9" y="965.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="436.9">No</tspan></text>
+<rect x="270.5" y="1031.5" width="26.3" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="283.6" y="1043.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="283.6">Yes</tspan></text>
+<rect x="510.8" y="1031.5" width="20.7" height="17" rx="1.5" fill="#ffffff" stroke="none"/>
+<text x="521.2" y="1043.4" text-anchor="middle" font-family='"CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "Linux Libertine G", "Libertinus Serif", "STIX Two Text", "Times New Roman", Times, serif' font-size="10" font-style="italic" fill="#000000"><tspan x="521.2">No</tspan></text>
+</svg>
+</figure>
 <p><strong>Against the stage</strong> (<code>CheckWeaponClashAndEnvHit</code>): during an attack&#39;s active frames, a weapon that meets a
-solid prop (<code>CheckWeaponStagePropHit</code>, <code>src/stage_prop_hit.c</code>) or whose tip or base point goes into a wall
+solid prop (<code>CheckWeaponStagePropHit</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>) or whose tip or base point goes into a wall
 higher than the fighter&#39;s floor (<code>CheckWeaponWallStrike</code>) bounces: the fighter takes the clash recoil reaction
 and the swing loses <code>hitActive</code>, so it can hit nothing more. Cuttable props are cut instead
 (<code>TriggerCuttablePropFall</code>). The wall test alone is skipped in Slash mode, on stage 11 and during homing-jump
 attacks; on Executioner&#39;s Cove a wall counts only when its normal is steep enough (<code>FLOOR_WALKABLE_NORMAL_Y</code>).</p>
 <p><strong>Blade against blade</strong>: each weapon&#39;s sweep this frame is a quad of its current and previous edge points, cut
 into two triangles; after a box test the triangles of the two sweeps are intersected
-(<code>TestTriangleIntersectsAlignedTriangle</code>, <code>src/geometry.c</code>), coordinates halved to keep the products in range.
+(<code>TestTriangleIntersectsAlignedTriangle</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/geometry.c"><code>src/geometry.c</code></a>), coordinates halved to keep the products in range.
 A clash records a contact point, three parts this frame&#39;s points to one part last frame&#39;s. The gun never
 clashes.</p>
 <p><strong>Blade against body</strong> (<code>ResolveWeaponVsBodyHits</code>): the attacker&#39;s sweep is two triangles, or four when the squared
 tip displacement (<code>dx * dx + dy * dy + dz * dz</code>) exceeds <code>WEAPON_SWEEP_SUBDIVIDE_DIST_SQ</code> (<code>2500 * 2500 - 1</code>, or
 6,249,999) — that is, when the tip moved at least 2,500 units. On the integer-squared boundary, <code>(2499, 0, 0)</code>
 gives <code>6,245,001 &lt;= 6,249,999</code> and stays at 2 triangles, whereas <code>(2500, 0, 0)</code> gives <code>6,250,000 &gt; 6,249,999</code> and
-subdivides into 4 triangles (<code>src/collision.c</code>). Each triangle is tested against the defender&#39;s spheres
+subdivides into 4 triangles (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>). Each triangle is tested against the defender&#39;s spheres
 (<code>TestTriangleVsBodySpheres</code>): a box test, then sphere against triangle, and for a vital sphere the same test with
 the vital radius. The part hit is the touched sphere nearest the attacker&#39;s previous tip. If the blades also clashed
 this frame and the clash point is nearer than every touched sphere, the swing counts as a clash, not a hit.</p>
@@ -238,7 +229,7 @@ too), a sub-weapon or a burst of debris. In order:</p>
 <p>Sub-weapons pass no vital contact, so they wound and cripple but kill only a downed fighter. Any blade, gun or
 sub-weapon hit on player one that gets past the guard clears <code>gStoryNoDamageFlag</code> (<a href="systems--game-flow.html">game-flow.md</a>).</p>
 <p>Each outcome also sets the face expression, a rumble preset, and a combat event (<code>EmitCombatEvent</code>,
-<code>src/combat_event.c</code>, 20 kinds in <code>include/combat_event.h</code>, listed in <a href="systems--combat-events.html">combat-events.md</a>)
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c"><code>src/combat_event.c</code></a>, 20 kinds in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/combat_event.h"><code>include/combat_event.h</code></a>, listed in <a href="systems--combat-events.html">combat-events.md</a>)
 carrying a position, which the engine turns into the visible and audible consequence: blood sprayed against the
 direction of the attacker&#39;s blade tip for a kill, wound and spark effects otherwise
 (<a href="systems--rendering.html">rendering.md</a>, <a href="systems--audio.html">audio.md</a>); the same event is recorded for the replay.
@@ -247,9 +238,9 @@ model (<a href="systems--models.html">models.md</a>); in Story mode player one&#
 counters reset at every bout&#39;s start.</p>
 <h2 id="lasting-injury">Lasting injury</h2>
 <ul>
-<li><strong>Left arm</strong>: posed hanging every frame (<code>ApplyDisabledLeftArmPose</code>, <code>src/fighter.c</code>); no sub-weapon can be thrown; a two-handed weapon&#39;s attacks run slower. From then on the blade, gunshot and sub-weapon tests skip spheres 8 to 11, which are not the left arm&#39;s alone (<a href="findings.html">findings.md</a>).</li>
+<li><strong>Left arm</strong>: posed hanging every frame (<code>ApplyDisabledLeftArmPose</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>); no sub-weapon can be thrown; a two-handed weapon&#39;s attacks run slower. From then on the blade, gunshot and sub-weapon tests skip spheres 8 to 11, which are not the left arm&#39;s alone (<a href="findings.html">findings.md</a>).</li>
 <li><strong>Legs</strong>: the fighter can no longer climb, enters a blade lock never, and wins with the legs-lost victory motion; which motions remain is decided by the motion archive.</li>
-<li><strong>Wounds</strong> slow animation outside an attack&#39;s active frames (<code>UpdateFighterAnimSpeed</code>, <code>src/fighter_anim_speed.c</code>, <code>gWoundSpeedScales</code>), counts capped at 4; active frames always run at full speed:</li>
+<li><strong>Wounds</strong> slow animation outside an attack&#39;s active frames (<code>UpdateFighterAnimSpeed</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_anim_speed.c"><code>src/fighter_anim_speed.c</code></a>, <code>gWoundSpeedScales</code>), counts capped at 4; active frames always run at full speed:</li>
 </ul>
 <div class="table-wrap">
 <table>
@@ -269,10 +260,10 @@ counters reset at every bout&#39;s start.</p>
 <p>Following one non-lethal attack from input to displayed frame crosses six units without any health bar or hidden
 damage table:</p>
 <ol>
-<li><strong>Motion and active window.</strong> <code>UpdateFighterFrame</code> (<code>src/fighter.c</code>) fires a <code>MotionTrigger</code> and calls <code>SetFighterMotionPlacement</code>, which resolves the 1-based <code>AnimInfo</code> record, sets <code>action = FIGHTER_ACTION_ATTACK</code>, and arms <code>hitActive = 1</code> (<a href="systems--fighter.html">fighter.md</a>). Once <code>animFrame</code> enters <code>activeStartFrame..activeEndFrame</code>, the swing is live.</li>
-<li><strong>Blade edge points and collision pass.</strong> <code>UpdateFighterHitGeometry</code> (<code>src/fighter_hit.c</code>) transforms the attacker&#39;s weapon joint through <code>gWeaponEdgeOffsets</code> into <code>CollisionScratch.weaponPoints</code> and the defender&#39;s 22 body spheres into <code>CollisionScratch.bodyPartPos</code>. <code>UpdateCombatCollisions</code> (<code>src/collision.c</code>) runs <code>ResolveWeaponVsBodyHits</code>, sweeping current and previous blade edge points into triangles and intersecting them against the defender&#39;s spheres (<code>TestTriangleVsBodySpheres</code>).</li>
-<li><strong>Limb flag and forced reaction.</strong> A non-vital limb hit dispatches to <code>ApplyFighterHitImpact</code> (<code>src/combat_hit.c</code>): spheres 6–9 clear <code>leftArmIntact</code> (<code>FORCED_ACTION_LEFT_ARM_CRIPPLE</code>), 10–13 increment <code>rightArmWoundCount</code>, 14–15/18–19 increment <code>thighWoundCount</code>, and 16–17/20–21 clear <code>legsIntact</code> (<code>FORCED_ACTION_LEG_CRIPPLE</code> or <code>FORCED_ACTION_PRONE_LEG_CRIPPLE</code>), while clearing <code>hitActive</code> so one swing connects once.</li>
-<li><strong>Downstream effects.</strong> On subsequent frames, <code>UpdateFighterAnimSpeed</code> (<code>src/fighter_anim_speed.c</code>) applies the wound speed penalty (including the two-handed left-arm penalty) <em>outside</em> active attack frames; <code>EmitCombatEvent</code> (<code>src/combat_event.c</code>) passes the 3-word <code>WorldVector</code> hit position from <code>CollisionScratch.bodyPartPos</code> to spatial sound (<a href="systems--audio.html">audio.md</a>), wound billboard/light flash (<a href="systems--effects.html">effects.md</a>), and the replay mark ring (<code>src/replay.c</code>); <code>MarkFighterInjuredRegion</code> selects wound textures on the defender&#39;s model; and <code>DrawAllWeaponTrails</code> (<code>src/weapon_trail.c</code>) renders the purely visual <code>POLY_GT4</code> blade trail independently of camera tracking (<code>src/combat_state.c</code>) and Slash-mode bout progression (<code>gPlayMode == PLAY_MODE_SLASH</code>, <a href="systems--match-rules.html">match-rules.md</a>).</li>
+<li><strong>Motion and active window.</strong> <code>UpdateFighterFrame</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) fires a <code>MotionTrigger</code> and calls <code>SetFighterMotionPlacement</code>, which resolves the 1-based <code>AnimInfo</code> record, sets <code>action = FIGHTER_ACTION_ATTACK</code>, and arms <code>hitActive = 1</code> (<a href="systems--fighter.html">fighter.md</a>). Once <code>animFrame</code> enters <code>activeStartFrame..activeEndFrame</code>, the swing is live.</li>
+<li><strong>Blade edge points and collision pass.</strong> <code>UpdateFighterHitGeometry</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_hit.c"><code>src/fighter_hit.c</code></a>) transforms the attacker&#39;s weapon joint through <code>gWeaponEdgeOffsets</code> into <code>CollisionScratch.weaponPoints</code> and the defender&#39;s 22 body spheres into <code>CollisionScratch.bodyPartPos</code>. <code>UpdateCombatCollisions</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>) runs <code>ResolveWeaponVsBodyHits</code>, sweeping current and previous blade edge points into triangles and intersecting them against the defender&#39;s spheres (<code>TestTriangleVsBodySpheres</code>).</li>
+<li><strong>Limb flag and forced reaction.</strong> A non-vital limb hit dispatches to <code>ApplyFighterHitImpact</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>): spheres 6–9 clear <code>leftArmIntact</code> (<code>FORCED_ACTION_LEFT_ARM_CRIPPLE</code>), 10–13 increment <code>rightArmWoundCount</code>, 14–15/18–19 increment <code>thighWoundCount</code>, and 16–17/20–21 clear <code>legsIntact</code> (<code>FORCED_ACTION_LEG_CRIPPLE</code> or <code>FORCED_ACTION_PRONE_LEG_CRIPPLE</code>), while clearing <code>hitActive</code> so one swing connects once.</li>
+<li><strong>Downstream effects.</strong> On subsequent frames, <code>UpdateFighterAnimSpeed</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_anim_speed.c"><code>src/fighter_anim_speed.c</code></a>) applies the wound speed penalty (including the two-handed left-arm penalty) <em>outside</em> active attack frames; <code>EmitCombatEvent</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c"><code>src/combat_event.c</code></a>) passes the 3-word <code>WorldVector</code> hit position from <code>CollisionScratch.bodyPartPos</code> to spatial sound (<a href="systems--audio.html">audio.md</a>), wound billboard/light flash (<a href="systems--effects.html">effects.md</a>), and the replay mark ring (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/replay.c"><code>src/replay.c</code></a>); <code>MarkFighterInjuredRegion</code> selects wound textures on the defender&#39;s model; and <code>DrawAllWeaponTrails</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c"><code>src/weapon_trail.c</code></a>) renders the purely visual <code>POLY_GT4</code> blade trail independently of camera tracking (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>) and Slash-mode bout progression (<code>gPlayMode == PLAY_MODE_SLASH</code>, <a href="systems--match-rules.html">match-rules.md</a>).</li>
 </ol>
 <h2 id="clashes">Clashes</h2>
 <p><code>ResolveBladeClashReaction</code> decides what a clash does to the fighter whose blade was met:</p>
@@ -317,19 +308,14 @@ from behind staggers it.</p>
 <h2 id="death">Death</h2>
 <p>The first fighter to enter a dead, fatal or defeated action, or a placement flagged fatal, decides the winner
 (<code>gMatchWinnerSide</code>, set in <code>UpdateFighterFrame</code>); what follows is in <a href="systems--match-rules.html">match-rules.md</a>.
-<code>IsFighterSupine</code> (<code>src/geometry.c</code>) reads face up or face down from the torso spheres, which chooses the
+<code>IsFighterSupine</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/geometry.c"><code>src/geometry.c</code></a>) reads face up or face down from the torso spheres, which chooses the
 front or back reaction for a downed fighter.</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--cloth.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;7</span> Cloth</span></a>
-<a class="pager-link pager-next" href="systems--effects.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;9</span> Effects &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--cloth.html">&larr; 7. Cloth</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--effects.html">9. Effects &rarr;</a>
+</footer>
 </main>
-</div>
-<script type="module">
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-mermaid.initialize({ startOnLoad: true, theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'neutral' });
-</script>
 </body>
 </html>

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weapons and sub-weapons — Bushido Blade</title>
 <meta name="description" content="Weapons and sub-weapons — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--weapons.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--weapons.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Weapons and sub-weapons — Bushido Blade">
 <meta property="og:description" content="Weapons and sub-weapons — Bushido Blade">
@@ -16,91 +18,23 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html" class="active" aria-current="page"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;31 Weapons and sub-weapons</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 31. Weapons and sub-weapons</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 31</p>
 <h1 id="weapons-and-sub-weapons">Weapons and sub-weapons</h1>
-<p>A weapon is an id from 0 to 9 (<code>Fighter.weaponId</code>), named in <code>include/weapon_id.h</code> as the weapon select
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;31.&quot;;">
+<p>A weapon is an id from 0 to 9 (<code>Fighter.weaponId</code>), named in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/weapon_id.h"><code>include/weapon_id.h</code></a> as the weapon select
 screen&#39;s cards name them: 0 katana, 1 long sword, 2 broadsword, 3 saber, 4 naginata, 5 rapier, 6 nodachi,
 7 sledgehammer. The six playable characters choose among these eight; 8 is Katze&#39;s gun; 9, the default weapon of
 the boss of class 10 (<code>WEAPON_ID_BOUT6_BOSS</code>), has no card (<code>DATA3/O02.DAT</code> holds cards for 0 to 8 only). Thrown
 sub-weapons are ids 1 to 5, and 8 to 11 are bursts thrown up from the ground (<a href="systems--effects.html">effects.md</a>).</p>
 <h2 id="what-differs-per-weapon">What differs per weapon</h2>
-<p>From <code>src/fighter.c</code> (grip, points, trails, traction) and <code>src/match_setup.c</code>:</p>
+<p>From <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a> (grip, points, trails, traction) and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>:</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -121,14 +55,14 @@ sub-weapons are ids 1 to 5, and 8 to 11 are bursts thrown up from the ground (<a
 </table>
 </div>
 <ul>
-<li><strong>Edge points</strong> (<code>gWeaponEdgeOffsets</code>, counts in <code>gWeaponEdgePointCounts</code>) are offsets from the right-hand weapon joint; along the weapon&#39;s length they run, for instance, from 72 to 996 for the katana, from 325 to 1051 for the broadsword, and from -1201 behind the hand to 1319 ahead of it for the naginata. The class 7 boss uses its own pair (<code>gFinalBossAltWeaponEdgeOffsets</code>). The <strong>body segments</strong> are the point pairs whose sweep is tested against the opponent&#39;s spheres (<code>ResolveWeaponVsBodyHits</code>, <code>src/collision.c</code>); blade against blade uses one pair per weapon (<code>CheckWeaponClashAndEnvHit</code>: 2 to 1 for the naginata and weapon 9, 2 to 3 for the sledgehammer, 0 to 1 otherwise). The naginata&#39;s second segment, from behind the hand to the first point, never makes a vital contact, so it wounds where the first kills (<a href="systems--combat.html">combat.md</a>).</li>
+<li><strong>Edge points</strong> (<code>gWeaponEdgeOffsets</code>, counts in <code>gWeaponEdgePointCounts</code>) are offsets from the right-hand weapon joint; along the weapon&#39;s length they run, for instance, from 72 to 996 for the katana, from 325 to 1051 for the broadsword, and from -1201 behind the hand to 1319 ahead of it for the naginata. The class 7 boss uses its own pair (<code>gFinalBossAltWeaponEdgeOffsets</code>). The <strong>body segments</strong> are the point pairs whose sweep is tested against the opponent&#39;s spheres (<code>ResolveWeaponVsBodyHits</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>); blade against blade uses one pair per weapon (<code>CheckWeaponClashAndEnvHit</code>: 2 to 1 for the naginata and weapon 9, 2 to 3 for the sledgehammer, 0 to 1 otherwise). The naginata&#39;s second segment, from behind the hand to the first point, never makes a vital contact, so it wounds where the first kills (<a href="systems--combat.html">combat.md</a>).</li>
 <li><strong>Traction weight</strong> adds to the character&#39;s own (<code>tractionWeight</code>), which lowers <code>velocityRetention</code>, the share of velocity kept, and so stops the fighter sooner (<a href="systems--fighter.html">fighter.md</a>).</li>
-<li><strong>Cutting props</strong>: the sledgehammer never cuts a cuttable prop, the naginata cuts only with part of its sweep (<code>CheckWeaponStagePropHit</code>, <code>src/stage_prop_hit.c</code>).</li>
+<li><strong>Cutting props</strong>: the sledgehammer never cuts a cuttable prop, the naginata cuts only with part of its sweep (<code>CheckWeaponStagePropHit</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>).</li>
 <li><strong>Motion</strong>: <code>gWeaponPairMotionFiles</code> picks one of 44 motion archives from the two fighters&#39; weapons; weapon 9 uses the naginata&#39;s motions and sounds, and no archive exists for gun against gun. All moves, stances and guards belong to the archive, so a weapon&#39;s repertoire is data, not code.</li>
-<li>The slash trails (<code>gWeaponTrailCount</code>, <code>gWeaponTrailEndpoints</code>) are drawn by <code>src/weapon_trail.c</code> (<a href="systems--rendering.html">rendering.md</a>); clips flagged <code>ANIM_FLAG_RED_TRAIL</code> draw them red.</li>
+<li>The slash trails (<code>gWeaponTrailCount</code>, <code>gWeaponTrailEndpoints</code>) are drawn by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c"><code>src/weapon_trail.c</code></a> (<a href="systems--rendering.html">rendering.md</a>); clips flagged <code>ANIM_FLAG_RED_TRAIL</code> draw them red.</li>
 </ul>
 <h2 id="character-and-weapon-together">Character and weapon together</h2>
-<p><code>InitFighterForScene</code> (<code>src/fighter.c</code>) reads two Q12 tables by class and weapon: <code>gFighterAnimSpeed</code>, the
+<p><code>InitFighterForScene</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) reads two Q12 tables by class and weapon: <code>gFighterAnimSpeed</code>, the
 fighter&#39;s base animation speed, and <code>gFighterClashPower</code>, which decides parries, guard breaks, body pushes and
 the blade-lock meter (<a href="systems--combat.html">combat.md</a>). 4096 is 1.0:</p>
 <div class="table-wrap">
@@ -163,11 +97,11 @@ the blade-lock meter (<a href="systems--combat.html">combat.md</a>). 4096 is 1.0
 </div>
 <p>The six other classes have their own values, whatever the weapon: clash power 5120, 4915, 3891, 4874, 4751 and
 4505 for classes 6 to 11, animation speed 4096. Their weapons are fixed (<code>gBossDefaultWeapons</code>,
-<code>src/combat_state.c</code>, by fighter id from 12): class 6 uses the nodachi, class 7 the long sword, Katze the gun,
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>, by fighter id from 12): class 6 uses the nodachi, class 7 the long sword, Katze the gun,
 class 9 the katana, class 10 weapon 9, class 11 the rapier; the Slash mode enemies (fighter ids 19 to 22) the
 katana.</p>
 <h2 id="katzes-gun">Katze&#39;s gun</h2>
-<p>Katze starts with 10 rounds and 9 magazines. <code>FireGunshotRayAndCheckHit</code> (<code>src/combat_hit.c</code>) fires once, on the
+<p>Katze starts with 10 rounds and 9 magazines. <code>FireGunshotRayAndCheckHit</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>) fires once, on the
 first active frame of an attack clip, while rounds remain: the ray runs level from the gun&#39;s two points, 128
 times their length, and is tested against the 22 spheres with outer and vital radii like a blade (except spheres
 8 to 11 once the left arm is crippled, <a href="findings.html">findings.md</a>). It then marches
@@ -176,13 +110,13 @@ bullet impact appears on the wall. A reload clip refills the gun to 10 on its fi
 is left. The gun cannot be guarded, never clashes and never strikes walls; it is the only weapon whose trail
 count is 0.</p>
 <h2 id="sub-weapons">Sub-weapons</h2>
-<p>Each character starts a bout with its own items (<code>gCharacterSubWeapons</code>, <code>src/subweapon.c</code>): Kannuki one of id
+<p>Each character starts a bout with its own items (<code>gCharacterSubWeapons</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c"><code>src/subweapon.c</code></a>): Kannuki one of id
 2, Mikado one of id 5, Black Lotus one of id 4, Red Shadow five of id 1, Utsusemi two of id 3; Tatsumi and the
 other classes carry none. A fighter can hold 16 (11 in Japan).</p>
 <p><strong>Throwing.</strong> A throw clip releases on its first active frame, if the left arm is intact and the fighter is one
 of the twelve playable ids (<code>ThrowFighterSubWeapon</code>). A throw placement flagged <code>MOTION_FLAG_SURFACE_SUBWEAPON</code>
 throws the ground instead: the stage&#39;s surface under the fighter gives a burst kind (<code>GetStageSurfaceParticleType</code>,
-<code>src/combat_event.c</code>) and the item is id kind + 7; a surface with no kind throws nothing. Otherwise the first
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c"><code>src/combat_event.c</code></a>) and the item is id kind + 7; a surface with no kind throws nothing. Otherwise the first
 carried item goes and the rest move up. <code>SpawnSubWeapon</code> takes a free slot of <code>gSubWeaponSlots</code> (in the
 Japanese build its search masks with 10, so only slots 0, 2, 8 and 10 are ever taken) and launches the item
 along the fighter&#39;s heading with the speeds of <code>gSubWeaponParams</code>:</p>
@@ -218,12 +152,11 @@ included.</p>
 <p>Each slot keeps a ring of its last 16 events (thrown, deflected, settled, cleared) so the replay can fly the items
 again (<code>RecordSubWeaponHistory</code>, <code>RewindSubWeaponsForReplay</code>).</p>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--vram.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;30</span> Video memory</span></a>
-<a class="pager-link pager-next" href="systems--weather.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;32</span> Weather &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--vram.html">&larr; 30. Video memory</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--weather.html">32. Weather &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

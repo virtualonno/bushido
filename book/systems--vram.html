@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video memory — Bushido Blade</title>
 <meta name="description" content="Video memory — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--vram.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--vram.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Video memory — Bushido Blade">
 <meta property="og:description" content="Video memory — Bushido Blade">
@@ -16,93 +18,25 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html" class="active" aria-current="page"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;30 Video memory</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 30. Video memory</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 30</p>
 <h1 id="video-memory">Video memory</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;30.&quot;;">
 <p>The GPU&#39;s memory is 1,024 by 512 halfwords. Most of what lands in it is placed by the files: every TIM group
-(<code>LoadTimGroup</code>, <code>src/tim.c</code>) carries, for each picture, the VRAM position of its pixels and of its palette, and
+(<code>LoadTimGroup</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tim.c"><code>src/tim.c</code></a>) carries, for each picture, the VRAM position of its pixels and of its palette, and
 the code uploads it there (<a href="formats.html">formats.md</a>). What the code itself fixes are the display buffers, the
 palette rows the fog works in, a few offsets applied on upload, and the texture pages and palettes its own
 primitives name, each page as <code>GET_TPAGE(depth, blend, x, y)</code> and each palette as <code>GET_CLUT(x, y)</code>
-(<code>include/gpu_code.h</code>). X is in halfwords: a 4-bit texture page is 64 halfwords (256 texels) wide, a palette of
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/gpu_code.h"><code>include/gpu_code.h</code></a>). X is in halfwords: a 4-bit texture page is 64 halfwords (256 texels) wide, a palette of
 16 colours 16 halfwords.</p>
 <h2 id="the-plan">The plan</h2>
-<pre><code>        x 0                                 640                               1023
+<pre class="listing"><code>        x 0                                 640                               1023
   y   0 +-----------------------------------+---------------------------------+
         | display buffer: rows 0 to 239     | textures and their palettes:    |
     240 +-----------------------------------+ fighters, stages, effects,      |
@@ -119,33 +53,33 @@ their own display buffers in the same area, and the Japanese movie player decode
 into VRAM at (0, 0) and (480, 240), the second reaching past X 640 (<a href="systems--movies.html">movies.md</a>).</p>
 <h2 id="the-palette-rows-y-480-to-511-x-0-to-639">The palette rows, Y 480 to 511, X 0 to 639</h2>
 <ul>
-<li><strong>The stage palette row</strong>, 320 colours at (0, 0x1E0). Every stage texture&#39;s palette is part of it; the fog rewrites it during the frame (<a href="systems--lighting.html">lighting.md</a>). Effects drawn on the stage take theirs from its last 32 entries: snow and footprints from X 304 (<code>SetupSnowBuffers</code>, <code>InitStageGroundDecals</code>), rain splashes and the sea from X 288 (<code>InitMoatRainAndFoliage</code>, <code>src/ocean.c</code>), so they fog with it.</li>
-<li><strong>The fog steps.</strong> <code>BuildFogClutTable</code> (<code>src/fog.c</code>) writes 63 blended copies of the row, the first at (320, 0x1E0) and then two to a row, (0, 0x1E1), (320, 0x1E1) and so on to (320, 0x1FF). With a fogged fighter the stage gets 31 steps, ending at row 0x1EF.</li>
-<li><strong>The fogged fighter&#39;s palettes</strong>, an 80 by 8 block at (0, 0x1F8), with 15 steps of their own written at X 80, 160 and on, continuing from (0, 0x1F0) when they reach X 640 (<code>BuildCharFogClutTable</code>). A fogged fighter&#39;s archive is uploaded with its palettes moved 640 left and 256 down (<code>FOG_CLUT_PAGE_DX</code>, <code>FOG_CLUT_PAGE_DY</code>, <code>LoadCharacterArchive</code>, <code>src/model_arena.c</code>).</li>
+<li><strong>The stage palette row</strong>, 320 colours at (0, 0x1E0). Every stage texture&#39;s palette is part of it; the fog rewrites it during the frame (<a href="systems--lighting.html">lighting.md</a>). Effects drawn on the stage take theirs from its last 32 entries: snow and footprints from X 304 (<code>SetupSnowBuffers</code>, <code>InitStageGroundDecals</code>), rain splashes and the sea from X 288 (<code>InitMoatRainAndFoliage</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/ocean.c"><code>src/ocean.c</code></a>), so they fog with it.</li>
+<li><strong>The fog steps.</strong> <code>BuildFogClutTable</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fog.c"><code>src/fog.c</code></a>) writes 63 blended copies of the row, the first at (320, 0x1E0) and then two to a row, (0, 0x1E1), (320, 0x1E1) and so on to (320, 0x1FF). With a fogged fighter the stage gets 31 steps, ending at row 0x1EF.</li>
+<li><strong>The fogged fighter&#39;s palettes</strong>, an 80 by 8 block at (0, 0x1F8), with 15 steps of their own written at X 80, 160 and on, continuing from (0, 0x1F0) when they reach X 640 (<code>BuildCharFogClutTable</code>). A fogged fighter&#39;s archive is uploaded with its palettes moved 640 left and 256 down (<code>FOG_CLUT_PAGE_DX</code>, <code>FOG_CLUT_PAGE_DY</code>, <code>LoadCharacterArchive</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_arena.c"><code>src/model_arena.c</code></a>).</li>
 <li><strong>The opening&#39;s rows.</strong> The opening copies the stage row to rows 0x1E1 and 0x1E2 and tints the second (<code>BuildOpeningTintedCluts</code>); its stage has no fog.</li>
-<li><strong>A strip at (320, 480)</strong>, 256 by 5, that <code>BackupVramStrip</code> and <code>RestoreVramStrip</code> (<code>src/vram_backup.c</code>) save to and restore from memory. Nothing calls them.</li>
+<li><strong>A strip at (320, 480)</strong>, 256 by 5, that <code>BackupVramStrip</code> and <code>RestoreVramStrip</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/vram_backup.c"><code>src/vram_backup.c</code></a>) save to and restore from memory. Nothing calls them.</li>
 </ul>
 <h2 id="the-right-hand-area-x-640-to-1023">The right-hand area, X 640 to 1023</h2>
 <p>Everything else: textures and their palettes, placed by the files, with these positions fixed or implied by code.</p>
 <p><strong>Fighters.</strong> Player one&#39;s character textures are uploaded where its archive says; player two&#39;s go three texture
 pages (192 halfwords) to the right, palettes included, and its meshes are rewritten to match (<code>TPAGE_P2_X_OFFSET</code>,
-<code>OffsetModelSlotTPageClut</code>, <code>src/tpage_reloc.c</code>, <a href="systems--models.html">models.md</a>). The code names player one&#39;s page at X 768
-and player two&#39;s at X 960 (Katze&#39;s muzzle flash meshes, <code>src/effect.c</code>; the slash trail strip at row 200 of those
+<code>OffsetModelSlotTPageClut</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/tpage_reloc.c"><code>src/tpage_reloc.c</code></a>, <a href="systems--models.html">models.md</a>). The code names player one&#39;s page at X 768
+and player two&#39;s at X 960 (Katze&#39;s muzzle flash meshes, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c"><code>src/effect.c</code></a>; the slash trail strip at row 200 of those
 pages, its palettes at (816, 201) and (1008, 201), <a href="systems--effects.html">effects.md</a>), and the fighters&#39; palettes in rows
 246 to 255 from X 640 (the Slash enemies&#39; palettes, <code>gSlashEnemyClutLists</code>, tinted in place for each level by
-<code>TintSlashEnemyCluts</code>, <code>src/fighter_pose.c</code>; and the fog&#39;s 640-left, 256-down move, which brings the block at (640,</p>
+<code>TintSlashEnemyCluts</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_pose.c"><code>src/fighter_pose.c</code></a>; and the fog&#39;s 640-left, 256-down move, which brings the block at (640,</p>
 <ol start="248">
-<li>to (0, 0x1F8)). Wound overlays and the story fighters&#39; alternate textures are TIM groups uploaded over the base textures in place (<code>ApplyFighterTextureOverlays</code>, <code>LoadFighterAltTextures</code>, <code>src/fighter_texture.c</code>). The select screen&#39;s host is uploaded one page height (256 rows) down.</li>
+<li>to (0, 0x1F8)). Wound overlays and the story fighters&#39; alternate textures are TIM groups uploaded over the base textures in place (<code>ApplyFighterTextureOverlays</code>, <code>LoadFighterAltTextures</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter_texture.c"><code>src/fighter_texture.c</code></a>). The select screen&#39;s host is uploaded one page height (256 rows) down.</li>
 </ol>
 <p><strong>Effects.</strong> The common effect file (<code>DATA3/O00.DAT</code>) fills the pages at (896, 256) and (960, 256) and nothing
 else, the billboard pictures and most 3D effects&#39; alike; its palettes are 16-colour rows in one column at X 896,
 rows 470 to 511 (the billboards&#39; at (896, 504) to (896, 511)). Several effects step through palette rows from frame
-to frame. The meshes of <code>src/effect.c</code> also name pages at X 768 and 832 of the lower half, which this file does not
+to frame. The meshes of <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c"><code>src/effect.c</code></a> also name pages at X 768 and 832 of the lower half, which this file does not
 fill, and a few take their palettes from the stage row at X 272 and 288 (<code>gEffectTextureSources</code>,
-<code>src/billboard_driver.c</code>, and the meshes of <code>src/effect.c</code>).</p>
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/billboard_driver.c"><code>src/billboard_driver.c</code></a>, and the meshes of <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/effect.c"><code>src/effect.c</code></a>).</p>
 <p><strong>Stage extras.</strong> Snow from (640, 256); the sea from (704, 384) and (704, 448); Dozaemon Moat&#39;s foliage at (832,</p>
 <ol start="256">
-<li>and rain splashes at (832, 384); stage 9&#39;s cloth at (864, 320) with its palette in the stage row at X 288 (<code>gStage9ClothImage</code>). The animated water copies blocks within X 672 to 895, rows 256 to 511: <code>UpdateWaterTextureScroll</code> (<code>src/water_anim.c</code>) shifts a strip each frame with <code>MoveImage</code>, three halved copies of it at once, and <code>QueueAnimatedVramTextures</code> links <code>DR_MOVE</code>s near the back of the ordering table (entry 4095) that copy one of three frames, changing every fourth frame, over the texture before the stage is drawn.</li>
+<li>and rain splashes at (832, 384); stage 9&#39;s cloth at (864, 320) with its palette in the stage row at X 288 (<code>gStage9ClothImage</code>). The animated water copies blocks within X 672 to 895, rows 256 to 511: <code>UpdateWaterTextureScroll</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/water_anim.c"><code>src/water_anim.c</code></a>) shifts a strip each frame with <code>MoveImage</code>, three halved copies of it at once, and <code>QueueAnimatedVramTextures</code> links <code>DR_MOVE</code>s near the back of the ordering table (entry 4095) that copy one of three frames, changing every fourth frame, over the texture before the stage is drawn.</li>
 </ol>
 <p><strong>Screens.</strong> Each 2D screen loads its own pictures into this area, and its sprite tables name where they are: the
 main menu pages at (896, 256) and (960, 256), palettes at X 992 and 1008; the options pages from (640, 256),
@@ -163,12 +97,11 @@ Japan is loaded to (640, 0) to (959, 239), and the boot splash to X 640.</p>
 <li>After a screen has gone, its area is simply overwritten by the next one&#39;s uploads; nothing allocates VRAM.</li>
 </ul>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--match-rules.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;29</span> The rules of a match</span></a>
-<a class="pager-link pager-next" href="systems--weapons.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;31</span> Weapons and sub-weapons &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--match-rules.html">&larr; 29. The rules of a match</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--weapons.html">31. Weapons and sub-weapons &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The memory card — Bushido Blade</title>
 <meta name="description" content="The memory card — Bushido Blade">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--memory-card.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--memory-card.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The memory card — Bushido Blade">
 <meta property="og:description" content="The memory card — Bushido Blade">
@@ -16,91 +18,23 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" aria-label="Table of contents">
-<div class="sidebar-head">
-<a class="brand" href="../index.html">Bushido Blade</a>
-</div>
-<details class="nav-drawer" open>
-<summary class="nav-toggle">Contents</summary>
-<nav class="nav-list">
-<ul class="toc-front">
-<li><a href="../index.html"><span class="toc-num" aria-hidden="true">&mdash;</span><span class="toc-title">Overview</span></a></li>
-</ul>
-<p class="toc-group-label">Reference</p>
-<ol class="toc-group">
-<li><a href="program-map.html"><span class="toc-num">1</span><span class="toc-title">Program map</span></a></li>
-<li><a href="formats.html"><span class="toc-num">2</span><span class="toc-title">The disc and its formats</span></a></li>
-<li><a href="findings.html"><span class="toc-num">3</span><span class="toc-title">What the program holds that play does not reach</span></a></li>
-<li><a href="history.html"><span class="toc-num">4</span><span class="toc-title">The three builds</span></a></li>
-</ol>
-<p class="toc-group-label">Systems</p>
-<ol class="toc-group">
-<li><a href="systems--audio.html"><span class="toc-num">5</span><span class="toc-title">Audio</span></a></li>
-<li><a href="systems--character-select.html"><span class="toc-num">6</span><span class="toc-title">Character select</span></a></li>
-<li><a href="systems--cloth.html"><span class="toc-num">7</span><span class="toc-title">Cloth</span></a></li>
-<li><a href="systems--combat.html"><span class="toc-num">8</span><span class="toc-title">Combat</span></a></li>
-<li><a href="systems--effects.html"><span class="toc-num">9</span><span class="toc-title">Effects</span></a></li>
-<li><a href="systems--files-and-memory.html"><span class="toc-num">10</span><span class="toc-title">Files and memory</span></a></li>
-<li><a href="systems--combat-events.html"><span class="toc-num">11</span><span class="toc-title">Frame events and combat events</span></a></li>
-<li><a href="systems--game-flow.html"><span class="toc-num">12</span><span class="toc-title">Game flow</span></a></li>
-<li><a href="systems--input.html"><span class="toc-num">13</span><span class="toc-title">Input</span></a></li>
-<li><a href="systems--lighting.html"><span class="toc-num">14</span><span class="toc-title">Lighting and fog</span></a></li>
-<li><a href="systems--models.html"><span class="toc-num">15</span><span class="toc-title">Models and animation</span></a></li>
-<li><a href="systems--movies.html"><span class="toc-num">16</span><span class="toc-title">Movies</span></a></li>
-<li><a href="systems--fixed-point.html"><span class="toc-num">17</span><span class="toc-title">Numbers and units</span></a></li>
-<li><a href="systems--rendering.html"><span class="toc-num">18</span><span class="toc-title">Rendering</span></a></li>
-<li><a href="systems--stages.html"><span class="toc-num">19</span><span class="toc-title">Stages</span></a></li>
-<li><a href="systems--story.html"><span class="toc-num">20</span><span class="toc-title">Story mode and the code of honour</span></a></li>
-<li><a href="systems--story-presentation.html"><span class="toc-num">21</span><span class="toc-title">Story presentation</span></a></li>
-<li><a href="systems--camera.html"><span class="toc-num">22</span><span class="toc-title">The camera</span></a></li>
-<li><a href="systems--ai.html"><span class="toc-num">23</span><span class="toc-title">The computer opponent</span></a></li>
-<li><a href="systems--fighter.html"><span class="toc-num">24</span><span class="toc-title">The fighter</span></a></li>
-<li><a href="systems--frame.html"><span class="toc-num">25</span><span class="toc-title">The frame</span></a></li>
-<li><a href="systems--memory-card.html" class="active" aria-current="page"><span class="toc-num">26</span><span class="toc-title">The memory card</span></a></li>
-<li><a href="systems--menus.html"><span class="toc-num">27</span><span class="toc-title">The menus</span></a></li>
-<li><a href="systems--opening.html"><span class="toc-num">28</span><span class="toc-title">The opening</span></a></li>
-<li><a href="systems--match-rules.html"><span class="toc-num">29</span><span class="toc-title">The rules of a match</span></a></li>
-<li><a href="systems--vram.html"><span class="toc-num">30</span><span class="toc-title">Video memory</span></a></li>
-<li><a href="systems--weapons.html"><span class="toc-num">31</span><span class="toc-title">Weapons and sub-weapons</span></a></li>
-<li><a href="systems--weather.html"><span class="toc-num">32</span><span class="toc-title">Weather</span></a></li>
-</ol>
-<p class="toc-group-label">Appendices</p>
-<ol class="toc-group">
-<li><a href="building.html"><span class="toc-num">A</span><span class="toc-title">Building</span></a></li>
-<li><a href="names.html"><span class="toc-num">B</span><span class="toc-title">Names</span></a></li>
-<li><a href="assembly.html"><span class="toc-num">C</span><span class="toc-title">Assembly units</span></a></li>
-<li><a href="kept-constructs.html"><span class="toc-num">D</span><span class="toc-title">Constructs the original&#39;s bytes need</span></a></li>
-</ol>
-<div class="nav-assets">
-<p class="toc-group-label">Plates</p>
-<ul class="toc-plates">
-<li><a href="../assets/progress.png">progress.png</a></li>
-<li><a href="../assets/naming.png">naming.png</a></li>
-<li><a href="../assets/social-preview.png">social-preview.png</a></li>
-<li><a href="../assets/builds/usa/progress.png">usa · progress</a></li>
-<li><a href="../assets/builds/japan/progress.png">japan · progress</a></li>
-<li><a href="../assets/builds/europe/progress.png">europe · progress</a></li>
-<li><a href="../assets/builds/usa/naming.png">usa · naming</a></li>
-<li><a href="../assets/builds/japan/naming.png">japan · naming</a></li>
-<li><a href="../assets/builds/europe/naming.png">europe · naming</a></li>
-</ul>
-</div>
-</nav>
-</details>
-</aside>
-<main class="main">
-<div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span aria-hidden="true">/</span><span>Systems</span><span aria-hidden="true">/</span><span>&sect;26 The memory card</span></nav>
-<article class="prose">
+<main class="page">
+<header class="running-head">
+<a href="../index.html">&larr; Contents</a>
+<span class="running-title">Chapter 26. The memory card</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 26</p>
 <h1 id="the-memory-card">The memory card</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;26.&quot;;">
 <p>The game keeps one save file on the card in the first port (port 0, slot 0). What the file holds, its header and
 its encoded save word are in <a href="systems--files-and-memory.html">files-and-memory.md</a>; when the game saves and loads is in
 <a href="systems--game-flow.html">game-flow.md</a>. Between the two lie the kernel&#39;s card events and file calls
-(<code>src/memcard_io.c</code>) and the probe, command and transfer machine that drives them a step per frame
-(<code>src/memcard.c</code>). Their constants and enumerations are in <code>include/memcard_io.h</code> and <code>include/memcard.h</code>.</p>
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard_io.c"><code>src/memcard_io.c</code></a>) and the probe, command and transfer machine that drives them a step per frame
+(<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c"><code>src/memcard.c</code></a>). Their constants and enumerations are in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/memcard_io.h"><code>include/memcard_io.h</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/memcard.h"><code>include/memcard.h</code></a>.</p>
 <h2 id="the-kernels-side">The kernel&#39;s side</h2>
-<p><code>InitMemoryCard</code>, called once from <code>InitSystem</code> (<code>src/main.c</code>), starts the card driver (<code>InitCARD(1)</code>, <code>StartCARD</code>,
+<p><code>InitMemoryCard</code>, called once from <code>InitSystem</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>), starts the card driver (<code>InitCARD(1)</code>, <code>StartCARD</code>,
 <code>_bu_init</code>, <code>ChangeClearPAD(0)</code>) and opens eight events: the four outcomes of a card operation (done, error,
 timeout, new card) once for the software driver (<code>ev0</code> to <code>ev3</code>, <code>SwCARD</code>) and once for the hardware (<code>ev10</code> to
 <code>ev13</code>, <code>HwCARD</code>). Three ways of reading them:</p>
@@ -120,7 +54,7 @@ event; anything but done fails the call. Completion is left to the caller to pol
 <h2 id="the-probe">The probe</h2>
 <p><code>StepMemoryCardProbe</code> finds out, one step per call, whether a usable card is present. It keeps its step in
 <code>gMemoryCardProbeStep</code> and its last answer in <code>card_sts</code>, published only at the end of a round:</p>
-<pre><code>INFO       _card_info(channel); answer BUSY until published
+<pre class="listing"><code>INFO       _card_info(channel); answer BUSY until published
 WAIT_INFO  wait for a software event:
              done       OK; if the card&#39;s directory was read before, publish, else LOAD
              timeout    NO_CARD; publish
@@ -172,17 +106,16 @@ anything else is a save or load error. A file call that fails to start also clos
 Each ending returns the machine to idle.</p>
 <h2 id="who-drives-it">Who drives it</h2>
 <ul>
-<li><strong>Boot</strong> (states 33, 34, <code>src/memcard.c</code>): <code>InitBootAutoLoadState</code> starts a load; <code>UpdateBootAutoLoadState</code> calls <code>UpdateMemoryCard</code> until the status is no longer saving, loading or formatting, then goes to the opening whatever the outcome. A save that decodes has by then restored the options and unlocks.</li>
-<li><strong>Auto-save</strong> (states 31, 32): <code>InitAutoSaveState</code> starts an overwrite save. On a save error, no free block, no card or an unformatted card (and the load and format errors, which a save cannot give), <code>UpdateAutoSaveState</code> stops the CD, loads the options menu&#39;s art (<code>LoadOptionsMenuAssets</code>) and draws the error (<code>DrawAutoSaveErrorOverlay</code>) until cross is pressed on either pad, the cross button on every build rather than the region&#39;s confirm button. Then, or at once on success, it goes to <code>gAutoSaveReturnState</code>, which the caller set: the main menu after the options and after Katze&#39;s entrance (<code>UpdateSlashClearCutsceneState</code>, with the menu&#39;s cursor on VS), the opening after the credits (<code>UpdateCreditsState</code>, <code>src/story_state.c</code>).</li>
-<li><strong>The options menu</strong> (<code>UpdateOptionsMenu</code>, <code>src/menu_state.c</code>): confirm on the memory card row starts a load or a plain save, as the row&#39;s value says, and opens the status screen, which shows the message <code>gMemoryCardStatusToMsg</code> gives for the status and plays a success or error sound once. A finished outcome waits for confirm. An unformatted card or an existing save opens a yes-or-no screen instead (the cursor starting on yes): yes starts a format or an overwrite save, no returns to the rows. A formatted card is not loaded or saved afterwards: the player starts again.</li>
+<li><strong>Boot</strong> (states 33, 34, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c"><code>src/memcard.c</code></a>): <code>InitBootAutoLoadState</code> starts a load; <code>UpdateBootAutoLoadState</code> calls <code>UpdateMemoryCard</code> until the status is no longer saving, loading or formatting, then goes to the opening whatever the outcome. A save that decodes has by then restored the options and unlocks.</li>
+<li><strong>Auto-save</strong> (states 31, 32): <code>InitAutoSaveState</code> starts an overwrite save. On a save error, no free block, no card or an unformatted card (and the load and format errors, which a save cannot give), <code>UpdateAutoSaveState</code> stops the CD, loads the options menu&#39;s art (<code>LoadOptionsMenuAssets</code>) and draws the error (<code>DrawAutoSaveErrorOverlay</code>) until cross is pressed on either pad, the cross button on every build rather than the region&#39;s confirm button. Then, or at once on success, it goes to <code>gAutoSaveReturnState</code>, which the caller set: the main menu after the options and after Katze&#39;s entrance (<code>UpdateSlashClearCutsceneState</code>, with the menu&#39;s cursor on VS), the opening after the credits (<code>UpdateCreditsState</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_state.c"><code>src/story_state.c</code></a>).</li>
+<li><strong>The options menu</strong> (<code>UpdateOptionsMenu</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/menu_state.c"><code>src/menu_state.c</code></a>): confirm on the memory card row starts a load or a plain save, as the row&#39;s value says, and opens the status screen, which shows the message <code>gMemoryCardStatusToMsg</code> gives for the status and plays a success or error sound once. A finished outcome waits for confirm. An unformatted card or an existing save opens a yes-or-no screen instead (the cursor starting on yes): yes starts a format or an overwrite save, no returns to the rows. A formatted card is not loaded or saved afterwards: the player starts again.</li>
 </ul>
 </article>
-<nav class="pager" aria-label="Chapter navigation">
-<a class="pager-link pager-prev" href="systems--frame.html"><span class="pager-label">Previous</span><span class="pager-title">&larr; <span class="pager-sec">&sect;25</span> The frame</span></a>
-<a class="pager-link pager-next" href="systems--menus.html"><span class="pager-label">Next</span><span class="pager-title"><span class="pager-sec">&sect;27</span> The menus &rarr;</span></a>
-</nav>
-</div>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--frame.html">&larr; 25. The frame</a>
+<a class="foot-center" href="../index.html">Contents</a>
+<a class="foot-next" href="systems--menus.html">27. The menus &rarr;</a>
+</footer>
 </main>
-</div>
 </body>
 </html>
