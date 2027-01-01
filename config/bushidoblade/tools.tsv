@@ -1,6 +1,8 @@
 # The period tools this tree is built with, each by its file name in the kit, the version string it
-# carries, its size in bytes, its SHA-256 and the kit release this tree declares for it. A row with
-# kit 'not shipped' records a Sony Unix library tool that Sony never released in any PsyQ kit.
+# carries, its size in bytes, its SHA-256 and the kit release this tree declares for it. Rows with kit
+# 'source-buildable (GNU binutils)' name open-source GNU tools built natively for the host from
+# upstream sources and bundled patches (no host-specific binary SHA-256); rows with kit 'not shipped'
+# record Sony Unix library tools never shipped in a PsyQ kit.
 tool	version	size	sha256	kit	used as
 CPPPSX.EXE	2.7.2.SN32.3.7 Build 0001	114688	130748835d42c59880ee0d33dd0313d4c9b1a48ad5c2d67e2a3c34419590d4ec	psyq-3.6	preprocessor of every C unit
 CC1PSX.EXE	2.7.2.SN32.3.7 Build 0001	1409024	5594a2241d1ddaa26a61a68597d529faf9a843f89b7c288671bb325b8bc72f90	psyq-3.6	compiler of the programs; compiler of the library LIBGPU

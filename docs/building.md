@@ -75,10 +75,10 @@ GPU, SPU, CD, and memory card planes before comparing retail against rebuilt):
 
 | Scenario | Build & timing | Frames | Verified path and witnesses |
 | --- | --- | ---: | --- |
-| `usa_vs_combat` | `SCUS_941.80`, NTSC 60 Hz | 3,100 | Boot banner (`VER.1.1c`) and splash (`BIN1/SCEAP.TIM`) → real-time 3D opening → Main Menu (Circle rejected, Cross confirms VS `gPlayMode = 1`) → two-pad Character/Weapon/Stage Select → 3D arena combat (`BIN0/KT_KT.`, `DATA2/S17.DAT`); P1 advances and lands a non-lethal torso wound (`torsoWoundCount` 0→1) and stagger on P2 (1,006,235 GP0 polygons, 767 distinct frames). |
-| `japan_vs_blade_lock` | `SLPM_860.20`, NTSC 60 Hz | 2,700 | Boot banner (`VER.1.1`, no splash) → real-time 3D opening → Main Menu (Cross rejected, Circle confirms VS `gPlayMode = 1`) → two-pad select (Circle) → 3D arena combat with simultaneous two-pad attacks entering a live blade lock (`gBladeLockState` 0→1, both fighters entering `FIGHTER_ACTION_BLADE_LOCK`, 924,258 GP0 polygons, 695 distinct frames). |
-| `europe_vs_combat_pal` | `SCES_008.99`, PAL 50 Hz | 3,350 | Boot banner (`VER.1.1d`, `EUROPE VERSION`) and two PAL splashes (`BIN1/SCEEP.TIM`, `BIN1/WARNING.TIM`) → 640×256 PAL real-time opening → Main Menu (Circle rejected, Cross confirms VS) → two-pad select → 3D PAL arena combat with P1 attack landing a non-lethal torso wound and stagger on P2 (966,867 GP0 polygons, 778 distinct frames). |
-| `usa_slash_mode` | `SCUS_941.80`, NTSC 60 Hz | 2,700 | Boot → Main Menu (entry 2, `gPlayMode = 3` Slash mode) → 1P Character/Weapon select → 3D Slash arena combat against a live AI opponent (`UpdateFighterAiInput`, 566,400 GP0 polygons, 565 distinct frames). |
+| `usa_vs_combat` | `SCUS_941.80`, NTSC 60 Hz | 3,100 | Boot banner (`VER.1.1c`) and splash (`BIN1/SCEAP.TIM`) → real-time 3D opening → Main Menu (Circle rejected, Cross confirms VS `gPlayMode = 1`) → two-pad Character/Weapon/Stage Select → 3D arena combat (`BIN0/KT_KT.`, `DATA2/S17.DAT`); P1 advances and lands a non-lethal torso wound (`torsoWoundCount` 0→1) and stagger on P2 (988,822 GP0 polygons, 751 distinct frames). |
+| `japan_vs_blade_lock` | `SLPM_860.20`, NTSC 60 Hz | 2,700 | Boot banner (`VER.1.1`, no splash) → real-time 3D opening → Main Menu (Cross rejected, Circle confirms VS `gPlayMode = 1`) → two-pad select (Circle) → 3D arena combat with simultaneous two-pad attacks entering a live blade lock (`gBladeLockState` 0→1, both fighters entering `FIGHTER_ACTION_BLADE_LOCK`, 936,986 GP0 polygons, 683 distinct frames). |
+| `europe_vs_combat_pal` | `SCES_008.99`, PAL 50 Hz | 3,350 | Boot banner (`VER.1.1d`, `EUROPE VERSION`) and two PAL splashes (`BIN1/SCEEP.TIM`, `BIN1/WARNING.TIM`) → 640×256 PAL real-time opening → Main Menu (Circle rejected, Cross confirms VS) → two-pad select → 3D PAL arena combat with P1 attack landing a non-lethal torso wound and stagger on P2 (953,401 GP0 polygons, 757 distinct frames). |
+| `usa_slash_mode` | `SCUS_941.80`, NTSC 60 Hz | 2,700 | Boot → Main Menu (entry 2, `gPlayMode = 3` Slash mode) → 1P Character/Weapon select → 3D Slash arena combat against a live AI opponent (`UpdateFighterAiInput`, 554,379 GP0 polygons, 546 distinct frames). |
 
 Across these four scenarios, every rebuilt executable matched its retail counterpart across all observable
 hardware planes, reaching 2,100 of 4,398 catalogued regional routine entries (1,384 of 2,971 game entries
@@ -121,21 +121,29 @@ Europe whereas Japan's 1,496 B headroom bounds growth there below +4,096 B.
 
 ## The tools
 
-All hashes are SHA-256; `config/bushidoblade/tools.tsv` lists each by hash.
+All hashes are SHA-256; `config/bushidoblade/tools.tsv` lists each by hash and kit label. In `tools.tsv` and
+`build.sh`, the primary `psyq-3.6` kit slot (`PSYQ_3_6`) groups Sony's Runtime Library 3.6 headers (`DTL-S2310`)
+together with the five Win32 companion binaries staged alongside them (`CPPPSX`, `CC1PSX 2.7.2.SN32.3.7`,
+`ASMPSX 2.34`, `ASPSX 2.56` from the Japanese PsyQ 4.0 disc `DTL-S2320`, and `DMPSX 3.04` from the Japanese
+PsyQ 4.3 disc `DTL-S2340`). The table below records both each tool's `tools.tsv` kit label and its original Sony
+distribution disc:
 
-| Role | Tool | Version | SHA-256 | Where it ships |
-| --- | --- | --- | --- | --- |
-| Preprocessor | CPPPSX | GNU C 2.7.2.SN32.3.7 Build 0001 | `130748835d42c59880ee0d33dd0313d4c9b1a48ad5c2d67e2a3c34419590d4ec` | Japanese PsyQ 4.0 disc (DTL-S2320), Win32 |
-| Compiler (game) | CC1PSX | GNU C 2.7.2.SN32.3.7 Build 0001, linked 1997-02-10 | `5594a2241d1ddaa26a61a68597d529faf9a843f89b7c288671bb325b8bc72f90` | Japanese PsyQ 4.0 disc (DTL-S2320), Win32 |
-| Assembler (game, LIBSN) | ASPSX | 2.21, 1995-06-22, 60,665 B | `b52bf3d40a516333e679f18e9297883158e3015e8d97ac501e108b049617ce41` | PsyQ 3.3 kit, DOS behind the X-32 extender |
-| GTE post-processor | DMPSX | 3.04 | `d4b19e89d485fb5536303200f7dd53e328178d9b5e80fe079a7d4ce36955eb92` | Japanese PsyQ 4.3 disc (DTL-S2340), Win32 |
-| Assembler (hand-written units) | ASMPSX | 2.34 | `a004d4befb77bcbadfd6b042bd5f384bd33ee16061f694812ccb9a8a4c661fe5` | Japanese PsyQ 4.0 disc, Win32 |
-| Linker | PSYLINK | 2.27, 1995-08-30, 55,881 B | `39c9e16ba84ddfb366004dc36f9c0b5a30f9908e56f8fca4b06ddb6eb748243b` | PsyQ 3.3 kit, DOS behind the X-32 extender |
-| Compiler (Runtime Library 3.6) | CC1PSX | GNU C 2.6.0 [AL 1.1, MM 40] Sony Playstation, 1994-10-07 | `6587ed37f9f8795f8e47601d3a71167e93c832959f2f314e08d11c53be04661e` | PsyQ 3.3 and 3.5 kits (Japanese Runtime Library 3.5 disc, DTL-S2300), DOS (DJGPP) |
-| Assembler (Runtime Library 3.6) | ASPSX | 2.34 | `313b950580ab63eeed5c69f1adc96628c65b20ab5f6e5438cb414eae22c8c68b` | PsyQ 3.5 and 3.6 kits, DOS |
-| Assembler (LIBGPU 3.7) | ASPSX | 2.56 | `7f928fa89e143facd75737822b08bb63fb41a06415ba943393db727aa398efc8` | Japanese PsyQ 4.0 disc, Win32 |
+| Role | Tool | Version | SHA-256 | `tools.tsv` kit label | Original Sony distribution disc |
+| --- | --- | --- | --- | --- | --- |
+| Preprocessor | CPPPSX | GNU C 2.7.2.SN32.3.7 Build 0001 | `130748835d42c59880ee0d33dd0313d4c9b1a48ad5c2d67e2a3c34419590d4ec` | `psyq-3.6` | Japanese PsyQ 4.0 disc (DTL-S2320), Win32 |
+| Compiler (game) | CC1PSX | GNU C 2.7.2.SN32.3.7 Build 0001, linked 1997-02-10 | `5594a2241d1ddaa26a61a68597d529faf9a843f89b7c288671bb325b8bc72f90` | `psyq-3.6` | Japanese PsyQ 4.0 disc (DTL-S2320), Win32 |
+| Assembler (game, LIBSN) | ASPSX | 2.21, 1995-06-22, 60,665 B | `b52bf3d40a516333e679f18e9297883158e3015e8d97ac501e108b049617ce41` | `psyq-3.3-dos` | PsyQ 3.3 kit, DOS behind the X-32 extender |
+| GTE post-processor | DMPSX | 3.04 | `d4b19e89d485fb5536303200f7dd53e328178d9b5e80fe079a7d4ce36955eb92` | `psyq-3.6` | Japanese PsyQ 4.3 disc (DTL-S2340), Win32 |
+| Assembler (hand-written units) | ASMPSX | 2.34 | `a004d4befb77bcbadfd6b042bd5f384bd33ee16061f694812ccb9a8a4c661fe5` | `psyq-3.6` | Japanese PsyQ 4.0 disc (DTL-S2320), Win32 |
+| Linker | PSYLINK | 2.27, 1995-08-30, 55,881 B | `39c9e16ba84ddfb366004dc36f9c0b5a30f9908e56f8fca4b06ddb6eb748243b` | `psyq-3.3-dos` | PsyQ 3.3 kit, DOS behind the X-32 extender |
+| Compiler (Runtime Library 3.6) | CC1PSX | GNU C 2.6.0 [AL 1.1, MM 40] Sony Playstation, 1994-10-07 | `6587ed37f9f8795f8e47601d3a71167e93c832959f2f314e08d11c53be04661e` | `psyq-3.5-dos` | PsyQ 3.3 and 3.5 kits (Japanese Runtime Library 3.5 disc, DTL-S2300), DOS (DJGPP) |
+| Assembler (Runtime Library 3.6) | ASPSX | 2.34 | `313b950580ab63eeed5c69f1adc96628c65b20ab5f6e5438cb414eae22c8c68b` | `psyq-3.6-dos` | PsyQ 3.5 and 3.6 kits, DOS |
+| Assembler (LIBGPU 3.7) | ASPSX | 2.56 | `7f928fa89e143facd75737822b08bb63fb41a06415ba943393db727aa398efc8` | `psyq-3.6` | Japanese PsyQ 4.0 disc (DTL-S2320), Win32 |
 
-The headers are those of Sony's Runtime Library 3.6 (Japanese disc, DTL-S2310, 1996-10).
+The headers are those of Sony's Runtime Library 3.6 (Japanese disc, DTL-S2310, 1996-10). When running `build.sh`
+against unmodified disc trees rather than a staged composite `PSYQ_3_6` directory, pass all source kit
+directories (3.6 headers, 4.0 Win32, 4.3 Win32, 3.3 DOS, 3.5 DOS, and 3.6 DOS) via `PSYQ_ROOTS` so `build.sh`
+resolves every tool by filename and SHA-256.
 
 ### The compiler and its flags
 

@@ -79,10 +79,13 @@ the reader's choice.
 ### Verifying with `build.sh`
 
 `build.sh` is a standalone POSIX shell script generated from the tables in `config/bushidoblade/`. Point it at
-your copies of the four PsyQ kit releases (`PSYQ_3_6`, `PSYQ_3_3_DOS`, `PSYQ_3_5_DOS`, `PSYQ_3_6_DOS`, or
-`PSYQ_ROOTS`), your retail executables (`SCUS_EXE`, `SLPM_EXE`, `SCES_EXE`, or `ORIG_DIR`), and a `DOS_RUNNER`
-(plus `WIN32_RUNNER` off Windows), then run `sh build.sh`. It verifies every tool and SDK header by SHA-256,
-compiles all 12 libraries and 103 game units from source, links all three executables, and checks each SHA-256.
+your copies of the required PsyQ kit slots (`PSYQ_3_6` — Runtime Library 3.6 headers from `DTL-S2310` paired with
+the pinned Win32 tools from Japanese PsyQ 4.0 `DTL-S2320` and 4.3 `DTL-S2340` — plus `PSYQ_3_3_DOS`,
+`PSYQ_3_5_DOS`, `PSYQ_3_6_DOS`, or pass all unmodified disc trees in `PSYQ_ROOTS`; see
+[docs/building.md](docs/building.md#the-tools)), your retail executables (`SCUS_EXE`, `SLPM_EXE`, `SCES_EXE`, or
+`ORIG_DIR`), and a `DOS_RUNNER` (plus `WIN32_RUNNER` off Windows), then run `sh build.sh`. It verifies every tool
+and SDK header by SHA-256, compiles all 12 libraries and 103 game units from source, links all three executables,
+and checks each SHA-256.
 
 ```
 export PSYQ_3_6=/path/to/psyq-3.6 PSYQ_3_3_DOS=/path/to/psyq-3.3-dos
