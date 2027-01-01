@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build history and retail revisions | Bushido Blade Technical Reference</title>
+<meta name="description" content="Each executable prints its version at boot and carries the time it was built (src/main.c, src/movie.c):">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/history.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/history.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build history and retail revisions | Bushido Blade Technical Reference">
+<meta property="og:description" content="Each executable prints its version at boot and carries the time it was built (src/main.c, src/movie.c):">
+<meta property="og:image" content="https://virtualonno.github.io/bushido/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build history and retail revisions | Bushido Blade Technical Reference">
+<meta name="twitter:description" content="Each executable prints its version at boot and carries the time it was built (src/main.c, src/movie.c):">
+<meta name="twitter:image" content="https://virtualonno.github.io/bushido/assets/social-preview.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Build history and retail revisions","description":"Each executable prints its version at boot and carries the time it was built (src/main.c, src/movie.c):","url":"https://virtualonno.github.io/bushido/book/history.html","isPartOf":{"@type":"WebSite","name":"Bushido Blade","url":"https://virtualonno.github.io/bushido/"},"image":"https://virtualonno.github.io/bushido/assets/social-preview.png","dateModified":"2027-01-01T06:57:56Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bushido Blade","item":"https://virtualonno.github.io/bushido/"},{"@type":"ListItem","position":2,"name":"Reference"},{"@type":"ListItem","position":3,"name":"Build history and retail revisions","item":"https://virtualonno.github.io/bushido/book/history.html"}]}]}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+<header class="running-head">
+<a href="../index.html#contents">&larr; Contents</a>
+<span class="running-title">Chapter 3. Build history and retail revisions</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 3</p>
+<h1 id="build-history-and-retail-revisions">Build history and retail revisions</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;3.&quot;;">
+<p>Each executable prints its version at boot and carries the time it was built (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c"><code>src/main.c</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c"><code>src/movie.c</code></a>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Build</th><th>Banner</th><th>Built</th></tr>
+</thead>
+<tbody>
+<tr><td>Japan, SLPM-86020</td><td><code>BUSHIDO BLADE VER.1.1</code></td><td>Thu Feb 13 17:40:18 1997</td></tr>
+<tr><td>North America, SCUS-94180</td><td><code>BUSHIDO BLADE VER.1.1c</code></td><td>Thu May 29 16:48:29 1997</td></tr>
+<tr><td>Europe, SCES-00899</td><td><code>BUSHIDO BLADE VER.1.1d</code>, <code>EUROPE VERSION</code></td><td>Thu Jun 19 02:22:48 1997</td></tr>
+</tbody>
+</table>
+</div>
+<p>The Japanese release came first. The North American build is the game localised for English, and the European
+build is the North American one made for PAL televisions. One source tree builds all three: the North American
+build is the plain text, and <code>#ifdef VERSION_JP</code> or <code>VERSION_EU</code> marks where another build differs.</p>
+<h2 id="how-much-differs">How much differs</h2>
+<p>Compared routine by routine, each routine paired with the one the other build compiles from the same source, and
+with addresses set aside (two routines are the same when their bytes agree once relocation is undone):</p>
+<ul>
+<li><strong>Japan against North America:</strong> of the North American build&#39;s 984 routines, 784 are the same in Japan, 183 differ and 17 have no counterpart; Japan has 39 routines the North American build lacks.</li>
+<li><strong>Europe against North America:</strong> 976 are the same and 8 differ; neither build has a routine the other lacks.</li>
+</ul>
+<p>Many of the 183 differ only in a record&#39;s layout. The fighter record is 808 bytes outside Japan and 792 in it (a
+fighter carries up to 16 thrown sub-weapons outside Japan and 11 in it, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/fighter.h"><code>include/fighter.h</code></a>), and every routine
+that reaches a field past the change differs in its offsets.</p>
+<h2 id="what-only-the-japanese-build-has">What only the Japanese build has</h2>
+<ul>
+<li><strong>Analog controller support.</strong> The Analog Controller menu (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/analog_menu.c"><code>src/analog_menu.c</code></a>: rumble on or off and a stick test for both pads) and the stick handling of <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c"><code>src/pad.c</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L169"><code>IsPadAnalog</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L119"><code>CalibratePadSticks</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L144"><code>CapturePadStickCentres</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L81"><code>StickToDpadButtons</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/pad.c#L100"><code>StickToFaceButtons</code></a>) exist only here.</li>
+<li><strong>Routines the later builds do not have,</strong> among them four more rotation-matrix builders, a ground projection and two double-sided polygon drawers in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/rot_matrix.c"><code>src/rot_matrix.c</code></a>, mesh scaling, flat-primitive and billboard drawers and screen-depth helpers in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/model_table.c"><code>src/model_table.c</code></a>, and packed sine and cosine lookups in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/render.s"><code>src/render.s</code></a>.</li>
+<li><strong>Movies decoded at 24 bits,</strong> straight to the screen (<code>STR/</code> on its disc).</li>
+</ul>
+<h2 id="what-only-the-north-american-and-european-builds-have">What only the North American and European builds have</h2>
+<ul>
+<li><strong>Subtitles.</strong> All of <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subtitle.c"><code>src/subtitle.c</code></a>: English captions for the story cutscenes, prologues, endings and movies, and the fighters&#39; taunts. The discs carry the subtitle banks the Japanese disc lacks.</li>
+<li><strong>A new movie player.</strong> The movies were re-encoded at 16 bits (<code>STR16/</code>); each frame is decoded into memory and drawn as 80 textured strips across a 640 by 240 screen (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c#L148"><code>StartMoviePlayback</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c#L202"><code>BuildMovieTileQuads</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c#L604"><code>UploadMovieFrameSlices</code></a> in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c"><code>src/movie.c</code></a>), so the subtitles can be drawn over it (<a href="systems--movies.html">movies.md</a>).</li>
+<li><strong>The publisher&#39;s splash screen</strong> at boot (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/splash.c#L34"><code>PlayBootSplashScreen</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/splash.c"><code>src/splash.c</code></a>): one screen in North America, two PAL screens in Europe.</li>
+<li><strong>Routines of their own for the pause, demo and replay overlays</strong> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/font_hud.c#L763"><code>ShowPauseOverlay</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/font_hud.c#L620"><code>DrawDemoOverlayText</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/font_hud.c#L625"><code>DrawReplayOverlayText</code></a> in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/font_hud.c"><code>src/font_hud.c</code></a>), which have no counterpart in the Japanese build.</li>
+<li><strong>The confirm button.</strong> Menus confirm with Circle and cancel with Cross in Japan, the reverse elsewhere (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/pad.h"><code>include/pad.h</code></a>).</li>
+</ul>
+<h2 id="what-the-european-build-changes">What the European build changes</h2>
+<ul>
+<li><strong>PAL video.</strong> <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c#L201"><code>main</code></a> sets the PAL mode before anything else, and the 240 lines of the picture are shown 28 lines down the taller PAL screen (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/display_buffer.h"><code>include/display_buffer.h</code></a>; screen offset Y = 28, not VRAM Y = 28).</li>
+<li><strong>Changed routine bodies (8).</strong> Exactly eight routines compile different instructions from the North American build: <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c#L201"><code>main</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/main.c#L134"><code>InitSystem</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/splash.c#L34"><code>PlayBootSplashScreen</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_overlay.c#L169"><code>UpdateOpeningBannerPackets</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c#L60"><code>SetupMovieWorkspace</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c#L148"><code>StartMoviePlayback</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c#L636"><code>RunMoviePlaybackLoop</code></a> and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/movie.c#L399"><code>FetchNextMovieFrame</code></a> (covering PAL setup, the two PAL boot splash screens, opening banner timing and PAL movie pacing).</li>
+<li><strong>Changed initialized data.</strong> Those eight routine bodies are not the total behavioural difference: several routines whose instructions are identical read region-specific initialized data tables and constants retimed for 25 frames (50 fields) a second—credits strip scroll positions and strip count (<code>gCreditsEntries</code> in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/credits.c"><code>src/credits.c</code></a>, where North America carries three extra strips), opening script card and end delays (<code>OPENING_DEMO_CARD_DELAY</code> and <code>OPENING_DEMO_END_DELAY</code> in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_demo.c"><code>src/opening_demo.c</code></a>), prologue durations (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/story_slideshow.c"><code>src/story_slideshow.c</code></a>), opening overlay hold and title fade (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/opening_overlay.c"><code>src/opening_overlay.c</code></a>), plus the boot banner (<code>BUSHIDO BLADE VER.1.1d</code>, <code>EUROPE VERSION</code>) and the memory card file name. The subtitles embedded in the executable (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subtitle.c"><code>src/subtitle.c</code></a>) keep the same frame counts in both builds.</li>
+</ul>
+<h2 id="saves">Saves</h2>
+<p>Each build names its memory card file by its own serial: <code>BISLPM-86020BUSHIDO1</code>, <code>BASCUS-94180BUSHIDO1</code>,
+<code>BESCES-00899BUSHIDO1</code> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/memcard.c"><code>src/memcard.c</code></a>). The Japanese save&#39;s icon cycles through its three frames (format
+0x13), the others show the first alone (0x11), and Japan&#39;s save titles are in Japanese
+(<a href="systems--files-and-memory.html">files-and-memory.md</a> gives the save&#39;s format).</p>
+</article>
+<footer class="running-foot">
+<a class="foot-prev" href="formats.html">&larr; 2. The disc and its formats</a>
+<a class="foot-center" href="../index.html#contents">Contents</a>
+<a class="foot-next" href="systems--frame.html">4. The frame &rarr;</a>
+</footer>
+</main>
+</body>
+</html>

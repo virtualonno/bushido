@@ -1,0 +1,309 @@
+{
+  "schema": "monograph.catalog_entry.v1",
+  "public_repo": "virtualonno/bushido",
+  "title": "Bushido Blade",
+  "product": "Bushido Blade",
+  "platform": "PlayStation (PS1/PSX)",
+  "kind": "matching decompilation and disassembly",
+  "description": "Bushido Blade (PS1/PSX) 100% matching decompilation and disassembly: Japan, US, and Europe retail releases",
+  "homepage": "https://virtualonno.github.io/bushido/",
+  "repo_url": "https://github.com/virtualonno/bushido",
+  "social_image": "https://virtualonno.github.io/bushido/assets/social-preview.png",
+  "sitemap_url": "https://virtualonno.github.io/bushido/sitemap.xml",
+  "topics": [
+    "bushido-blade",
+    "c",
+    "decomp",
+    "decompilation",
+    "disassembly",
+    "game-preservation",
+    "matching-decompilation",
+    "matching-disassembly",
+    "mips",
+    "playstation",
+    "ps1",
+    "psx",
+    "psyq",
+    "reverse-engineering"
+  ],
+  "published_at": "2027-01-01T06:57:56Z",
+  "chapter_count": 36,
+  "findings_count": 78,
+  "dossiers": [],
+  "chapters": [
+    {
+      "part": "Reference",
+      "number": "1",
+      "title": "Program map",
+      "slug": "program-map",
+      "url": "https://virtualonno.github.io/bushido/book/program-map.html"
+    },
+    {
+      "part": "Reference",
+      "number": "2",
+      "title": "The disc and its formats",
+      "slug": "formats",
+      "url": "https://virtualonno.github.io/bushido/book/formats.html"
+    },
+    {
+      "part": "Reference",
+      "number": "3",
+      "title": "Build history and retail revisions",
+      "slug": "history",
+      "url": "https://virtualonno.github.io/bushido/book/history.html"
+    },
+    {
+      "part": "Systems",
+      "number": "4",
+      "title": "The frame",
+      "slug": "systems--frame",
+      "url": "https://virtualonno.github.io/bushido/book/systems--frame.html"
+    },
+    {
+      "part": "Systems",
+      "number": "5",
+      "title": "Rendering",
+      "slug": "systems--rendering",
+      "url": "https://virtualonno.github.io/bushido/book/systems--rendering.html"
+    },
+    {
+      "part": "Systems",
+      "number": "6",
+      "title": "Models and animation",
+      "slug": "systems--models",
+      "url": "https://virtualonno.github.io/bushido/book/systems--models.html"
+    },
+    {
+      "part": "Systems",
+      "number": "7",
+      "title": "Cloth",
+      "slug": "systems--cloth",
+      "url": "https://virtualonno.github.io/bushido/book/systems--cloth.html"
+    },
+    {
+      "part": "Systems",
+      "number": "8",
+      "title": "Lighting and fog",
+      "slug": "systems--lighting",
+      "url": "https://virtualonno.github.io/bushido/book/systems--lighting.html"
+    },
+    {
+      "part": "Systems",
+      "number": "9",
+      "title": "The camera",
+      "slug": "systems--camera",
+      "url": "https://virtualonno.github.io/bushido/book/systems--camera.html"
+    },
+    {
+      "part": "Systems",
+      "number": "10",
+      "title": "Stages",
+      "slug": "systems--stages",
+      "url": "https://virtualonno.github.io/bushido/book/systems--stages.html"
+    },
+    {
+      "part": "Systems",
+      "number": "11",
+      "title": "Audio",
+      "slug": "systems--audio",
+      "url": "https://virtualonno.github.io/bushido/book/systems--audio.html"
+    },
+    {
+      "part": "Systems",
+      "number": "12",
+      "title": "Files and memory",
+      "slug": "systems--files-and-memory",
+      "url": "https://virtualonno.github.io/bushido/book/systems--files-and-memory.html"
+    },
+    {
+      "part": "Systems",
+      "number": "13",
+      "title": "The memory card",
+      "slug": "systems--memory-card",
+      "url": "https://virtualonno.github.io/bushido/book/systems--memory-card.html"
+    },
+    {
+      "part": "Systems",
+      "number": "14",
+      "title": "Numbers and units",
+      "slug": "systems--fixed-point",
+      "url": "https://virtualonno.github.io/bushido/book/systems--fixed-point.html"
+    },
+    {
+      "part": "Systems",
+      "number": "15",
+      "title": "Effects",
+      "slug": "systems--effects",
+      "url": "https://virtualonno.github.io/bushido/book/systems--effects.html"
+    },
+    {
+      "part": "Systems",
+      "number": "16",
+      "title": "Weather",
+      "slug": "systems--weather",
+      "url": "https://virtualonno.github.io/bushido/book/systems--weather.html"
+    },
+    {
+      "part": "Systems",
+      "number": "17",
+      "title": "Video memory",
+      "slug": "systems--vram",
+      "url": "https://virtualonno.github.io/bushido/book/systems--vram.html"
+    },
+    {
+      "part": "Systems",
+      "number": "18",
+      "title": "The fighter",
+      "slug": "systems--fighter",
+      "url": "https://virtualonno.github.io/bushido/book/systems--fighter.html"
+    },
+    {
+      "part": "Systems",
+      "number": "19",
+      "title": "Input",
+      "slug": "systems--input",
+      "url": "https://virtualonno.github.io/bushido/book/systems--input.html"
+    },
+    {
+      "part": "Systems",
+      "number": "20",
+      "title": "Combat",
+      "slug": "systems--combat",
+      "url": "https://virtualonno.github.io/bushido/book/systems--combat.html"
+    },
+    {
+      "part": "Systems",
+      "number": "21",
+      "title": "Frame events and combat events",
+      "slug": "systems--combat-events",
+      "url": "https://virtualonno.github.io/bushido/book/systems--combat-events.html"
+    },
+    {
+      "part": "Systems",
+      "number": "22",
+      "title": "Weapons and sub-weapons",
+      "slug": "systems--weapons",
+      "url": "https://virtualonno.github.io/bushido/book/systems--weapons.html"
+    },
+    {
+      "part": "Systems",
+      "number": "23",
+      "title": "The computer opponent",
+      "slug": "systems--ai",
+      "url": "https://virtualonno.github.io/bushido/book/systems--ai.html"
+    },
+    {
+      "part": "Systems",
+      "number": "24",
+      "title": "Game flow",
+      "slug": "systems--game-flow",
+      "url": "https://virtualonno.github.io/bushido/book/systems--game-flow.html"
+    },
+    {
+      "part": "Systems",
+      "number": "25",
+      "title": "Story mode and the code of honour",
+      "slug": "systems--story",
+      "url": "https://virtualonno.github.io/bushido/book/systems--story.html"
+    },
+    {
+      "part": "Systems",
+      "number": "26",
+      "title": "The menus",
+      "slug": "systems--menus",
+      "url": "https://virtualonno.github.io/bushido/book/systems--menus.html"
+    },
+    {
+      "part": "Systems",
+      "number": "27",
+      "title": "Character select",
+      "slug": "systems--character-select",
+      "url": "https://virtualonno.github.io/bushido/book/systems--character-select.html"
+    },
+    {
+      "part": "Systems",
+      "number": "28",
+      "title": "The opening",
+      "slug": "systems--opening",
+      "url": "https://virtualonno.github.io/bushido/book/systems--opening.html"
+    },
+    {
+      "part": "Systems",
+      "number": "29",
+      "title": "Story presentation",
+      "slug": "systems--story-presentation",
+      "url": "https://virtualonno.github.io/bushido/book/systems--story-presentation.html"
+    },
+    {
+      "part": "Systems",
+      "number": "30",
+      "title": "Movies",
+      "slug": "systems--movies",
+      "url": "https://virtualonno.github.io/bushido/book/systems--movies.html"
+    },
+    {
+      "part": "Systems",
+      "number": "31",
+      "title": "The rules of a match",
+      "slug": "systems--match-rules",
+      "url": "https://virtualonno.github.io/bushido/book/systems--match-rules.html"
+    },
+    {
+      "part": "Investigations and findings",
+      "number": "32",
+      "title": "Preservation findings",
+      "slug": "findings",
+      "url": "https://virtualonno.github.io/bushido/book/findings.html"
+    },
+    {
+      "part": "Appendices",
+      "number": "A",
+      "title": "Building",
+      "slug": "building",
+      "url": "https://virtualonno.github.io/bushido/book/building.html"
+    },
+    {
+      "part": "Appendices",
+      "number": "B",
+      "title": "Names",
+      "slug": "names",
+      "url": "https://virtualonno.github.io/bushido/book/names.html"
+    },
+    {
+      "part": "Appendices",
+      "number": "C",
+      "title": "Assembly units",
+      "slug": "assembly",
+      "url": "https://virtualonno.github.io/bushido/book/assembly.html"
+    },
+    {
+      "part": "Appendices",
+      "number": "D",
+      "title": "Kept compiler constructs",
+      "slug": "kept-constructs",
+      "url": "https://virtualonno.github.io/bushido/book/kept-constructs.html"
+    }
+  ],
+  "verification_ledger": [
+    {
+      "axis": "Source matching",
+      "status": "verified",
+      "detail": "4,404 / 4,404 routines; 1,265,176 / 1,265,176 code bytes exact"
+    },
+    {
+      "axis": "Linked-image parity",
+      "status": "verified",
+      "detail": "3 / 3 executables; 1,796,096 / 1,796,096 bytes identical"
+    },
+    {
+      "axis": "Runtime parity",
+      "status": "verified",
+      "detail": "4 / 4 declared scenarios match retail in lockstep (11,850 steps compared)"
+    },
+    {
+      "axis": "Symbol naming",
+      "status": "partial",
+      "detail": "4,404 / 4,404 routines; 1,414 / 1,414 data; 348 / 353 types named"
+    }
+  ]
+}

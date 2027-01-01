@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather | Bushido Blade Technical Reference</title>
+<meta name="description" content="Snow falls on eleven stages (0 to 8, 10 and 22) and rain on Dozaemon Moat.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--weather.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--weather.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Weather | Bushido Blade Technical Reference">
+<meta property="og:description" content="Snow falls on eleven stages (0 to 8, 10 and 22) and rain on Dozaemon Moat.">
+<meta property="og:image" content="https://virtualonno.github.io/bushido/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Weather | Bushido Blade Technical Reference">
+<meta name="twitter:description" content="Snow falls on eleven stages (0 to 8, 10 and 22) and rain on Dozaemon Moat.">
+<meta name="twitter:image" content="https://virtualonno.github.io/bushido/assets/social-preview.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Weather","description":"Snow falls on eleven stages (0 to 8, 10 and 22) and rain on Dozaemon Moat.","url":"https://virtualonno.github.io/bushido/book/systems--weather.html","isPartOf":{"@type":"WebSite","name":"Bushido Blade","url":"https://virtualonno.github.io/bushido/"},"image":"https://virtualonno.github.io/bushido/assets/social-preview.png","dateModified":"2027-01-01T06:57:56Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bushido Blade","item":"https://virtualonno.github.io/bushido/"},{"@type":"ListItem","position":2,"name":"Systems"},{"@type":"ListItem","position":3,"name":"Weather","item":"https://virtualonno.github.io/bushido/book/systems--weather.html"}]}]}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+<header class="running-head">
+<a href="../index.html#contents">&larr; Contents</a>
+<span class="running-title">Chapter 16. Weather</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 16</p>
+<h1 id="weather">Weather</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;16.&quot;;">
+<p>Snow falls on eleven stages (0 to 8, 10 and 22) and rain on Dozaemon Moat. Both are particles kept in a box
+around the camera rather than placed in the stage, moved and drawn by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weather.c"><code>src/weather.c</code></a> from the stage&#39;s post-cull
+routine (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_callbacks.c"><code>src/stage_callbacks.c</code></a>, <a href="systems--stages.html">stages.md</a>), with their state in a 0x15F0-byte work area that
+<code>gParticleWork</code> points to (<code>gSnowWorkStorage</code> or <code>gRainWorkStorage</code>). They drift with the stage wind:
+<code>gWindState</code> points at cloth wind channel 2, which <code>gStageWindTable</code> sets each frame (<a href="systems--cloth.html">cloth.md</a>).
+Distances are world units and Y grows downward. The drops and flakes are linked straight into the ordering table
+by depth, like the other effects (<a href="systems--effects.html">effects.md</a>).</p>
+<h2 id="snow">Snow</h2>
+<p>The stages with snow (0 to 8, 10, 22) call <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weather.c#L95"><code>InitSnowSystem</code></a> with the texture at (0x280, 0x100). 192 flakes are kept
+in a box 0x8000 units wide around the camera; each frame <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weather.c#L144"><code>UpdateAndDrawSnow</code></a> moves the first <code>density x 4</code> of them
+(Stages 0, 2, 4 to 8 and 22 pass 0x40, so all 192; Stage 1 0x20, Stage 10 0x10, Stage 3 4): down 16 to 23 units, a
+random step of -8 to 7 across, the stage wind (<a href="systems--stages.html">stages.md</a>), less the camera&#39;s own motion. A flake that
+was off screen last frame falls 1,000 a frame instead, and one below the stage&#39;s snow floor (<code>gStageSnowGroundY</code>)
+starts again 6,000 above the camera at a random place. A flake off screen is also tried at its positions wrapped
+half the box along X, Z or both. At most 48 are drawn, as semi-transparent rectangles 2 by 2 to 16 by 8 pixels by
+depth (<code>gSnowQuadExtents</code>), from two packet sets used on alternate frames.</p>
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_callbacks.c#L147"><code>InitStageSnowIfEnabled</code></a> restarts the snow when a bout starts and when the replay, the victory scene or the story
+states reset the scene, but only on Stages 0, 1, 3, 4, 5 and 10; on 2, 6, 7, 8 and 22 the flakes carry on
+(<a href="findings.html">findings</a>).</p>
+<h2 id="rain">Rain</h2>
+<p>Dozaemon Moat has rain (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weather.c#L290"><code>InitRainParticles</code></a>): 128 drops as gouraud lines 720 units long from <code>gRainColorTop</code>
+(0x40, 0x60, 0x90) to <code>gRainColorBottom</code> (0xA0, 0xA0, 0xC0), or their luminance in monochrome. A drop falls 720
+a frame with the wind (2,880 before it is first drawn), and where it meets the floor (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_moat.c#L324"><code>GetMoatFloorHeight</code></a>) it
+becomes a 200-unit splash showing three 16-texel frames, one a frame, then waits. A waiting drop is restarted
+with a chance of 1 in 8 a frame while a counter of tries (<code>restartTries</code>) is below 128; each waiting drop tried
+adds one, and a frame that draws fewer than 64 drops sets it to the number drawn. A drop starts 4,096 to 5,119
+above the camera, within an eighth of a turn either side of the camera&#39;s heading and up to 16,383 away, set
+upwind by four times the wind.</p>
+</article>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--effects.html">&larr; 15. Effects</a>
+<a class="foot-center" href="../index.html#contents">Contents</a>
+<a class="foot-next" href="systems--vram.html">17. Video memory &rarr;</a>
+</footer>
+</main>
+</body>
+</html>

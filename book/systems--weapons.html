@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weapons and sub-weapons | Bushido Blade Technical Reference</title>
+<meta name="description" content="A weapon is an id from 0 to 9 (Fighter.weaponId), named in include/weapon_id.h as the weapon select screen&#39;s cards name them: 0 katana, 1 long sword, 2...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://virtualonno.github.io/bushido/book/systems--weapons.html">
+<meta property="og:url" content="https://virtualonno.github.io/bushido/book/systems--weapons.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Weapons and sub-weapons | Bushido Blade Technical Reference">
+<meta property="og:description" content="A weapon is an id from 0 to 9 (Fighter.weaponId), named in include/weapon_id.h as the weapon select screen&#39;s cards name them: 0 katana, 1 long sword, 2...">
+<meta property="og:image" content="https://virtualonno.github.io/bushido/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Weapons and sub-weapons | Bushido Blade Technical Reference">
+<meta name="twitter:description" content="A weapon is an id from 0 to 9 (Fighter.weaponId), named in include/weapon_id.h as the weapon select screen&#39;s cards name them: 0 katana, 1 long sword, 2...">
+<meta name="twitter:image" content="https://virtualonno.github.io/bushido/assets/social-preview.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Weapons and sub-weapons","description":"A weapon is an id from 0 to 9 (Fighter.weaponId), named in include/weapon_id.h as the weapon select screen's cards name them: 0 katana, 1 long sword, 2...","url":"https://virtualonno.github.io/bushido/book/systems--weapons.html","isPartOf":{"@type":"WebSite","name":"Bushido Blade","url":"https://virtualonno.github.io/bushido/"},"image":"https://virtualonno.github.io/bushido/assets/social-preview.png","dateModified":"2027-01-01T06:57:56Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bushido Blade","item":"https://virtualonno.github.io/bushido/"},{"@type":"ListItem","position":2,"name":"Systems"},{"@type":"ListItem","position":3,"name":"Weapons and sub-weapons","item":"https://virtualonno.github.io/bushido/book/systems--weapons.html"}]}]}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+<header class="running-head">
+<a href="../index.html#contents">&larr; Contents</a>
+<span class="running-title">Chapter 22. Weapons and sub-weapons</span>
+</header>
+<header class="chapter-head">
+<p class="chapter-label">Chapter 22</p>
+<h1 id="weapons-and-sub-weapons">Weapons and sub-weapons</h1>
+</header>
+<article class="prose chapter-prose" style="--ch-prefix: &quot;22.&quot;;">
+<p>A weapon is an id from 0 to 9 (<code>Fighter.weaponId</code>), named in <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/include/weapon_id.h"><code>include/weapon_id.h</code></a> as the weapon select
+screen&#39;s cards name them: 0 katana, 1 long sword, 2 broadsword, 3 saber, 4 naginata, 5 rapier, 6 nodachi,
+7 sledgehammer. The six playable characters choose among these eight; 8 is Katze&#39;s gun; 9, the default weapon of
+the boss of class 10 (<code>WEAPON_ID_BOUT6_BOSS</code>), has no card (<code>DATA3/O02.DAT</code> holds cards for 0 to 8 only). Thrown
+sub-weapons are ids 1 to 5, and 8 to 11 are bursts thrown up from the ground (<a href="systems--effects.html">effects.md</a>).</p>
+<h2 id="what-differs-per-weapon">What differs per weapon</h2>
+<p>From <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a> (grip, points, trails, traction) and <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/match_setup.c"><code>src/match_setup.c</code></a>:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th class="align-right">Id</th><th>Weapon</th><th>Grip</th><th class="align-right">Edge points</th><th>Body segments</th><th class="align-right">Trail strips</th><th class="align-right">Traction weight</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-right">0</td><td>katana</td><td>two hands</td><td class="align-right">2</td><td>0 to 1</td><td class="align-right">1</td><td class="align-right">15</td></tr>
+<tr><td class="align-right">1</td><td>long sword</td><td>one hand</td><td class="align-right">2</td><td>0 to 1</td><td class="align-right">1</td><td class="align-right">14</td></tr>
+<tr><td class="align-right">2</td><td>broadsword</td><td>two hands</td><td class="align-right">2</td><td>0 to 1</td><td class="align-right">1</td><td class="align-right">41</td></tr>
+<tr><td class="align-right">3</td><td>saber</td><td>one hand</td><td class="align-right">2</td><td>0 to 1</td><td class="align-right">1</td><td class="align-right">12</td></tr>
+<tr><td class="align-right">4</td><td>naginata</td><td>two hands</td><td class="align-right">4</td><td>0 to 1; 2 to 0, never vital</td><td class="align-right">1</td><td class="align-right">22</td></tr>
+<tr><td class="align-right">5</td><td>rapier</td><td>one hand</td><td class="align-right">2</td><td>0 to 1</td><td class="align-right">1</td><td class="align-right">9</td></tr>
+<tr><td class="align-right">6</td><td>nodachi</td><td>two hands</td><td class="align-right">3</td><td>0 to 1</td><td class="align-right">2</td><td class="align-right">19</td></tr>
+<tr><td class="align-right">7</td><td>sledgehammer</td><td>two hands</td><td class="align-right">4</td><td>0 to 1; 2 to 3</td><td class="align-right">1</td><td class="align-right">45</td></tr>
+<tr><td class="align-right">8</td><td>gun</td><td>one hand</td><td class="align-right">2</td><td>a ray</td><td class="align-right">0</td><td class="align-right">7</td></tr>
+<tr><td class="align-right">9</td><td>(no card)</td><td>two hands</td><td class="align-right">4</td><td>2 to 1</td><td class="align-right">2</td><td class="align-right">22</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Edge points</strong> (<code>gWeaponEdgeOffsets</code>, counts in <code>gWeaponEdgePointCounts</code>) are offsets from the right-hand weapon joint; along the weapon&#39;s length they run, for instance, from 72 to 996 for the katana, from 325 to 1051 for the broadsword, and from -1201 behind the hand to 1319 ahead of it for the naginata. The class 7 boss uses its own pair (<code>gFinalBossAltWeaponEdgeOffsets</code>). The <strong>body segments</strong> are the point pairs whose sweep is tested against the opponent&#39;s spheres (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c#L326"><code>ResolveWeaponVsBodyHits</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c"><code>src/collision.c</code></a>); blade against blade uses one pair per weapon (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/collision.c#L123"><code>CheckWeaponClashAndEnvHit</code></a>: 2 to 1 for the naginata and weapon 9, 2 to 3 for the sledgehammer, 0 to 1 otherwise). The naginata&#39;s second segment, from behind the hand to the first point, never makes a vital contact, so it wounds where the first kills (<a href="systems--combat.html">combat.md</a>).</li>
+<li><strong>Traction weight</strong> adds to the character&#39;s own (<code>tractionWeight</code>), which lowers <code>velocityRetention</code>, the share of velocity kept, and so stops the fighter sooner (<a href="systems--fighter.html">fighter.md</a>).</li>
+<li><strong>Cutting props</strong>: the sledgehammer never cuts a cuttable prop, the naginata cuts only with part of its sweep (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c#L42"><code>CheckWeaponStagePropHit</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/stage_prop_hit.c"><code>src/stage_prop_hit.c</code></a>).</li>
+<li><strong>Motion</strong>: <code>gWeaponPairMotionFiles</code> picks one of 44 motion archives from the two fighters&#39; weapons; weapon 9 uses the naginata&#39;s motions and sounds, and no archive exists for gun against gun. All moves, stances and guards belong to the archive, so a weapon&#39;s repertoire is data, not code.</li>
+<li>The slash trails (<code>gWeaponTrailCount</code>, <code>gWeaponTrailEndpoints</code>) are drawn by <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/weapon_trail.c"><code>src/weapon_trail.c</code></a> (<a href="systems--rendering.html">rendering.md</a>); clips flagged <code>ANIM_FLAG_RED_TRAIL</code> draw them red.</li>
+</ul>
+<h2 id="character-and-weapon-together">Character and weapon together</h2>
+<p><a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c#L280"><code>InitFighterForScene</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/fighter.c"><code>src/fighter.c</code></a>) reads two Q12 tables by class and weapon: <code>gFighterAnimSpeed</code>, the
+fighter&#39;s base animation speed, and <code>gFighterClashPower</code>, which decides parries, guard breaks, body pushes and
+the blade-lock meter (<a href="systems--combat.html">combat.md</a>). 4096 is 1.0:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Clash power</th><th class="align-right">0</th><th class="align-right">1</th><th class="align-right">2</th><th class="align-right">3</th><th class="align-right">4</th><th class="align-right">5</th><th class="align-right">6</th><th class="align-right">7</th></tr>
+</thead>
+<tbody>
+<tr><td>Kannuki</td><td class="align-right">4341</td><td class="align-right">4218</td><td class="align-right">4833</td><td class="align-right">4096</td><td class="align-right">4587</td><td class="align-right">3522</td><td class="align-right">4587</td><td class="align-right">4915</td></tr>
+<tr><td>Mikado</td><td class="align-right">4014</td><td class="align-right">3932</td><td class="align-right">4096</td><td class="align-right">3768</td><td class="align-right">4587</td><td class="align-right">3276</td><td class="align-right">4341</td><td class="align-right">4751</td></tr>
+<tr><td>Black Lotus</td><td class="align-right">4341</td><td class="align-right">4218</td><td class="align-right">4710</td><td class="align-right">3850</td><td class="align-right">4096</td><td class="align-right">3522</td><td class="align-right">4587</td><td class="align-right">4751</td></tr>
+<tr><td>Tatsumi</td><td class="align-right">3932</td><td class="align-right">3686</td><td class="align-right">4218</td><td class="align-right">3522</td><td class="align-right">4014</td><td class="align-right">3276</td><td class="align-right">4218</td><td class="align-right">4505</td></tr>
+<tr><td>Red Shadow</td><td class="align-right">4014</td><td class="align-right">4218</td><td class="align-right">4218</td><td class="align-right">4096</td><td class="align-right">4014</td><td class="align-right">3276</td><td class="align-right">4341</td><td class="align-right">4587</td></tr>
+<tr><td>Utsusemi</td><td class="align-right">4341</td><td class="align-right">4096</td><td class="align-right">4710</td><td class="align-right">3768</td><td class="align-right">4505</td><td class="align-right">3276</td><td class="align-right">4587</td><td class="align-right">4751</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Animation speed</th><th class="align-right">0</th><th class="align-right">1</th><th class="align-right">2</th><th class="align-right">3</th><th class="align-right">4</th><th class="align-right">5</th><th class="align-right">6</th><th class="align-right">7</th></tr>
+</thead>
+<tbody>
+<tr><td>Kannuki</td><td class="align-right">3891</td><td class="align-right">3686</td><td class="align-right">4096</td><td class="align-right">3686</td><td class="align-right">3481</td><td class="align-right">3481</td><td class="align-right">4096</td><td class="align-right">4096</td></tr>
+<tr><td>Mikado</td><td class="align-right">3686</td><td class="align-right">3891</td><td class="align-right">3481</td><td class="align-right">4096</td><td class="align-right">4096</td><td class="align-right">3686</td><td class="align-right">4096</td><td class="align-right">3891</td></tr>
+<tr><td>Black Lotus</td><td class="align-right">4096</td><td class="align-right">4096</td><td class="align-right">4096</td><td class="align-right">3481</td><td class="align-right">3891</td><td class="align-right">4096</td><td class="align-right">3891</td><td class="align-right">3686</td></tr>
+<tr><td>Tatsumi</td><td class="align-right">3481</td><td class="align-right">3481</td><td class="align-right">3686</td><td class="align-right">4096</td><td class="align-right">3481</td><td class="align-right">3686</td><td class="align-right">3686</td><td class="align-right">3686</td></tr>
+<tr><td>Red Shadow</td><td class="align-right">3686</td><td class="align-right">4096</td><td class="align-right">3481</td><td class="align-right">4096</td><td class="align-right">3686</td><td class="align-right">3891</td><td class="align-right">3686</td><td class="align-right">3481</td></tr>
+<tr><td>Utsusemi</td><td class="align-right">4096</td><td class="align-right">3686</td><td class="align-right">3891</td><td class="align-right">3481</td><td class="align-right">3686</td><td class="align-right">3481</td><td class="align-right">4096</td><td class="align-right">3686</td></tr>
+</tbody>
+</table>
+</div>
+<p>The six other classes have their own values, whatever the weapon: clash power 5120, 4915, 3891, 4874, 4751 and
+4505 for classes 6 to 11, animation speed 4096. Their weapons are fixed (<code>gBossDefaultWeapons</code>,
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_state.c"><code>src/combat_state.c</code></a>, by fighter id from 12): class 6 uses the nodachi, class 7 the long sword, Katze the gun,
+class 9 the katana, class 10 weapon 9, class 11 the rapier; the Slash mode enemies (fighter ids 19 to 22) the
+katana.</p>
+<h2 id="katzes-gun">Katze&#39;s gun</h2>
+<p>Katze starts with 10 rounds and 9 magazines. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c#L354"><code>FireGunshotRayAndCheckHit</code></a> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c"><code>src/combat_hit.c</code></a>) fires once, on the
+first active frame of an attack clip, while rounds remain: the ray runs level from the gun&#39;s two points, 128
+times their length, and is tested against the 22 spheres with outer and vital radii like a blade (except spheres
+8 to 11 once the left arm is crippled, <a href="findings.html">findings.md</a>). It then marches
+32 steps of the barrel&#39;s length over the floor; if a wall comes before the target, the hit is cancelled and a
+bullet impact appears on the wall. A reload clip refills the gun to 10 on its first active frame if a magazine
+is left. The gun cannot be guarded, never clashes and never strikes walls; it is the only weapon whose trail
+count is 0.</p>
+<h2 id="sub-weapons">Sub-weapons</h2>
+<p>Each character starts a bout with its own items (<code>gCharacterSubWeapons</code>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c"><code>src/subweapon.c</code></a>): Kannuki one of id
+2, Mikado one of id 5, Black Lotus one of id 4, Red Shadow five of id 1, Utsusemi two of id 3; Tatsumi and the
+other classes carry none. A fighter can hold 16 (11 in Japan).</p>
+<p><strong>Throwing.</strong> A throw clip releases on its first active frame, if the left arm is intact and the fighter is one
+of the twelve playable ids (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L544"><code>ThrowFighterSubWeapon</code></a>). A throw placement flagged <code>MOTION_FLAG_SURFACE_SUBWEAPON</code>
+throws the ground instead: the stage&#39;s surface under the fighter gives a burst kind (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c#L295"><code>GetStageSurfaceParticleType</code></a>,
+<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_event.c"><code>src/combat_event.c</code></a>) and the item is id kind + 7; a surface with no kind throws nothing. Otherwise the first
+carried item goes and the rest move up. <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L479"><code>SpawnSubWeapon</code></a> takes a free slot of <code>gSubWeaponSlots</code> (in the
+Japanese build its search masks with 10, so only slots 0, 2, 8 and 10 are ever taken) and launches the item
+along the fighter&#39;s heading with the speeds of <code>gSubWeaponParams</code>:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th class="align-right">Id</th><th class="align-right">Speed</th><th class="align-right">Upward</th><th class="align-right">Spin</th><th>Trail</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-right">1</td><td class="align-right">512</td><td class="align-right">-50</td><td class="align-right">2048</td><td>width 107</td></tr>
+<tr><td class="align-right">2</td><td class="align-right">300</td><td class="align-right">-60</td><td class="align-right">1152</td><td>width 250</td></tr>
+<tr><td class="align-right">3</td><td class="align-right">480</td><td class="align-right">-50</td><td class="align-right">1536</td><td>width 190</td></tr>
+<tr><td class="align-right">4</td><td class="align-right">400</td><td class="align-right">-50</td><td class="align-right">2048</td><td>width 390</td></tr>
+<tr><td class="align-right">5</td><td class="align-right">460</td><td class="align-right">-55</td><td class="align-right">2048</td><td>width 280</td></tr>
+<tr><td class="align-right">8 to 11</td><td class="align-right">330</td><td class="align-right">-90</td><td class="align-right">0</td><td>none</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Flight</strong> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L622"><code>UpdateAndDrawSubWeapons</code></a>): gravity adds 8 a frame (7 for debris, whose horizontal speed also falls
+by a sixteenth); under the water of Dozaemon Moat (stage 19) the item slows to three quarters each frame and
+its fall gains 4 a frame, up to 32; spin loses an eighth each frame. Where there is no floor (a wall) the item
+rebounds at an eighth of its speed; a steep surface reflects it (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L262"><code>ReflectSubWeaponVelocity</code></a>); a floor bounces it
+back up at a quarter of its fall. Any contact makes it harmless, and debris vanishes. Once nearly still it
+settles and can be picked up.</p>
+<p><strong>Hitting</strong> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L756"><code>CheckSubWeaponFighterHits</code></a>): a flying, still harmful item&#39;s path this frame is tested against the
+other fighter&#39;s outer spheres, in index order. The first touched takes <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/combat_hit.c#L89"><code>ApplyFighterHitImpact</code></a> as a sub-weapon or
+debris hit, its angle measured against the item&#39;s flight. Items 1 and 3 are parried by a guard, 2, 4 and 5 break
+it; none makes a vital contact. The item then deflects off the body (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L731"><code>DeflectThrownSubWeapon</code></a>), losing three
+quarters or seven eighths of its speed; debris instead pushes the target along. An item never hits its thrower.</p>
+<p><strong>Picking up</strong> (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L578"><code>PickupNearbySubWeapons</code></a>): on a pickup clip&#39;s first active frame, and every frame while crouching
+or downed, every settled item within 1000 across and 100 in height of the fighter joins its list, the opponent&#39;s
+included.</p>
+<p>Each slot keeps a ring of its last 16 events (thrown, deflected, settled, cleared) so the replay can fly the items
+again (<a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L201"><code>RecordSubWeaponHistory</code></a>, <a class="src-ref" href="https://github.com/virtualonno/bushido/blob/master/src/subweapon.c#L384"><code>RewindSubWeaponsForReplay</code></a>).</p>
+</article>
+<footer class="running-foot">
+<a class="foot-prev" href="systems--combat-events.html">&larr; 21. Frame events and combat events</a>
+<a class="foot-center" href="../index.html#contents">Contents</a>
+<a class="foot-next" href="systems--ai.html">23. The computer opponent &rarr;</a>
+</footer>
+</main>
+</body>
+</html>
